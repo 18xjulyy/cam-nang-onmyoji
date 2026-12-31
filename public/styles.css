@@ -173,20 +173,20 @@ img {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--accent-gold-soft);
-  border: 1px solid var(--border-accent);
-  color: var(--accent-gold);
-  display: grid;
-  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--border-accent);
+  overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
-.brand-mark svg {
-  width: 22px;
-  height: 22px;
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .brand-copy {
@@ -263,16 +263,33 @@ img {
   min-width: 0;
 }
 
-.nav-item svg {
-  width: 17px;
-  height: 17px;
+.nav-item svg,
+.nav-item .nav-game-icon {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
   flex-shrink: 0;
   color: var(--text-muted);
-  transition: color 0.15s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
+}
+
+.nav-item .nav-game-icon {
+  opacity: 0.86;
+}
+
+.nav-item:hover .nav-game-icon {
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 .nav-item.active svg {
   color: var(--accent-gold);
+}
+
+.nav-item.active .nav-game-icon {
+  opacity: 1;
+  transform: scale(1.07);
+  filter: drop-shadow(0 2px 6px rgba(214, 178, 110, 0.32));
 }
 
 .nav-count {
@@ -647,9 +664,11 @@ img {
   background: var(--bg-surface-3);
 }
 
-.btn svg {
-  width: 14px;
-  height: 14px;
+.btn svg,
+.btn .nav-game-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
 }
 
 .btn-primary {
@@ -1346,9 +1365,11 @@ img {
   gap: 7px;
 }
 
-.spec-box-title svg {
-  width: 15px;
-  height: 15px;
+.spec-box-title svg,
+.spec-box-title .nav-game-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
 }
 
 .tactical-left-stack {
@@ -2028,9 +2049,11 @@ img {
   place-items: center;
 }
 
-.coming-soon-crest svg {
-  width: 32px;
-  height: 32px;
+.coming-soon-crest svg,
+.coming-soon-crest .nav-game-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
 
 .coming-soon-grid {
@@ -2250,9 +2273,11 @@ img {
     min-width: 0;
   }
 
-  .mob-nav-btn svg {
-    width: 19px;
-    height: 19px;
+  .mob-nav-btn svg,
+  .mob-nav-btn .nav-game-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
   }
 
   .mob-nav-btn span {

@@ -8,13 +8,13 @@
   "use strict";
 
   const ICONS = {
-    overview: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.8"/></svg>`,
-    encounter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3"/></svg>`,
-    uber: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l2-5 3.5 3.5L12 5l1.5 2.5L17 4l2 5"/><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M9 13.5h1.5M13.5 13.5H15M9.5 16.5h5"/></svg>`,
-    shikigami: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.4"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17c.9-1.8 2.1-2.6 3.5-2.6s2.6.8 3.5 2.6"/></svg>`,
-    souls: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a4.25 4.25 0 0 1 0 8.5 4.25 4.25 0 0 0 0 8.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor"/><circle cx="12" cy="16.2" r="1" fill="currentColor"/></svg>`,
-    pvp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3.5 6.5V3.5h3l11 11"/><path d="M13 19l6-6M16 16l4 4"/><path d="M9.5 17.5l11-11V3.5h-3l-11 11"/><path d="M11 19l-6-6M8 16l-4 4"/></svg>`,
-    builder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>`,
+    overview: `<img class="nav-game-icon" src="/assets/icons/collection_icon.png" alt="" />`,
+    encounter: `<img class="nav-game-icon" src="/assets/icons/boss_icon.png" alt="" />`,
+    uber: `<img class="nav-game-icon" src="/assets/icons/event_icon.png" alt="" />`,
+    shikigami: `<img class="nav-game-icon" src="/assets/icons/units.png" alt="" />`,
+    souls: `<img class="nav-game-icon" src="/assets/icons/souls_icon.png" alt="" />`,
+    pvp: `<img class="nav-game-icon" src="/assets/icons/pvp_icon.png" alt="" />`,
+    builder: `<img class="nav-game-icon" src="/assets/icons/onmyouji_arts.png" alt="" />`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>`,
     speed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7Z"/></svg>`,
