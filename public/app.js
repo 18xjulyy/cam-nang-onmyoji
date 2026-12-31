@@ -304,6 +304,8 @@
       toastOwnerAcceptRequesterEmpty: "Người gửi hiện không có đủ mảnh này trong Kho Mảnh Cá Nhân để chốt kèo!",
       toastSameHeroSwap: "Không thể đổi hai mảnh cùng một Thức Thần cho nhau!",
       tradeVaultAttachedNote: "✓ Tự động đính kèm hồ sơ Kho Mảnh của bạn để chủ bài đối chiếu",
+      shardModalVaultManagedNote: "✓ Kho mảnh mang đổi được quản lý riêng tại tab Kho Mảnh Cá Nhân và tự động dùng để đối chiếu khi giao dịch.",
+      toastHeroInWishesConflict: "Thức Thần này đang nằm trong mục tiêu cầu mảnh của bạn nên không thêm vào Kho Mảnh Dư!",
       tradeReqVaultSnapshotTitle: "KHO MẢNH HIỆN CÓ CỦA NGƯỜI GỬI",
       toastPosterReady: "Đã xuất ảnh Bảng Đổi Mảnh HD (.PNG)!",
       shardPosterHeader: "BẢNG CẦU NGUYỆN & TRAO ĐỔI MẢNH THỨC THẦN",
@@ -649,6 +651,8 @@
       toastOwnerAcceptRequesterEmpty: "The requester does not currently have enough of this shard in their Personal Shard Vault!",
       toastSameHeroSwap: "Cannot trade the exact same Shikigami shard for itself!",
       tradeVaultAttachedNote: "✓ Your Personal Shard Vault inventory will be attached for the owner to verify",
+      shardModalVaultManagedNote: "✓ Your offered shard inventory is managed separately in Personal Shard Vault and linked automatically during trades.",
+      toastHeroInWishesConflict: "This Shikigami is currently in your wish targets and cannot be added to excess shards!",
       tradeReqVaultSnapshotTitle: "REQUESTER'S AVAILABLE SHARD VAULT",
       toastPosterReady: "HD Shard Trade Poster (.PNG) downloaded!",
       shardPosterHeader: "SHIKIGAMI SHARD WISH & EXCHANGE SHEET",
@@ -994,6 +998,8 @@
       toastOwnerAcceptRequesterEmpty: "申请人个人碎片库中该目标碎片数量不足，无法确认交易！",
       toastSameHeroSwap: "不能用同一种式神碎片进行互换！",
       tradeVaultAttachedNote: "✓ 将自动附带您的可换碎片库清单供帖主核对",
+      shardModalVaultManagedNote: "✓ 可换碎片库存已在「个人碎片库」中独立管理，发起换片时将自动关联核对。",
+      toastHeroInWishesConflict: "该式神已在您的祈愿目标中，不能同时加入多余可换碎片库！",
       tradeReqVaultSnapshotTitle: "申请人当前可换碎片库",
       toastPosterReady: "已导出高清换片海报 (.PNG)！",
       shardPosterHeader: "阴阳师式神契约书碎片祈愿与交换单",
@@ -5591,9 +5597,6 @@
       wishes: seedWishes,
       addWantHeroId: nextUnpickedHeroId(seedWishes),
       wantQ: "",
-      haveShards: Array.isArray(seed?.haveShards)
-        ? seed.haveShards.map((x) => ({ heroid: Number(x.heroid), count: Number(x.count) ?? 10, reserved: Number(x.reserved) || 0 }))
-        : (STATE.shardVault.offers || []).map((x) => ({ heroid: Number(x.heroid), count: Number(x.count) || 10 })),
       server: seed?.server || STATE.shardVault.server || "global",
       guildRule: seed?.guildRule || STATE.shardVault.guildRule || "flexible",
       ratio: seed?.ratio || STATE.shardVault.ratio || "1:1",
@@ -5601,20 +5604,12 @@
       guildName: seed?.guildName || STATE.shardVault.guildName || "",
       contactUrl: seed?.contactUrl || STATE.shardVault.contactUrl || "",
       note: seed?.note || STATE.shardVault.note || "",
-      pickRarity: "all",
-      pickQ: "",
     };
 
     const renderModalForm = () => {
       if (!draft.wishes.length) {
         draft.wishes.push({ heroid: Number(heroes[0]?.heroid || 596), curCount: 0, maxCount: 50 });
       }
-      const pickPool = heroes.filter((h) => {
-        if (draft.pickRarity === "COLLAB" && !h.is_collab) return false;
-        if (draft.pickRarity !== "all" && draft.pickRarity !== "COLLAB" && h.rarity !== draft.pickRarity) return false;
-        if (draft.pickQ && !matchesHeroQuery(h, draft.pickQ)) return false;
-        return true;
-      });
       const wantPool = draft.wantQ
         ? heroes.filter((h) => matchesHeroQuery(h, draft.wantQ) || Number(h.heroid) === Number(draft.addWantHeroId))
         : heroes;
@@ -5682,66 +5677,7 @@
               })
               .join("")}
           </div>
-        </div>
-
-        <div>
-          <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("shardVaultOffersTitle"))}</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <div class="pill-group">
-              ${["all", "UR", "SP", "SSR", "COLLAB", "SR"]
-                .map(
-                  (rk) =>
-                    `<button type="button" class="filter-pill ${draft.pickRarity === rk ? "active" : ""}" data-modal-rk="${rk}">${esc(
-                      rk === "all" ? ui("filterAll") : rk === "COLLAB" ? ui("collabTag") : rk
-                    )}</button>`
-                )
-                .join("")}
-            </div>
-            <input type="search" id="modalOfferSearch" class="inline-search" style="min-width:200px;height:29px;" value="${esc(
-              draft.pickQ
-            )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
-          </div>
-          <div class="vault-picker-grid">
-            ${pickPool
-              .slice(0, 90)
-              .map((h) => {
-                const sel = draft.haveShards.some((o) => Number(o.heroid) === Number(h.heroid));
-                return `
-                  <button type="button" class="vault-pick-tile ${sel ? "is-selected" : ""}" data-modal-add-offer="${h.heroid}">
-                    <img src="${esc(h.avatar_url)}" alt="${esc(t(h.name))}" loading="lazy" />
-                    <span>${esc(t(h.name))}</span>
-                  </button>`;
-              })
-              .join("")}
-          </div>
-          ${
-            draft.haveShards.length
-              ? `
-            <div style="margin-top:9px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                <span style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("shardOffersSelectedLabel"))}</span>
-                <button type="button" id="btnModalClearOffers" class="btn btn-xs">${esc(ui("shardClearOffersBtn"))}</button>
-              </div>
-              <div class="vault-owned-chips">
-                ${draft.haveShards
-                  .map((o) => {
-                    const oh = findHeroById(o.heroid);
-                    if (!oh) return "";
-                    return `
-                      <div class="vault-owned-chip">
-                        <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
-                        <span style="font-size:12px;font-weight:600;">${esc(t(oh.name))}</span>
-                        <input type="number" min="1" max="999" value="${o.count}" data-modal-offer-qty="${o.heroid}" />
-                        <button type="button" class="vault-remove-x" data-modal-rm-offer="${o.heroid}">×</button>
-                      </div>`;
-                  })
-                  .join("")}
-              </div>
-            </div>`
-              : `<div style="margin-top:8px;font-size:12px;color:var(--text-muted);font-style:italic;">${esc(
-                  ui("shardOffersEmptyHint")
-                )}</div>`
-          }
+          <div class="vault-attached-proof" style="margin-top:9px;">${esc(ui("shardModalVaultManagedNote"))}</div>
         </div>
 
         <div class="vault-form-grid">
@@ -5813,7 +5749,6 @@
           }));
           draft.addWantHeroId = nextUnpickedHeroId(draft.wishes);
         }
-        draft.haveShards = (v.offers || []).map((o) => ({ heroid: Number(o.heroid), count: Number(o.count) || 10 }));
         draft.ign = v.ign || draft.ign;
         draft.guildName = v.guildName || draft.guildName;
         draft.server = v.server || draft.server;
@@ -5893,59 +5828,6 @@
         });
       });
 
-      bodyEl.querySelectorAll("[data-modal-rk]").forEach((b) => {
-        b.addEventListener("click", () => {
-          syncTextDraft();
-          draft.pickRarity = b.dataset.modalRk;
-          renderModalForm();
-        });
-      });
-
-      bodyEl.querySelector("#modalOfferSearch")?.addEventListener("input", (e) => {
-        syncTextDraft();
-        draft.pickQ = e.target.value;
-        renderModalForm();
-        const inp = bodyEl.querySelector("#modalOfferSearch");
-        if (inp) {
-          inp.focus();
-          inp.setSelectionRange(inp.value.length, inp.value.length);
-        }
-      });
-
-      bodyEl.querySelectorAll("[data-modal-add-offer]").forEach((b) => {
-        b.addEventListener("click", () => {
-          syncTextDraft();
-          const hid = Number(b.dataset.modalAddOffer);
-          const idx = draft.haveShards.findIndex((o) => Number(o.heroid) === hid);
-          if (idx >= 0) draft.haveShards.splice(idx, 1);
-          else draft.haveShards.push({ heroid: hid, count: 10 });
-          renderModalForm();
-        });
-      });
-
-      bodyEl.querySelectorAll("[data-modal-offer-qty]").forEach((inp) => {
-        inp.addEventListener("change", () => {
-          const hid = Number(inp.dataset.modalOfferQty);
-          const found = draft.haveShards.find((o) => Number(o.heroid) === hid);
-          if (found) found.count = Math.max(1, Math.min(999, Number(inp.value) || 1));
-        });
-      });
-
-      bodyEl.querySelector("#btnModalClearOffers")?.addEventListener("click", () => {
-        syncTextDraft();
-        draft.haveShards = [];
-        renderModalForm();
-      });
-
-      bodyEl.querySelectorAll("[data-modal-rm-offer]").forEach((b) => {
-        b.addEventListener("click", () => {
-          syncTextDraft();
-          const hid = Number(b.dataset.modalRmOffer);
-          draft.haveShards = draft.haveShards.filter((o) => Number(o.heroid) !== hid);
-          renderModalForm();
-        });
-      });
-
       bodyEl.querySelector("#btnCancelShardPost")?.addEventListener("click", closeShardModal);
 
       bodyEl.querySelector("#btnSubmitShardPost")?.addEventListener("click", async () => {
@@ -5953,11 +5835,6 @@
         if (!draft.ign.trim()) {
           showToast(ui("toastShardIgnReq"));
           bodyEl.querySelector("#modalIgn")?.focus();
-          return;
-        }
-        if (!(draft.haveShards || []).some((o) => Number(o.count) > 0)) {
-          showToast(ui("toastShardOffersReq"));
-          bodyEl.querySelector("#modalOfferSearch")?.focus();
           return;
         }
         await publishShardListing(draft);
@@ -5977,11 +5854,12 @@
 
     const cleanWishes = normalizeWishTargets(draft.wishes, draft.wantHeroId, draft.curCount, draft.maxCount);
     if (!cleanWishes.length) return;
-    if (!(draft.haveShards || []).some((o) => Number(o.count) > 0)) {
+    if (!(STATE.shardVault.offers || []).some((o) => Number(o.count) > 0)) {
       showToast(ui("toastShardOffersReq"));
       return;
     }
     const primaryWish = cleanWishes[0];
+    const wishIdSet = new Set(cleanWishes.map((w) => Number(w.heroid)));
 
     STATE.shardVault.ign = draft.ign.trim();
     STATE.shardVault.guildName = (draft.guildName || "").trim();
@@ -5991,10 +5869,7 @@
     STATE.shardVault.contactUrl = (draft.contactUrl || "").trim();
     STATE.shardVault.note = (draft.note || "").trim();
     STATE.shardVault.wishes = cleanWishes.map((w) => ({ ...w }));
-    STATE.shardVault.offers = (draft.haveShards || []).map((o) => ({
-      heroid: Number(o.heroid),
-      count: Math.max(0, Number(o.count) ?? 1),
-    }));
+    STATE.shardVault.offers = (STATE.shardVault.offers || []).filter((o) => !wishIdSet.has(Number(o.heroid)));
     saveShardVaultLocal();
 
     const uInfo = getAuthUserDisplay(STATE.authUser);
@@ -6005,6 +5880,14 @@
         prevResMap[Number(po.heroid)] = Number(po.reserved) || 0;
       });
     }
+    const vaultLinkedShards = (STATE.shardVault.offers || [])
+      .filter((o) => Number(o.heroid) > 0 && !wishIdSet.has(Number(o.heroid)))
+      .slice(0, 24)
+      .map((o) => ({
+        heroid: Number(o.heroid),
+        count: Math.min(999, Math.max(0, Number(o.count) ?? 1)),
+        reserved: prevResMap[Number(o.heroid)] || 0,
+      }));
     const rowPayload = {
       user_id: STATE.authUser.id,
       author_name: uInfo.name,
@@ -6015,11 +5898,7 @@
       max_count: primaryWish.maxCount,
       want_wishes: cleanWishes,
       bowl_opened: primaryWish.curCount > 0,
-      have_shards: (draft.haveShards || []).slice(0, 24).map((o) => ({
-        heroid: Number(o.heroid),
-        count: Math.min(999, Math.max(0, Number(o.count) ?? 1)),
-        reserved: prevResMap[Number(o.heroid)] || Number(o.reserved) || 0,
-      })),
+      have_shards: vaultLinkedShards,
       server: ["global", "asia", "cn", "jp", "twhk"].includes(draft.server) ? draft.server : "global",
       guild_rule: ["can_move", "stay_here", "flexible", "friend_3"].includes(draft.guildRule) ? draft.guildRule : "flexible",
       ratio: ["1:1", "1:2", "2:1", "flex"].includes(draft.ratio) ? draft.ratio : "1:1",
@@ -6785,7 +6664,6 @@
     `;
 
     if (sf.subtab === "board") {
-      const myWishSet = new Set((STATE.shardVault.wishes || []).map((w) => Number(w.heroid)));
       const q = sf.q.trim().toLowerCase();
 
       const filtered = (STATE.shardListings || []).filter((item) => {
@@ -6815,11 +6693,7 @@
             foldSearchText(item.guildName || "").includes(foldSearchText(q)) ||
             (item.ign || "").toLowerCase().includes(q) ||
             (item.guildName || "").toLowerCase().includes(q);
-          const inOffers = (item.haveShards || []).some((o) => {
-            const oh = findHeroById(o.heroid);
-            return oh && matchesHeroQuery(oh, q);
-          });
-          if (!inWant && !inIgn && !inOffers) return false;
+          if (!inWant && !inIgn) return false;
         }
         return true;
       });
@@ -6851,7 +6725,7 @@
               }
 
               const wishesStackHtml = `
-                <div class="wish-targets-stack">
+                <div class="wish-targets-grid ${itemWishes.length === 1 ? "is-single-wish" : ""}">
                   ${itemWishes
                     .map((w, wIdx) => {
                       const wh = findHeroById(w.heroid);
@@ -6903,52 +6777,6 @@
                     .join("")}
                 </div>`;
 
-              const offersHtml =
-                item.haveShards && item.haveShards.length
-                  ? `<div class="wish-offers-grid">
-                      ${item.haveShards
-                        .map((o) => {
-                          const oh = findHeroById(o.heroid);
-                          if (!oh) return "";
-                          const avail = Math.max(0, Number(o.count) ?? 0);
-                          const resv = Math.max(0, Number(o.reserved) || 0);
-                          const pInfo = item.pendingMap ? item.pendingMap[String(o.heroid)] : null;
-                          const soldOut = avail <= 0;
-                          const hitMine = !isMine && !soldOut && myWishSet.has(Number(o.heroid));
-                          const hitSearch = Boolean(q && matchesHeroQuery(oh, q));
-                          return `
-                            <button type="button" class="offer-shard-chip ${hitMine ? "is-wanted-by-me" : ""} ${
-                            hitSearch ? "is-search-hit" : ""
-                          } ${soldOut ? "is-sold-out" : ""}" ${
-                            !isMine && !soldOut && totalRemain > 0
-                              ? `data-quick-trade-listing="${esc(item.id)}" data-quick-trade-hid="${oh.heroid}"`
-                              : `data-open-heroid="${oh.heroid}"`
-                          }>
-                              <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
-                              <span class="offer-shard-meta">
-                                <span class="offer-shard-name">${esc(t(oh.name))}</span>
-                                <span class="offer-shard-badges">
-                                  ${
-                                    soldOut
-                                      ? `<span class="offer-shard-sold">${esc(ui("shardStockSoldOut"))}</span>`
-                                      : `<span class="offer-shard-qty">${esc(ui("shardStockLeftPrefix"))} ${avail}</span>`
-                                  }
-                                  ${resv > 0 ? `<span class="offer-shard-reserved">${esc(ui("shardStockLockedPrefix"))} ${resv}</span>` : ""}
-                                  ${
-                                    pInfo && pInfo.reqs > 0 && !soldOut
-                                      ? `<span class="offer-shard-pending">⏳ ${pInfo.reqs} ${esc(ui("shardStockPendingPrefix"))} (${
-                                          pInfo.qty
-                                        })</span>`
-                                      : ""
-                                  }
-                                </span>
-                              </span>
-                            </button>`;
-                        })
-                        .join("")}
-                    </div>`
-                  : `<span style="font-size:12.3px;color:var(--text-muted);font-style:italic;">${esc(ui("shardNoOffersHint"))}</span>`;
-
               const hasHttpContact = /^https?:\/\//i.test(item.contactUrl || "");
               const hasAnyAvailShard =
                 !item.haveShards || !item.haveShards.length || item.haveShards.some((o) => Number(o.count) > 0);
@@ -6967,16 +6795,7 @@
                     <div>${matchBadgeHtml}</div>
                   </div>
 
-                  <div class="wish-exchange-grid">
-                    ${wishesStackHtml}
-
-                    <div class="wish-swap-seal">⇄</div>
-
-                    <div class="wish-offers-box">
-                      <span class="section-kicker" style="font-size:10.5px;">${esc(ui("shardOfferingLabel"))}</span>
-                      ${offersHtml}
-                    </div>
-                  </div>
+                  ${wishesStackHtml}
 
                   ${item.note ? `<div class="wish-card-note">${esc(item.note)}</div>` : ""}
 
@@ -7768,6 +7587,7 @@
             const h = findHeroById(hid);
             v.wishes.push({ heroid: hid, curCount: 0, maxCount: getDefaultMaxShards(h) });
           }
+          v.offers = (v.offers || []).filter((o) => Number(o.heroid) !== hid);
           sf.wishPickQ = "";
           const used = new Set((v.wishes || []).map((w) => Number(w.heroid)));
           const nextAvail = heroes.find((h) => !used.has(Number(h.heroid)));
@@ -7849,6 +7669,10 @@
           b.addEventListener("click", () => {
             readProfile();
             const hid = Number(b.dataset.vofferToggle);
+            if ((v.wishes || []).some((w) => Number(w.heroid) === hid)) {
+              showToast(ui("toastHeroInWishesConflict"));
+              return;
+            }
             const idx = v.offers.findIndex((o) => Number(o.heroid) === hid);
             if (idx >= 0) v.offers.splice(idx, 1);
             else v.offers.push({ heroid: hid, count: 10 });
