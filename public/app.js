@@ -358,10 +358,12 @@
       tradeEnablePushBtn: "Bật thông báo đẩy trên trình duyệt",
       tradePushEnabledTag: "● Đang bật thông báo thời gian thực",
       toastTradeReqSent: "Đã gửi yêu cầu đổi mảnh! Chủ bài sẽ nhận được thông báo ngay.",
-      toastTradeAccepted: "Đã chấp nhận & tự động trừ số mảnh đã chốt khỏi kho!",
+      toastTradeAccepted: "Đã chốt giao dịch! Tự động cộng số mảnh nhận được vào thanh tiến độ cầu & trừ kho mảnh 2 chiều.",
       toastTradeDeclined: "Đã từ chối yêu cầu giao dịch.",
-      toastTradeRestored: "Đã hủy kèo và hoàn lại số mảnh vào kho trống!",
+      toastTradeRestored: "Đã hủy kèo, trừ lại tiến độ cầu và hoàn lại số mảnh vào kho trống!",
       toastTradeInsufficient: "Số mảnh còn trống trong kho không đủ để chốt yêu cầu này!",
+      shardAllWishesFullTag: "✓ Đã lấp đủ mảnh cầu",
+      toastWishAlreadyFull: "Mục tiêu cầu Thức Thần này đã được lấp đủ mảnh!",
       notifNewTradeToast: "Có yêu cầu đổi mảnh mới gửi tới bài cầu nguyện của bạn!",
       notifAcceptedToast: "Yêu cầu đổi mảnh của bạn vừa được chủ bài chấp nhận!",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
@@ -701,10 +703,12 @@
       tradeEnablePushBtn: "Enable Browser Push Alerts",
       tradePushEnabledTag: "● Real-time alerts active",
       toastTradeReqSent: "Trade request sent! The owner is notified in real time.",
-      toastTradeAccepted: "Trade accepted & shards reserved from your available stock!",
+      toastTradeAccepted: "Trade accepted! Added received shards to your wish progress bar & deducted stock on both sides.",
       toastTradeDeclined: "Trade request declined.",
-      toastTradeRestored: "Deal cancelled and shards restored to available stock!",
+      toastTradeRestored: "Deal cancelled, wish progress rolled back, and shards restored to stock!",
       toastTradeInsufficient: "Not enough remaining available shards in stock for this request!",
+      shardAllWishesFullTag: "✓ All Wishes Filled",
+      toastWishAlreadyFull: "This Shikigami wish target is already completely filled!",
       notifNewTradeToast: "New shard trade request arrived on your listing!",
       notifAcceptedToast: "Your shard trade request was accepted!",
       toastCopied: "Copied to clipboard!",
@@ -1044,10 +1048,12 @@
       tradeEnablePushBtn: "开启浏览器桌面弹窗提醒",
       tradePushEnabledTag: "● 实时换片消息提醒已开启",
       toastTradeReqSent: "换片请求已发送，系统将实时提醒帖主！",
-      toastTradeAccepted: "已同意换片并自动锁定扣减对应碎片库存！",
+      toastTradeAccepted: "已确认交易！系统已自动将所得碎片累加至祈愿进度条并双向扣减库存。",
       toastTradeDeclined: "已婉拒该换片请求。",
-      toastTradeRestored: "已取消交易并将碎片退回可用库存！",
+      toastTradeRestored: "已取消交易，祈愿进度与双方碎片库存均已退回！",
       toastTradeInsufficient: "当前剩余可用碎片不足，无法重复锁定该请求！",
+      shardAllWishesFullTag: "✓ 祈愿碎片已集满",
+      toastWishAlreadyFull: "该式神祈愿目标碎片已集满，无需继续补片！",
       notifNewTradeToast: "您收到一条新的式神碎片交换申请！",
       notifAcceptedToast: "帖主已同意您的碎片交换申请！",
       toastCopied: "已复制到剪贴板！",
@@ -6703,7 +6709,12 @@
           });
           if (error) {
             const em = String(error.message || "");
-            if (em.includes("REQUESTER_INSUFFICIENT_SHARD") || em.includes("INVALID_WANTED_SHARD")) {
+            if (em.includes("WISH_ALREADY_FULL")) {
+              showToast(ui("toastWishAlreadyFull"));
+              await fetchShardListings();
+              closeTradeReqModal();
+              if (STATE.view === "shards") renderViewport();
+            } else if (em.includes("REQUESTER_INSUFFICIENT_SHARD") || em.includes("INVALID_WANTED_SHARD")) {
               showToast(ui("toastRequesterMissingShard"));
               await loadCloudShardVault();
               paintModal();
@@ -6847,12 +6858,13 @@
                       if (!wh) return "";
                       const curC = Number(w.curCount) || 0;
                       const maxC = Math.max(1, Number(w.maxCount) || 50);
+                      const isFull = curC >= maxC;
                       const pct = Math.min(100, Math.round((curC / maxC) * 100));
                       const rPipClass = wh.is_collab ? "r-COLLAB" : `r-${wh.rarity}`;
                       const rPipText = wh.is_collab ? ui("collabTag") : wh.rarity;
                       const hitWantSearch = Boolean(q && matchesHeroQuery(wh, q));
                       return `
-                        <div class="wish-target-box ${hitWantSearch ? "is-search-hit" : ""}">
+                        <div class="wish-target-box ${hitWantSearch ? "is-search-hit" : ""} ${isFull ? "is-wish-complete" : ""}">
                           <div class="shard-medallion-wrap" data-open-heroid="${wh.heroid}">
                             <div class="shard-medallion-ring">
                               <img src="${esc(wh.avatar_url)}" alt="${esc(t(wh.name))}" />
@@ -6873,14 +6885,14 @@
                                   : ""
                               }
                               <div class="shard-progress-track">
-                                <div class="shard-progress-fill" style="width:${pct}%;"></div>
+                                <div class="shard-progress-fill ${isFull ? "is-full" : ""}" style="width:${pct}%;"></div>
                                 <div class="shard-progress-label">${curC} / ${maxC}</div>
                               </div>
                               ${
                                 isMine
                                   ? `<button type="button" class="shard-step-btn" data-shard-delta="1" data-shard-id="${esc(
                                       item.id
-                                    )}" data-wish-idx="${wIdx}">+</button>`
+                                    )}" data-wish-idx="${wIdx}" ${isFull ? "disabled" : ""}>+</button>`
                                   : ""
                               }
                             </div>
@@ -6908,7 +6920,7 @@
                             <button type="button" class="offer-shard-chip ${hitMine ? "is-wanted-by-me" : ""} ${
                             hitSearch ? "is-search-hit" : ""
                           } ${soldOut ? "is-sold-out" : ""}" ${
-                            !isMine && !soldOut
+                            !isMine && !soldOut && totalRemain > 0
                               ? `data-quick-trade-listing="${esc(item.id)}" data-quick-trade-hid="${oh.heroid}"`
                               : `data-open-heroid="${oh.heroid}"`
                           }>
@@ -6971,7 +6983,9 @@
                   <div class="wish-card-foot">
                     <div class="wish-foot-actions">
                       ${
-                        !isMine && totalRemain > 0 && hasAnyAvailShard
+                        totalRemain <= 0
+                          ? `<span class="tag tag-jade">${esc(ui("shardAllWishesFullTag"))}</span>`
+                          : !isMine && hasAnyAvailShard
                           ? STATE.authUser && hasValidPersonalShardVault() && !match.theyWantMyOffer
                             ? `<button type="button" class="btn btn-xs is-lacking-shard" data-req-trade="${esc(item.id)}">
                                  <span>${esc(ui("tradeNoMatchingShardBtn"))}</span>
@@ -7005,7 +7019,9 @@
                     ${
                       isMine
                         ? `<div class="wish-foot-actions">
-                             <button type="button" class="btn btn-xs btn-primary" data-shard-delta="1" data-shard-id="${esc(item.id)}">
+                             <button type="button" class="btn btn-xs btn-primary" data-shard-delta="1" data-shard-id="${esc(item.id)}" ${
+                            totalRemain <= 0 ? "disabled" : ""
+                          }>
                                <span>${esc(ui("shardPlusOneBtn"))}</span>
                              </button>
                              <button type="button" class="btn btn-xs" data-edit-shard="${esc(item.id)}">
@@ -7388,7 +7404,9 @@
               });
               if (error) {
                 const em = String(error.message || "");
-                if (em.includes("REQUESTER_INSUFFICIENT_SHARD")) {
+                if (em.includes("WISH_ALREADY_FULL")) {
+                  showToast(ui("toastWishAlreadyFull"));
+                } else if (em.includes("REQUESTER_INSUFFICIENT_SHARD")) {
                   showToast(ui("toastOwnerAcceptRequesterEmpty"));
                 } else if (em.includes("SAME_SHIKIGAMI_SWAP")) {
                   showToast(ui("toastSameHeroSwap"));

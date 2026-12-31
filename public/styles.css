@@ -3744,6 +3744,15 @@ img {
   transition: width 0.25s ease;
 }
 
+.shard-progress-fill.is-full {
+  background: linear-gradient(90deg, #15803d 0%, #22c55e 65%, #6ee7b7 100%);
+}
+
+.wish-target-box.is-wish-complete {
+  border-color: rgba(39, 174, 122, 0.55);
+  background: rgba(39, 174, 122, 0.06);
+}
+
 .shard-progress-label {
   position: relative;
   z-index: 2;
