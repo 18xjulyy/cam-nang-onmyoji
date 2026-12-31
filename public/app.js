@@ -50,6 +50,11 @@
       navSouls: "Ngự Hồn & Khế Linh",
       navPvp: "Đấu Kỹ & Cờ Tự Động",
       navBuilder: "Xếp Đội & Trục Tốc",
+      mobOverview: "Tổng Quan",
+      mobEncounter: "Phùng Ma",
+      mobShikigami: "Thức Thần",
+      mobSouls: "Ngự Hồn",
+      mobPvp: "Đấu Kỹ",
       localClock: "Giờ Việt Nam",
       serverClock: "Giờ Máy Chủ",
       modeEncounter: "Phùng Ma",
@@ -163,6 +168,11 @@
       navSouls: "Souls & Bondlings",
       navPvp: "PvP & Auto-Chess",
       navBuilder: "Team & Speed Builder",
+      mobOverview: "Overview",
+      mobEncounter: "Bosses",
+      mobShikigami: "Shikigami",
+      mobSouls: "Souls",
+      mobPvp: "PvP",
       localClock: "Vietnam Time",
       serverClock: "Server Time",
       modeEncounter: "Encounter",
@@ -276,6 +286,11 @@
       navSouls: "御魂与契灵",
       navPvp: "斗技与百鬼弈",
       navBuilder: "阵容与配速模拟",
+      mobOverview: "总览",
+      mobEncounter: "逢魔",
+      mobShikigami: "式神",
+      mobSouls: "御魂",
+      mobPvp: "斗技",
       localClock: "越南时间",
       serverClock: "服务器时间",
       modeEncounter: "逢魔之时",
@@ -522,6 +537,9 @@
     document.getElementById("sidebar")?.classList.remove("open");
     const bd = document.getElementById("sidebarBackdrop");
     if (bd) bd.hidden = true;
+    document.body.style.overflow = "";
+    document.querySelector(".topbar")?.classList.remove("mobile-search-open");
+    document.getElementById("btnMobileSearchToggle")?.classList.remove("active");
     renderChrome();
     renderViewport();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -578,6 +596,29 @@
     navEl.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => setView(btn.dataset.nav));
     });
+
+    const mobNavEl = document.getElementById("mobileBottomNav");
+    if (mobNavEl) {
+      const mobDefs = [
+        { id: "overview", label: ui("mobOverview"), icon: ICONS.overview },
+        { id: "encounter", label: ui("mobEncounter"), icon: ICONS.encounter },
+        { id: "shikigami", label: ui("mobShikigami"), icon: ICONS.shikigami },
+        { id: "souls", label: ui("mobSouls"), icon: ICONS.souls },
+        { id: "pvp", label: ui("mobPvp"), icon: ICONS.pvp },
+      ];
+      mobNavEl.innerHTML = mobDefs
+        .map(
+          (m) => `
+          <button type="button" class="mob-nav-btn ${STATE.view === m.id ? "active" : ""}" data-mob-nav="${m.id}">
+            ${m.icon}
+            <span>${esc(m.label)}</span>
+          </button>`
+        )
+        .join("");
+      mobNavEl.querySelectorAll("[data-mob-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => setView(btn.dataset.mobNav));
+      });
+    }
 
     renderTelemetry();
   }
@@ -1087,6 +1128,11 @@
     });
 
     bindCommonCardActions(container);
+
+    requestAnimationFrame(() => {
+      container.querySelector(".boss-day-btn.active")?.scrollIntoView({ block: "nearest", inline: "center" });
+      container.querySelector(".buff-step-btn.active")?.scrollIntoView({ block: "nearest", inline: "center" });
+    });
   }
 
   /* ========================================================================
@@ -1722,6 +1768,7 @@
     STATE.activeDrawerHeroId = hero.heroid;
     const overlay = document.getElementById("heroDrawerOverlay");
     overlay.hidden = false;
+    document.body.style.overflow = "hidden";
     renderDrawerContent(hero);
 
     if (!hero.skills || !hero.skills.length) {
@@ -1851,6 +1898,9 @@
   function closeHeroDrawer() {
     STATE.activeDrawerHeroId = null;
     document.getElementById("heroDrawerOverlay").hidden = true;
+    if (!document.getElementById("sidebar")?.classList.contains("open")) {
+      document.body.style.overflow = "";
+    }
   }
 
   /* ========================================================================
@@ -2095,6 +2145,7 @@
         const bd = document.getElementById("sidebarBackdrop");
         const open = sb.classList.toggle("open");
         bd.hidden = !open;
+        document.body.style.overflow = open ? "hidden" : "";
       } else {
         STATE.sidebarCollapsed = !STATE.sidebarCollapsed;
         localStorage.setItem("onmyoji_sidebar_collapsed", STATE.sidebarCollapsed ? "1" : "0");
@@ -2102,9 +2153,21 @@
       }
     });
 
+    document.getElementById("btnMobileSearchToggle")?.addEventListener("click", () => {
+      const tb = document.querySelector(".topbar");
+      const btn = document.getElementById("btnMobileSearchToggle");
+      if (!tb) return;
+      const open = tb.classList.toggle("mobile-search-open");
+      btn?.classList.toggle("active", open);
+      if (open) {
+        document.getElementById("globalSearchInput")?.focus();
+      }
+    });
+
     document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
       document.getElementById("sidebar").classList.remove("open");
       document.getElementById("sidebarBackdrop").hidden = true;
+      document.body.style.overflow = "";
     });
 
     document.getElementById("btnSyncData")?.addEventListener("click", async () => {

@@ -74,6 +74,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -85,6 +86,7 @@ body {
   font-family: "Be Vietnam Pro", "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -2059,7 +2061,19 @@ img {
   box-shadow: var(--shadow-elevated);
 }
 
-/* Responsive */
+.lang-short {
+  display: none;
+}
+
+.mobile-search-btn {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Responsive & Mobile Native-Grade Optimization */
 @media (max-width: 1040px) {
   .schedule-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2075,35 +2089,439 @@ img {
   .app-shell.sidebar-collapsed {
     grid-template-columns: 1fr;
   }
+
   .sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
-    width: 256px;
+    width: min(272px, 82vw);
+    height: 100dvh;
     transform: translateX(-100%);
     opacity: 1 !important;
     pointer-events: auto !important;
+    z-index: 90;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
   }
+
   .sidebar.open {
     transform: translateX(0) !important;
+    box-shadow: var(--shadow-elevated);
   }
+
   .sidebar-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 35;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 85;
   }
+
   .topbar {
-    padding: 0 14px;
+    height: auto;
+    min-height: 54px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
+
+  .topbar-left {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .page-heading {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .topbar-title {
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .mobile-search-btn {
+    display: inline-grid;
+  }
+
+  .mobile-search-btn.active {
+    color: var(--accent-gold);
+    border-color: var(--border-accent);
+    background: var(--accent-gold-soft);
+  }
+
   .topbar-center {
     display: none;
+    order: 3;
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-top: 2px;
   }
+
+  .topbar.mobile-search-open .topbar-center {
+    display: block;
+  }
+
+  .search-kbd {
+    display: none;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .global-search-input,
+  .inline-search,
+  .builder-select,
+  .builder-input {
+    font-size: 16px !important;
+    height: 38px;
+  }
+
   .viewport {
-    padding: 16px 14px 44px;
+    padding: 14px 12px calc(78px + env(safe-area-inset-bottom));
   }
+
+  /* Smooth touch horizontal scrolling without ugly scrollbars */
+  .boss-day-rail,
+  .buff-stepper-grid,
+  .formation-slots-scroll,
+  .pvp-units-grid,
+  .spotlight-roster {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .boss-day-rail::-webkit-scrollbar,
+  .buff-stepper-grid::-webkit-scrollbar,
+  .formation-slots-scroll::-webkit-scrollbar,
+  .pvp-units-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .boss-day-btn,
+  .buff-step-btn,
+  .slot-column {
+    scroll-snap-align: start;
+  }
+
+  .formation-slots-grid {
+    grid-template-columns: repeat(var(--slot-count, 5), minmax(150px, 1fr));
+    gap: 9px;
+  }
+
+  /* Native-App Fixed Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--bg-topbar);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-subtle);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+
+  .mob-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    min-width: 0;
+  }
+
+  .mob-nav-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mob-nav-btn span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mob-nav-btn.active {
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  /* Bottom Sheet Skill Drawer on Mobile */
+  .drawer-overlay {
+    align-items: flex-end;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    height: 88dvh;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 18px 18px 0 0;
+  }
+
+  .drawer-topbar {
+    position: relative;
+    padding: 0 16px;
+    height: 54px;
+  }
+
+  .drawer-topbar::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border-strong);
+  }
+
+  .drawer-body {
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    left: 14px;
+    right: 14px;
+    text-align: center;
+  }
+
   .builder-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .lang-full {
+    display: none;
+  }
+
+  .lang-short {
+    display: inline;
+  }
+
+  .lang-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  #btnSyncData {
+    display: none;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .spotlight-card,
+  .formation-card,
+  .pvp-card {
+    padding: 15px 13px;
+    border-radius: 12px;
+  }
+
+  .spotlight-title {
+    font-size: 18px;
+  }
+
+  .spotlight-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .formation-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .formation-actions .btn,
+  .spotlight-actions .btn {
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .formation-actions > :first-child:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .spotlight-roster {
+    grid-template-columns: repeat(var(--slot-count, 5), minmax(64px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .schedule-card {
+    padding: 11px 12px;
+  }
+
+  .schedule-card-time {
+    font-size: 11.8px;
+  }
+
+  /* Video Showcase Compact Mobile Layout */
+  .video-showcase-top {
+    padding: 11px;
+    gap: 10px;
+  }
+
+  .video-credit-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .video-credit-meta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .video-meta-item {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .video-direct-link {
+    max-width: 100%;
+    min-width: 0;
+    flex: 1;
+    font-size: 11.2px;
+  }
+
+  .video-stage-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #btnToggleVideoWide {
+    display: none;
+  }
+
+  .btn-xs {
+    height: 32px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  /* Champion Skills & Filter Bars on Mobile */
+  .champ-skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 11px;
+    gap: 9px;
+  }
+
+  .pill-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .pill-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    height: 32px;
+  }
+
+  .inline-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* 2-Column Mobile Portrait Grid for 222 Shikigami */
+  .hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .hero-card {
+    padding: 11px 10px;
+    gap: 8px;
+  }
+
+  .hero-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hero-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero-name {
+    font-size: 13px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .soul-grid,
+  .builder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-hero-banner {
+    gap: 13px;
+  }
+
+  .drawer-hero-art {
+    width: 68px;
+    height: 68px;
+  }
+
+  .drawer-hero-title {
+    font-size: 18px;
   }
 }
