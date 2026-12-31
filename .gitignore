@@ -4,4 +4,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .env
+.vercel
+node_modules/
 data/hub_database.json
+data/img_cache/

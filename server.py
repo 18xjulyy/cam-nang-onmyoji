@@ -122,10 +122,12 @@ class HubRequestHandler(BaseHTTPRequestHandler):
         path = unquote(parsed.path)
 
         if path == "/api/hub":
-            db_path = os.path.join(DATA_DIR, "hub_i18n.json")
+            pub_db = os.path.join(PUBLIC_DIR, "data", "hub_i18n.json")
+            db_path = pub_db if os.path.isfile(pub_db) else os.path.join(DATA_DIR, "hub_i18n.json")
             if not os.path.isfile(db_path):
                 _, build_i18n_database = _get_builders()
                 build_i18n_database.main()
+                db_path = os.path.join(DATA_DIR, "hub_i18n.json")
             with open(db_path, encoding="utf-8") as f:
                 db = json.load(f)
             db["live_status"] = compute_live_clock_status()
@@ -185,6 +187,9 @@ class HubRequestHandler(BaseHTTPRequestHandler):
                 if not item_id.isdigit():
                     self.send_error(400, "Invalid image id")
                     return
+                pub_fp = os.path.join(PUBLIC_DIR, "cdn-img", kind, f"{item_id}.png")
+                if os.path.isfile(pub_fp) and os.path.getsize(pub_fp) > 120:
+                    return self._serve_file(pub_fp, cache_sec=86400)
                 cached_fp = os.path.join(IMG_CACHE_DIR, kind, f"{item_id}.png")
                 if os.path.isfile(cached_fp) and os.path.getsize(cached_fp) > 120:
                     return self._serve_file(cached_fp, cache_sec=86400)
@@ -264,8 +269,12 @@ class HubRequestHandler(BaseHTTPRequestHandler):
                 _, build_i18n_database = _get_builders()
                 build_i18n_database.main()
                 db_path = os.path.join(DATA_DIR, "hub_i18n.json")
+                pub_data_dir = os.path.join(PUBLIC_DIR, "data")
+                os.makedirs(pub_data_dir, exist_ok=True)
                 with open(db_path, encoding="utf-8") as f:
                     db = json.load(f)
+                with open(os.path.join(pub_data_dir, "hub_i18n.json"), "w", encoding="utf-8") as pf:
+                    json.dump(db, pf, ensure_ascii=False, indent=2)
                 db["live_status"] = compute_live_clock_status()
                 return self._send_json({"ok": True, "hub": db})
             except Exception as exc:

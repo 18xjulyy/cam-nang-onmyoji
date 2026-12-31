@@ -2007,6 +2007,69 @@
      Initialization & Live Clock Polling
      ======================================================================== */
 
+  const ULTRA_ROTATION_ORDER = [
+    "douhun",
+    "jixing",
+    "qiaojin",
+    "yisui",
+    "zhoushu",
+    "menghuo",
+    "kuangfeng",
+  ];
+  const ULTRA_BASE_MONDAY_UTC = Date.UTC(2026, 6, 27);
+
+  function refreshLiveScheduleFlags(hub) {
+    if (!hub || !Array.isArray(hub.encounter_bosses)) return;
+    // Game server day follows EST (UTC - 5h), matching VN_TZ - 12h
+    const estNow = new Date(Date.now() - 5 * 3600 * 1000);
+    const estYear = estNow.getUTCFullYear();
+    const estMonth = estNow.getUTCMonth();
+    const estDate = estNow.getUTCDate();
+    const jsDay = estNow.getUTCDay(); // 0=Sun..6=Sat
+    const estWeekday = (jsDay + 6) % 7; // 0=Mon..6=Sun
+
+    const todayUtcMidnight = Date.UTC(estYear, estMonth, estDate);
+    const curMondayUtc = todayUtcMidnight - estWeekday * 86400000;
+    const weekOffset = Math.floor((curMondayUtc - ULTRA_BASE_MONDAY_UTC) / (7 * 86400000));
+
+    hub.encounter_bosses.forEach((b, idx) => {
+      const dayIdx = typeof b.day_index === "number" ? b.day_index : idx;
+      b.is_today = dayIdx === estWeekday;
+      if (b.is_ultra && Array.isArray(b.buff_steps) && b.buff_steps.length) {
+        const len = ULTRA_ROTATION_ORDER.length;
+        const curIdx = (((dayIdx + weekOffset) % len) + len) % len;
+        const nxtIdx = (((dayIdx + weekOffset + 1) % len) + len) % len;
+        const thisKey = ULTRA_ROTATION_ORDER[curIdx];
+        const nextKey = ULTRA_ROTATION_ORDER[nxtIdx];
+        b.this_week_buff_key = thisKey;
+        b.next_week_buff_key = nextKey;
+        b.buff_steps.forEach((bs) => {
+          bs.is_this_week = bs.buff_key === thisKey;
+          bs.is_next_week = bs.buff_key === nextKey;
+        });
+      }
+    });
+  }
+
+  async function fetchHubPayload(bustCache = false) {
+    const qs = bustCache ? `?t=${Date.now()}` : "";
+    for (const url of [`/data/hub_i18n.json${qs}`, `/api/hub${qs}`]) {
+      try {
+        const r = await fetch(url, { cache: bustCache ? "no-store" : "default" });
+        if (r.ok) {
+          const data = await r.json();
+          if (data && Array.isArray(data.shikigami)) {
+            refreshLiveScheduleFlags(data);
+            return data;
+          }
+        }
+      } catch {
+        /* try fallback endpoint */
+      }
+    }
+    throw new Error("Failed to load hub dataset");
+  }
+
   async function bootstrap() {
     applyTheme();
     applySidebarState();
@@ -2046,14 +2109,25 @@
 
     document.getElementById("btnSyncData")?.addEventListener("click", async () => {
       try {
-        const res = await fetch("/api/sync", { method: "POST" });
-        const json = await res.json();
-        if (json && json.hub) {
-          STATE.hub = json.hub;
-          renderChrome();
-          renderViewport();
-          showToast(ui("toastSynced"));
+        const isLocalPy = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+        if (isLocalPy) {
+          const res = await fetch("/api/sync", { method: "POST" });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.hub) {
+              refreshLiveScheduleFlags(json.hub);
+              STATE.hub = json.hub;
+              renderChrome();
+              renderViewport();
+              showToast(ui("toastSynced"));
+              return;
+            }
+          }
         }
+        STATE.hub = await fetchHubPayload(true);
+        renderChrome();
+        renderViewport();
+        showToast(ui("toastSynced"));
       } catch {
         /* ignore */
       }
@@ -2061,12 +2135,15 @@
 
     setupGlobalSearch();
 
-    const res = await fetch("/api/hub");
-    STATE.hub = await res.json();
+    STATE.hub = await fetchHubPayload(false);
     renderChrome();
     renderViewport();
+    renderTelemetry();
 
     setInterval(renderTelemetry, 1000);
+    setInterval(() => {
+      if (STATE.hub) refreshLiveScheduleFlags(STATE.hub);
+    }, 60000);
   }
 
   bootstrap();

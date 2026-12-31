@@ -1,0 +1,13 @@
+{
+  "name": "cam-nang-onmyoji",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cẩm Nang Onmyoji — Chiến Thuật, Đội Hình Phùng Ma 7 Ngày & Từ Điển Đa Ngôn Ngữ (VI / EN / ZH)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "echo \"Static bundle ready in public/\""
+  }
+}
