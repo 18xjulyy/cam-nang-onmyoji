@@ -263,6 +263,36 @@ HERO_NAMES_EN_VI = {
     "桃花妖": ("Momo", "Đào Hoa Yêu"),
     "蝎女": ("Sasori", "Yết Nữ"),
     "惠比寿": ("Ebisu", "Huệ Bỉ Thọ"),
+    # 29 Thức Thần Liên Động / Giới Hạn (Collab & Crossover Shikigami)
+    "雪兔&月": ("Yukito & Yue", "Yukito & Yue"),
+    "知世&小可": ("Tomoyo & Kero", "Tomoyo & Kero"),
+    "言和": ("Yanhe", "Ngôn Hòa"),
+    "洛天依": ("Luo Tianyi", "Lạc Thiên Y"),
+    "李小狼": ("Syaoran Li", "Syaoran Li"),
+    "木之本樱": ("Sakura Kinomoto", "Sakura Kinomoto"),
+    "巡音流歌": ("Megurine Luka", "Megurine Luka"),
+    "夏目&猫老师": ("Natsume & Nyanko-sensei", "Natsume & Madara"),
+    "申屠子夜": ("Shentu Ziye", "Thân Đồ Tử Dạ"),
+    "镜音铃·连": ("Kagamine Rin & Len", "Kagamine Rin & Len"),
+    "初音未来": ("Hatsune Miku", "Hatsune Miku"),
+    "闻人翊悬": ("Wenren Yixuan", "Văn Nhân Dực Huyền"),
+    "神乐&定春": ("Kagura & Sadaharu", "Kagura & Sadaharu"),
+    "坂田银时": ("Gintoki Sakata", "Gintoki Sakata"),
+    "嘴平伊之助": ("Inosuke Hashibira", "Inosuke Hashibira"),
+    "我妻善逸": ("Zenitsu Agatsuma", "Zenitsu Agatsuma"),
+    "夜刀神": ("Yato no Kami", "Dạ Đao Thần"),
+    "灶门祢豆子": ("Nezuko Kamado", "Nezuko Kamado"),
+    "灶门炭治郎": ("Tanjiro Kamado", "Tanjiro Kamado"),
+    "黑崎一护": ("Ichigo Kurosaki", "Ichigo Kurosaki"),
+    "朽木露琪亚": ("Rukia Kuchiki", "Rukia Kuchiki"),
+    "桔梗": ("Kikyo", "Kikyo"),
+    "杀生丸": ("Sesshomaru", "Sát Sinh Hoàn"),
+    "犬夜叉": ("Inuyasha", "Inuyasha"),
+    "蜜桃&芥子": ("Maki & Karashi", "Mật Đào & Giới Tử"),
+    "阿香": ("Oko", "A Hương"),
+    "鬼灯": ("Hozuki", "Quỷ Đăng"),
+    "卖药郎": ("Medicine Seller", "Mại Dược Lang"),
+    "奴良陆生": ("Nura Rikuo", "Nura Rikuo"),
 }
 
 # ==============================================================================
@@ -683,6 +713,31 @@ PROPER_GLOSSARY_EXTRA = [
     ("契灵", "Bondling", "Khế Linh"),
     ("英杰", "Champion", "Anh Kiệt"),
     ("阴阳师", "Onmyoji", "Âm Dương Sư"),
+    ("陆生", "Rikuo", "Rikuo"),
+    ("退魔剑", "Exorcism Sword", "Thoái Ma Kiếm"),
+    ("蜜桃", "Maki", "Mật Đào"),
+    ("芥子", "Karashi", "Giới Tử"),
+    ("铁碎牙", "Tessaiga", "Thiết Toái Nha"),
+    ("天生牙", "Tenseiga", "Thiên Sinh Nha"),
+    ("露琪亚", "Rukia", "Rukia"),
+    ("斩魄刀", "Zanpakuto", "Trảm Phách Đao"),
+    ("炭治郎", "Tanjiro", "Tanjiro"),
+    ("祢豆子", "Nezuko", "Nezuko"),
+    ("善逸", "Zenitsu", "Zenitsu"),
+    ("伊之助", "Inosuke", "Inosuke"),
+    ("银时", "Gintoki", "Gintoki"),
+    ("定春", "Sadaharu", "Sadaharu"),
+    ("镜音铃", "Kagamine Rin", "Kagamine Rin"),
+    ("镜音连", "Kagamine Len", "Kagamine Len"),
+    ("猫老师", "Nyanko-sensei", "Madara"),
+    ("夏目", "Natsume", "Natsume"),
+    ("小樱牌", "Sakura Card", "Thẻ Bài Sakura"),
+    ("库洛牌", "Clow Card", "Thẻ Bài Clow"),
+    ("小樱", "Sakura", "Sakura"),
+    ("小狼", "Syaoran", "Syaoran"),
+    ("知世", "Tomoyo", "Tomoyo"),
+    ("小可", "Kero", "Kero"),
+    ("雪兔", "Yukito", "Yukito"),
 ]
 
 
@@ -942,6 +997,11 @@ def parse_member_souls_i18n(souls_en_vn: str):
 def strip_bilingual_to_clean_vi(text: str) -> str:
     """Làm sạch các chuỗi ghi chú song ngữ VI+CN+EN thành câu Tiếng Việt thuần khiết 100% trước khi dịch sang EN/ZH."""
     s = text or ""
+    s = (
+        s.replace("UR Yuki Gozen", "Yuki Gozen")
+        .replace("UR Tuyết Ngự Tiền", "Tuyết Ngự Tiền")
+        .replace("UR 雪御前", "雪御前")
+    )
     for cn, (en_nm, vi_nm) in sorted(HERO_NAMES_EN_VI.items(), key=lambda kv: len(kv[1][0]), reverse=True):
         s = s.replace(cn, vi_nm)
         if len(en_nm) >= 4:
@@ -1502,7 +1562,7 @@ def main():
             }
         )
 
-    # 3. Xuất 222 Thức Thần + Kỹ Năng Đơn Ngữ
+    # 3. Xuất 251 Thức Thần (222 Thức Thần gốc + 29 Thức Thần Liên Động Collab) + Kỹ Năng Đơn Ngữ
     draft_by_cn = {d.name_cn.strip(): d for d in DRAFT_DUEL_SHIKIGAMI_DB}
     i18n_skills_cache = {}
     for hid_k, sk_arr in skills_cache.items():
@@ -1511,28 +1571,98 @@ def main():
     with open(os.path.join(DATA_DIR, "i18n_skills_cache.json"), "w", encoding="utf-8") as f:
         json.dump(i18n_skills_cache, f, ensure_ascii=False, indent=2)
 
-    shikigami_out = []
-    for hid_str, info in sorted(g37.items(), key=lambda kv: int(kv[0]), reverse=True):
-        hid = int(hid_str)
+    x_hero_ids = {str(k) for k in cbg.get("hero_info", {}).get("x_hero", {}).keys()}
+    COLLAB_ROLES = {
+        563: "orb",
+        605: "orb",
+        310: "sustain",
+        360: "sustain",
+        500: "sustain",
+        576: "sustain",
+        582: "sustain",
+        587: "sustain",
+        615: "sustain",
+        308: "cc_speed",
+        336: "cc_speed",
+        373: "cc_speed",
+        564: "cc_speed",
+        567: "cc_speed",
+    }
+
+    combined_heroes = {}
+    for hid_str, info in g37.items():
         rarity_num = int(info.get("rarity") or 0)
         if rarity_num < 2 or int(info.get("material_type") or 0) != 0:
             continue
         cn_name = str(info.get("name") or "").strip()
         if not cn_name or "呱" in cn_name:
             continue
-        rarity = "UR" if cn_name == "雪御前" else RARITY_MAP.get(rarity_num, "SR")
+        combined_heroes[int(hid_str)] = {
+            "name": cn_name,
+            "rarity": rarity_num,
+            "is_collab": hid_str in x_hero_ids,
+        }
+
+    for row in cbg.get("hero_list", []):
+        if not row or len(row) < 3:
+            continue
+        hid_str = str(row[0]).strip()
+        if hid_str not in x_hero_ids:
+            continue
+        rarity_num = int(row[2] or 0)
+        cn_name = str(row[1] or "").strip()
+        if rarity_num < 2 or not cn_name or "呱" in cn_name:
+            continue
+        combined_heroes[int(hid_str)] = {
+            "name": cn_name,
+            "rarity": rarity_num,
+            "is_collab": True,
+        }
+
+    shikigami_out = []
+    for hid, info in sorted(combined_heroes.items(), key=lambda kv: kv[0], reverse=True):
+        rarity_num = int(info["rarity"])
+        cn_name = info["name"]
+        is_collab = bool(info.get("is_collab", False))
+        rarity = RARITY_MAP.get(rarity_num, "SR")
         en_nm, vi_nm = HERO_NAMES_EN_VI.get(cn_name, (cn_name, cn_name))
         d_entry = draft_by_cn.get(cn_name)
         enc_uses = encounter_usage_by_cn.get(cn_name, [])
 
-        pve_tier = "T0" if len(enc_uses) >= 4 else ("T0.5" if len(enc_uses) >= 1 else ("T1" if rarity in ("UR", "SP", "SSR") and hid >= 520 else ""))
-        pvp_tier = d_entry.tier if d_entry else ("T0" if hid >= 595 and rarity in ("UR", "SP", "SSR") else "")
-        role_key = d_entry.role if d_entry else (
-            "dps" if any(k in cn_name for k in ("天狗", "雪御前", "紧那罗", "天照", "阿修罗", "雪童子", "季", "平将门", "须佐", "妖刀"))
-            else ("orb" if any(k in cn_name for k in ("辉夜", "追月", "千姬", "座敷", "思金"))
-            else ("sustain" if any(k in cn_name for k in ("缘结", "食灵", "不见岳", "日和", "樱", "桃花", "匣"))
-            else ("cc_speed" if any(k in cn_name for k in ("伊邪那美", "言灵", "孟婆", "阎魔", "面灵气", "神无月", "卑弥呼", "妖琴"))
-            else "dps")))
+        pve_tier = (
+            "T0"
+            if len(enc_uses) >= 4
+            else (
+                "T0.5"
+                if len(enc_uses) >= 1
+                else ("T1" if (not is_collab and rarity in ("UR", "SP", "SSR") and hid >= 520) else "")
+            )
+        )
+        pvp_tier = d_entry.tier if d_entry else ("T0" if (not is_collab and hid >= 595 and rarity in ("UR", "SP", "SSR")) else "")
+        role_key = (
+            d_entry.role
+            if d_entry
+            else (
+                COLLAB_ROLES[hid]
+                if (is_collab and hid in COLLAB_ROLES)
+                else (
+                    "dps"
+                    if any(k in cn_name for k in ("天狗", "雪御前", "紧那罗", "天照", "阿修罗", "雪童子", "季", "平将门", "须佐", "妖刀"))
+                    else (
+                        "orb"
+                        if any(k in cn_name for k in ("辉夜", "追月", "千姬", "座敷", "思金"))
+                        else (
+                            "sustain"
+                            if any(k in cn_name for k in ("缘结", "食灵", "不见岳", "日和", "樱", "桃花", "匣"))
+                            else (
+                                "cc_speed"
+                                if any(k in cn_name for k in ("伊邪那美", "言灵", "孟婆", "阎魔", "面灵气", "神无月", "卑弥呼", "妖琴"))
+                                else "dps"
+                            )
+                        )
+                    )
+                )
+            )
         )
 
         if enc_uses:
@@ -1553,6 +1683,13 @@ def main():
                 "en": f"Core meta Shikigami featured in {n_t} top-scoring Encounter lineups ({b0['en']}).",
                 "zh": f"逢魔核心式神，登场于 {n_t} 套高分冲榜阵容（{b0['zh']}）。",
             }
+        elif is_collab:
+            r_obj = ROLE_I18N[role_key]
+            summary_i18n = {
+                "vi": f"Thức thần Liên Động (Collab) giới hạn bậc {rarity} đảm nhận vai trò {r_obj['vi']}.",
+                "en": f"Limited Crossover {rarity} Shikigami specializing as {r_obj['en']}.",
+                "zh": f"联动限定{rarity}阶式神，定位为{r_obj['zh']}。",
+            }
         else:
             r_obj = ROLE_I18N[role_key]
             summary_i18n = {
@@ -1565,11 +1702,12 @@ def main():
             {
                 "heroid": hid,
                 "rarity": rarity,
+                "is_collab": is_collab,
                 "role": role_key,
                 "role_label": ROLE_I18N[role_key],
                 "pve_tier": pve_tier,
                 "pvp_tier": pvp_tier,
-                "is_meta_2026": bool(pve_tier in ("T0", "T0.5") or pvp_tier in ("T0+", "T0") or hid >= 590),
+                "is_meta_2026": bool(pve_tier in ("T0", "T0.5") or pvp_tier in ("T0+", "T0") or (not is_collab and hid >= 590)),
                 "name": {"vi": vi_nm, "en": en_nm, "zh": cn_name},
                 "best_souls": souls_i18n,
                 "summary": summary_i18n,
@@ -1800,7 +1938,7 @@ def main():
             {
                 "key": d.key,
                 "cn_key": d.name_cn.strip(),
-                "rarity": d.rarity,
+                "rarity": "SSR" if d.name_cn.strip() == "雪御前" else d.rarity,
                 "tier": d.tier,
                 "role": d.role,
                 "role_label": ROLE_I18N.get(d.role, ROLE_I18N["dps"]),
@@ -1994,6 +2132,7 @@ def main():
         "version": "2026.12",
         "counts": {
             "shikigami": len(shikigami_out),
+            "collab": sum(1 for x in shikigami_out if x.get("is_collab")),
             "souls": len(souls_out),
             "videos": 31,
             "draft": len(draft_out),

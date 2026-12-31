@@ -29,7 +29,7 @@ RARITY_MAP = {6: "UR", 5: "SP", 4: "SSR", 3: "SR", 2: "R", 1: "N"}
 HERO_CN_TO_EN_VN = {
     "大天狗·高天铁羽": ("Takamagahara Ootengu (UR)", "UR Đại Thiên Cẩu • Cao Thiên Thiết Vũ"),
     "妖刀姬·绯夜猎刃": ("Yoto Hime: Scarlet Nocturne (UR)", "UR Yêu Đao Cơ • Phi Dạ Liệp Nhận"),
-    "雪御前": ("Yuki Gozen (UR)", "UR Tuyết Ngự Tiền"),
+    "雪御前": ("Yuki Gozen", "SSR Tuyết Ngự Tiền"),
     "笼梦祸津神": ("Dreamweaver Magatsuhi", "SP Lung Mộng Họa Tân Thần"),
     "刻世命": ("Keshiming", "SSR Khắc Thế Mệnh"),
     "咲耶": ("Sakuya", "SSR Tiếu Gia (Sakuya)"),

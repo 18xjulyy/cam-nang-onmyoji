@@ -15075,5 +15075,1992 @@
       ],
       "extra_skills": []
     }
+  ],
+  "616": [
+    {
+      "skill_id": "6161",
+      "name_cn": "月暗之冰",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6161.png",
+      "summary_cn": "攻击敌方造成伤害。",
+      "summary_vn": "Tấn Công 敌方 gây sát thương.",
+      "detail_cn": "月凝结暗月的力量，攻击敌方目标2次，每次攻击造成20%伤害。",
+      "detail_vn": "月凝结暗月的力量, Tấn Công mục tiêu kẻ địch 2 lần, mỗi lần Tấn Công gây 20% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至21%",
+        "Lv.3伤害增加至22%",
+        "Lv.4伤害增加至23%",
+        "Lv.5伤害增加至25%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 21%",
+        "Lv.3: Sát thương tăng lên 22%",
+        "Lv.4: Sát thương tăng lên 23%",
+        "Lv.5: Sát thương tăng lên 25%"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "月暗之冰·清辉",
+          "desc_cn": "攻击敌方2次，每次造成攻击20%伤害并击退1点鬼火行动条（若敌方为怪物造成伤害提升50%）。",
+          "desc_vn": "Tấn Công 敌方2 lần, mỗi lần gây Tấn Công 20% sát thương đồng thời 击退1 điểm Quỷ Hỏa thanh hành động （ nếu 敌方 cho Quái vật gây Tăng sát thương 50%）."
+        }
+      ]
+    },
+    {
+      "skill_id": "6162",
+      "name_cn": "月盈之刻",
+      "orb_cost": 1,
+      "icon_url": "/cdn-img/skill/6162.png",
+      "summary_cn": "唯一效果。【施放】进入满盈，持续1回合。连续施放，每次消耗鬼火递增1点（当友方仅剩自身存活时，无法进入满盈）。",
+      "summary_vn": "【Hiệu ứng duy nhất】 【Kích hoạt】 进入满盈, duy trì 1 lượt. 连续 thi triển, mỗi lần tiêu hao Quỷ Hỏa 递增1 điểm （当友方仅剩 bản thân 存活时, 无法进入满盈）.",
+      "detail_cn": "唯一效果。\n【施放】进入满盈，持续1回合。连续施放，每次消耗鬼火递增1点（当友方仅剩自身存活时，无法进入满盈）。",
+      "detail_vn": "【Hiệu ứng duy nhất】 【Kích hoạt】 进入满盈, duy trì 1 lượt. 连续 thi triển, mỗi lần tiêu hao Quỷ Hỏa 递增1 điểm （当友方仅剩 bản thân 存活时, 无法进入满盈）.",
+      "upgrades_cn": [
+        "Lv.2满盈结束后恢复自身初始攻击200%生命",
+        "Lv.3满盈状态下造成的伤害提升55%",
+        "Lv.4满盈结束后提升自身50%行动条",
+        "Lv.5自身造成击杀时，提升30%行动条"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 满盈结束后 hồi phục bản thân 初始 Tấn Công 200% Máu",
+        "Lv.3: 满盈状态下 gây 的 Tăng sát thương 55%",
+        "Lv.4: 满盈结束后 tăng bản thân 50% thanh hành động",
+        "Lv.5: bản thân gây 击杀时, tăng 30% thanh hành động"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6163",
+      "name_cn": "审判之矢",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/6163.png",
+      "summary_cn": "攻击敌方造成伤害，然后进入满盈。",
+      "summary_vn": "Tấn Công 敌方 gây sát thương, 然后进入满盈.",
+      "detail_cn": "月以满蓄暗月力量的箭矢，对敌方造成攻击300%伤害，然后进入满盈（无法连续通过该技能进入满盈）。",
+      "detail_vn": "月以满蓄暗月力量的箭矢, lên 敌方 gây Tấn Công 300% sát thương, 然后进入满盈（无法连续通过该技能进入满盈）.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至320%",
+        "Lv.3伤害增加至340%",
+        "Lv.4伤害增加至360%",
+        "Lv.5攻击时附加孤立，持续1回合"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 320%",
+        "Lv.3: Sát thương tăng lên 340%",
+        "Lv.4: Sát thương tăng lên 360%",
+        "Lv.5: Tấn Công 时 gán thêm 孤立, duy trì 1 lượt"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "审判之矢·清辉",
+          "desc_cn": "攻击2次（第2次攻击继承首次攻击触发的御魂效果），每次对敌方目标造成攻击300%伤害并击退1点鬼火行动条（若敌方为怪物造成伤害提升50%）。",
+          "desc_vn": "Tấn Công 2 lần （第2 lần Tấn Công 继承首 lần Tấn Công kích hoạt 的御魂效果）, mỗi lần lên mục tiêu kẻ địch gây Tấn Công 300% sát thương đồng thời 击退1 điểm Quỷ Hỏa thanh hành động （ nếu 敌方 cho Quái vật gây Tăng sát thương 50%）."
+        }
+      ]
+    }
+  ],
+  "615": [
+    {
+      "skill_id": "6151",
+      "name_cn": "要上了！",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6151.png",
+      "summary_cn": "攻击敌方目标造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch gây sát thương.",
+      "detail_cn": "得到知世的鼓励后，小可展现可鲁贝洛斯之姿，以爪拍击敌方目标造成攻击100%的伤害。",
+      "detail_vn": "得到知世的鼓励后, 小可展现可鲁贝洛斯之姿, 以爪拍击 mục tiêu kẻ địch gây Tấn Công 100%的 sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6152",
+      "name_cn": "我相信大家！",
+      "orb_cost": 1,
+      "icon_url": "/cdn-img/skill/6152.png",
+      "summary_cn": "唯一效果。施放时获得太阳之翼；期间非召唤物友方累计受到多次攻击，无消耗施放「看镜头！」。",
+      "summary_vn": "【Hiệu ứng duy nhất】 thi triển 时 nhận 太阳之翼; trong thời gian này đồng đội (không phải vật triệu hồi) 累计受到多 lần Tấn Công, 无 tiêu hao thi triển 「看镜头！」.",
+      "detail_cn": "知世用歌声为大家应援，小可也坚定了守护的决心。唯一效果。使自身获得2层太阳之翼，持续2回合，期间非召唤物友方累计受到4次攻击，无消耗施放「看镜头！」（回合开始前至多触发2次）。",
+      "detail_vn": "知世用歌声 cho 大家应援, 小可也坚定了守护的决心. 【Hiệu ứng duy nhất】 giúp bản thân nhận 2 tầng 太阳之翼, duy trì 2 lượt, trong thời gian này đồng đội (không phải vật triệu hồi) 累计受到4 lần Tấn Công, 无 tiêu hao thi triển 「看镜头！」（ lượt 开始前 lên 多 kích hoạt 2 lần ）.",
+      "upgrades_cn": [
+        "Lv.2回合结束后，若存在太阳之翼，为全体非召唤物友方目标恢复生命上限10%的生命",
+        "Lv.3触发太阳之翼时，为全体非召唤物友方目标恢复生命上限10%的生命",
+        "Lv.4自身受到的恢复或治疗效果提升100%",
+        "Lv.5先机：施放「我相信大家！」"
+      ],
+      "upgrades_vn": [
+        "Lv.2: lượt 结束后, nếu 存在太阳之翼, cho 全体 đồng đội (không phải vật triệu hồi) 目标 hồi phục Máu tối đa 10%的 Máu",
+        "Lv.3: kích hoạt 太阳之翼时, cho 全体 đồng đội (không phải vật triệu hồi) 目标 hồi phục Máu tối đa 10%的 Máu",
+        "Lv.4: bản thân 受到的 hồi phục 或 Hồi máu 效果 tăng 100%",
+        "Lv.5: 【Tiên Cơ】 thi triển 「我相信大家！」"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6153",
+      "name_cn": "看镜头！",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/6153.png",
+      "summary_cn": "攻击敌方全体造成基于自身生命上限的间接伤害。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch gây 基于 bản thân Máu tối đa 的 sát thương gián tiếp.",
+      "detail_cn": "特别的时刻，一定要留影纪念才行。在知世的镜头见证下，小可展现可鲁贝洛斯之姿，攻击敌方全体，造成自身生命上限8%间接伤害（至多不超过初始攻击的900%）。",
+      "detail_vn": "特别的时刻, 一定要留影纪念才行. 在知世的镜头见证下, 小可展现可鲁贝洛斯之姿, Tấn Công toàn bộ kẻ địch, gây bản thân Máu tối đa 8% sát thương gián tiếp （ lên 多不超过初始 Tấn Công 的900%）.",
+      "upgrades_cn": [
+        "Lv.2伤害提升至11%",
+        "Lv.3削减敌方2点鬼火",
+        "Lv.4伤害提升至14%",
+        "Lv.5回合内施放，额外削减1点鬼火"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 11%",
+        "Lv.3: cắt giảm 敌方2 điểm Quỷ Hỏa",
+        "Lv.4: Sát thương tăng lên 14%",
+        "Lv.5: lượt 内 thi triển, thêm cắt giảm 1 điểm Quỷ Hỏa"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "606": [
+    {
+      "skill_id": "6061",
+      "name_cn": "和音",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6061.png",
+      "summary_cn": "对敌方目标造成伤害。",
+      "summary_vn": "lên mục tiêu kẻ địch gây sát thương.",
+      "detail_cn": "光符自敲击的琴键处飞出，造成攻击100%伤害。",
+      "detail_vn": "光符自敲击的琴键处飞出, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6062",
+      "name_cn": "与风言",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6062.png",
+      "summary_cn": "言和获得减伤效果。全体目标回合结束时，言和获得节律。节律满层时，消耗节律并无消耗奏乐。",
+      "summary_vn": "言和 nhận 减伤效果. 全体目标 Khi kết thúc lượt, 言和 nhận 节律. 节律满 tầng 时, tiêu hao 节律 đồng thời 无 tiêu hao 奏乐.",
+      "detail_cn": "唯一效果。韵律伴风长歌，言和获得20%减伤。全体目标回合结束时，言和获得1层节律。",
+      "detail_vn": "【Hiệu ứng duy nhất】 韵律伴风长歌, 言和 nhận 20%减伤. 全体目标 Khi kết thúc lượt, 言和 nhận 1 tầng 节律.",
+      "upgrades_cn": [
+        "Lv.2敌方回合结束时，言和额外获得1层节律",
+        "Lv.3减伤提升至40%",
+        "Lv.4节律上限降至8层",
+        "Lv.5节律到达上限时，若处于控制效果，则提升50%行动条"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 敌方 Khi kết thúc lượt, 言和 thêm nhận 1 tầng 节律",
+        "Lv.3: 减伤 tăng lên 40%",
+        "Lv.4: 节律 tối đa 降 lên 8 tầng",
+        "Lv.5: 节律到达 tối đa 时, nếu 处于 hiệu ứng khống chế, 则 tăng 50% thanh hành động"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6063",
+      "name_cn": "听我一律",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6063.png",
+      "summary_cn": "选择沐之律或清之律之一进行奏乐。",
+      "summary_vn": "选择沐之律或清之律之一进行奏乐.",
+      "detail_cn": "沐之律如同沐风听竹，清之律如同清啸长空。\n战斗开始时处于沐之律。\n【施放】选择沐之律和清之律之一进行奏乐。",
+      "detail_vn": "沐之律如同沐风听竹, 清之律如同清啸长空. Khi bắt đầu trận đấu 处于沐之律. 【Kích hoạt】 选择沐之律和清之律之一进行奏乐.",
+      "upgrades_cn": [
+        "Lv.2友方生命低于30%时，受到『浴此沐音』治疗效果提升至12%",
+        "Lv.3回合内施放『聆此清音』，行动条击退效果提升至25%",
+        "Lv.4回合内施放『浴此沐音』，治疗效果提升至12%",
+        "Lv.5先机：无消耗进行奏乐"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 友方 Máu 低于30%时, 受到『浴此沐音』 Hồi máu 效果 tăng lên 12%",
+        "Lv.3: lượt 内 thi triển 『聆此清音』, thanh hành động 击退效果 tăng lên 25%",
+        "Lv.4: lượt 内 thi triển 『浴此沐音』, Hồi máu 效果 tăng lên 12%",
+        "Lv.5: 【Tiên Cơ】 无 tiêu hao 进行奏乐"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "浴此沐音",
+          "desc_cn": "以沐为律奏乐，为全体友方治疗言和生命上限6%的生命，随着奏乐次数提升效果。\n2次奏乐：额外随机驱散友方2个减益状态或控制效果\n3次奏乐：额外使其他友方获得20%的减伤，持续2回合\n4次奏乐：驱散效果提升至4个",
+          "desc_vn": "以沐 cho 律奏乐, cho toàn bộ đồng đội Hồi máu 言和 Máu tối đa 6%的 Máu, 随着奏乐 lần 数 tăng 效果. 2 lần 奏乐: thêm 随机驱散友方2个减益状态或 hiệu ứng khống chế 3 lần 奏乐: thêm giúp khác 友方 nhận 20%的减伤, duy trì 2 lượt 4 lần 奏乐: 驱散效果 tăng lên 4个"
+        },
+        {
+          "name_cn": "聆此清音",
+          "desc_cn": "以清为律奏乐，对全体敌方造成言和生命上限10%的间接伤害（自身造成的伤害不超过初始攻击的1200%），随着奏乐次数提升效果。\n2次奏乐：击退敌方全体10%行动条\n3次奏乐：额外随机驱散友方2个减益状态或控制效果\n4次奏乐：间接伤害提升至生命上限的15%",
+          "desc_vn": "以清 cho 律奏乐, lên toàn bộ kẻ địch gây 言和 Máu tối đa 10%的 sát thương gián tiếp （ bản thân gây 的 sát thương 不超过初始 Tấn Công 的1200%）, 随着奏乐 lần 数 tăng 效果. 2 lần 奏乐: 击退 toàn bộ kẻ địch 10% thanh hành động 3 lần 奏乐: thêm 随机驱散友方2个减益状态或 hiệu ứng khống chế 4 lần 奏乐: sát thương gián tiếp tăng lên Máu tối đa 的15%"
+        }
+      ]
+    }
+  ],
+  "605": [
+    {
+      "skill_id": "6051",
+      "name_cn": "扬音",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6051.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "洛天依一展歌喉，对敌方目标造成攻击100%伤害。",
+      "detail_vn": "洛天依一展歌喉, lên mục tiêu kẻ địch gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6052",
+      "name_cn": "我心共鸣",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6052.png",
+      "summary_cn": "唯一效果。战斗和回合开始时获得共鸣。",
+      "summary_vn": "【Hiệu ứng duy nhất】 战斗和 Khi bắt đầu lượt nhận 共鸣.",
+      "detail_cn": "快和洛天依一起歌唱~\n唯一效果。歌声起，战斗和回合开始时，获得5层共鸣。",
+      "detail_vn": "快和洛天依一起歌唱~ 【Hiệu ứng duy nhất】 歌声起, 战斗和 Khi bắt đầu lượt, nhận 5 tầng 共鸣.",
+      "upgrades_cn": [
+        "Lv.2共鸣恢复生命值提升至10%",
+        "Lv.3共鸣恢复生命值提升至12%",
+        "Lv.4共鸣恢复生命值提升至15%",
+        "Lv.5全体友方提升30%暴击伤害"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 共鸣 hồi phục Máu 值 tăng lên 10%",
+        "Lv.3: 共鸣 hồi phục Máu 值 tăng lên 12%",
+        "Lv.4: 共鸣 hồi phục Máu 值 tăng lên 15%",
+        "Lv.5: toàn bộ đồng đội tăng 30% ST Chí Mạng"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6053",
+      "name_cn": "天依万象",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/6053.png",
+      "summary_cn": "唯一效果。自身获得韵转并使全体暴击伤害提升。",
+      "summary_vn": "【Hiệu ứng duy nhất】 bản thân nhận 韵转, đồng thời giúp 全体 ST Chí Mạng tăng.",
+      "detail_cn": "天涯知音寻常见。\n唯一效果。洛天依放声歌唱，歌声不断传递。自身获得韵转，并使全体友方暴击伤害提升15%，维持1回合。",
+      "detail_vn": "天涯知音寻常见. 【Hiệu ứng duy nhất】 洛天依放声歌唱, 歌声不断传递. bản thân nhận 韵转,, đồng thời giúp toàn bộ đồng đội ST Chí Mạng tăng 15%, 维持1 lượt.",
+      "upgrades_cn": [
+        "Lv.2施放时额外提升全体友方20%暴击伤害，维持1回合",
+        "Lv.3施放时额外提升全体友方25%暴击伤害，维持1回合",
+        "Lv.4施放时额外提升全体友方30%暴击伤害，维持1回合",
+        "Lv.5消耗鬼火减少1点"
+      ],
+      "upgrades_vn": [
+        "Lv.2: thi triển 时 thêm tăng toàn bộ đồng đội 20% ST Chí Mạng, 维持1 lượt",
+        "Lv.3: thi triển 时 thêm tăng toàn bộ đồng đội 25% ST Chí Mạng, 维持1 lượt",
+        "Lv.4: thi triển 时 thêm tăng toàn bộ đồng đội 30% ST Chí Mạng, 维持1 lượt",
+        "Lv.5: tiêu hao Quỷ Hỏa 减少1 điểm"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "588": [
+    {
+      "skill_id": "5881",
+      "name_cn": "火神招来",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5881.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "攻击目标，造成攻击100%的伤害。",
+      "detail_vn": "Tấn Công 目标, gây Tấn Công 100%的 sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5882",
+      "name_cn": "魔力追踪",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5882.png",
+      "summary_cn": "回合后概率获得印记，印记降低「雷帝招来」的鬼火消耗。",
+      "summary_vn": "lượt 后 tỷ lệ nhận 印记, 印记 giảm 「雷帝招来」的 Quỷ Hỏa tiêu hao.",
+      "detail_cn": "唯一效果。回合结束后，有70%概率获得1张道符。",
+      "detail_vn": "【Hiệu ứng duy nhất】 lượt 结束后, 有70% tỷ lệ nhận 1张道符.",
+      "upgrades_cn": [
+        "Lv.2概率提升至100%",
+        "Lv.3其他友方回合内施放妖术时，获得1张道符（每回合至多获得1张）",
+        "Lv.4战斗开始后，每获得1张道符，获得15%行动条  ",
+        "Lv.5先机：获得1张道符"
+      ],
+      "upgrades_vn": [
+        "Lv.2: tỷ lệ tăng lên 100%",
+        "Lv.3: khác 友方 lượt 内 thi triển yêu thuật 时, nhận 1张道符（每 lượt lên 多 nhận 1张）",
+        "Lv.4: 战斗开始后, 每 nhận 1张道符, nhận 15% thanh hành động",
+        "Lv.5: 【Tiên Cơ】 nhận 1张道符"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5883",
+      "name_cn": "雷帝招来",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5883.png",
+      "summary_cn": "攻击敌方目标，降低其生命上限，最后再造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, giảm 其 Máu tối đa, 最后再 gây sát thương.",
+      "detail_cn": "消耗所有道符，每张降低敌方目标11%的初始生命上限（每张至多不超过初始攻击的235%，对怪物无效），持续5回合，最后对敌方造成攻击289%的伤害。",
+      "detail_vn": "tiêu hao 所有道符, 每张 giảm mục tiêu kẻ địch 11%的初始 Máu tối đa （每张 lên 多不超过初始 Tấn Công 的235%, lên Quái vật (PvE) 无效）, duy trì 5 lượt, 最后 lên 敌方 gây Tấn Công 289%的 sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至302%",
+        "Lv.3每消耗1张道符，伤害系数提升40%",
+        "Lv.4伤害增加至315%",
+        "Lv.5「雷帝招来」每使敌方生命上限降低1%，敌方造成的非暴击伤害降低1%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 302%",
+        "Lv.3: 每 tiêu hao 1张道符, sát thương 系数 tăng 40%",
+        "Lv.4: Sát thương tăng lên 315%",
+        "Lv.5: 「雷帝招来」每 giúp 敌方 Máu tối đa giảm 1%, 敌方 gây 的非 ST Chí Mạng giảm 1%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "587": [
+    {
+      "skill_id": "5871",
+      "name_cn": "疾风",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5871.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "使用疾风牌，召唤风刃攻击目标，造成攻击100%伤害。",
+      "detail_vn": "giúp 用疾风牌, triệu hồi 风刃 Tấn Công 目标, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5872",
+      "name_cn": "幻影",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5872.png",
+      "summary_cn": "血量较低的敌方目标受到攻击时，有概率将其变形并获得无视防御。",
+      "summary_vn": "血量较低的 mục tiêu kẻ địch 受到 Tấn Công 时, 有 tỷ lệ 将其变形 đồng thời nhận bỏ qua Phòng thủ.",
+      "detail_cn": "唯一效果\n战斗和回合开始时，木之本樱获得5点魔力，每当友方攻击血量低于初始值65%的敌方目标时，消耗1点魔力并使用幻影牌，有20%基础概率将目标变为幻影，持续1回合。\n",
+      "detail_vn": "唯一效果 战斗和 Khi bắt đầu lượt, 木之本樱 nhận 5 điểm 魔力, 每当友方 Tấn Công 血量低于初始值65%的 mục tiêu kẻ địch 时, tiêu hao 1 điểm 魔力, đồng thời giúp 用幻影牌, 有20% tỷ lệ cơ bản 将目标变 cho 幻影, duy trì 1 lượt.",
+      "upgrades_cn": [
+        "Lv.2基础概率提升至22%",
+        "Lv.3将目标变为幻影时，友方全体获得的无视防御提升至20点",
+        "Lv.4基础概率提升至25%",
+        "Lv.5若目标为怪物，则基础概率提升50%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: tỷ lệ cơ bản tăng lên 22%",
+        "Lv.3: 将目标变 cho 幻影时, toàn bộ đồng đội nhận 的 bỏ qua Phòng thủ tăng lên 20 điểm",
+        "Lv.4: tỷ lệ cơ bản tăng lên 25%",
+        "Lv.5: nếu 目标 cho Quái vật, 则 tỷ lệ cơ bản tăng 50%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5873",
+      "name_cn": "火焰",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5873.png",
+      "summary_cn": "攻击敌方全体两次，造成伤害。有概率变形选中目标。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch 两 lần, gây sát thương. 有 tỷ lệ 变形选中目标.",
+      "detail_cn": "使用火焰牌，攻击敌方全体2次，每次造成攻击105%伤害。之后对选中目标使用幻影牌，此次施放将不消耗魔力且基础概率提升50%。",
+      "detail_vn": "giúp 用火焰牌, Tấn Công toàn bộ kẻ địch 2 lần, mỗi lần gây Tấn Công 105% sát thương. 之后 lên 选中目标 giúp 用幻影牌, 此 lần thi triển 将不 tiêu hao 魔力 và tỷ lệ cơ bản tăng 50%.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至115%",
+        "Lv.3伤害增加至125%",
+        "Lv.4伤害增加至145%",
+        "Lv.5若目标为幻影，则伤害系数提升50%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 115%",
+        "Lv.3: Sát thương tăng lên 125%",
+        "Lv.4: Sát thương tăng lên 145%",
+        "Lv.5: nếu 目标 cho 幻影, 则 sát thương 系数 tăng 50%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "582": [
+    {
+      "skill_id": "5821",
+      "name_cn": "管弦奏",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5821.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "管弦轻奏，对敌方目标造成攻击100%的伤害。",
+      "detail_vn": "管弦轻奏, lên mục tiêu kẻ địch gây Tấn Công 100%的 sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5822",
+      "name_cn": "和音回响",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5822.png",
+      "summary_cn": "友方每受到减益时，自身获得印记。敌我双方回合后，驱散友方目标的减益。",
+      "summary_vn": "友方每受到减益时, bản thân nhận 印记. 敌我双方 lượt 后, 驱散 mục tiêu đồng đội 的减益.",
+      "detail_cn": "唯一效果。轻轻哼唱，和音响起，非召唤物友方每受到3个减益或控制效果，获得1层和音（回合开始前，至多获得5层）。",
+      "detail_vn": "【Hiệu ứng duy nhất】 轻轻哼唱, 和音响起, đồng đội (không phải vật triệu hồi) 每受到3个减益或 hiệu ứng khống chế, nhận 1 tầng 和音（ lượt 开始前, lên 多 nhận 5 tầng ）.",
+      "upgrades_cn": [
+        "Lv.2自身脱离控制效果后，提升40点速度，持续1回合",
+        "Lv.3提升速度增至60点",
+        "Lv.4每有40%初始效果抵抗，获得10%减伤",
+        "Lv.5消耗和音驱散时，使目标获得共鸣之墙，持续2回合。"
+      ],
+      "upgrades_vn": [
+        "Lv.2: bản thân 脱离 hiệu ứng khống chế 后, tăng 40 điểm Tốc Độ, duy trì 1 lượt",
+        "Lv.3: tăng Tốc Độ 增 lên 60 điểm",
+        "Lv.4: 每有40%初始 Kháng Hiệu Ứng, nhận 10%减伤",
+        "Lv.5: tiêu hao 和音驱散时, giúp 目标 nhận 共鸣之墙, duy trì 2 lượt."
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5823",
+      "name_cn": "律动巡游",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5823.png",
+      "summary_cn": "驱散全体友方带有的减益，并使其获得吸收部分暴击伤害的效果。",
+      "summary_vn": "驱散 toàn bộ đồng đội 带有的减益,, đồng thời giúp 其 nhận 吸收部分 ST Chí Mạng 的效果.",
+      "detail_cn": "音律巡游舞台之上，驱散全体友方1个减益或控制效果，并使其获得共鸣之墙，持续2回合。",
+      "detail_vn": "音律巡游舞台之上, 驱散 toàn bộ đồng đội 1个减益或 hiệu ứng khống chế,, đồng thời giúp 其 nhận 共鸣之墙, duy trì 2 lượt.",
+      "upgrades_cn": [
+        "Lv.2施放后，获得1层和音",
+        "Lv.3获得的和音层数增至2层",
+        "Lv.4施放后，若友方目标仍承受控制效果，额外增加其30%行动条",
+        "Lv.5消耗鬼火减少1点"
+      ],
+      "upgrades_vn": [
+        "Lv.2: thi triển 后, nhận 1 tầng 和音",
+        "Lv.3: nhận 的和音 tầng 数增 lên 2 tầng",
+        "Lv.4: thi triển 后, nếu mục tiêu đồng đội 仍 chịu hiệu ứng khống chế, thêm cộng thêm 其30% thanh hành động",
+        "Lv.5: tiêu hao Quỷ Hỏa 减少1 điểm"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "576": [
+    {
+      "skill_id": "5761",
+      "name_cn": "疗愈",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5761.png",
+      "summary_cn": "消耗印记治疗友方目标。\n友方血量较低时自动施放。",
+      "summary_vn": "tiêu hao 印记 Hồi máu mục tiêu đồng đội. 友方血量较低时自动 thi triển.",
+      "detail_cn": "消耗1株草药为友方目标治疗攻击40%的生命。\n任一目标回合结束时，若场上存在生命低于70%的友方目标，则对生命比例最低的友方立即施放。",
+      "detail_vn": "tiêu hao 1株草药 cho mục tiêu đồng đội Hồi máu Tấn Công 40%的 Máu. 任一目标 Khi kết thúc lượt, nếu 场上存在 Máu 低于70%的 mục tiêu đồng đội, 则 lên tỷ lệ Máu 最低的友方立即 thi triển.",
+      "upgrades_cn": [
+        "Lv.2治疗量增至42%",
+        "Lv.3治疗量增至44%",
+        "Lv.4治疗量增至46%",
+        "Lv.5治疗量增至50%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Hồi máu 量增 lên 42%",
+        "Lv.3: Hồi máu 量增 lên 44%",
+        "Lv.4: Hồi máu 量增 lên 46%",
+        "Lv.5: Hồi máu 量增 lên 50%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5762",
+      "name_cn": "猫老师的守护",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5762.png",
+      "summary_cn": "受伤降低。受到伤害时，猫老师概率变身为斑攻击敌方全体。",
+      "summary_vn": "受伤 giảm. Khi chịu sát thương, 猫老师 tỷ lệ 变身 cho 斑 Tấn Công toàn bộ kẻ địch.",
+      "detail_cn": "受到的伤害降低40%。受到伤害时，猫老师有60%概率变身为斑（自身回合开始前限1次）。若友方场上仅自身存活，回合结束时猫老师变身为斑。",
+      "detail_vn": "受到的 sát thương giảm 40%. Khi chịu sát thương, 猫老师有60% tỷ lệ 变身 cho 斑（ bản thân lượt 开始前限1 lần ）. nếu 友方场上仅 bản thân 存活, Khi kết thúc lượt 猫老师变身 cho 斑.",
+      "upgrades_cn": [
+        "Lv.2变身概率增至100%",
+        "Lv.3斑对怪物造成的伤害提升至60%",
+        "Lv.4斑对怪物造成的伤害提升至80%",
+        "Lv.5斑造成的伤害无视御魂效果"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 变身 tỷ lệ 增 lên 100%",
+        "Lv.3: 斑 lên Quái vật (PvE) gây 的 Sát thương tăng lên 60%",
+        "Lv.4: 斑 lên Quái vật (PvE) gây 的 Sát thương tăng lên 80%",
+        "Lv.5: 斑 gây 的 sát thương 无视御魂效果"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5763",
+      "name_cn": "疗愈的药草",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5763.png",
+      "summary_cn": "战斗和回合开始时，获得印记。\n【施放】获得印记并提升治疗量。",
+      "summary_vn": "战斗和 Khi bắt đầu lượt, nhận 印记. 【Kích hoạt】 nhận 印记 đồng thời tăng Hồi máu 量.",
+      "detail_cn": "战斗和回合开始时，使草药增至4株。\n【施放】获得2株草药并使『疗愈』的治疗量增加攻击的12%，持续2回合。",
+      "detail_vn": "战斗和 Khi bắt đầu lượt, giúp 草药增 lên 4株. 【Kích hoạt】 nhận 2株草药, đồng thời giúp 『疗愈』的 Hồi máu 量 cộng thêm Tấn Công 的12%, duy trì 2 lượt.",
+      "upgrades_cn": [
+        "Lv.2治疗量增加攻击的14%",
+        "Lv.3治疗量增加攻击的16%",
+        "Lv.4治疗量增加攻击的20%",
+        "Lv.5草药不少于4株时，友方全体攻击增加24%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Hồi máu 量 cộng thêm Tấn Công 的14%",
+        "Lv.3: Hồi máu 量 cộng thêm Tấn Công 的16%",
+        "Lv.4: Hồi máu 量 cộng thêm Tấn Công 的20%",
+        "Lv.5: 草药不少于4株时, toàn bộ đồng đội Tấn Công cộng thêm 24%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "567": [
+    {
+      "skill_id": "5671",
+      "name_cn": "寒冰乍破",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5671.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "凝水成冰攻击敌方目标，造成攻击100%伤害。",
+      "detail_vn": "凝水成冰 Tấn Công mục tiêu kẻ địch, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5673",
+      "name_cn": "画水镂冰",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5673.png",
+      "summary_cn": "攻击敌方全体目标，造成伤害。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch 目标, gây sát thương.",
+      "detail_cn": "创造出巨大冰体包围敌方，攻击敌方全体3次，每次造成攻击46%的伤害。",
+      "detail_vn": "创造出巨大冰体包围敌方, Tấn Công toàn bộ kẻ địch 3 lần, mỗi lần gây Tấn Công 46%的 sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至48%",
+        "Lv.3伤害增加至50%",
+        "Lv.4伤害增加至52%",
+        "Lv.5伤害增加至55%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 48%",
+        "Lv.3: Sát thương tăng lên 50%",
+        "Lv.4: Sát thương tăng lên 52%",
+        "Lv.5: Sát thương tăng lên 55%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "564": [
+    {
+      "skill_id": "5641",
+      "name_cn": "音符纷飞",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5641.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "音符纷飞，攻击敌方目标2次，每次造成攻击50%的伤害。",
+      "detail_vn": "音符纷飞, Tấn Công mục tiêu kẻ địch 2 lần, mỗi lần gây Tấn Công 50%的 sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害提升至53%",
+        "Lv.3伤害提升至56%",
+        "Lv.4伤害提升至59%",
+        "Lv.5伤害提升至62%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 53%",
+        "Lv.3: Sát thương tăng lên 56%",
+        "Lv.4: Sát thương tăng lên 59%",
+        "Lv.5: Sát thương tăng lên 62%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5642",
+      "name_cn": "羁绊二重奏",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5642.png",
+      "summary_cn": "无法被其他友方治疗或恢复。【施放】使友方获得护盾和免疫减益及放逐效果。",
+      "summary_vn": "无法被 khác 友方 Hồi máu 或 hồi phục. 【Kích hoạt】 giúp 友方 nhận Khiên chắn 和 Miễn nhiễm 减益及放逐效果.",
+      "detail_cn": "唯一效果。无法受到自身外的生命增加效果。镜之旋律存在时，为全体友方目标提升20%防御。\n【施放】将当前血量的30%等量转化为镜之旋律。\n",
+      "detail_vn": "【Hiệu ứng duy nhất】 无法受到 bản thân 外的 Máu cộng thêm 效果. 镜之旋律存在时, cho toàn bộ đồng đội 目标 tăng 20% Phòng Thủ. 【Kích hoạt】 将当前血量的30%等量转化 cho 镜之旋律.",
+      "upgrades_cn": [
+        "Lv.2转化血量增至40%",
+        "Lv.3转化血量增至50%",
+        "Lv.4转化血量增至60%",
+        "Lv.5镜之旋律每消耗一层免疫效果，自身行动条提升20%，持续1回合。"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 转化血量增 lên 40%",
+        "Lv.3: 转化血量增 lên 50%",
+        "Lv.4: 转化血量增 lên 60%",
+        "Lv.5: 镜之旋律每 tiêu hao 一 tầng Miễn nhiễm 效果, bản thân thanh hành động tăng 20%, duy trì 1 lượt."
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5643",
+      "name_cn": "守护定格",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5643.png",
+      "summary_cn": "为自身和友方恢复生命并对敌方造成伤害。",
+      "summary_vn": "cho bản thân 和友方 hồi phục Máu đồng thời lên 敌方 gây sát thương.",
+      "detail_cn": "为指定友方和自身恢复已损失生命30%血量。\n若镜之旋律存在，则消耗镜之旋律对敌方生命最低的非召唤物目标造成3次镜之旋律剩余护盾量的间接伤害，每次伤害最高不超过镜音铃·连初始攻击的400%。",
+      "detail_vn": "cho chỉ định 友方和 bản thân hồi phục 已损失 Máu 30%血量. nếu 镜之旋律存在, 则 tiêu hao 镜之旋律 lên 敌方 Máu 最低的非 triệu hồi 物目标 gây 3 lần 镜之旋律剩余 Khiên chắn 量的 sát thương gián tiếp, mỗi lần sát thương 最高不超过镜音铃·连初始 Tấn Công 的400%.",
+      "upgrades_cn": [
+        "Lv.2恢复量增至40%",
+        "Lv.3自身恢复量额外增加剩余镜之旋律50%的生命",
+        "Lv.4若击败目标时有剩余次数，则转化攻击生命最低的另一敌方目标",
+        "Lv.5施放后生成一个等同于10%最大生命的镜之旋律"
+      ],
+      "upgrades_vn": [
+        "Lv.2: hồi phục 量增 lên 40%",
+        "Lv.3: bản thân hồi phục 量 thêm cộng thêm 剩余镜之旋律50%的 Máu",
+        "Lv.4: nếu 击败目标时有剩余 lần 数, 则转化 Tấn Công Máu 最低的另一 mục tiêu kẻ địch",
+        "Lv.5: thi triển 后生成一个等同于10%最大 Máu 的镜之旋律"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "563": [
+    {
+      "skill_id": "5631",
+      "name_cn": "音弦动",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5631.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "牵动音弦，对敌方目标造成攻击100%伤害。",
+      "detail_vn": "牵动音弦, lên mục tiêu kẻ địch gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至120%，并获得1层节奏"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 120%, đồng thời nhận 1 tầng 节奏"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5632",
+      "name_cn": "音律起",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5632.png",
+      "summary_cn": "其他友方式神施放技能时，提升其伤害。",
+      "summary_vn": "khác 友方式神 thi triển 技能时, tăng 其 sát thương.",
+      "detail_cn": "唯一效果。若未处于控制效果，除自身外的友方式神施放技能时，同时进行「演奏」。",
+      "detail_vn": "【Hiệu ứng duy nhất】 nếu 未处于 hiệu ứng khống chế, 除 bản thân 外的友方式神 thi triển 技能时, 同时进行「演奏」.",
+      "upgrades_cn": [
+        "Lv.2演奏提升伤害效果增加至7%",
+        "Lv.3演奏提升伤害效果增加至8%",
+        "Lv.4演奏提升伤害效果增加至9%",
+        "Lv.5演奏提升伤害效果增加至10%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 演奏 tăng sát thương 效果 cộng thêm lên 7%",
+        "Lv.3: 演奏 tăng sát thương 效果 cộng thêm lên 8%",
+        "Lv.4: 演奏 tăng sát thương 效果 cộng thêm lên 9%",
+        "Lv.5: 演奏 tăng sát thương 效果 cộng thêm lên 10%"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "演奏",
+          "desc_cn": "使目标造成的伤害提升6%，同时初音未来获得1层节奏。",
+          "desc_vn": "giúp 目标 gây 的 Tăng sát thương 6%, 同时初音未来 nhận 1 tầng 节奏."
+        }
+      ]
+    },
+    {
+      "skill_id": "5633",
+      "name_cn": "音之舞曲",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5633.png",
+      "summary_cn": "切换音律，可造成3种技能效果。",
+      "summary_vn": "切换音律, 可 gây 3种技能效果.",
+      "detail_cn": "切换音律，可选择「音之舞曲·序幕」、「音之舞曲·中幕」和「音之舞曲·盛幕」之一施放。",
+      "detail_vn": "切换音律, 可选择「音之舞曲·序幕」、「音之舞曲·中幕」和「音之舞曲·盛幕」之一 thi triển.",
+      "upgrades_cn": [
+        "Lv.2「音之舞曲·序幕」提升攻击系数增加至39%",
+        "Lv.3「音之舞曲·中幕」额外提升友方全体39点速度，维持1回合",
+        "Lv.4「音之舞曲·盛幕」获得鬼火数提升至8点",
+        "Lv.5施放时优先消耗节奏代替等量鬼火"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 「音之舞曲·序幕」 tăng Tấn Công 系数 cộng thêm lên 39%",
+        "Lv.3: 「音之舞曲·中幕」 thêm tăng toàn bộ đồng đội 39 điểm Tốc Độ, 维持1 lượt",
+        "Lv.4: 「音之舞曲·盛幕」 nhận Quỷ Hỏa 数 tăng lên 8 điểm",
+        "Lv.5: thi triển 时优先 tiêu hao 节奏代替等量 Quỷ Hỏa"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "音之舞曲·序幕",
+          "desc_cn": "使全体友方提升初始攻击的30%攻击力，维持2回合。",
+          "desc_vn": "giúp toàn bộ đồng đội tăng 初始 Tấn Công 的30% Tấn Công 力, 维持2 lượt."
+        },
+        {
+          "name_cn": "音之舞曲·中幕",
+          "desc_cn": "提升全体友方25%行动条。",
+          "desc_vn": "tăng toàn bộ đồng đội 25% thanh hành động."
+        },
+        {
+          "name_cn": "音之舞曲·盛幕",
+          "desc_cn": "获得5点鬼火。",
+          "desc_vn": "nhận 5 điểm Quỷ Hỏa."
+        }
+      ]
+    }
+  ],
+  "553": [
+    {
+      "skill_id": "5531",
+      "name_cn": "火拳",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5531.png",
+      "summary_cn": "攻击敌方2次，造成伤害。",
+      "summary_vn": "Tấn Công 敌方2 lần, gây sát thương.",
+      "detail_cn": "向前冲刺并连续出拳2次，每次造成攻击40%伤害。进入昭神形态后替换为技能『焰缚』，等级随『火拳』提升。",
+      "detail_vn": "向前冲刺 đồng thời 连续出拳2 lần, mỗi lần gây Tấn Công 40% sát thương. 进入昭神形态后替换 cho 技能『焰缚』, 等级随『火拳』 tăng.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至42%",
+        "Lv.3伤害增加至44%",
+        "Lv.4伤害增加至46%",
+        "Lv.5伤害增加至50%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 42%",
+        "Lv.3: Sát thương tăng lên 44%",
+        "Lv.4: Sát thương tăng lên 46%",
+        "Lv.5: Sát thương tăng lên 50%"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "焰缚",
+          "desc_cn": "捆绑住敌方并飞踢向目标，造成攻击130%伤害。",
+          "desc_vn": "捆绑住敌方 đồng thời 飞踢向目标, gây Tấn Công 130% sát thương."
+        }
+      ]
+    },
+    {
+      "skill_id": "5532",
+      "name_cn": "火浣重重",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5532.png",
+      "summary_cn": "切换姿态，获得大量强化。",
+      "summary_vn": "切换姿态, nhận 大量强化.",
+      "detail_cn": "造成伤害时，获得1层火浣以提升力量，上限25层。每获得5层火浣，自身增加20%行动条。\n若火浣层数达到满层，立即解除自身所有控制效果，恢复80%生命值，增加100%行动条并进入昭神形态。",
+      "detail_vn": "Khi gây sát thương, nhận 1 tầng 火浣以 tăng 力量, tối đa 25 tầng. 每 nhận 5 tầng 火浣, bản thân cộng thêm 20% thanh hành động. nếu 火浣 tầng 数达到满 tầng, 立即解除 bản thân 所有 hiệu ứng khống chế, hồi phục 80% Máu 值, cộng thêm 100% thanh hành động đồng thời 进入昭神形态.",
+      "upgrades_cn": [
+        "Lv.2火浣攻击与防御提升变为3%",
+        "Lv.3火浣攻击与防御提升变为4%",
+        "Lv.4受到伤害时，获得1层火浣",
+        "Lv.5唯一效果。受到致命伤害时，免疫此次伤害并获得火浣至25层"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 火浣 Tấn Công 与 Phòng Thủ tăng 变 cho 3%",
+        "Lv.3: 火浣 Tấn Công 与 Phòng Thủ tăng 变 cho 4%",
+        "Lv.4: Khi chịu sát thương, nhận 1 tầng 火浣",
+        "Lv.5: 【Hiệu ứng duy nhất】 受到致命 sát thương 时, Miễn nhiễm 此 lần sát thương đồng thời nhận 火浣 lên 25 tầng"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5533",
+      "name_cn": "焰力千钧",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5533.png",
+      "summary_cn": "攻击敌方全体多次并造成伤害。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch 多 lần đồng thời gây sát thương.",
+      "detail_cn": "高高跃起，重击敌方阵中。对敌方全体造成攻击130%伤害，并对随机敌人追加1次攻击130%伤害。进入昭神形态后强化技能，等级随『焰力千钧』提升。\n",
+      "detail_vn": "高高跃起, 重击敌方阵中. lên toàn bộ kẻ địch gây Tấn Công 130% sát thương, đồng thời lên 随机敌人追加1 lần Tấn Công 130% sát thương. 进入昭神形态后强化技能, 等级随『焰力千钧』 tăng.",
+      "upgrades_cn": [
+        "Lv.2伤害均提升至135%",
+        "Lv.3伤害均提升至140%",
+        "Lv.4伤害均提升至145%",
+        "Lv.5伤害均提升至150%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: sát thương 均 tăng lên 135%",
+        "Lv.3: sát thương 均 tăng lên 140%",
+        "Lv.4: sát thương 均 tăng lên 145%",
+        "Lv.5: sát thương 均 tăng lên 150%"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "焰力千钧",
+          "desc_cn": "强化版『焰力千钧』，高高跃起，砸下巨石。对敌方全体造成2次攻击80%伤害，并对随机敌人追加3次攻击100%伤害。",
+          "desc_vn": "强化版『焰力千钧』, 高高跃起, 砸下巨石. lên toàn bộ kẻ địch gây 2 lần Tấn Công 80% sát thương, đồng thời lên 随机敌人追加3 lần Tấn Công 100% sát thương."
+        }
+      ]
+    }
+  ],
+  "500": [
+    {
+      "skill_id": "5001",
+      "name_cn": "上吧，定春！",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5001.png",
+      "summary_cn": "攻击敌方并降低其防御和效果抵抗。",
+      "summary_vn": "Tấn Công 敌方 đồng thời giảm 其 Phòng Thủ 和 Kháng Hiệu Ứng.",
+      "detail_cn": "并肩作战的伙伴发出重击，依次对敌方造成攻击25%、70%伤害，分别为敌方附加吐槽和定春重击，持续2回合。",
+      "detail_vn": "đồng thời 肩作战的伙伴发出重击, lần lượt lên 敌方 gây Tấn Công 25%、70% sát thương, 分别 cho 敌方 gán thêm 吐槽和定春重击, duy trì 2 lượt.",
+      "upgrades_cn": [
+        "Lv.2神乐&定春的伤害分别提升至30%和75%",
+        "Lv.3神乐&定春的伤害分别提升至35%和80%",
+        "Lv.4神乐&定春的伤害分别提升至40%和85%",
+        "Lv.5驱散目标1个增益状态"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 神乐&定春的 sát thương 分别 tăng lên 30%和75%",
+        "Lv.3: 神乐&定春的 sát thương 分别 tăng lên 35%和80%",
+        "Lv.4: 神乐&定春的 sát thương 分别 tăng lên 40%和85%",
+        "Lv.5: 驱散目标1个增益状态"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5002",
+      "name_cn": "守护必达",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5002.png",
+      "summary_cn": "带有护盾的友方单体攻击时，使用普攻助战。带有护盾的友方受到减益时，反击敌方。",
+      "summary_vn": "带有 Khiên chắn 的友方单体 Tấn Công 时, giúp 用普攻助战. 带有 Khiên chắn 的友方受到减益时, 反击敌方.",
+      "detail_cn": "唯一效果。带有伞之盾的友方回合内选择敌方单体目标时，使用普攻进行助战。\n带有伞之盾的友方受到减益和控制效果时，对来源进行反击，每回合最多触发4次。带有定春重击的目标受到单体伤害时，提升神乐&定春5%行动条（单次攻击最多触发1次）。",
+      "detail_vn": "【Hiệu ứng duy nhất】 带有伞之盾的友方 lượt 内选择敌方单体目标时, giúp 用普攻进行助战. 带有伞之盾的友方受到减益和 hiệu ứng khống chế 时, lên 来源进行反击, 每 lượt 最多 kích hoạt 4 lần. 带有定春重击的目标受到单体 sát thương 时, tăng 神乐&定春5% thanh hành động （单 lần Tấn Công 最多 kích hoạt 1 lần ）.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5003",
+      "name_cn": "全力以赴",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5003.png",
+      "summary_cn": "使友方获得护盾并提升双方的行动条。",
+      "summary_vn": "giúp 友方 nhận Khiên chắn đồng thời tăng 双方的 thanh hành động.",
+      "detail_cn": "只要大家在一起，无论怎样的伞皆能抵挡风雨。使友方目标获得伞之盾，持续3回合。同时提升自身及友方目标30%行动条。",
+      "detail_vn": "只要大家在一起, 无论怎样的伞皆能抵挡风雨. giúp mục tiêu đồng đội nhận 伞之盾, duy trì 3 lượt. 同时 tăng bản thân 及 mục tiêu đồng đội 30% thanh hành động.",
+      "upgrades_cn": [
+        "Lv.2伞之盾吸收量增至攻击200%",
+        "Lv.3伞之盾吸收量增至攻击220%",
+        "Lv.4神乐&定春造成伤害时，为带有伞之盾的友方目标补充等同该次伤害80%的护盾并刷新持续回合，护盾最多补充至攻击的220%。",
+        "Lv.5若自身未处于无法动作，回合结束后自身获得伞之盾"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 伞之盾吸收量增 lên Tấn Công 200%",
+        "Lv.3: 伞之盾吸收量增 lên Tấn Công 220%",
+        "Lv.4: 神乐&定春 Khi gây sát thương, cho 带有伞之盾的 mục tiêu đồng đội 补充等同该 lần sát thương 80%的 Khiên chắn đồng thời 刷新 duy trì lượt, Khiên chắn 最多补充 lên Tấn Công 的220%.",
+        "Lv.5: nếu bản thân 未处于无法动作, lượt 结束后 bản thân nhận 伞之盾"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "397": [
+    {
+      "skill_id": "3971",
+      "name_cn": "洞爷湖斩击",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3971.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "用洞爷湖近身攻击敌人，对敌方造成攻击100%伤害。",
+      "detail_vn": "用洞爷湖近身 Tấn Công 敌人, lên 敌方 gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害提升至105%",
+        "Lv.3伤害提升至110%",
+        "Lv.4伤害提升至115%",
+        "Lv.5伤害提升至125%，有20%基础概率对敌方施加嘲讽，持续1个回合"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%, 有20% tỷ lệ cơ bản lên 敌方施加 Khiêu khích, duy trì 1个 lượt"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3972",
+      "name_cn": "糖分",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3972.png",
+      "summary_cn": "战斗和回合结束时，获得印记并强化属性。敌方被嘲讽或挑衅时，攻击敌方。",
+      "summary_vn": "战斗和 Khi kết thúc lượt, nhận 印记 đồng thời 强化属性. 敌方被 Khiêu khích 或 Khiêu khích 时, Tấn Công 敌方.",
+      "detail_cn": "出现了！战场上的草莓牛奶！\n唯一效果。战斗和回合开始时，获得6层糖分。当敌方目标进入嘲讽或挑衅时，若自身处于可行动状态，吸收1层糖分，自身永久提升7%攻击，上限15层，随后使用「糖分追击」攻击敌方目标。",
+      "detail_vn": "出现了！战场上的草莓牛奶！ 【Hiệu ứng duy nhất】 战斗和 Khi bắt đầu lượt, nhận 6 tầng 糖分. 当 mục tiêu kẻ địch 进入 Khiêu khích 或 Khiêu khích 时, nếu bản thân 处于可行动状态, 吸收1 tầng 糖分, bản thân 永久 tăng 7% Tấn Công, tối đa 15 tầng, 随后 giúp 用「糖分追击」 Tấn Công mục tiêu kẻ địch.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": [
+        {
+          "name_cn": "糖分追击",
+          "desc_cn": "对目标造成攻击198%伤害并提升自身5%行动条，封印目标，持续1个回合，攻击怪物时伤害提升至攻击的297%。",
+          "desc_vn": "lên 目标 gây Tấn Công 198% sát thương đồng thời tăng bản thân 5% thanh hành động, 封印目标, duy trì 1个 lượt, Tấn Công Quái vật 时 Sát thương tăng lên Tấn Công 的297%."
+        }
+      ]
+    },
+    {
+      "skill_id": "3973",
+      "name_cn": "银白之魂",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3973.png",
+      "summary_cn": "攻击敌方全体，造成伤害，指定的敌方目标概率被挑衅，其他敌方概率被嘲讽。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch, gây sát thương, chỉ định 的 mục tiêu kẻ địch tỷ lệ 被 Khiêu khích, khác 敌方 tỷ lệ 被 Khiêu khích.",
+      "detail_cn": "坚韧的剑气袭来，攻击敌方全体3次，每次造成攻击62%伤害，并有12%基础概率对选择的目标施加挑衅，其余目标施加嘲讽，持续1个回合。",
+      "detail_vn": "坚韧的剑气袭来, Tấn Công toàn bộ kẻ địch 3 lần, mỗi lần gây Tấn Công 62% sát thương, đồng thời 有12% tỷ lệ cơ bản lên 选择的目标施加 Khiêu khích, 其余目标施加 Khiêu khích, duy trì 1个 lượt.",
+      "upgrades_cn": [
+        "Lv.2伤害提升至67%",
+        "Lv.3基础概率增加至15%",
+        "Lv.4伤害提升至72%",
+        "Lv.5基础概率增加至18%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 67%",
+        "Lv.3: tỷ lệ cơ bản cộng thêm lên 15%",
+        "Lv.4: Sát thương tăng lên 72%",
+        "Lv.5: tỷ lệ cơ bản cộng thêm lên 18%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "387": [
+    {
+      "skill_id": "3871",
+      "name_cn": "壹之牙·穿透刺射",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3871.png",
+      "summary_cn": "攻击敌方目标，造成伤害",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương",
+      "detail_cn": "挥舞双刀攻击敌方目标，造成攻击100%伤害",
+      "detail_vn": "挥舞双刀 Tấn Công mục tiêu kẻ địch, gây Tấn Công 100% sát thương",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至120%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 120%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3872",
+      "name_cn": "柒之型·空间感知",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3872.png",
+      "summary_cn": "获得减伤和免疫控制，提升自身行动条。概率获得印记。",
+      "summary_vn": "nhận 减伤和 Miễn nhiễm 控制, tăng bản thân thanh hành động. tỷ lệ nhận 印记.",
+      "detail_cn": "（唯一效果）当友方攻击最高的式神行动条增加后，若该式神在自身行动条前则立即增加自身20%的行动条。\n回合开始时，80%概率获得1层感知，最多可叠加3层。",
+      "detail_vn": "（唯一效果）当友方 Tấn Công 最高的式神 thanh hành động cộng thêm 后, nếu 该式神在 bản thân thanh hành động 前则立即 cộng thêm bản thân 20%的 thanh hành động. Khi bắt đầu lượt, 80% tỷ lệ nhận 1 tầng 感知, 最多可叠加3 tầng.",
+      "upgrades_cn": [
+        "Lv.2消耗感知后，下回合造成的伤害减少降低至30%",
+        "Lv.3消耗感知后，下回合造成的伤害减少降低至20%",
+        "Lv.4行动条增加效果增加至30%",
+        "Lv.5获得感知概率增加至100%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: tiêu hao 感知后, 下 lượt gây 的 sát thương 减少 giảm lên 30%",
+        "Lv.3: tiêu hao 感知后, 下 lượt gây 的 sát thương 减少 giảm lên 20%",
+        "Lv.4: thanh hành động cộng thêm 效果 cộng thêm lên 30%",
+        "Lv.5: nhận 感知 tỷ lệ cộng thêm lên 100%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3873",
+      "name_cn": "伍之牙·狂乱撕扯",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3873.png",
+      "summary_cn": "攻击敌方全体，造成伤害并有概率追加伤害，印记越多，概率越高。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch, gây sát thương đồng thời 有 tỷ lệ 追加 sát thương, 印记越多, tỷ lệ 越高.",
+      "detail_cn": "挥舞双刀对敌方全体造成2次攻击44%伤害。感知存在时有40%概率追加1次伤害，最多追加3次，每层感知附加20%的追加伤害概率。",
+      "detail_vn": "挥舞双刀 lên toàn bộ kẻ địch gây 2 lần Tấn Công 44% sát thương. 感知存在时有40% tỷ lệ 追加1 lần sát thương, 最多追加3 lần, 每 tầng 感知 gán thêm 20%的追加 sát thương tỷ lệ.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至52%",
+        "Lv.3伤害增加至60%",
+        "Lv.4伤害增加至68%",
+        "Lv.5伤害增加至76%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 52%",
+        "Lv.3: Sát thương tăng lên 60%",
+        "Lv.4: Sát thương tăng lên 68%",
+        "Lv.5: Sát thương tăng lên 76%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "386": [
+    {
+      "skill_id": "3861",
+      "name_cn": "壹之型·霹雳一闪",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3861.png",
+      "summary_cn": "免疫沉睡。攻击敌方目标并获得免疫多次控制和伤害效果。",
+      "summary_vn": "Miễn nhiễm Ngủ. Tấn Công mục tiêu kẻ địch đồng thời nhận Miễn nhiễm 多 lần 控制和 sát thương 效果.",
+      "detail_cn": "在雷之呼吸状态下可施放。\n如撕裂空气的闪电般使出拔刀斩，对敌方目标造成攻击100%伤害，若霹雳层数为1层时，回合普攻结束后获得5层霹雳。当不存在自身外非召唤物的友方目标时，霹雳可最多再获得5次。",
+      "detail_vn": "在雷之呼吸状态下可 thi triển. 如撕裂空气的闪电般 giúp 出拔刀斩, lên mục tiêu kẻ địch gây Tấn Công 100% sát thương, nếu 霹雳 tầng 数 cho 1 tầng 时, lượt 普攻结束后 nhận 5 tầng 霹雳. 当不存在 bản thân 外非 triệu hồi 物的 mục tiêu đồng đội 时, 霹雳可最多再 nhận 5 lần.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3862",
+      "name_cn": "善逸沉睡",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3862.png",
+      "summary_cn": "友方受到伤害时，提升自身行动条。",
+      "summary_vn": "友方 Khi chịu sát thương, tăng bản thân thanh hành động.",
+      "detail_cn": "唯一效果。\n回合开始时，自身永久进入雷之呼吸状态并解锁『壹之型·霹雳一闪』和『壹之型·霹雳一闪·六连』。友方受到伤害，提升自身3%行动条，每回合内最多触发1次。",
+      "detail_vn": "【Hiệu ứng duy nhất】 Khi bắt đầu lượt, bản thân 永久进入雷之呼吸状态 đồng thời mở khóa 『壹之型·霹雳一闪』和『壹之型·霹雳一闪·六连』. 友方受到 sát thương, tăng bản thân 3% thanh hành động, 每 lượt 内最多 kích hoạt 1 lần.",
+      "upgrades_cn": [
+        "Lv.2增加自身6%行动条",
+        "Lv.3增加自身9%行动条",
+        "Lv.4增加自身12%行动条",
+        "Lv.5增加自身15%行动条"
+      ],
+      "upgrades_vn": [
+        "Lv.2: cộng thêm bản thân 6% thanh hành động",
+        "Lv.3: cộng thêm bản thân 9% thanh hành động",
+        "Lv.4: cộng thêm bản thân 12% thanh hành động",
+        "Lv.5: cộng thêm bản thân 15% thanh hành động"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3863",
+      "name_cn": "壹之型·霹雳一闪·六连",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3863.png",
+      "summary_cn": "攻击敌方多次，造成伤害。",
+      "summary_vn": "Tấn Công 敌方多 lần, gây sát thương.",
+      "detail_cn": "在雷之呼吸状态下可施放。\n急速突进攻击敌方目标，对随机敌方目标造成等同于霹雳层数次的攻击64%伤害。其中末次伤害必定攻击指定目标，且末次伤害提升至攻击256%。",
+      "detail_vn": "在雷之呼吸状态下可 thi triển. 急速突进 Tấn Công mục tiêu kẻ địch, lên 随机 mục tiêu kẻ địch gây 等同于霹雳 tầng 数 lần 的 Tấn Công 64% sát thương. 其中末 lần sát thương 必定 Tấn Công chỉ định 目标, và 末 lần Sát thương tăng lên Tấn Công 256%.",
+      "upgrades_cn": [
+        "Lv.2当敌方非召唤物剩余1人时，本次伤害提升5%",
+        "Lv.3当敌方非召唤物剩余2人时，本次伤害提升20%",
+        "Lv.4当敌方非召唤物剩余3人时，本次伤害提升30%",
+        "Lv.5当敌方非召唤物剩余4人时，本次伤害提升30%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 当敌方非 triệu hồi 物剩余1人时, 本 lần Tăng sát thương 5%",
+        "Lv.3: 当敌方非 triệu hồi 物剩余2人时, 本 lần Tăng sát thương 20%",
+        "Lv.4: 当敌方非 triệu hồi 物剩余3人时, 本 lần Tăng sát thương 30%",
+        "Lv.5: 当敌方非 triệu hồi 物剩余4人时, 本 lần Tăng sát thương 30%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "373": [
+    {
+      "skill_id": "3731",
+      "name_cn": "赤子",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3731.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "释放1只蝙蝠对敌方目标进行撕咬，造成攻击100%伤害。",
+      "detail_vn": "释放1只蝙蝠 lên mục tiêu kẻ địch 进行撕咬, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%，且有50%概率额外获得1层共舞"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%, và 有50% tỷ lệ thêm nhận 1 tầng 共舞"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3732",
+      "name_cn": "夜之邀约",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3732.png",
+      "summary_cn": "获得吸血。叠加印记以封印敌方召唤物或攻击敌方多次。",
+      "summary_vn": "nhận 吸血. 叠加印记以封印敌方 triệu hồi 物或 Tấn Công 敌方多 lần.",
+      "detail_cn": "为了夜刀神的晚宴而落下的永夜之幕。造成伤害时，附带15%吸血。\n每派出1只蝙蝠，自身获得1层共舞。累计获得7层时，若未处于无法动作，消耗当前层数，对生命最低的敌方目标造成3段攻击77%的真实伤害。",
+      "detail_vn": "cho 了夜刀神的晚宴而落下的永夜之幕. Khi gây sát thương, 附带15%吸血. 每派出1只蝙蝠, bản thân nhận 1 tầng 共舞. 累计 nhận 7 tầng 时, nếu 未处于无法动作, tiêu hao 当前 tầng 数, lên Máu 最低的 mục tiêu kẻ địch gây 3段 Tấn Công 77%的 sát thương chuẩn.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3733",
+      "name_cn": "七夜秘仪",
+      "orb_cost": 4,
+      "icon_url": "/cdn-img/skill/3733.png",
+      "summary_cn": "强化自身属性，攻击敌方并标记，敌方根据不同标记的效果进行选择。",
+      "summary_vn": "强化 bản thân 属性, Tấn Công 敌方 đồng thời 标记, 敌方根据不同标记的效果进行选择.",
+      "detail_cn": "唯一效果。战斗开始前，获得黑夜的庇护，受到的伤害降低49%，并获得70%效果抵抗。\n【施放】挥出3只蝙蝠对敌方目标造成攻击210%伤害并附加夜之楔。\n夜之楔触发时，自身受到的伤害降低效果减少7%，降低10%效果抵抗，对敌方全体造成攻击100%的真实伤害，此伤害不触发携带者及敌方的御魂。",
+      "detail_vn": "【Hiệu ứng duy nhất】 战斗开始前, nhận 黑夜的庇护, 受到的 sát thương giảm 49%, đồng thời nhận 70% Kháng Hiệu Ứng. 【Kích hoạt】 挥出3只蝙蝠 lên mục tiêu kẻ địch gây Tấn Công 210% sát thương đồng thời gán thêm 夜之楔. 夜之楔 kích hoạt 时, bản thân 受到的 sát thương giảm 效果减少7%, giảm 10% Kháng Hiệu Ứng, lên toàn bộ kẻ địch gây Tấn Công 100%的 sát thương chuẩn, 此 sát thương 不 kích hoạt 携带者及敌方的御魂.",
+      "upgrades_cn": [
+        "Lv.2挥出蝙蝠的伤害增加至攻击270%",
+        "Lv.3重置夜之楔时，攻击次数增加到7次",
+        "Lv.4重置夜之楔时，每次攻击附加20%行动条击退效果",
+        "Lv.5技能消耗鬼火减少1点"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 挥出蝙蝠的 Sát thương tăng lên Tấn Công 270%",
+        "Lv.3: 重置夜之楔时, Tấn Công lần 数 cộng thêm 到7 lần",
+        "Lv.4: 重置夜之楔时, mỗi lần Tấn Công gán thêm 20% thanh hành động 击退效果",
+        "Lv.5: 技能 tiêu hao Quỷ Hỏa 减少1 điểm"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "一之楔·止息",
+          "desc_cn": "跳过此回合，减少敌方2点鬼火；\n回合后触发，减少敌方2点鬼火并永久减少敌方2点鬼火上限。",
+          "desc_vn": "跳过此 lượt, 减少敌方2 điểm Quỷ Hỏa; lượt 后 kích hoạt, 减少敌方2 điểm Quỷ Hỏa đồng thời 永久减少敌方2 điểm Quỷ Hỏa tối đa."
+        },
+        {
+          "name_cn": "二之楔·涸魂",
+          "desc_cn": "跳过此回合，击退行动条最前端的敌方30%行动条；\n回合后触发，敌方全体行动条被击退20%，同时友方全体行动条增加20%。",
+          "desc_vn": "跳过此 lượt, 击退 thanh hành động 最前端的敌方30% thanh hành động; lượt 后 kích hoạt, toàn bộ kẻ địch thanh hành động 被击退20%, 同时 toàn bộ đồng đội thanh hành động cộng thêm 20%."
+        },
+        {
+          "name_cn": "三之楔·竭血",
+          "desc_cn": "跳过此回合，敌方全体受到夜刀神攻击100%的真实伤害；\n回合后触发，敌方全体受到夜刀神攻击200%的真实伤害，且为友方恢复80%伤害的生命，恢复平均分配给全体友方。",
+          "desc_vn": "跳过此 lượt, toàn bộ kẻ địch 受到夜刀神 Tấn Công 100%的 sát thương chuẩn; lượt 后 kích hoạt, toàn bộ kẻ địch 受到夜刀神 Tấn Công 200%的 sát thương chuẩn, và cho 友方 hồi phục 80% sát thương 的 Máu, hồi phục 平均分配给 toàn bộ đồng đội."
+        },
+        {
+          "name_cn": "四之楔·腐髓",
+          "desc_cn": "跳过此回合，使目标降低80%暴击，持续2回合；\n回合后触发，使目标降低100%暴击，其他敌方降低80%暴击，持续2回合。",
+          "desc_vn": "跳过此 lượt, giúp 目标 giảm 80% Chí Mạng, duy trì 2 lượt; lượt 后 kích hoạt, giúp 目标 giảm 100% Chí Mạng, khác 敌方 giảm 80% Chí Mạng, duy trì 2 lượt."
+        },
+        {
+          "name_cn": "五之楔·颤骨",
+          "desc_cn": "跳过此回合，目标100%基础概率被动技能和所佩戴的御魂失效，持续2回合；\n回合后触发，目标及3个随机敌方100%基础概率被动技能和所佩戴的御魂失效，持续2回合。",
+          "desc_vn": "跳过此 lượt, 目标100% tỷ lệ cơ bản 被动技能和所佩戴的御魂失效, duy trì 2 lượt; lượt 后 kích hoạt, 目标及3个随机敌方100% tỷ lệ cơ bản 被动技能和所佩戴的御魂失效, duy trì 2 lượt."
+        },
+        {
+          "name_cn": "六之楔·祸心",
+          "desc_cn": "跳过此回合，目标80%基础概率被混乱，持续1回合；\n回合后触发，目标100%基础概率被混乱，其他敌方60%基础概率被混乱，持续2回合。",
+          "desc_vn": "跳过此 lượt, 目标80% tỷ lệ cơ bản 被 Hỗn loạn, duy trì 1 lượt; lượt 后 kích hoạt, 目标100% tỷ lệ cơ bản 被 Hỗn loạn, khác 敌方60% tỷ lệ cơ bản 被 Hỗn loạn, duy trì 2 lượt."
+        },
+        {
+          "name_cn": "七之楔·封命",
+          "desc_cn": "跳过此回合，目标永久减少50%生命上限；\n回合后触发，敌方全体永久减少30%生命上限。",
+          "desc_vn": "跳过此 lượt, 目标永久减少50% Máu tối đa; lượt 后 kích hoạt, toàn bộ kẻ địch 永久减少30% Máu tối đa."
+        }
+      ]
+    }
+  ],
+  "360": [
+    {
+      "skill_id": "3601",
+      "name_cn": "腿踢",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3601.png",
+      "summary_cn": "攻击敌方目标，造成伤害，额外对护盾造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương, thêm lên Khiên chắn gây sát thương.",
+      "detail_cn": "造成攻击力80%伤害，额外对护盾造成100%伤害。\n处于鬼化状态时替换为『拳打腿踢』，等级随『腿踢』技能强化。",
+      "detail_vn": "gây Tấn Công 力80% sát thương, thêm lên Khiên chắn gây 100% sát thương. 处于鬼化状态时替换 cho 『拳打腿踢』, 等级随『腿踢』技能强化.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至85%",
+        "Lv.3伤害增加至90%",
+        "Lv.4伤害增加至95%",
+        "Lv.5伤害增加至100%，当处于沉睡状态，每个回合（不论敌我）结束后，恢复自身生命上限10%的生命，回合开始前驱散或解除沉睡状态"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 85%",
+        "Lv.3: Sát thương tăng lên 90%",
+        "Lv.4: Sát thương tăng lên 95%",
+        "Lv.5: Sát thương tăng lên 100%, 当处于 Ngủ 状态, 每个 lượt （不论敌我）结束后, hồi phục bản thân Máu tối đa 10%的 Máu, lượt 开始前驱散或解除 Ngủ 状态"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "拳打腿踢",
+          "desc_cn": "攻击两次，每次造成攻击力80%伤害，额外对护盾造成100%伤害。",
+          "desc_vn": "Tấn Công 两 lần, mỗi lần gây Tấn Công 力80% sát thương, thêm lên Khiên chắn gây 100% sát thương."
+        }
+      ]
+    },
+    {
+      "skill_id": "3603",
+      "name_cn": "鬼化",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3604.png",
+      "summary_cn": "【施放】切换姿态。姿态结束后进入沉睡状态，沉睡时恢复生命。",
+      "summary_vn": "【Kích hoạt】 切换姿态. 姿态结束后进入 Ngủ 状态, Ngủ 时 hồi phục Máu.",
+      "detail_cn": "进入鬼化状态2回合，鬼化状态结束后沉睡1回合。\n仅在非鬼化状态下可施放此技能。",
+      "detail_vn": "进入鬼化状态2 lượt, 鬼化状态结束后 Ngủ 1 lượt. 仅在非鬼化状态下可 thi triển 此技能.",
+      "upgrades_cn": [
+        "Lv.2鬼化状态下额外提升自身100%暴击伤害",
+        "Lv.3鬼化状态下额外提升自身100%暴击抵抗",
+        "Lv.4若在鬼化状态承受控制效果，敌方回合结束后，驱散或解除自身1个控制效果，此次不会使用『拳打腿踢』进行攻击",
+        "Lv.5鬼化状态结束时，曾受到鬼化状态下灶门祢豆子攻击的敌方，被击退40%行动条"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 鬼化状态下 thêm tăng bản thân 100% ST Chí Mạng",
+        "Lv.3: 鬼化状态下 thêm tăng bản thân 100% Chí Mạng 抵抗",
+        "Lv.4: nếu 在鬼化状态 chịu hiệu ứng khống chế, 敌方 lượt 结束后, 驱散或解除 bản thân 1个 hiệu ứng khống chế, 此 lần 不会 giúp 用『拳打腿踢』进行 Tấn Công",
+        "Lv.5: 鬼化状态结束时, 曾受到鬼化状态下灶门祢豆子 Tấn Công 的敌方, 被击退40% thanh hành động"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "359": [
+    {
+      "skill_id": "3591",
+      "name_cn": "壹之型·水面斩击",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3591.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "对敌方造成攻击90%伤害，炭治郎会根据敌方的状态使用最适合的技能。",
+      "detail_vn": "lên 敌方 gây Tấn Công 90% sát thương, 炭治郎会根据敌方的状态 giúp 用最适合的技能.",
+      "upgrades_cn": [
+        "Lv.2『壹之型·水面斩击』伤害增加至100%",
+        "Lv.3解锁『贰之型·水车』",
+        "Lv.4解锁『伍之型·旱天的慈雨』",
+        "Lv.5解锁『柒之型·雫波纹突』"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 『壹之型·水面斩击』 Sát thương tăng lên 100%",
+        "Lv.3: mở khóa 『贰之型·水车』",
+        "Lv.4: mở khóa 『伍之型·旱天的慈雨』",
+        "Lv.5: mở khóa 『柒之型·雫波纹突』"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "贰之型·水车",
+          "desc_cn": "在炭治郎受到伤害时，若炭治郎未处于无法动作的状态则有30%的概率使用水车，降低70%的伤害，反击伤害来源，造成攻击60%伤害并额外获得1层全集中。炭治郎血量每下降20%，水车触发概率提高20%。",
+          "desc_vn": "在炭治郎 Khi chịu sát thương, nếu 炭治郎未处于无法动作的状态则有30%的 tỷ lệ giúp 用水车, giảm 70%的 sát thương, 反击 sát thương 来源, gây Tấn Công 60% sát thương đồng thời thêm nhận 1 tầng 全集中. 炭治郎血量每下降20%, 水车 kích hoạt tỷ lệ 提高20%."
+        },
+        {
+          "name_cn": "伍之型·旱天的慈雨",
+          "desc_cn": "对敌方造成攻击100%伤害，若敌方生命值小于30%，伤害提高40%。",
+          "desc_vn": "lên 敌方 gây Tấn Công 100% sát thương, nếu 敌方 Máu 值小于30%, sát thương 提高40%."
+        },
+        {
+          "name_cn": "柒之型·雫波纹突",
+          "desc_cn": "对敌方造成攻击100%伤害，若敌方生命值高于70%，伤害提高40%。",
+          "desc_vn": "lên 敌方 gây Tấn Công 100% sát thương, nếu 敌方 Máu 值高于70%, sát thương 提高40%."
+        }
+      ]
+    },
+    {
+      "skill_id": "35910",
+      "name_cn": "拾之型·生生流转",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/35910.png",
+      "summary_cn": "攻击敌方目标多次，造成伤害，随后提升自身伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch 多 lần, gây sát thương, 随后 tăng bản thân sát thương.",
+      "detail_cn": "对敌方目标造成连续5次攻击50%、60%、70%、80%、80%伤害。\n回合后获得1层全集中。",
+      "detail_vn": "lên mục tiêu kẻ địch gây 连续5 lần Tấn Công 50%、60%、70%、80%、80% sát thương. lượt 后 nhận 1 tầng 全集中.",
+      "upgrades_cn": [
+        "Lv.2末次伤害提升至90%",
+        "Lv.3末次伤害提升至100%",
+        "Lv.4末次伤害提升至110%",
+        "Lv.5末次伤害提升至120%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 末 lần Sát thương tăng lên 90%",
+        "Lv.3: 末 lần Sát thương tăng lên 100%",
+        "Lv.4: 末 lần Sát thương tăng lên 110%",
+        "Lv.5: 末 lần Sát thương tăng lên 120%"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "火之神神乐",
+          "desc_cn": "对敌方目标造成连续5次攻击50%、60%、70%、80%和1次目标生命上限99%的扣除等量生命上限的真实伤害（不超过攻击1000%），每场战斗仅可使用一次。",
+          "desc_vn": "lên mục tiêu kẻ địch gây 连续5 lần Tấn Công 50%、60%、70%、80%和1 lần 目标 Máu tối đa 99%的扣除等量 Máu tối đa 的 sát thương chuẩn （不超过 Tấn Công 1000%）, 每场战斗仅可 giúp 用一 lần."
+        }
+      ]
+    },
+    {
+      "skill_id": "3593",
+      "name_cn": "叁之型·流流舞",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3593.png",
+      "summary_cn": "攻击敌方全体多次，造成伤害。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch 多 lần, gây sát thương.",
+      "detail_cn": "攻击敌方群体3次，每次造成攻击75%伤害。",
+      "detail_vn": "Tấn Công 敌方群体3 lần, mỗi lần gây Tấn Công 75% sát thương.",
+      "upgrades_cn": [
+        "Lv.2解锁『肆之型·打击之潮』",
+        "Lv.3解锁『陆之型·扭转旋涡』",
+        "Lv.4解锁『捌之型·滝壶』",
+        "Lv.5解锁『玖之型·水流飞沫·乱』炭治郎获得30%的暴击抵抗，非召唤物的单位回合结束后，炭治郎增加3%的行动条"
+      ],
+      "upgrades_vn": [
+        "Lv.2: mở khóa 『肆之型·打击之潮』",
+        "Lv.3: mở khóa 『陆之型·扭转旋涡』",
+        "Lv.4: mở khóa 『捌之型·滝壶』",
+        "Lv.5: mở khóa 『玖之型·水流飞沫·乱』炭治郎 nhận 30%的 Chí Mạng 抵抗, 非 triệu hồi 物的单位 lượt 结束后, 炭治郎 cộng thêm 3%的 thanh hành động"
+      ],
+      "extra_skills": [
+        {
+          "name_cn": "肆之型·打击之潮",
+          "desc_cn": "在探索战斗中，回合开始前对敌方全体单位造成攻击210%伤害。",
+          "desc_vn": "在探索战斗中, lượt 开始前 lên toàn bộ kẻ địch 单位 gây Tấn Công 210% sát thương."
+        },
+        {
+          "name_cn": "陆之型·扭转旋涡",
+          "desc_cn": "在炭治郎自身回合前，若附带控制效果，则会使用扭转漩涡解除所有控制状态，并获得一个新的回合。",
+          "desc_vn": "在炭治郎 bản thân lượt 前, nếu 附带 hiệu ứng khống chế, 则会 giúp 用扭转漩涡解除所有控制状态, đồng thời nhận 一个 lượt mới."
+        },
+        {
+          "name_cn": "捌之型·滝壶",
+          "desc_cn": "若敌方数量为3或者以下时，使用滝壶替代流流舞，对敌方全体造成4次攻击75%伤害。",
+          "desc_vn": "nếu 敌方数量 cho 3或者以下时, giúp 用滝壶替代流流舞, lên toàn bộ kẻ địch gây 4 lần Tấn Công 75% sát thương."
+        }
+      ]
+    }
+  ],
+  "337": [
+    {
+      "skill_id": "3371",
+      "name_cn": "斩月",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3371.png",
+      "summary_cn": "攻击敌方，造成伤害。",
+      "summary_vn": "Tấn Công 敌方, gây sát thương.",
+      "detail_cn": "跃至目标身前挥刀斩击，造成攻击80%伤害。\n若式神已觉醒，非召唤物的敌方回合结束后，增加8%行动条。",
+      "detail_vn": "跃 lên 目标身前挥刀斩击, gây Tấn Công 80% sát thương. nếu 式神已觉醒, 非 triệu hồi 物的敌方 lượt 结束后, cộng thêm 8% thanh hành động.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至85%",
+        "Lv.3伤害增加至90%",
+        "Lv.4伤害增加至95%",
+        "Lv.5伤害增加至100%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 85%",
+        "Lv.3: Sát thương tăng lên 90%",
+        "Lv.4: Sát thương tăng lên 95%",
+        "Lv.5: Sát thương tăng lên 100%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3373",
+      "name_cn": "月牙天冲",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3373.png",
+      "summary_cn": "攻击敌方，造成伤害。",
+      "summary_vn": "Tấn Công 敌方, gây sát thương.",
+      "detail_cn": "汇聚灵压攻击敌人，造成攻击263%伤害。",
+      "detail_vn": "汇聚灵压 Tấn Công 敌人, gây Tấn Công 263% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至276%",
+        "Lv.3伤害增加至289%",
+        "Lv.4伤害增加至302%",
+        "Lv.5伤害增加至315%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 276%",
+        "Lv.3: Sát thương tăng lên 289%",
+        "Lv.4: Sát thương tăng lên 302%",
+        "Lv.5: Sát thương tăng lên 315%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "336": [
+    {
+      "skill_id": "3361",
+      "name_cn": "袖白雪",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3361.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "前跃并使用袖白雪斩击敌方目标，造成攻击100%伤害。",
+      "detail_vn": "前跃, đồng thời giúp 用袖白雪斩击 mục tiêu kẻ địch, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至120%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 120%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3363",
+      "name_cn": "初舞·月白",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3363.png",
+      "summary_cn": "攻击敌方全体，造成伤害，并有概率附加冰冻。",
+      "summary_vn": "Tấn Công toàn bộ kẻ địch, gây sát thương, đồng thời 有 tỷ lệ gán thêm Đóng băng.",
+      "detail_cn": "对敌方全体造成攻击116%伤害，并有20%基础概率将其冰冻1回合。",
+      "detail_vn": "lên toàn bộ kẻ địch gây Tấn Công 116% sát thương, đồng thời 有20% tỷ lệ cơ bản 将其 Đóng băng 1 lượt.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至127%",
+        "Lv.3基础概率增至25%",
+        "Lv.4伤害增加至134%",
+        "Lv.5基础概率增至30%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 127%",
+        "Lv.3: tỷ lệ cơ bản 增 lên 25%",
+        "Lv.4: Sát thương tăng lên 134%",
+        "Lv.5: tỷ lệ cơ bản 增 lên 30%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "319": [
+    {
+      "skill_id": "3191",
+      "name_cn": "灵力迸发",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3191.png",
+      "summary_cn": "攻击敌方并有概率驱散增益。",
+      "summary_vn": "Tấn Công 敌方 đồng thời 有 tỷ lệ 驱散增益.",
+      "detail_cn": "闪现并推出灵力攻击敌方目标，造成攻击80%伤害并有50%概率驱散1个增益状态。",
+      "detail_vn": "闪现 đồng thời 推出灵力 Tấn Công mục tiêu kẻ địch, gây Tấn Công 80% sát thương đồng thời 有50% tỷ lệ 驱散1个增益状态.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至85%",
+        "Lv.3伤害增加至90%",
+        "Lv.4伤害增加至95%",
+        "Lv.5伤害增加至100%，驱散概率增至100%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 85%",
+        "Lv.3: Sát thương tăng lên 90%",
+        "Lv.4: Sát thương tăng lên 95%",
+        "Lv.5: Sát thương tăng lên 100%, 驱散 tỷ lệ 增 lên 100%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3192",
+      "name_cn": "灵魂结界",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3192.png",
+      "summary_cn": "获得护盾。",
+      "summary_vn": "nhận Khiên chắn.",
+      "detail_cn": "回合结束后，若自身未处于无法动作，释放灵魂结界防御自身，能吸收攻击100％的伤害。",
+      "detail_vn": "lượt 结束后, nếu bản thân 未处于无法动作, 释放灵魂结界 Phòng Thủ bản thân, 能吸收 Tấn Công 100％的 sát thương.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3193",
+      "name_cn": "破魔之箭",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3193.png",
+      "summary_cn": "攻击并标记敌方，有概率使其无法获得增益效果。",
+      "summary_vn": "Tấn Công đồng thời 标记敌方, 有 tỷ lệ giúp 其无法 nhận 增益效果.",
+      "detail_cn": "向敌方目标射出圣属性的强力箭矢，造成攻击263%伤害，并有100%基础概率附加破魔，持续2回合；对带有破魔的敌方，伤害提升100%。",
+      "detail_vn": "向 mục tiêu kẻ địch 射出圣属性的强力箭矢, gây Tấn Công 263% sát thương, đồng thời 有100% tỷ lệ cơ bản gán thêm 破魔, duy trì 2 lượt; lên 带有破魔的敌方, Tăng sát thương 100%.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至276%",
+        "Lv.3伤害增加至289%",
+        "Lv.4伤害增加至302%",
+        "Lv.5若破魔被驱散，则为目标附加四魂封印，将使式神所配戴御魂效果、被动技能失效，持续2回合"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 276%",
+        "Lv.3: Sát thương tăng lên 289%",
+        "Lv.4: Sát thương tăng lên 302%",
+        "Lv.5: nếu 破魔被驱散, 则 cho 目标 gán thêm 四魂封印, 将 giúp 式神所配戴御魂效果、被动技能失效, duy trì 2 lượt"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "314": [
+    {
+      "skill_id": "3141",
+      "name_cn": "毒华爪",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3141.png",
+      "summary_cn": "攻击敌方并有概率降低其防御。",
+      "summary_vn": "Tấn Công 敌方 đồng thời 有 tỷ lệ giảm 其 Phòng Thủ.",
+      "detail_cn": "使用毒华爪攻击敌方目标，造成攻击100%伤害并有100%基础概率降低20%防御，持续1回合。",
+      "detail_vn": "giúp 用毒华爪 Tấn Công mục tiêu kẻ địch, gây Tấn Công 100% sát thương đồng thời 有100% tỷ lệ cơ bản giảm 20% Phòng Thủ, duy trì 1 lượt.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3142",
+      "name_cn": "天生牙结界",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3142.png",
+      "summary_cn": "受到的伤害降低。",
+      "summary_vn": "受到的 sát thương giảm.",
+      "detail_cn": "受到伤害时，抵挡其中的30%，最多不超过已损失生命的40%。",
+      "detail_vn": "Khi chịu sát thương, 抵挡其中的30%, 最多不超过已损失 Máu 的40%.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3143",
+      "name_cn": "冥道残月破",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3143.png",
+      "summary_cn": "对敌方全体造成伤害，并有概率使其死亡后无法被复活。",
+      "summary_vn": "lên toàn bộ kẻ địch gây sát thương, đồng thời 有 tỷ lệ giúp 其死亡后无法被复活.",
+      "detail_cn": "挥出一道冥道残月，对敌方全体造成攻击150%伤害，并有100%基础概率附加破碎印记，持续2回合。",
+      "detail_vn": "挥出一道冥道残月, lên toàn bộ kẻ địch gây Tấn Công 150% sát thương, đồng thời 有100% tỷ lệ cơ bản gán thêm 破碎印记, duy trì 2 lượt.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至158%",
+        "Lv.3伤害增加至166%",
+        "Lv.4伤害增加至174%",
+        "Lv.5伤害增加至182%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 158%",
+        "Lv.3: Sát thương tăng lên 166%",
+        "Lv.4: Sát thương tăng lên 174%",
+        "Lv.5: Sát thương tăng lên 182%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "313": [
+    {
+      "skill_id": "3131",
+      "name_cn": "风之伤",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3131.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "挥动铁碎牙打出蕴含风之力的强力一击攻击敌方目标，造成攻击100%伤害，并使自身有10%概率获得1层风劲，上限5层。\n回合结束后，获得1层风劲。",
+      "detail_vn": "挥动铁碎牙打出蕴含风之力的强力一击 Tấn Công mục tiêu kẻ địch, gây Tấn Công 100% sát thương,, đồng thời giúp bản thân 有10% tỷ lệ nhận 1 tầng 风劲, tối đa 5 tầng. lượt 结束后, nhận 1 tầng 风劲.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3132",
+      "name_cn": "爆流破",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3132.png",
+      "summary_cn": "敌方使用妖术技能时，有概率反击敌方。",
+      "summary_vn": "敌方 giúp 用 yêu thuật 技能时, 有 tỷ lệ 反击敌方.",
+      "detail_cn": "当敌方消耗鬼火后，若自身处于可行动状态，有10%概率（每层风劲额外提升16%）对其进行反击，造成攻击176%伤害并消耗所有风劲层数，每层额外提升该次伤害10%。",
+      "detail_vn": "当敌方 tiêu hao Quỷ Hỏa 后, nếu bản thân 处于可行动状态, 有10% tỷ lệ （每 tầng 风劲 thêm tăng 16%） lên 其进行反击, gây Tấn Công 176% sát thương đồng thời tiêu hao 所有风劲 tầng 数, 每 tầng thêm tăng 该 lần sát thương 10%.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3133",
+      "name_cn": "铁碎牙",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3133.png",
+      "summary_cn": "攻击敌方多次，造成伤害。",
+      "summary_vn": "Tấn Công 敌方多 lần, gây sát thương.",
+      "detail_cn": "使出全力挥舞铁碎牙释放多重刀气，攻击7次，每次对随机敌方目标造成攻击40%伤害，并有80%的概率额外攻击一个随机敌方目标。",
+      "detail_vn": "giúp 出全力挥舞铁碎牙释放多重刀气, Tấn Công 7 lần, mỗi lần lên 随机 mục tiêu kẻ địch gây Tấn Công 40% sát thương, đồng thời 有80%的 tỷ lệ thêm Tấn Công 一个随机 mục tiêu kẻ địch.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至42%",
+        "Lv.3伤害增加至44%",
+        "Lv.4伤害增加至46%",
+        "Lv.5伤害增加至50%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 42%",
+        "Lv.3: Sát thương tăng lên 44%",
+        "Lv.4: Sát thương tăng lên 46%",
+        "Lv.5: Sát thương tăng lên 50%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "310": [
+    {
+      "skill_id": "3101",
+      "name_cn": "兔狱卒·叱责",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3101.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "跳到敌方目标面前攻击，造成攻击100%伤害。",
+      "detail_vn": "跳到 mục tiêu kẻ địch 面前 Tấn Công, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3103",
+      "name_cn": "蜜桃·地狱偶像",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/3103.png",
+      "summary_cn": "使友方全体增加行动条，并治疗生命。",
+      "summary_vn": "giúp toàn bộ đồng đội cộng thêm thanh hành động, đồng thời Hồi máu Máu.",
+      "detail_cn": "蜜桃真纪和芥子一起为队友打气，使友方全体增加15%行动条，并治疗生命上限6%的生命。",
+      "detail_vn": "蜜桃真纪和芥子一起 cho 队友打气, giúp toàn bộ đồng đội cộng thêm 15% thanh hành động, đồng thời Hồi máu Máu tối đa 6%的 Máu.",
+      "upgrades_cn": [
+        "Lv.2治疗增至8%",
+        "Lv.3增加行动条增至20%",
+        "Lv.4治疗增至10%",
+        "Lv.5增加行动条增至25%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Hồi máu 增 lên 8%",
+        "Lv.3: cộng thêm thanh hành động 增 lên 20%",
+        "Lv.4: Hồi máu 增 lên 10%",
+        "Lv.5: cộng thêm thanh hành động 增 lên 25%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "309": [
+    {
+      "skill_id": "3091",
+      "name_cn": "蛇卒·毒牙",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3091.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "命令身后的蛇突袭敌方目标，造成攻击100%伤害。",
+      "detail_vn": "命令身后的蛇突袭 mục tiêu kẻ địch, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3092",
+      "name_cn": "蛇之影",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3092.png",
+      "summary_cn": "攻击时，大概率使敌方降低防御。",
+      "summary_vn": "Tấn Công 时, 大 tỷ lệ giúp 敌方 giảm Phòng Thủ.",
+      "detail_cn": "攻击时，有100%基础概率为敌方附加1层蛇之影，上限3层，持续3回合。",
+      "detail_vn": "Tấn Công 时, 有100% tỷ lệ cơ bản cho 敌方 gán thêm 1 tầng 蛇之影, tối đa 3 tầng, duy trì 3 lượt.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3093",
+      "name_cn": "蛇卒·狂暴",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3093.png",
+      "summary_cn": "攻击敌方目标，造成伤害，大概率使降低防御的目标眩晕。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương, 大 tỷ lệ giúp giảm Phòng Thủ 的目标 Choáng.",
+      "detail_cn": "召唤蛇之力攻击敌方目标，造成攻击180%伤害（每层蛇之影额外提升40%），对有3层蛇之影的敌方有100%基础概率使其眩晕1回合。",
+      "detail_vn": "triệu hồi 蛇之力 Tấn Công mục tiêu kẻ địch, gây Tấn Công 180% sát thương （每 tầng 蛇之影 thêm tăng 40%）, lên 有3 tầng 蛇之影的敌方有100% tỷ lệ cơ bản giúp 其 Choáng 1 lượt.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至189%",
+        "Lv.3伤害增加至198%",
+        "Lv.4伤害增加至207%",
+        "Lv.5伤害增加至216%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 189%",
+        "Lv.3: Sát thương tăng lên 198%",
+        "Lv.4: Sát thương tăng lên 207%",
+        "Lv.5: Sát thương tăng lên 216%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "308": [
+    {
+      "skill_id": "3081",
+      "name_cn": "锤击",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3081.png",
+      "summary_cn": "对敌方攻击2次，造成伤害。",
+      "summary_vn": "lên 敌方 Tấn Công 2 lần, gây sát thương.",
+      "detail_cn": "挥舞手中的狼牙棒，对敌方目标攻击2次，依序造成攻击30%、攻击70%伤害。",
+      "detail_vn": "挥舞手中的狼牙棒, lên mục tiêu kẻ địch Tấn Công 2 lần, 依序 gây Tấn Công 30%、 Tấn Công 70% sát thương.",
+      "upgrades_cn": [
+        "Lv.2依序伤害增加至32%、74%",
+        "Lv.3依序伤害增加至33%、77%",
+        "Lv.4依序伤害增加至35%、81%",
+        "Lv.5依序伤害增加至38%、88%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 依序 Sát thương tăng lên 32%、74%",
+        "Lv.3: 依序 Sát thương tăng lên 33%、77%",
+        "Lv.4: 依序 Sát thương tăng lên 35%、81%",
+        "Lv.5: 依序 Sát thương tăng lên 38%、88%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3082",
+      "name_cn": "掌控",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3082.png",
+      "summary_cn": "攻击时概率附加晕眩。回合结束后，解除友方的控制并增加其行动条。",
+      "summary_vn": "Tấn Công 时 tỷ lệ gán thêm 晕眩. lượt 结束后, 解除友方的控制 đồng thời cộng thêm 其 thanh hành động.",
+      "detail_cn": "攻击时，有22%基础概率使其眩晕1回合。\n回合结束后，若自身处于可行动状态，则攻击带有控制效果的随机友方目标2次，每次造成攻击10%伤害，然后驱散或解除其带有的所有控制效果，并增加其30%行动条。",
+      "detail_vn": "Tấn Công 时, 有22% tỷ lệ cơ bản giúp 其 Choáng 1 lượt. lượt 结束后, nếu bản thân 处于可行动状态, 则 Tấn Công 带有 hiệu ứng khống chế 的随机 mục tiêu đồng đội 2 lần, mỗi lần gây Tấn Công 10% sát thương, 然后驱散或解除其带有的所有 hiệu ứng khống chế, đồng thời cộng thêm 其30% thanh hành động.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3083",
+      "name_cn": "地狱之鬼",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3083.png",
+      "summary_cn": "攻击敌方多次，造成伤害。",
+      "summary_vn": "Tấn Công 敌方多 lần, gây sát thương.",
+      "detail_cn": "挥舞狼牙棒，快速猛烈的连续攻击敌方目标3次，依序造成攻击44%、攻击88%和攻击132%伤害。",
+      "detail_vn": "挥舞狼牙棒, 快速猛烈的连续 Tấn Công mục tiêu kẻ địch 3 lần, 依序 gây Tấn Công 44%、 Tấn Công 88%和 Tấn Công 132% sát thương.",
+      "upgrades_cn": [
+        "Lv.2依序伤害增加至47%、93%、139%",
+        "Lv.3依序伤害增加至49%、97%、146%",
+        "Lv.4依序伤害增加至51%、102%、152%",
+        "Lv.5依序伤害增加至55%、110%、165%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: 依序 Sát thương tăng lên 47%、93%、139%",
+        "Lv.3: 依序 Sát thương tăng lên 49%、97%、146%",
+        "Lv.4: 依序 Sát thương tăng lên 51%、102%、152%",
+        "Lv.5: 依序 Sát thương tăng lên 55%、110%、165%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "305": [
+    {
+      "skill_id": "3051",
+      "name_cn": "释物之形",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3051.png",
+      "summary_cn": "攻击敌方，造成伤害。",
+      "summary_vn": "Tấn Công 敌方, gây sát thương.",
+      "detail_cn": "使用符咒攻击敌方目标，揭示目标之『形』，造成攻击100%伤害。",
+      "detail_vn": "giúp 用符咒 Tấn Công mục tiêu kẻ địch, 揭示目标之『形』, gây Tấn Công 100% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至105%",
+        "Lv.3伤害增加至110%",
+        "Lv.4伤害增加至115%",
+        "Lv.5伤害增加至125%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 105%",
+        "Lv.3: Sát thương tăng lên 110%",
+        "Lv.4: Sát thương tăng lên 115%",
+        "Lv.5: Sát thương tăng lên 125%"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3052",
+      "name_cn": "道物之真理",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3052.png",
+      "summary_cn": "为敌方附加标记，攻击带有标记的敌方造成伤害提升。",
+      "summary_vn": "cho 敌方 gán thêm 标记, Tấn Công 带有标记的敌方 gây Tăng sát thương.",
+      "detail_cn": "唯一效果。\n敌方回合结束后，有40%概率使用天平将之标记，上限3个天平。攻击带有天平的敌方时，每个天平提升33%伤害。\n带有1、2、3个天平的敌方，在生命低于30%、40%、60%时，将会把所有天平转化为看破，持续2回合。",
+      "detail_vn": "【Hiệu ứng duy nhất】 敌方 lượt 结束后, 有40% tỷ lệ giúp 用天平将之标记, tối đa 3个天平. Tấn Công 带有天平的敌方时, 每个天平 tăng 33% sát thương. 带有1、2、3个天平的敌方, 在 Máu 低于30%、40%、60%时, 将会把所有天平转化 cho 看破, duy trì 2 lượt.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3053",
+      "name_cn": "退魔",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3053.png",
+      "summary_cn": "攻击带有标记的敌方造成高额伤害。",
+      "summary_vn": "Tấn Công 带有标记的敌方 gây 高额 sát thương.",
+      "detail_cn": "拔出退魔剑，变身为金色神灵，对敌方目标造成攻击263%伤害并使用天平将之标记。\n若敌方带有看破，则改为造成其当前生命300%伤害（不超过攻击600%），此次伤害无视护盾、无法分担、不触发其御魂及被动。",
+      "detail_vn": "拔出退魔剑, 变身 cho 金色神灵, lên mục tiêu kẻ địch gây Tấn Công 263% sát thương, đồng thời giúp 用天平将之标记. nếu 敌方带有看破, 则改 cho gây 其当前 Máu 300% sát thương （不超过 Tấn Công 600%）, 此 lần sát thương 无视 Khiên chắn 、无法分担、不 kích hoạt 其御魂及被动.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至276%",
+        "Lv.3伤害增加至289%",
+        "Lv.4伤害增加至302%",
+        "Lv.5伤害增加至329%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 276%",
+        "Lv.3: Sát thương tăng lên 289%",
+        "Lv.4: Sát thương tăng lên 302%",
+        "Lv.5: Sát thương tăng lên 329%"
+      ],
+      "extra_skills": []
+    }
+  ],
+  "294": [
+    {
+      "skill_id": "2941",
+      "name_cn": "弥弥切丸",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/2941.png",
+      "summary_cn": "攻击敌方目标，造成伤害。",
+      "summary_vn": "Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "拔出『退魔刀·弥弥切丸』砍击敌方目标，造成攻击80%伤害。",
+      "detail_vn": "拔出『退魔刀·弥弥切丸』砍击 mục tiêu kẻ địch, gây Tấn Công 80% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至84%",
+        "Lv.3伤害增加至88%",
+        "Lv.4伤害增加至92%",
+        "Lv.5有25%概率邀战1～2名随机友方"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 84%",
+        "Lv.3: Sát thương tăng lên 88%",
+        "Lv.4: Sát thương tăng lên 92%",
+        "Lv.5: 有25% tỷ lệ 邀战1～2名随机友方"
+      ],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "2942",
+      "name_cn": "镜花水月",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/2942.png",
+      "summary_cn": "受到伤害或触发抵抗时，有概率反击敌方并提升自身伤害。",
+      "summary_vn": "受到 sát thương 或 kích hoạt 抵抗时, 有 tỷ lệ 反击敌方 đồng thời tăng bản thân sát thương.",
+      "detail_cn": "受到伤害或触发抵抗时，有35%概率获得1层畏，若自身未处于无法动作则反击敌方。\n单次攻击内最多触发1次。\n畏上限4层，每层持续4回合。",
+      "detail_vn": "受到 sát thương 或 kích hoạt 抵抗时, 有35% tỷ lệ nhận 1 tầng 畏, nếu bản thân 未处于无法动作则反击敌方. 单 lần Tấn Công 内最多 kích hoạt 1 lần. 畏 tối đa 4 tầng, 每 tầng duy trì 4 lượt.",
+      "upgrades_cn": [],
+      "upgrades_vn": [],
+      "extra_skills": []
+    },
+    {
+      "skill_id": "2943",
+      "name_cn": "百鬼夜行",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/2943.png",
+      "summary_cn": "提升自身伤害，攻击敌方目标，造成伤害。",
+      "summary_vn": "tăng bản thân sát thương, Tấn Công mục tiêu kẻ địch, gây sát thương.",
+      "detail_cn": "获得1层持续4回合的畏，并拔出『退魔刀·弥弥切丸』强力斩击敌方目标，造成攻击120%伤害。",
+      "detail_vn": "nhận 1 tầng duy trì 4 lượt 的畏, đồng thời 拔出『退魔刀·弥弥切丸』强力斩击 mục tiêu kẻ địch, gây Tấn Công 120% sát thương.",
+      "upgrades_cn": [
+        "Lv.2伤害增加至126%",
+        "Lv.3伤害增加至132%",
+        "Lv.4伤害增加至138%",
+        "Lv.5伤害增加至150%"
+      ],
+      "upgrades_vn": [
+        "Lv.2: Sát thương tăng lên 126%",
+        "Lv.3: Sát thương tăng lên 132%",
+        "Lv.4: Sát thương tăng lên 138%",
+        "Lv.5: Sát thương tăng lên 150%"
+      ],
+      "extra_skills": []
+    }
   ]
 }

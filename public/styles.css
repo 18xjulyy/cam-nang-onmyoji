@@ -1694,6 +1694,7 @@ img {
 .rarity-SSR { color: var(--rarity-ssr); background: var(--accent-gold-soft); border: 1px solid var(--border-accent); }
 .rarity-SR { color: var(--rarity-sr); background: rgba(157, 127, 232, 0.13); border: 1px solid rgba(157, 127, 232, 0.3); }
 .rarity-R { color: var(--rarity-r); background: rgba(109, 155, 207, 0.13); border: 1px solid rgba(109, 155, 207, 0.3); }
+.rarity-COLLAB { color: var(--accent-jade); background: rgba(56, 184, 135, 0.14); border: 1px solid rgba(56, 184, 135, 0.38); }
 
 .hero-name {
   font-size: 13.8px;

@@ -85,7 +85,8 @@
       scheduleTitle: "Khung Giờ Chiến Đấu Hàng Ngày",
       metaShowcaseKicker: "THỨC THẦN CHỦ LỰC",
       metaShowcaseTitle: "Đội Ngũ Thức Thần Trọng Tâm 2026",
-      viewAllShikigami: "Xem toàn bộ 222 thức thần",
+      viewAllShikigami: "Xem toàn bộ {n} thức thần",
+      collabTag: "Collab",
       todayTag: "Hôm nay",
       thisWeekTag: "Tuần này",
       nextWeekTag: "Tuần sau",
@@ -203,7 +204,8 @@
       scheduleTitle: "Daily Combat Windows",
       metaShowcaseKicker: "META VANGUARD",
       metaShowcaseTitle: "2026 Tier-0 Featured Shikigami",
-      viewAllShikigami: "Browse all 222 Shikigami",
+      viewAllShikigami: "Browse all {n} Shikigami",
+      collabTag: "Collab",
       todayTag: "Today",
       thisWeekTag: "This Week",
       nextWeekTag: "Next Week",
@@ -321,7 +323,8 @@
       scheduleTitle: "每日玩法开放时段",
       metaShowcaseKicker: "版本核心式神",
       metaShowcaseTitle: "2026 版本主流核心式神",
-      viewAllShikigami: "查看全部 222 位式神",
+      viewAllShikigami: "查看全部 {n} 位式神",
+      collabTag: "联动",
       todayTag: "今日",
       thisWeekTag: "本周词缀",
       nextWeekTag: "下周预告",
@@ -400,12 +403,12 @@
     pvpFilter: { subtab: "duel", tier: "all", q: "" },
     activeDrawerHeroId: null,
     builderSlots: [
-      { heroid: 605, soulId: 300074, spd: 192 },
-      { heroid: 598, soulId: 300036, spd: 185 },
-      { heroid: 584, soulId: 300083, spd: 178 },
-      { heroid: 575, soulId: 300048, spd: 152 },
-      { heroid: 543, soulId: 300073, spd: 132 },
-      { heroid: 603, soulId: 300074, spd: 125 },
+      { heroid: 597, soulId: 300074, spd: 192 },
+      { heroid: 596, soulId: 300036, spd: 185 },
+      { heroid: 557, soulId: 300083, spd: 178 },
+      { heroid: 554, soulId: 300048, spd: 152 },
+      { heroid: 372, soulId: 300073, spd: 132 },
+      { heroid: 591, soulId: 300074, spd: 125 },
     ],
     builderOnmyojiSpd: 142,
   };
@@ -765,7 +768,7 @@
           <h2 class="section-title">${esc(ui("metaShowcaseTitle"))}</h2>
         </div>
         <button type="button" class="btn" id="btnBrowseAllHeroes">
-          <span>${esc(ui("viewAllShikigami"))}</span>
+          <span>${esc(ui("viewAllShikigami").replace("{n}", String(hub.counts.shikigami)))}</span>
           ${ICONS.arrowRight}
         </button>
       </div>
@@ -1140,6 +1143,9 @@
      ======================================================================== */
 
   function renderHeroCardHtml(h) {
+    const collabBadge = h.is_collab
+      ? `<span class="rarity-pill rarity-COLLAB">${esc(ui("collabTag"))}</span>`
+      : "";
     const tierBadge = h.pve_tier
       ? `<span class="tag tag-gold mono">${esc(formatTierLabel(h.pve_tier))}</span>`
       : h.pvp_tier
@@ -1152,6 +1158,7 @@
           <div class="hero-meta">
             <div class="hero-badges-row">
               <span class="rarity-pill rarity-${esc(h.rarity)}">${esc(h.rarity)}</span>
+              ${collabBadge}
               ${tierBadge}
             </div>
             <div class="hero-name">${esc(t(h.name))}</div>
@@ -1173,7 +1180,7 @@
   }
 
   function renderShikigami(container) {
-    const rarities = ["all", "UR", "SP", "SSR", "SR", "R"];
+    const rarities = ["all", "UR", "SP", "SSR", "SR", "R", "COLLAB"];
     const f = STATE.heroFilter;
 
     container.innerHTML = `
@@ -1183,7 +1190,7 @@
             .map(
               (r) =>
                 `<button type="button" class="filter-pill ${f.rarity === r ? "active" : ""}" data-rarity="${r}">${esc(
-                  r === "all" ? ui("filterAll") : r
+                  r === "all" ? ui("filterAll") : r === "COLLAB" ? ui("collabTag") : r
                 )}</button>`
             )
             .join("")}
@@ -1209,7 +1216,11 @@
     const paintGrid = () => {
       const q = STATE.heroFilter.q.trim().toLowerCase();
       const list = STATE.hub.shikigami.filter((h) => {
-        if (STATE.heroFilter.rarity !== "all" && h.rarity !== STATE.heroFilter.rarity) return false;
+        if (STATE.heroFilter.rarity === "COLLAB") {
+          if (!h.is_collab) return false;
+        } else if (STATE.heroFilter.rarity !== "all" && h.rarity !== STATE.heroFilter.rarity) {
+          return false;
+        }
         if (STATE.heroFilter.role !== "all" && h.role !== STATE.heroFilter.role) return false;
         if (STATE.heroFilter.metaOnly && !h.is_meta_2026) return false;
         if (q && !t(h.name).toLowerCase().includes(q)) return false;
@@ -1863,6 +1874,7 @@
         <div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="rarity-pill rarity-${esc(hero.rarity)}">${esc(hero.rarity)}</span>
+            ${hero.is_collab ? `<span class="rarity-pill rarity-COLLAB">${esc(ui("collabTag"))}</span>` : ""}
             <span class="tag">${esc(t(hero.role_label))}</span>
             ${hero.pve_tier ? `<span class="tag tag-gold mono">${esc(formatTierLabel(hero.pve_tier))}</span>` : ""}
           </div>
@@ -1991,7 +2003,8 @@
       });
       STATE.hub.shikigami.forEach((h) => {
         if (hits.length < 14 && t(h.name).toLowerCase().includes(q)) {
-          hits.push({ kind: `${ui("kindHero")} • ${h.rarity}`, name: t(h.name), img: h.avatar_url, act: () => openHeroDrawer(h.heroid) });
+          const rTag = h.is_collab ? `${h.rarity} • ${ui("collabTag")}` : h.rarity;
+          hits.push({ kind: `${ui("kindHero")} • ${rTag}`, name: t(h.name), img: h.avatar_url, act: () => openHeroDrawer(h.heroid) });
         }
       });
       STATE.hub.souls.forEach((s) => {

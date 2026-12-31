@@ -54,6 +54,9 @@ def download_img(kind: str, item_id: str, dst_fp: str):
 def main():
     with open(os.path.join(SCRATCH_BRAIN, "g37_heroid_list.json"), encoding="utf-8") as f:
         g37 = json.loads(f.read().strip("() ;")).get("data", {})
+    with open(os.path.join(SCRATCH_BRAIN, "cbg_game_auto_config.js"), encoding="utf-8") as f:
+        raw_cbg = f.read()
+    cbg = json.loads(raw_cbg.split("=", 1)[1].strip().rstrip(";"))
 
     skills_cache_path = os.path.join(DATA_DIR, "skills_cache.json")
     skills_cache = {}
@@ -61,14 +64,21 @@ def main():
         with open(skills_cache_path, encoding="utf-8") as f:
             skills_cache = json.load(f)
 
-    valid_hids = []
+    valid_hid_set = set()
     for hid_str, info in g37.items():
         if int(info.get("rarity") or 0) < 2 or int(info.get("material_type") or 0) != 0:
             continue
         cn_name = str(info.get("name") or "").strip()
         if not cn_name or "呱" in cn_name:
             continue
-        valid_hids.append(int(hid_str))
+        valid_hid_set.add(int(hid_str))
+
+    x_hero_ids = {str(k) for k in cbg.get("hero_info", {}).get("x_hero", {}).keys()}
+    for row in cbg.get("hero_list", []):
+        if row and len(row) >= 3 and str(row[0]).strip() in x_hero_ids and int(row[2] or 0) >= 2:
+            valid_hid_set.add(int(row[0]))
+
+    valid_hids = sorted(valid_hid_set, reverse=True)
 
     missing_hids = [h for h in valid_hids if str(h) not in skills_cache or not skills_cache[str(h)]]
     print(f"Total valid Shikigami: {len(valid_hids)} | Missing skills to fetch: {len(missing_hids)}")

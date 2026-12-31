@@ -16170,8 +16170,8 @@
         "zh": "攻击敌方全体并有概率吸取鬼火。"
       },
       "detail": {
-        "vi": "Thắp đèn ma tấn công toàn bộ quân đội, gây 158% sát thương khi tấn công và có 30% cơ hội hấp thụ 1 điểm Hỏa Hỏa cho mỗi quân cờ. Sau khi tấn công, đồng đội có thêm 1 điểm Quỷ Hỏa so với quân đội, thêm 1 mục tiêu vào toàn bộ quân đội. Máu tối đa 5% sát thương chuẩn (tối đa không quá Tấn 100% Công ban đầu, không ảnh hưởng quái vật).",
-        "en": "Light up the ghost lantern to attack all enemies, causing 158% of the attack damage, and there is a 30% probability of absorbing 1 Orbs from each enemy. After attacking, for every ally that has 1 more Orbs than enemy, an additional true damage of 5% of the target's Max HP will be added to all enemies (up to 100% of initial ATK, and does not take effect on monsters).",
+        "vi": "Thiêu đốt Quỷ Đăng tấn công toàn bộ quân đội, gây sát thương 158% đòn đánh và có 30% cơ hội hấp thụ 1 điểm Hỏa Hỏa cho mỗi quân cờ. Sau khi tấn công, đồng đội có thêm 1 điểm Quỷ Hỏa so với quân đội, thêm 1 mục tiêu vào toàn bộ quân đội. Máu tối đa 5% sát thương chuẩn (tối đa không quá Tấn 100% Công ban đầu, không ảnh hưởng quái vật).",
+        "en": "Ignite Hozuki to attack all enemies, causing 158% of the attack damage, and has a 30% chance of absorbing 1 Orbs from each enemy. After attacking, for every ally that has 1 more Orbs than enemy, an additional true damage of 5% of the target's Max HP will be added to all enemies (up to 100% of initial ATK, and does not take effect on monsters).",
         "zh": "燃起鬼灯攻击敌方全体，造成攻击158%伤害，并对每个敌方有30%概率吸取1点鬼火。攻击后，友方每比敌方多出1点鬼火，额外对全体敌方追加1次目标最大生命值5%的真实伤害（至多不超过初始攻击的100%，对怪物不生效）。"
       },
       "upgrades": {
@@ -26868,6 +26868,3601 @@
           "Lv.3伤害增加至16%",
           "Lv.4伤害增加至18%",
           "Lv.5伤害增加至20%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "616": [
+    {
+      "skill_id": "6161",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6161.png",
+      "name": {
+        "vi": "Băng tối",
+        "en": "moondark ice",
+        "zh": "月暗之冰"
+      },
+      "summary": {
+        "vi": "Tấn công vũ khí để gây sát thương.",
+        "en": "Attack enemy to cause damage.",
+        "zh": "攻击敌方造成伤害。"
+      },
+      "detail": {
+        "vi": "Mặt trăng ngưng tụ sức mạnh của mặt trăng tối và tấn công mục tiêu 2 lần, mỗi đòn gây 20% sát thương.",
+        "en": "The moon condenses the power of the dark moon and attacks the enemy target 2 times, each attack causing 20% damage.",
+        "zh": "月凝结暗月的力量，攻击敌方目标2次，每次攻击造成20%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 21%",
+          "Cấp 3: Sát thương tăng lên 22%",
+          "Cấp 4 Sát thương tăng lên 23%",
+          "Cấp 5: Sát thương tăng lên 25%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 21%",
+          "Lv.3: Damage increases to 22%",
+          "Lv.4: Damage increases to 23%",
+          "Lv.5: Damage increases to 25%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至21%",
+          "Lv.3伤害增加至22%",
+          "Lv.4伤害增加至23%",
+          "Lv.5伤害增加至25%"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Băng ánh trăng · Vinh quang trong trẻo",
+            "en": "Moondark Ice·Clear Glory",
+            "zh": "月暗之冰·清辉"
+          },
+          "desc": {
+            "vi": "Tấn công địch 2 lần, mỗi lần gây 20% sát thương đòn đánh và đánh lui 1 điểm thành Quỷ Hỏa (nếu là quái vật thì sát thương tăng thêm 50%).",
+            "en": "Attack the enemy 2 times, each time causing 20% of the attack damage and knocking back 1 Orb Bar point (if the enemy is a monster, the damage is increased by 50%).",
+            "zh": "攻击敌方2次，每次造成攻击20%伤害并击退1点鬼火行动条（若敌方为怪物造成伤害提升50%）。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "6162",
+      "orb_cost": 1,
+      "icon_url": "/cdn-img/skill/6162.png",
+      "name": {
+        "vi": "Khoảnh khắc trăng tròn",
+        "en": "The moment of the waxing moon",
+        "zh": "月盈之刻"
+      },
+      "summary": {
+        "vi": "Hiệu ứng duy nhất. [Thi triển] Nhập đầy đủ và kéo dài trong 1 vòng. Thi triển liên tục, mỗi lần tiêu hao Quỷ Hỏa tăng thêm 1 điểm (khi đồng đội còn sống duy nhất thì không thể vào no).",
+        "en": "Unique Effect. [Cast] Enter fullness and last for 1 round. Cast continuously, each time Orbs consumed increases by 1 point (when ally only has itself alive, it cannot enter fullness).",
+        "zh": "唯一效果。【施放】进入满盈，持续1回合。连续施放，每次消耗鬼火递增1点（当友方仅剩自身存活时，无法进入满盈）。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. [Thi triển] Nhập đầy đủ và kéo dài trong 1 vòng. Thi triển liên tục, mỗi lần tiêu hao Quỷ Hỏa tăng thêm 1 điểm (khi đồng đội còn sống duy nhất thì không thể vào no).",
+        "en": "Unique Effect. [Cast] Enter fullness and last for 1 round. Cast continuously, each time Orbs consumed increases by 1 point (when ally only has itself alive, it cannot enter fullness).",
+        "zh": "唯一效果。\n【施放】进入满盈，持续1回合。连续施放，每次消耗鬼火递增1点（当友方仅剩自身存活时，无法进入满盈）。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: Tự phục hồi sau khi hết no Tấn Công cấm đầu 200% máu",
+          "Sát thương gây ra khi cấp 3 đầy tăng thêm 55%",
+          "Sau khi đầy Cấp 4: , tăng bản thân thêm 50% thanh hành động",
+          "Cấp 5: Khi tự sát tăng 30% thanh hành động"
+        ],
+        "en": [
+          "After Lv.2: fullness is over, restore yourself initial ATK 200% life",
+          "Damage caused when Lv.3: is full is increased by 55%",
+          "After Lv.4: is full, increase yourself by 50% Move Bar",
+          "When Lv.5: kills oneself, increase Move Bar by 30%"
+        ],
+        "zh": [
+          "Lv.2满盈结束后恢复自身初始攻击200%生命",
+          "Lv.3满盈状态下造成的伤害提升55%",
+          "Lv.4满盈结束后提升自身50%行动条",
+          "Lv.5自身造成击杀时，提升30%行动条"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6163",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/6163.png",
+      "name": {
+        "vi": "Mũi tên phán xét",
+        "en": "Arrow of Judgment",
+        "zh": "审判之矢"
+      },
+      "summary": {
+        "vi": "Tấn công bang hội để gây sát thương rồi mới sung mãn.",
+        "en": "Attack enemy to cause damage, then enter full.",
+        "zh": "攻击敌方造成伤害，然后进入满盈。"
+      },
+      "detail": {
+        "vi": "Yue sử dụng những mũi tên được nạp đầy sức mạnh của hắc nguyệt để gây 300% sát thương tấn công cho Bá vương, sau đó tiến vào trạng thái toàn diện (không thể liên tục vào trạng thái toàn vẹn thông qua kỹ năng này).",
+        "en": "Yue uses arrows fully charged with Dark Moon power to cause 300% attack damage to the enemy, and then enters the full state (cannot continuously enter the full state through this skill).",
+        "zh": "月以满蓄暗月力量的箭矢，对敌方造成攻击300%伤害，然后进入满盈（无法连续通过该技能进入满盈）。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 320%",
+          "Cấp 3: Sát thương tăng lên 340%",
+          "Cấp 4 Sát thương tăng lên 360%",
+          "Cấp 5: thêm Cô Lập khi tấn công, kéo dài 1 hiệp"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 320%",
+          "Lv.3: Damage increases to 340%",
+          "Lv.4: Damage increases to 360%",
+          "Lv.5: adds Isolate when attacking, lasting for 1 round"
+        ],
+        "zh": [
+          "Lv.2伤害增加至320%",
+          "Lv.3伤害增加至340%",
+          "Lv.4伤害增加至360%",
+          "Lv.5攻击时附加孤立，持续1回合"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Mũi tên phán xét·Qinghui",
+            "en": "Arrow of Judgment·Qinghui",
+            "zh": "审判之矢·清辉"
+          },
+          "desc": {
+            "vi": "Tấn công 2 lần (đòn thứ 2 kế thừa hiệu ứng Ngự Hồn được kích hoạt bởi đòn đánh đầu tiên), mỗi lần gây 300% sát thương tấn công cho Mục tiêu vương và đánh lui 1 thành Quỷ Hỏa (nếu vũ khí là quái vật, sát thương tăng thêm 50%).",
+            "en": "Attack 2 times (the second attack inherits the Souls effect triggered by the first attack), each time it causes 300% of the attack damage to the enemy target and knocks back 1 point of Orb Bar (if the enemy is a monster, the damage is increased by 50%).",
+            "zh": "攻击2次（第2次攻击继承首次攻击触发的御魂效果），每次对敌方目标造成攻击300%伤害并击退1点鬼火行动条（若敌方为怪物造成伤害提升50%）。"
+          }
+        }
+      ]
+    }
+  ],
+  "615": [
+    {
+      "skill_id": "6151",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6151.png",
+      "name": {
+        "vi": "Nó sắp xảy ra!",
+        "en": "It's about to happen!",
+        "zh": "要上了！"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu gây thiệt hại.",
+        "en": "Attack enemy target to cause damage.",
+        "zh": "攻击敌方目标造成伤害。"
+      },
+      "detail": {
+        "vi": "Sau khi nhận được sự động viên từ Tomoyo, Kero giả dạng Kerubelos và dùng móng vuốt tát vào mục tiêu gây 100% sát thương tấn công.",
+        "en": "After receiving encouragement from Tomoyo, Kero takes on the form of Kerberos and slaps the enemy target with his claws, causing damage equal to 100% of the attack.",
+        "zh": "得到知世的鼓励后，小可展现可鲁贝洛斯之姿，以爪拍击敌方目标造成攻击100%的伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6152",
+      "orb_cost": 1,
+      "icon_url": "/cdn-img/skill/6152.png",
+      "name": {
+        "vi": "Tôi tin mọi người!",
+        "en": "I believe everyone!",
+        "zh": "我相信大家！"
+      },
+      "summary": {
+        "vi": "Hiệu ứng duy nhất. Nhận được Đôi cánh Mặt trời khi niệm phép; trong thời gian đó, bạn sẽ bị tấn công nhiều lần và sử dụng \"Nhìn vào camera!\" mà không có bất kỳ tiêu thụ.",
+        "en": "Unique Effect. Obtain the Wings of the Sun when casting; during this period, non-summoned allies have been attacked multiple times and can cast \"Look at the camera!\" at no cost.",
+        "zh": "唯一效果。施放时获得太阳之翼；期间非召唤物友方累计受到多次攻击，无消耗施放「看镜头！」。"
+      },
+      "detail": {
+        "vi": "Tomoyo ủng hộ mọi người bằng giọng hát của mình và Kero cũng củng cố quyết tâm bảo vệ họ. Hiệu ứng duy nhất. Nhận cho mình 2 lớp Cánh Mặt Trời, tồn tại trong 2 lượt. Trong thời gian này, bạn sẽ bị tấn công tổng cộng 4 lần và sử dụng \"Nhìn vào camera!\" mà không tiêu thụ bất kỳ khoản nào (được kích hoạt tối đa 2 lần trước khi bắt đầu vòng đấu).",
+        "en": "Tomoyo supported everyone with his singing voice, and Kero also strengthened his determination to protect them. Unique Effect. Gain 2 layers of Sun Wings for yourself, which lasts for 2 rounds. During this period, non-summoned allies have been attacked a total of 4 times, and \"Look at the camera!\" can be cast at no cost (triggered up to 2 times before the start of the round).",
+        "zh": "知世用歌声为大家应援，小可也坚定了守护的决心。唯一效果。使自身获得2层太阳之翼，持续2回合，期间非召唤物友方累计受到4次攻击，无消耗施放「看镜头！」（回合开始前至多触发2次）。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sau Lv. 2 hiệp, nếu có Đôi Cánh Mặt Trời, hồi 10% máu cho toàn bộ mục tiêu.",
+          "Khi Cấp 3: kích hoạt Đôi cánh mặt trời, phục hồi 10% máu cho tất cả mục tiêu.",
+          "Cấp 4: Hiệu quả hồi phục hoặc điều trị mà bản thân nhận được tăng 100%",
+          "Cấp 5: Tiên cơ: Diễn viên \"Tôi tin mọi người!\""
+        ],
+        "en": [
+          "After Lv.2: rounds, if there is a Wing of the Sun, restore 10% of Max HP to all non-summoned allies.",
+          "When Wings of the Sun is triggered at Lv.3: , restore 10% of Max HP for all non-summoned allies.",
+          "Lv.4: The recovery or treatment effect received by oneself is increased by 100%",
+          "Lv.5: Upper Hand: Cast \"I believe in everyone!\""
+        ],
+        "zh": [
+          "Lv.2回合结束后，若存在太阳之翼，为全体非召唤物友方目标恢复生命上限10%的生命",
+          "Lv.3触发太阳之翼时，为全体非召唤物友方目标恢复生命上限10%的生命",
+          "Lv.4自身受到的恢复或治疗效果提升100%",
+          "Lv.5先机：施放「我相信大家！」"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6153",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/6153.png",
+      "name": {
+        "vi": "Nhìn vào máy ảnh!",
+        "en": "Look at the camera!",
+        "zh": "看镜头！"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ hệ thống gây ra gián đoạn dựa trên chính nó Máu tối đa.",
+        "en": "Attacking all enemies causes indirect damage based on own Max HP.",
+        "zh": "攻击敌方全体造成基于自身生命上限的间接伤害。"
+      },
+      "detail": {
+        "vi": "Những khoảnh khắc đặc biệt phải được chụp để kỷ niệm họ bằng những bức ảnh. Dưới ống kính Tomoyo chứng kiến, Kero hiện ra bộ dáng của Kerberos, tấn công toàn bộ quân đội khiến bản thân phải chịu 8% sát thương gián tiếp (nhiều nhất không quá 900% tấn công ban đầu).",
+        "en": "Special moments must be taken to commemorate them with photos. Witnessed by Tomoyo's lens, Kero takes on the form of Kerberos and attacks all enemies, causing 8% indirect damage to his own Max HP (up to 900% of initial ATK).",
+        "zh": "特别的时刻，一定要留影纪念才行。在知世的镜头见证下，小可展现可鲁贝洛斯之姿，攻击敌方全体，造成自身生命上限8%间接伤害（至多不超过初始攻击的900%）。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương cấp 2 tăng lên 11%",
+          "Cấp 3: chém chúa 2 điểm Quỷ Hỏa",
+          "Sát thương cấp 4 tăng lên 14%",
+          "Lv. Thi triển 5 hiệp giảm thêm 1 điểm Quỷ Hỏa"
+        ],
+        "en": [
+          "Lv.2: damage increased to 11%",
+          "Lv.3: Cut enemy 2 points Orbs",
+          "Lv.4: damage increased to 14%",
+          "Lv. Cast within 5 rounds, reduce an additional 1 point of Orbs"
+        ],
+        "zh": [
+          "Lv.2伤害提升至11%",
+          "Lv.3削减敌方2点鬼火",
+          "Lv.4伤害提升至14%",
+          "Lv.5回合内施放，额外削减1点鬼火"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "606": [
+    {
+      "skill_id": "6061",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6061.png",
+      "name": {
+        "vi": "Hòa âm",
+        "en": "Harmony",
+        "zh": "和音"
+      },
+      "summary": {
+        "vi": "Gây tổn hại đến danh hiệu.",
+        "en": "Causes damage to enemy target.",
+        "zh": "对敌方目标造成伤害。"
+      },
+      "detail": {
+        "vi": "Biểu tượng ánh sáng bay ra từ phím bị đánh, gây sát thương bằng 100% đòn đánh.",
+        "en": "Light symbols fly out from the struck keys, causing damage equal to 100% of the attack.",
+        "zh": "光符自敲击的琴键处飞出，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6062",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6062.png",
+      "name": {
+        "vi": "Nói chuyện với gió",
+        "en": "Talk with the wind",
+        "zh": "与风言"
+      },
+      "summary": {
+        "vi": "Ngôn Hòa được giảm sát thương. Khi kết thúc lượt của tất cả mục tiêu, Ngôn Hòa đạt được Nhịp điệu. Khi mức nhịp điệu đầy, việc tiêu thụ nhịp điệu không tiêu tốn việc chơi nhạc.",
+        "en": "Yanhe gains damage reduction. At the end of all targets' turns, Yanhe gains Rhythm. When the rhythm level is full, consuming rhythm does not consume playing music.",
+        "zh": "言和获得减伤效果。全体目标回合结束时，言和获得节律。节律满层时，消耗节律并无消耗奏乐。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Nhịp điệu theo gió và hát, Ngôn Hòa giảm 20% sát thương. Khi kết thúc lượt của tất cả mục tiêu, Ngôn Hòa nhận được 1 lớp Nhịp điệu.",
+        "en": "Unique Effect. Rhythm accompanies the wind and sings, Yanhe gains 20% damage reduction. At the end of all targets' turns, Yanhe gains 1 layer of Rhythm.",
+        "zh": "唯一效果。韵律伴风长歌，言和获得20%减伤。全体目标回合结束时，言和获得1层节律。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: Cờ vua Cuối hiệp, Ngôn ngữ Hòa có thêm một lớp nhịp điệu",
+          "Giảm sát thương cấp 3 tăng lên 40%",
+          "Giới hạn trên của nhịp Cấp 4: giảm xuống cấp 8",
+          "Khi nhịp Cấp 5: đạt giới hạn trên, nếu được phản hồi chế độ sẽ tăng 50% thanh hành động"
+        ],
+        "en": [
+          "Lv.2: enemy At the end of the round, Yanhe gains an additional layer of Rhythm.",
+          "Lv.3: damage reduction increased to 40%",
+          "The upper limit of Lv.4: rhythm is reduced to level 8",
+          "When the Lv.5: rhythm reaches the upper limit, if it is in control effects, the Move Bar will be increased by 50%"
+        ],
+        "zh": [
+          "Lv.2敌方回合结束时，言和额外获得1层节律",
+          "Lv.3减伤提升至40%",
+          "Lv.4节律上限降至8层",
+          "Lv.5节律到达上限时，若处于控制效果，则提升50%行动条"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6063",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6063.png",
+      "name": {
+        "vi": "Nghe tôi nói",
+        "en": "listen to me",
+        "zh": "听我一律"
+      },
+      "summary": {
+        "vi": "Chọn một trong các nhịp Mu hoặc nhịp Qing để chơi.",
+        "en": "Choose one of Mu's rhythm or Qing's rhythm to play.",
+        "zh": "选择沐之律或清之律之一进行奏乐。"
+      },
+      "detail": {
+        "vi": "Nhịp Mu giống như nghe gió và tre, nhịp Qing giống như tiếng huýt sáo trong trẻo trên bầu trời. Trận chiến bắt đầu trong Luật Mu. [Thi triển] Chọn một trong các Nhịp điệu Mu và Nhịp điệu Qing để phát nhạc.",
+        "en": "The rhythm of Mu is like listening to the wind and bamboo, and the rhythm of Qing is like the clear whistling in the sky. The battle begins in the Law of Mu. 【Cast】Choose one of Mu's Rhythm and Qing's Rhythm to play music.",
+        "zh": "沐之律如同沐风听竹，清之律如同清啸长空。\n战斗开始时处于沐之律。\n【施放】选择沐之律和清之律之一进行奏乐。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: đồng đội Khi máu thấp hơn 30%, hiệu quả hồi máu của “Tắm trong âm thanh này” tăng lên 12%",
+          "Lv. Thi triển \"Nghe âm thanh trong trẻo này\" trong vòng 3 hiệp, hiệu ứng đẩy lùi thanh hành động tăng lên 25%",
+          "Lv. Sử dụng \"Tắm trong âm thanh này\" trong vòng 4 hiệp, hiệu quả hồi máu sẽ tăng lên 12%",
+          "Cấp 5: Tiên cơ: Chơi nhạc không tiêu hao"
+        ],
+        "en": [
+          "Lv.2: ally When the health is lower than 30%, the therapeutic effect of \"Bathing in this Sound\" will be increased to 12%",
+          "Lv. Cast \"Listen to this clear sound\" within 3 rounds, and the Move Bar knockback effect will be increased to 25%",
+          "Lv. Cast \"Bath in this Sound\" within 4 rounds, the healing effect will be increased to 12%",
+          "Lv.5: Upper Hand: Play music without consumption"
+        ],
+        "zh": [
+          "Lv.2友方生命低于30%时，受到『浴此沐音』治疗效果提升至12%",
+          "Lv.3回合内施放『聆此清音』，行动条击退效果提升至25%",
+          "Lv.4回合内施放『浴此沐音』，治疗效果提升至12%",
+          "Lv.5先机：无消耗进行奏乐"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Tắm trong âm thanh này",
+            "en": "Bath in this sound",
+            "zh": "浴此沐音"
+          },
+          "desc": {
+            "vi": "Chơi nhạc lấy Mu làm nhịp và chữa lành Ngôn Hòa Máu tối đa 6% cuộc đời. Hiệu ứng sẽ tăng dần theo số lần bạn chơi nhạc. 2 lần nhạc: phân tán ngẫu nhiên đồng đội 2 hiệu ứng xấu hoặc phản ứng phản chế 3 lần nhạc: làm đồng đội khác giảm 20% sát thương, kéo dài 2 hiệp 4 lần nhạc: hiệu ứng phân tán tăng lên 4",
+            "en": "Use Mu as the rhythmic music to heal all allies by 6% of Yanhe Max HP. The effect increases with the number of times the music is played. 2 times of music: additionally randomly dispel ally's 2 debuffs status or control effects 3 times of music: additionally make other ally gain 20% damage reduction, lasting for 2 rounds 4 times of music: the dispersion effect is increased to 4",
+            "zh": "以沐为律奏乐，为全体友方治疗言和生命上限6%的生命，随着奏乐次数提升效果。\n2次奏乐：额外随机驱散友方2个减益状态或控制效果\n3次奏乐：额外使其他友方获得20%的减伤，持续2回合\n4次奏乐：驱散效果提升至4个"
+          }
+        },
+        {
+          "name": {
+            "vi": "Hãy lắng nghe âm thanh vô thanh này",
+            "en": "Listen to this voiceless sound",
+            "zh": "聆此清音"
+          },
+          "desc": {
+            "vi": "Chơi nhạc có tiết tấu rõ ràng sẽ gây ra Ngôn Hòa Máu tối đa 10% sát thương gián tiếp toàn bộ quân vương (sát thương do bản thân gây ra không quá 1200% Tấn Công ban đầu) và hiệu quả sẽ tăng dần theo số lần chơi. Chuông thứ 2: hất ngược toàn bộ vua chúa 10% thanh hành động Chuông thứ 3: thêm ngẫu nhiên xua tan đồng đội 2 hiệu ứng xấu trạng thái hoặc hiệu ứng phản chế độ Chuông thứ 4: sát thương gián tiếp tăng lên 15% Máu tối đa",
+            "en": "Play the rhythm of Qing Dynasty, causing indirect damage of 10% of Yanhe Max HP to all enemies (the damage caused by itself shall not exceed 1200% of the initial ATK), and the effect will increase with the number of times the music is played. 2nd attack: repel all enemies 10% Move Bar 3rd attack: additional random dispels ally 2 debuffs status or control effects 4th attack: indirect damage increased to 15% of Max HP",
+            "zh": "以清为律奏乐，对全体敌方造成言和生命上限10%的间接伤害（自身造成的伤害不超过初始攻击的1200%），随着奏乐次数提升效果。\n2次奏乐：击退敌方全体10%行动条\n3次奏乐：额外随机驱散友方2个减益状态或控制效果\n4次奏乐：间接伤害提升至生命上限的15%"
+          }
+        }
+      ]
+    }
+  ],
+  "605": [
+    {
+      "skill_id": "6051",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6051.png",
+      "name": {
+        "vi": "Dương âm",
+        "en": "Yangyin",
+        "zh": "扬音"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Lạc Thiên Y khoe giọng ca gây 100% sát thương cho mục tiêu vương.",
+        "en": "Luo Tianyi shows off his singing voice, causing 100% of the attack damage to the enemy target.",
+        "zh": "洛天依一展歌喉，对敌方目标造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6052",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/6052.png",
+      "name": {
+        "vi": "Trái tim tôi vang vọng",
+        "en": "My heart resonates",
+        "zh": "我心共鸣"
+      },
+      "summary": {
+        "vi": "Hiệu ứng duy nhất. Đạt được sự cộng hưởng khi bắt đầu chiến đấu và lượt.",
+        "en": "Unique Effect. Gain resonance at the start of combat and turns.",
+        "zh": "唯一效果。战斗和回合开始时获得共鸣。"
+      },
+      "detail": {
+        "vi": "Hãy đến hát cùng Lạc Thiên Y ~ Hiệu ứng duy nhất . Đạt được 5 lớp cộng hưởng khi bài hát bắt đầu, trận chiến và vòng đấu bắt đầu.",
+        "en": "Come sing with Luo Tianyi ~ Unique Effect. Gain 5 layers of resonance when the song starts, battle and round start.",
+        "zh": "快和洛天依一起歌唱~\n唯一效果。歌声起，战斗和回合开始时，获得5层共鸣。"
+      },
+      "upgrades": {
+        "vi": [
+          "Giá trị sức khỏe phục hồi cộng hưởng Cấp 2: tăng lên 10%",
+          "Giá trị sức khỏe phục hồi cộng hưởng Cấp 3: tăng lên 12%",
+          "Giá trị sức khỏe phục hồi cộng hưởng Cấp 4: tăng lên 15%",
+          "Cấp 5 toàn bộ đồng đội tăng 30% ST Chí Mạng"
+        ],
+        "en": [
+          "Lv.2: resonance recovery health value increased to 10%",
+          "Lv.3: resonance recovery health value increased to 12%",
+          "Lv.4: resonance recovery health value increased to 15%",
+          "Lv.5: all allies increase CRIT DMG by 30%"
+        ],
+        "zh": [
+          "Lv.2共鸣恢复生命值提升至10%",
+          "Lv.3共鸣恢复生命值提升至12%",
+          "Lv.4共鸣恢复生命值提升至15%",
+          "Lv.5全体友方提升30%暴击伤害"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "6053",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/6053.png",
+      "name": {
+        "vi": "Thiên đường là tất cả",
+        "en": "Heaven is everything",
+        "zh": "天依万象"
+      },
+      "summary": {
+        "vi": "Hiệu ứng duy nhất. Đạt được Chuyển đổi Nhịp điệu và tăng tất cả ST Chí Mạng.",
+        "en": "Unique Effect. Gain Rhythm Transformation and increase all CRIT DMG.",
+        "zh": "唯一效果。自身获得韵转并使全体暴击伤害提升。"
+      },
+      "detail": {
+        "vi": "Việc có những người bạn thân từ nơi tận cùng thế giới là điều bình thường. Hiệu ứng duy nhất. Lạc Thiên Y hát đến tận phổi, tiếng hát cứ trôi qua. Nhận Chuyển đổi Vần và tăng 15% toàn bộ đồng đội ST Chí Mạng trong 1 vòng.",
+        "en": "It is common to have close friends from the end of the world. Unique Effect. Luo Tianyi sang at the top of her lungs, and her voice kept spreading. Gain Rhythm Transformation on yourself and increase the CRIT DMG of all allies by 15% for 1 round.",
+        "zh": "天涯知音寻常见。\n唯一效果。洛天依放声歌唱，歌声不断传递。自身获得韵转，并使全体友方暴击伤害提升15%，维持1回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Khi thi triển Cấp 2: , toàn bộ đồng đội sẽ được tăng thêm 20% ST Chí Mạng trong 1 hiệp.",
+          "Khi thi triển Cấp 3: , toàn bộ đồng đội sẽ được tăng thêm 25% ST Chí Mạng trong 1 hiệp.",
+          "Khi sử dụng Cấp 4: sẽ tăng thêm 30% toàn bộ đồng đội ST Chí Mạng, kéo dài trong 1 hiệp.",
+          "Tiêu hao cấp 5 Quỷ Hỏa giảm 1 điểm"
+        ],
+        "en": [
+          "When Lv.2: is cast, the CRIT DMG of all allies will be increased by 20% for 1 round.",
+          "When Lv.3: is cast, the CRIT DMG of all allies will be increased by 25% for 1 round.",
+          "When Lv.4: is cast, the CRIT DMG of all allies will be increased by 30% for 1 round.",
+          "Lv.5: consumes Orbs reduced by 1 point"
+        ],
+        "zh": [
+          "Lv.2施放时额外提升全体友方20%暴击伤害，维持1回合",
+          "Lv.3施放时额外提升全体友方25%暴击伤害，维持1回合",
+          "Lv.4施放时额外提升全体友方30%暴击伤害，维持1回合",
+          "Lv.5消耗鬼火减少1点"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "588": [
+    {
+      "skill_id": "5881",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5881.png",
+      "name": {
+        "vi": "Vulcan triệu hồi",
+        "en": "Vulcan summons",
+        "zh": "火神招来"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Tấn công mục tiêu, gây 100% sát thương đòn đánh.",
+        "en": "Attack the target, causing 100% of the attack damage.",
+        "zh": "攻击目标，造成攻击100%的伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5882",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5882.png",
+      "name": {
+        "vi": "Theo dõi ma thuật",
+        "en": "Magic Tracking",
+        "zh": "魔力追踪"
+      },
+      "summary": {
+        "vi": "Có khả năng nhận được dấu ấn sau vòng đấu. ấn ký giảm bớt sự tiêu hao Quỷ Hỏa của \"Tuyển Hoàng Đế Sấm Sét\".",
+        "en": "There is a probability of getting mark after the round, and mark reduces the Orbs consumption of \"Thunder Emperor Recruitment\".",
+        "zh": "回合后概率获得印记，印记降低「雷帝招来」的鬼火消耗。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Sau vòng đấu, có 70% xác suất nhận được Tao Bùa.",
+        "en": "Unique Effect. After the round, there is a 70% probability of getting a Tao Talisman.",
+        "zh": "唯一效果。回合结束后，有70%概率获得1张道符。"
+      },
+      "upgrades": {
+        "vi": [
+          "Xác suất cấp 2 tăng lên 100%",
+          "Cấp 3: Khác đồng Anh Khi thi phát triển kỹ năng được thực hiện trong vòng thi, sẽ nhận được 1 Dao Talisman (tối đa 1 lá bùa mỗi vòng)",
+          "Sau khi trận chiến Cấp 4: bắt đầu, mỗi khi bạn có được lá bùa Đạo giáo, bạn sẽ nhận được 15% thanh hành động",
+          "Cấp 5: Tiên cơ: Nhận được 1 Đạo Talisman"
+        ],
+        "en": [
+          "Lv.2: probability increased to 100%",
+          "Lv.3: Other ally When casting a skill in one round, get 1 Dao Talisman (can get up to 1 each round)",
+          "After the Lv.4: battle starts, you will get 15% Move Bar for every talisman you obtain.",
+          "Lv.5: Upper Hand: Obtain 1 Tao Talisman"
+        ],
+        "zh": [
+          "Lv.2概率提升至100%",
+          "Lv.3其他友方回合内施放妖术时，获得1张道符（每回合至多获得1张）",
+          "Lv.4战斗开始后，每获得1张道符，获得15%行动条  ",
+          "Lv.5先机：获得1张道符"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5883",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5883.png",
+      "name": {
+        "vi": "Hoàng đế sấm sét mời",
+        "en": "The Thunder Emperor invites",
+        "zh": "雷帝招来"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu vương , hạ thấp Máu tối đa và cuối cùng gây sát thương.",
+        "en": "Attack the enemy target, reduce its Max HP, and finally cause damage.",
+        "zh": "攻击敌方目标，降低其生命上限，最后再造成伤害。"
+      },
+      "detail": {
+        "vi": "Tiêu hao hết bùa, mỗi bùa giảm 11% Máu tối đa ban đầu của mục tiêu quân (mỗi bùa tối đa không vượt quá 235% Tấn Công ban đầu, không có tác dụng với quái vật), tồn tại 5 hiệp và cuối cùng gây 289% sát thương tấn công cho trận đấu.",
+        "en": "Consume all talismans, each one reduces the enemy target's initial Max HP by 11% (each talisman cannot exceed 235% of the initial ATK, and is invalid for monsters), lasts for 5 rounds, and finally causes 289% of the enemy's attack damage.",
+        "zh": "消耗所有道符，每张降低敌方目标11%的初始生命上限（每张至多不超过初始攻击的235%，对怪物无效），持续5回合，最后对敌方造成攻击289%的伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 302%",
+          "Cấp 3: Mỗi khi tiêu thụ Đạo Bùa, hệ số sát thương tăng thêm 40%",
+          "Cấp 4 Sát thương tăng lên 315%",
+          "Cấp 5: “Thần Vương chiêu mộ” Mỗi khi máu bạch huyết tối đa giảm 1%, phi ST Chí Mạng do quân vương gây ra giảm 1%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 302%",
+          "Lv.3: Every time a Dao Talisman is consumed, the damage coefficient increases by 40%",
+          "Lv.4: Damage increases to 315%",
+          "Lv.5: \"Thunder Emperor Summons\" Every time the enemy's Max HP is reduced by 1%, the non-CRIT DMG caused by the enemy is reduced by 1%."
+        ],
+        "zh": [
+          "Lv.2伤害增加至302%",
+          "Lv.3每消耗1张道符，伤害系数提升40%",
+          "Lv.4伤害增加至315%",
+          "Lv.5「雷帝招来」每使敌方生命上限降低1%，敌方造成的非暴击伤害降低1%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "587": [
+    {
+      "skill_id": "5871",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5871.png",
+      "name": {
+        "vi": "Gió mạnh",
+        "en": "strong wind",
+        "zh": "疾风"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Sử dụng thẻ nổ để triệu hồi lưỡi kiếm gió tấn công mục tiêu, gây sát thương 100%.",
+        "en": "Use the blast card to summon a wind blade to attack the target, causing 100% damage.",
+        "zh": "使用疾风牌，召唤风刃攻击目标，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5872",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5872.png",
+      "name": {
+        "vi": "Bóng ma",
+        "en": "phantom",
+        "zh": "幻影"
+      },
+      "summary": {
+        "vi": "Khi một mục tiêu có lượng máu thấp bị tấn công, sẽ có cơ hội biến đổi nó và lấy được Phòng Thủ.",
+        "en": "When an enemy target with low health is attacked, it has a chance to transform and gain DEF-ignoring.",
+        "zh": "血量较低的敌方目标受到攻击时，有概率将其变形并获得无视防御。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất Khi bắt đầu trận đấu và hiệp đấu, Sakura Kinomoto đạt được 5 điểm kỹ năng. Bất cứ khi nào đồng đội tấn công một danh hiệu có máu thấp hơn 65% giá trị ban đầu, tiêu tốn 1 điểm ma thuật và sử dụng thẻ ma, với tỷ lệ cơ bản 20% Biến mục tiêu thành ma trong 1 hiệp.",
+        "en": "Unique Effect: At the beginning of the battle and round, Sakura Kinomoto gains 5 points of magic power. Whenever ally attacks an enemy target with a blood volume lower than 65% of the initial value, 1 point of magic power is consumed and a phantom card is used. There is a 20% base chance to turn the target into a phantom, which lasts for 1 round.",
+        "zh": "唯一效果\n战斗和回合开始时，木之本樱获得5点魔力，每当友方攻击血量低于初始值65%的敌方目标时，消耗1点魔力并使用幻影牌，有20%基础概率将目标变为幻影，持续1回合。\n"
+      },
+      "upgrades": {
+        "vi": [
+          "Cơ sở tỷ lệ Cấp 2: tăng lên 22%",
+          "Cấp 3: Khi biến mục tiêu thành bóng ma, toàn bộ đồng đội bỏ qua Phòng Thủ thu được tăng lên 20 điểm",
+          "Cơ sở tỷ lệ Cấp 4: tăng lên 25%",
+          "Cấp 5: Nếu mục tiêu là quái vật, tỷ lệ cơ bản tăng 50%"
+        ],
+        "en": [
+          "Lv.2: base chance increased to 22%",
+          "When Lv.3: turns the target into a phantom, the DEF-ignoring points obtained by all allies are increased to 20 points.",
+          "Lv.4: base chance increased to 25%",
+          "Lv.5: If the target is a monster, the base chance will be increased by 50%"
+        ],
+        "zh": [
+          "Lv.2基础概率提升至22%",
+          "Lv.3将目标变为幻影时，友方全体获得的无视防御提升至20点",
+          "Lv.4基础概率提升至25%",
+          "Lv.5若目标为怪物，则基础概率提升50%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5873",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5873.png",
+      "name": {
+        "vi": "Ngọn lửa",
+        "en": "flame",
+        "zh": "火焰"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ quân đội hai lần, gây sát thương. Có khả năng làm biến dạng mục tiêu đã chọn.",
+        "en": "Attack all enemies twice, causing damage. There is a probability of deforming the selected target.",
+        "zh": "攻击敌方全体两次，造成伤害。有概率变形选中目标。"
+      },
+      "detail": {
+        "vi": "Dùng thẻ lửa tấn công toàn bộ quân đội 2 lần, mỗi lần gây 105% sát thương. Sau đó sử dụng Thẻ Phantom vào mục tiêu đã chọn. Việc sử dụng này sẽ không tiêu tốn năng lượng và tăng tỷ lệ cơ bản lên 50%.",
+        "en": "Use the flame card to attack all enemies 2 times, causing 105% damage each time. Then use Phantom Card on the selected target. This cast will consume no mana and increase the base chance by 50%.",
+        "zh": "使用火焰牌，攻击敌方全体2次，每次造成攻击105%伤害。之后对选中目标使用幻影牌，此次施放将不消耗魔力且基础概率提升50%。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 115%",
+          "Cấp 3: Sát thương tăng lên 125%",
+          "Cấp 4 Sát thương tăng lên 145%",
+          "Cấp 5: Nếu mục tiêu là bóng ma, hệ số sát thương sẽ tăng thêm 50%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 115%",
+          "Lv.3: Damage increases to 125%",
+          "Lv.4: Damage increases to 145%",
+          "Lv.5: If the target is a phantom, the damage coefficient will be increased by 50%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至115%",
+          "Lv.3伤害增加至125%",
+          "Lv.4伤害增加至145%",
+          "Lv.5若目标为幻影，则伤害系数提升50%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "582": [
+    {
+      "skill_id": "5821",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5821.png",
+      "name": {
+        "vi": "Dàn nhạc",
+        "en": "Orchestral music",
+        "zh": "管弦奏"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Nhạc hòa tấu, gây 100% sát thương tấn công cho mục tiêu vương.",
+        "en": "Orchestral music, causing 100% of attack damage to enemy target.",
+        "zh": "管弦轻奏，对敌方目标造成攻击100%的伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5822",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5822.png",
+      "name": {
+        "vi": "Âm vang của sóng hài",
+        "en": "Echoes of harmonics",
+        "zh": "和音回响"
+      },
+      "summary": {
+        "vi": "Đồng đội nhận được dấu ấn mỗi khi nhận được dấu hiệu xấu. Sau khi bạn bè đổi phe, giải tán phản ứng xấu của đồng đội.",
+        "en": "Every time ally receives debuffs, it gains mark. After both the enemy and ourselves turn, dispel the debuffs of the allied target.",
+        "zh": "友方每受到减益时，自身获得印记。敌我双方回合后，驱散友方目标的减益。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Hum nhẹ nhàng, hòa âm vang lên, đồng đội không phải triệu hồi. Mỗi khi nhận được 3 hiệu ứng xấu hoặc phản đối chế, bạn sẽ nhận được 1 lớp hòa hợp (trước khi bắt đầu vòng đấu, bạn có thể nhận được tối đa 5 lớp).",
+        "en": "Unique Effect. Humming softly, the harmony sounds. Every time non-summoned allies receive 3 debuffs or control effects, they gain 1 layer of harmony (up to 5 layers can be obtained before the start of the round).",
+        "zh": "唯一效果。轻轻哼唱，和音响起，非召唤物友方每受到3个减益或控制效果，获得1层和音（回合开始前，至多获得5层）。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: Sau khi rời khỏi phản ứng chống chế độ, tốc độ sẽ được tăng thêm 40 điểm cho 1 hiệp.",
+          "Tốc độ thăng cấp Cấp 3: tăng lên 60 điểm",
+          "Với mỗi 40% Kháng Hiệu Ứng ban đầu ở Cấp 4: , sẽ nhận được 10% giảm sát thương",
+          "Khi tiêu thụ Hài hòa ở cấp 5 để xua tan, mục tiêu sẽ nhận được một bức tường cộng hưởng, tồn tại trong 2 lượt."
+        ],
+        "en": [
+          "Lv.2: After breaking away from control effects, the speed will be increased by 40 points for 1 round.",
+          "Lv.3: promotion speed increased to 60 points",
+          "For every 40% initial Effect RES at Lv.4: , 10% damage reduction is obtained",
+          "When Lv.5: consumes Harmony to dispel, the target will gain a wall of resonance, which lasts for 2 rounds."
+        ],
+        "zh": [
+          "Lv.2自身脱离控制效果后，提升40点速度，持续1回合",
+          "Lv.3提升速度增至60点",
+          "Lv.4每有40%初始效果抵抗，获得10%减伤",
+          "Lv.5消耗和音驱散时，使目标获得共鸣之墙，持续2回合。"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5823",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5823.png",
+      "name": {
+        "vi": "Nhịp điệu diễu hành",
+        "en": "Rhythm Parade",
+        "zh": "律动巡游"
+      },
+      "summary": {
+        "vi": "Xua tan hiệu ứng xấu đi kèm với toàn bộ đồng đội và tạo cho nó tác dụng hấp thụ một phần ST Chí Mạng.",
+        "en": "Dispels the debuffs of all allies and causes them to absorb part of the CRIT DMG.",
+        "zh": "驱散全体友方带有的减益，并使其获得吸收部分暴击伤害的效果。"
+      },
+      "detail": {
+        "vi": "Nhịp điệu diễu hành trên sân khấu, xua tan 1 hiệu ứng xấu hoặc phản ứng chế độ của toàn bộ đồng đội, tạo cho nó một bức tường cộng hưởng kéo dài trong 2 lượt.",
+        "en": "Rhythm parades on the stage, dispelling 1 debuffs or control effects from all allies, and giving them a wall of resonance that lasts 2 rounds.",
+        "zh": "音律巡游舞台之上，驱散全体友方1个减益或控制效果，并使其获得共鸣之墙，持续2回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sau khi thi triển Cấp 2: , nhận được 1 tầng hài hòa.",
+          "Số lớp hài hòa thu được ở Cấp 3: đã tăng lên 2.",
+          "Sau khi thi triển Cấp 4: , nếu đồng đội vẫn nhận được phản ứng chế độ thì sẽ tăng thêm 30% so với hành động",
+          "Tiêu hao cấp 5 Quỷ Hỏa giảm 1 điểm"
+        ],
+        "en": [
+          "After Lv.2: is cast, gain 1 layer of harmony.",
+          "The number of harmony layers obtained at Lv.3: has been increased to 2.",
+          "After Lv.4: is cast, if the allied target is still under control effects, its Move Bar will be increased by an additional 30%",
+          "Lv.5: consumes Orbs reduced by 1 point"
+        ],
+        "zh": [
+          "Lv.2施放后，获得1层和音",
+          "Lv.3获得的和音层数增至2层",
+          "Lv.4施放后，若友方目标仍承受控制效果，额外增加其30%行动条",
+          "Lv.5消耗鬼火减少1点"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "576": [
+    {
+      "skill_id": "5761",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5761.png",
+      "name": {
+        "vi": "Chữa lành",
+        "en": "Heal",
+        "zh": "疗愈"
+      },
+      "summary": {
+        "vi": "Dùng ấn ký để chữa lành đồng đội . đồng đội được tự động thi triển khi lượng máu thấp.",
+        "en": "Consume mark to heal allied target. ally is automatically cast when the health volume is low.",
+        "zh": "消耗印记治疗友方目标。\n友方血量较低时自动施放。"
+      },
+      "detail": {
+        "vi": "Tiêu thụ 1 loại thảo dược để hồi cho đồng đội 40% máu tấn công. Vào cuối lượt của bất kỳ mục tiêu nào, nếu có một đồng đội trên sân có ít hơn 70% máu, nó sẽ được sử dụng ngay lập tức lên đồng đội có phần trăm máu thấp nhất.",
+        "en": "Consume 1 herb to heal 40% of the allied target's health. At the end of any target's turn, if there is an allied target on the field with less than 70% health, it will be cast immediately on the ally with the lowest health percentage.",
+        "zh": "消耗1株草药为友方目标治疗攻击40%的生命。\n任一目标回合结束时，若场上存在生命低于70%的友方目标，则对生命比例最低的友方立即施放。"
+      },
+      "upgrades": {
+        "vi": [
+          "Lượng hồi máu cấp 2 tăng lên 42%",
+          "Lượng hồi máu cấp 3 tăng lên 44%",
+          "Lượng hồi máu cấp 4 tăng lên 46%",
+          "Lượng hồi máu cấp 5 tăng lên 50%"
+        ],
+        "en": [
+          "Lv.2: healing volume increased to 42%",
+          "Lv.3: healing volume increased to 44%",
+          "Lv.4: healing volume increased to 46%",
+          "Lv.5: healing amount increased to 50%"
+        ],
+        "zh": [
+          "Lv.2治疗量增至42%",
+          "Lv.3治疗量增至44%",
+          "Lv.4治疗量增至46%",
+          "Lv.5治疗量增至50%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5762",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5762.png",
+      "name": {
+        "vi": "Người bảo vệ của Madara",
+        "en": "Guardian of Nyanko-sensei",
+        "zh": "猫老师的守护"
+      },
+      "summary": {
+        "vi": "Chấn thương giảm. Khi nhận sát thương, Madara có thể biến hình thành Madara và tấn công toàn bộ quân đoàn.",
+        "en": "Injury reduced. When receiving damage, Nyanko-sensei has a chance to transform into Madara and attack all enemies.",
+        "zh": "受伤降低。受到伤害时，猫老师概率变身为斑攻击敌方全体。"
+      },
+      "detail": {
+        "vi": "Thiệt hại nhận được giảm 40%. Khi nhận sát thương, Madara có 60% cơ hội biến thành Madara (giới hạn một lần trước khi bắt đầu lượt của chính mình). Nếu đồng đội là người duy nhất còn sống trên sân, Madara sẽ biến thành Madara vào cuối hiệp đấu.",
+        "en": "Damage taken is reduced by 40%. When receiving damage, Nyanko-sensei has a 60% chance to transform into Madara (limited to once before the start of his own turn). If ally is the only one alive on the field, Nyanko-sensei will transform into Madara at the end of the round.",
+        "zh": "受到的伤害降低40%。受到伤害时，猫老师有60%概率变身为斑（自身回合开始前限1次）。若友方场上仅自身存活，回合结束时猫老师变身为斑。"
+      },
+      "upgrades": {
+        "vi": [
+          "Xác suất biến đổi Cấp 2: tăng lên 100%",
+          "Sát thương lên quái vật của Madara cấp 3 tăng lên 60%",
+          "Sát thương do điểm Cấp 4: gây ra cho quái vật tăng lên 80%",
+          "Sát thương do điểm Cấp 5: bỏ qua hiệu ứng Ngự Hồn"
+        ],
+        "en": [
+          "Lv.2: transformation probability increased to 100%",
+          "Lv.3: Madara's damage to monsters is increased to 60%",
+          "The damage caused by Lv.4: spots to monsters is increased to 80%",
+          "The damage caused by Lv.5: spots ignores the Souls effect."
+        ],
+        "zh": [
+          "Lv.2变身概率增至100%",
+          "Lv.3斑对怪物造成的伤害提升至60%",
+          "Lv.4斑对怪物造成的伤害提升至80%",
+          "Lv.5斑造成的伤害无视御魂效果"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5763",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5763.png",
+      "name": {
+        "vi": "Thảo dược chữa bệnh",
+        "en": "healing herbs",
+        "zh": "疗愈的药草"
+      },
+      "summary": {
+        "vi": "Khi bắt đầu giao tranh và đến lượt, nhận được ấn ký . [Sử dụng] Nhận ký hiệu và tăng lượng hồi máu.",
+        "en": "At the beginning of combat and turns, gain mark . [Cast] Obtain mark and increase healing amount.",
+        "zh": "战斗和回合开始时，获得印记。\n【施放】获得印记并提升治疗量。"
+      },
+      "detail": {
+        "vi": "Khi bắt đầu giao tranh và lượt, tăng số lượng thảo mộc lên 4. [Sử dụng] Nhận 2 loại thảo mộc và tăng lượng hồi máu của \"Hồi máu\" thêm 12% trong đòn tấn công, kéo dài trong 2 hiệp.",
+        "en": "At the beginning of combat and turns, increase the number of herbs to 4. [Cast] Obtain 2 herbs and increase the healing amount of \"Healing\" by 12% of the attack, lasting for 2 rounds.",
+        "zh": "战斗和回合开始时，使草药增至4株。\n【施放】获得2株草药并使『疗愈』的治疗量增加攻击的12%，持续2回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Lượng hồi máu cấp 2 tăng 14% sau đòn tấn công",
+          "Lượng hồi máu cấp 3 tăng thêm 16% sau đòn tấn công",
+          "Lượng hồi máu cấp 4 tăng thêm 20% sau đòn tấn công",
+          "Khi thảo dược cấp 5 không dưới 4, toàn bộ đồng đội tăng 24%"
+        ],
+        "en": [
+          "Lv.2: healing amount increased by 14% of attack",
+          "Lv.3: healing amount increased by 16% of attack",
+          "Lv.4: healing amount increased by 20% of attack",
+          "When Lv.5: herbs are no less than 4, the attack of all allies increases by 24%."
+        ],
+        "zh": [
+          "Lv.2治疗量增加攻击的14%",
+          "Lv.3治疗量增加攻击的16%",
+          "Lv.4治疗量增加攻击的20%",
+          "Lv.5草药不少于4株时，友方全体攻击增加24%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "567": [
+    {
+      "skill_id": "5671",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5671.png",
+      "name": {
+        "vi": "Băng vỡ",
+        "en": "The ice breaks",
+        "zh": "寒冰乍破"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Ngưng tụ nước thành băng tấn công mục tiêu, gây 100% sát thương đòn đánh.",
+        "en": "Condensate water into ice to attack enemy target, causing 100% damage.",
+        "zh": "凝水成冰攻击敌方目标，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5673",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5673.png",
+      "name": {
+        "vi": "Vẽ tranh nước và khắc băng",
+        "en": "Painting water and carving ice",
+        "zh": "画水镂冰"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ mục tiêu quân chủ, gây sát thương.",
+        "en": "Attack all enemies target, causing damage.",
+        "zh": "攻击敌方全体目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Tạo ra một khối băng khổng lồ bao vây quân đoàn, tấn công toàn bộ quân đoàn 3 lần, mỗi lần gây 46% sát thương tấn công.",
+        "en": "Create a huge ice body to surround the enemy and attack all enemies 3 times, causing 46% of the attack damage each time.",
+        "zh": "创造出巨大冰体包围敌方，攻击敌方全体3次，每次造成攻击46%的伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 48%",
+          "Cấp 3: Sát thương tăng lên 50%",
+          "Cấp 4 Sát thương tăng lên 52%",
+          "Cấp 5: Sát thương tăng lên 55%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 48%",
+          "Lv.3: Damage increases to 50%",
+          "Lv.4: Damage increases to 52%",
+          "Lv.5: Damage increases to 55%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至48%",
+          "Lv.3伤害增加至50%",
+          "Lv.4伤害增加至52%",
+          "Lv.5伤害增加至55%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "564": [
+    {
+      "skill_id": "5641",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5641.png",
+      "name": {
+        "vi": "Nốt bay",
+        "en": "Notes flying",
+        "zh": "音符纷飞"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Các nốt bay, tấn công mục tiêu 2 lần, mỗi lần gây 50% sát thương tấn công.",
+        "en": "Notes fly, attacking the enemy target 2 times, causing 50% of the attack damage each time.",
+        "zh": "音符纷飞，攻击敌方目标2次，每次造成攻击50%的伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương cấp 2 tăng lên 53%",
+          "Sát thương cấp 3 tăng lên 56%",
+          "Sát thương cấp 4 tăng lên 59%",
+          "Sát thương cấp 5 tăng lên 62%"
+        ],
+        "en": [
+          "Lv.2: damage increased to 53%",
+          "Lv.3: damage increased to 56%",
+          "Lv.4: damage increased to 59%",
+          "Lv.5: damage increased to 62%"
+        ],
+        "zh": [
+          "Lv.2伤害提升至53%",
+          "Lv.3伤害提升至56%",
+          "Lv.4伤害提升至59%",
+          "Lv.5伤害提升至62%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5642",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5642.png",
+      "name": {
+        "vi": "Bond Duo",
+        "en": "Bond Duo",
+        "zh": "羁绊二重奏"
+      },
+      "summary": {
+        "vi": "Đồng đội khác không thể chữa lành hoặc phục hồi. [Thi triển] Làm cho đồng đội đạt được Khiên và miễn nhiễm với các hiệu ứng xấu và trục xuất.",
+        "en": "Cannot be healed or restored by other ally. [Cast] Make ally gain Shield and immunity to debuffs and banish effects.",
+        "zh": "无法被其他友方治疗或恢复。【施放】使友方获得护盾和免疫减益及放逐效果。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Không thể bị ảnh hưởng bởi các hiệu ứng tăng sự sống bên ngoài bản thân nó. Khi Mirror Melody tồn tại, khả năng phòng thủ của mục tiêu sẽ tăng thêm 20%. [Thi triển] Chuyển đổi 30% lượng máu hiện tại thành Mirror Melody.",
+        "en": "Unique Effect. Cannot be affected by life-increasing effects outside of itself. When Mirror Melody exists, increase the defense of all allies by 20%. [Cast] Convert 30% of the current blood volume into Mirror Melody.",
+        "zh": "唯一效果。无法受到自身外的生命增加效果。镜之旋律存在时，为全体友方目标提升20%防御。\n【施放】将当前血量的30%等量转化为镜之旋律。\n"
+      },
+      "upgrades": {
+        "vi": [
+          "Lượng máu chuyển đổi Cấp 2: tăng lên 40%",
+          "Lượng máu chuyển đổi Cấp 3: tăng lên 50%",
+          "Lượng máu chuyển đổi Cấp 4: tăng lên 60%",
+          "Giai điệu gương cấp 5: Mỗi khi tiêu thụ một lớp hiệu ứng miễn dịch, thanh hành động của bản thân sẽ tăng 20%, kéo dài trong 1 hiệp."
+        ],
+        "en": [
+          "Lv.2: converted blood volume increased to 40%",
+          "Lv.3: converted blood volume increased to 50%",
+          "Lv.4: converted blood volume increased to 60%",
+          "Each time Lv.5: Mirror Melody consumes a layer of immunity effect, its own Move Bar will increase by 20%, lasting for 1 round."
+        ],
+        "zh": [
+          "Lv.2转化血量增至40%",
+          "Lv.3转化血量增至50%",
+          "Lv.4转化血量增至60%",
+          "Lv.5镜之旋律每消耗一层免疫效果，自身行动条提升20%，持续1回合。"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5643",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5643.png",
+      "name": {
+        "vi": "Bảo vệ khung đóng băng",
+        "en": "Guard the freeze frame",
+        "zh": "守护定格"
+      },
+      "summary": {
+        "vi": "Phục hồi sức khỏe cho bản thân và đồng đội, đồng thời gây sát thương cho chức vô địch.",
+        "en": "Restores health to yourself and ally and causes damage to enemies.",
+        "zh": "为自身和友方恢复生命并对敌方造成伤害。"
+      },
+      "detail": {
+        "vi": "Đối với đồng đội được chỉ định và khả năng tự phục hồi, 30% HP đã bị mất. Nếu Mirror Melody tồn tại, tiêu thụ Mirror Melody để chiến đấu không phải triệu hồi và khiến 3 lần Khiên Mirror Melody còn lại tới mục tiêu thấp máu nhất. Sát thương tối đa mỗi lần sẽ không vượt quá Kagamine Rin & Len Tấn Công cấm đầu 400%.",
+        "en": "30% of the lost HP is recovered for the specified ally and itself. If the Melody of the Mirror exists, the Melody of the Mirror will be consumed to cause 3 indirect damage equal to the remaining Shield of the Melody of the Mirror to the enemy's non-summoned target with the lowest HP. The maximum damage each time will not exceed 400% of Kagamine Rin & Len's initial ATK.",
+        "zh": "为指定友方和自身恢复已损失生命30%血量。\n若镜之旋律存在，则消耗镜之旋律对敌方生命最低的非召唤物目标造成3次镜之旋律剩余护盾量的间接伤害，每次伤害最高不超过镜音铃·连初始攻击的400%。"
+      },
+      "upgrades": {
+        "vi": [
+          "Lượng hồi phục Cấp 2: tăng lên 40%",
+          "Tự phục hồi Cấp 3: tăng tuổi thọ còn lại của Mirror Melody thêm 50%",
+          "Cấp 4: Nếu còn thời gian tiêu diệt mục tiêu, đòn đánh sẽ được chuyển thành danh hiệu khác có mạng sống thấp nhất.",
+          "Sau khi thi triển Cấp 5: sẽ tạo ra giai điệu phản chiếu tương đương 10% Máu tối đa."
+        ],
+        "en": [
+          "Lv.2: recovery amount increased to 40%",
+          "Lv.3: self-recovery increases the remaining life of Mirror Melody by an additional 50%",
+          "Lv.4: If there are remaining times when defeating the target, it will be converted into another enemy target with the lowest attack health.",
+          "After Lv.5: is cast, a Mirror Melody equivalent to 10% of Max HP is generated."
+        ],
+        "zh": [
+          "Lv.2恢复量增至40%",
+          "Lv.3自身恢复量额外增加剩余镜之旋律50%的生命",
+          "Lv.4若击败目标时有剩余次数，则转化攻击生命最低的另一敌方目标",
+          "Lv.5施放后生成一个等同于10%最大生命的镜之旋律"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "563": [
+    {
+      "skill_id": "5631",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5631.png",
+      "name": {
+        "vi": "Âm thanh và dây chuyển động",
+        "en": "Sounds and strings move",
+        "zh": "音弦动"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Kéo dây gây 100% sát thương cho mục tiêu.",
+        "en": "Pull the strings, causing 100% of the attack damage to the enemy target.",
+        "zh": "牵动音弦，对敌方目标造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5: Sát thương tăng lên 120% và đạt được 1 cấp độ nhịp điệu"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 120%, and gains 1 layer of rhythm"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至120%，并获得1层节奏"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5632",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5632.png",
+      "name": {
+        "vi": "Từ nhịp điệu",
+        "en": "From the rhythm",
+        "zh": "音律起"
+      },
+      "summary": {
+        "vi": "Khác đồng Vương Thức Thần Khi thi triển kỹ năng sẽ tăng sát thương.",
+        "en": "When other ally Shikigami casts a skill, its damage is increased.",
+        "zh": "其他友方式神施放技能时，提升其伤害。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Nếu không trả thù chế độ, việc \"chơi\" sẽ được thực hiện cùng lúc với đồng đội Thức Thần không phải chính mình thi triển kỹ năng.",
+        "en": "Unique Effect. If not in control effects, \"playing\" will be performed at the same time when ally Shikigami other than himself casts a skill.",
+        "zh": "唯一效果。若未处于控制效果，除自身外的友方式神施放技能时，同时进行「演奏」。"
+      },
+      "upgrades": {
+        "vi": [
+          "Hiệu ứng sát thương tăng hiệu suất Cấp 2: tăng lên 7%",
+          "Hiệu ứng sát thương tăng hiệu suất Cấp 3: tăng lên 8%",
+          "Hiệu ứng sát thương tăng hiệu suất Cấp 4: tăng lên 9%",
+          "Hiệu ứng sát thương tăng hiệu suất Cấp 5: tăng lên 10%"
+        ],
+        "en": [
+          "Lv.2: performance increase damage effect increased to 7%",
+          "Lv.3: performance increase damage effect increased to 8%",
+          "Lv.4: performance increase damage effect increased to 9%",
+          "Lv.5: performance increase damage effect increased to 10%"
+        ],
+        "zh": [
+          "Lv.2演奏提升伤害效果增加至7%",
+          "Lv.3演奏提升伤害效果增加至8%",
+          "Lv.4演奏提升伤害效果增加至9%",
+          "Lv.5演奏提升伤害效果增加至10%"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Chơi",
+            "en": "play",
+            "zh": "演奏"
+          },
+          "desc": {
+            "vi": "Tăng sát thương của mục tiêu thêm 6% và Hatsune Miku nhận được 1 lớp Nhịp điệu.",
+            "en": "Increases the target's damage by 6%, and Hatsune Miku gains 1 layer of Rhythm.",
+            "zh": "使目标造成的伤害提升6%，同时初音未来获得1层节奏。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "5633",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5633.png",
+      "name": {
+        "vi": "Nhảy âm thanh",
+        "en": "sound dance",
+        "zh": "音之舞曲"
+      },
+      "summary": {
+        "vi": "Việc chuyển đổi tính khí có thể gây ra 3 loại hiệu ứng kỹ năng.",
+        "en": "Switching the temperament can cause 3 types of skill effects.",
+        "zh": "切换音律，可造成3种技能效果。"
+      },
+      "detail": {
+        "vi": "Để chuyển đổi khí chất, bạn có thể chọn một trong các \"Sound Dance·Prologue\", \"Sound Dance·Middle Act\" và \"Sound Dance·Code\" để sử dụng.",
+        "en": "To switch the temperament, you can choose one of \"Sound Dance·Prologue\", \"Sound Dance·Middle Act\" and \"Sound Dance·Code\" to cast.",
+        "zh": "切换音律，可选择「音之舞曲·序幕」、「音之舞曲·中幕」和「音之舞曲·盛幕」之一施放。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: \"Sound Dance·Prologue\" tăng hệ số tấn công lên 39%",
+          "Cấp 3: \"Sound Dance·Middle Act\" tăng thêm toàn bộ đồng đội 39 điểm tốc độ, duy trì trong 1 hiệp",
+          "Cấp 4: \"Vũ điệu âm thanh·Ảo tưởng\" Số lượng Quỷ Hỏa thu được đã tăng lên 8 điểm",
+          "Khi thi triển Cấp 5: ưu tiên tiêu hao tiết tấu thay vì cùng một lượng Hỏa Hỏa"
+        ],
+        "en": [
+          "Lv.2: \"Sound Dance·Prologue\" increases the attack coefficient to 39%",
+          "Lv.3: \"Dance of Sound·Middle Act\" will increase the speed of all allies by an additional 39 points and last for 1 round.",
+          "Lv.4: \"Sound Dance·Spectacle\" The number of Orbs obtained has been increased to 8 points",
+          "When Lv.5: is cast, priority is given to consuming rhythm instead of the same amount of Orbs."
+        ],
+        "zh": [
+          "Lv.2「音之舞曲·序幕」提升攻击系数增加至39%",
+          "Lv.3「音之舞曲·中幕」额外提升友方全体39点速度，维持1回合",
+          "Lv.4「音之舞曲·盛幕」获得鬼火数提升至8点",
+          "Lv.5施放时优先消耗节奏代替等量鬼火"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Vũ điệu âm thanh·Lời mở đầu",
+            "en": "Sound Dance·Prologue",
+            "zh": "音之舞曲·序幕"
+          },
+          "desc": {
+            "vi": "Make toàn bộ đồng đội tăng sức tấn công của Tấn Công ban đầu thêm 30% trong 2 lượt.",
+            "en": "Increases the attack power of all allies by 30% of initial ATK for 2 rounds.",
+            "zh": "使全体友方提升初始攻击的30%攻击力，维持2回合。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Vũ điệu âm thanh · Đạo diễn trung gian",
+            "en": "Sound Dance·Middle Act",
+            "zh": "音之舞曲·中幕"
+          },
+          "desc": {
+            "vi": "Cải thiện toàn bộ đồng đội 25% thanh hành động .",
+            "en": "Increases all allies by 25% Move Bar.",
+            "zh": "提升全体友方25%行动条。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Vũ điệu âm thanh · Bức màn lớn",
+            "en": "Sound Dance · Grand Curtain",
+            "zh": "音之舞曲·盛幕"
+          },
+          "desc": {
+            "vi": "Đạt được 5 điểm Quỷ Hỏa.",
+            "en": "Gain 5 points of Orbs.",
+            "zh": "获得5点鬼火。"
+          }
+        }
+      ]
+    }
+  ],
+  "553": [
+    {
+      "skill_id": "5531",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5531.png",
+      "name": {
+        "vi": "Nắm đấm lửa",
+        "en": "fire fist",
+        "zh": "火拳"
+      },
+      "summary": {
+        "vi": "Tấn công quân đoàn 2 lần, gây sát thương.",
+        "en": "Attack enemy 2 times, causing damage.",
+        "zh": "攻击敌方2次，造成伤害。"
+      },
+      "detail": {
+        "vi": "Chạy về phía trước và đấm 2 lần liên tiếp, mỗi lần gây 40% sát thương đòn đánh. Sau khi vào hình dạng Zhao Shen, nó được thay thế bằng kỹ năng \"Trói lửa\", và cấp độ tăng lên với \"Nắm đấm lửa\".",
+        "en": "Sprint forward and punch 2 times in a row, each time causing 40% of the attack damage. After entering the Zhao Shen form, it is replaced by the skill \"Fire Binding\", and the level increases with \"Fire Fist\".",
+        "zh": "向前冲刺并连续出拳2次，每次造成攻击40%伤害。进入昭神形态后替换为技能『焰缚』，等级随『火拳』提升。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 42%",
+          "Cấp 3: Sát thương tăng lên 44%",
+          "Cấp 4 Sát thương tăng lên 46%",
+          "Cấp 5: Sát thương tăng lên 50%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 42%",
+          "Lv.3: Damage increases to 44%",
+          "Lv.4: Damage increases to 46%",
+          "Lv.5: Damage increases to 50%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至42%",
+          "Lv.3伤害增加至44%",
+          "Lv.4伤害增加至46%",
+          "Lv.5伤害增加至50%"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Ràng buộc ngọn lửa",
+            "en": "flame binding",
+            "zh": "焰缚"
+          },
+          "desc": {
+            "vi": "Trói vương miện và đá về phía mục tiêu, gây sát thương bằng 130% đòn đánh.",
+            "en": "Binds the enemy and kicks it towards the target, causing damage equal to 130% of the attack.",
+            "zh": "捆绑住敌方并飞踢向目标，造成攻击130%伤害。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "5532",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5532.png",
+      "name": {
+        "vi": "Hoắc Huân nặng nề",
+        "en": "Huo Huan heavy",
+        "zh": "火浣重重"
+      },
+      "summary": {
+        "vi": "Chuyển đổi tư thế và nhận được vô số cải tiến.",
+        "en": "Switch stances and get tons of enhancements.",
+        "zh": "切换姿态，获得大量强化。"
+      },
+      "detail": {
+        "vi": "Khi gây sát thương nhận thêm 1 lớp Gấu Trúc Lửa để tăng sức mạnh, tối đa 25 lớp. Cứ thu được 5 lớp gấu lửa lửa, bản thân sẽ tăng 20% ​​thanh hành động. Nếu số tầng Hỏa Huân đạt đến mức tối đa, tất cả phản ứng chống chế sẽ được giải phóng ngay lập tức, hồi phục 80% máu, thêm 100% thanh hành động và tiến vào trạng thái Triệu Thần.",
+        "en": "When dealing damage, gain 1 layer of Fire Raccoon to increase strength, up to 25 layers. For every 5 layers of fire raccoon obtained, the player's Move Bar will increase by 20%. If the number of Fire Huan layers reaches the full level, all control effects will be released immediately, 80% of health will be restored, Move Bar will be increased by 100% and the player will enter Zhaoshen form.",
+        "zh": "造成伤害时，获得1层火浣以提升力量，上限25层。每获得5层火浣，自身增加20%行动条。\n若火浣层数达到满层，立即解除自身所有控制效果，恢复80%生命值，增加100%行动条并进入昭神形态。"
+      },
+      "upgrades": {
+        "vi": [
+          "Khả năng tấn công và phòng thủ của gấu lửa Cấp 2: tăng lên 3%",
+          "Khả năng tấn công và phòng thủ của gấu lửa Cấp 3: tăng lên 4%",
+          "Khi Cấp 4: nhận sát thương, nhận được 1 lớp Gấu Lửa",
+          "Cấp 5: Hiệu ứng duy nhất. Khi nhận ST Chí Mạng, trở nên miễn nhiễm với sát thương này và tăng Fire Raccoon lên cấp 25."
+        ],
+        "en": [
+          "Lv.2: fire raccoon attack and defense increased to 3%",
+          "Lv.3: fire raccoon attack and defense increased to 4%",
+          "When Lv.4: receives damage, gain 1 layer of Fire Raccoon",
+          "Lv.5: Unique Effect. When receiving fatal damage, become immune to this damage and gain Fire Raccoon to level 25."
+        ],
+        "zh": [
+          "Lv.2火浣攻击与防御提升变为3%",
+          "Lv.3火浣攻击与防御提升变为4%",
+          "Lv.4受到伤害时，获得1层火浣",
+          "Lv.5唯一效果。受到致命伤害时，免疫此次伤害并获得火浣至25层"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5533",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/5533.png",
+      "name": {
+        "vi": "Ngọn lửa cực mạnh",
+        "en": "Extremely powerful flames",
+        "zh": "焰力千钧"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ nhiều lần và gây sát thương.",
+        "en": "Attack all enemies multiple times and cause damage.",
+        "zh": "攻击敌方全体多次并造成伤害。"
+      },
+      "detail": {
+        "vi": "Nhảy cao và đánh mạnh vào đội hình. Gây 130% sát thương tấn công cho toàn bộ quân đoàn và thêm 130% sát thương tấn công cho kẻ thù ngẫu nhiên. Sau khi vào dạng Zhaoshen, các kỹ năng sẽ được tăng cường và cấp độ sẽ tăng lên với \"Sức mạnh ngọn lửa\".",
+        "en": "Leap high and hit the enemy hard. Causes 130% attack damage to all enemies, and an additional 130% attack damage to a random enemy. After entering the Zhaoshen form, the skills will be strengthened, and the level will increase with \"Flame Power\".",
+        "zh": "高高跃起，重击敌方阵中。对敌方全体造成攻击130%伤害，并对随机敌人追加1次攻击130%伤害。进入昭神形态后强化技能，等级随『焰力千钧』提升。\n"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương cấp 2 tăng lên 135%",
+          "Sát thương cấp 3 tăng lên 140%",
+          "Sát thương cấp 4 tăng lên 145%",
+          "Sát thương cấp 5 tăng lên 150%"
+        ],
+        "en": [
+          "Lv.2: damage increased to 135%",
+          "Lv.3: damage increased to 140%",
+          "Lv.4: damage increased to 145%",
+          "Lv.5: damage increased to 150%"
+        ],
+        "zh": [
+          "Lv.2伤害均提升至135%",
+          "Lv.3伤害均提升至140%",
+          "Lv.4伤害均提升至145%",
+          "Lv.5伤害均提升至150%"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Ngọn lửa cực mạnh",
+            "en": "Extremely powerful flames",
+            "zh": "焰力千钧"
+          },
+          "desc": {
+            "vi": "Phiên bản nâng cao của \"Sức mạnh ngọn lửa\" nhảy cao và đập vỡ những tảng đá. Gây 2 đòn tấn công gây sát thương 80% cho toàn bộ quân đoàn và thêm 3 đòn tấn công gây sát thương 100% cho kẻ thù ngẫu nhiên.",
+            "en": "The enhanced version of \"Flame Power\" jumps high and smashes down boulders. Causes 2 attacks of 80% damage to all enemies, and an additional 3 attacks of 100% damage to random enemies.",
+            "zh": "强化版『焰力千钧』，高高跃起，砸下巨石。对敌方全体造成2次攻击80%伤害，并对随机敌人追加3次攻击100%伤害。"
+          }
+        }
+      ]
+    }
+  ],
+  "500": [
+    {
+      "skill_id": "5001",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5001.png",
+      "name": {
+        "vi": "Cố lên, Sadaharu!",
+        "en": "Come on, Sadaharu!",
+        "zh": "上吧，定春！"
+      },
+      "summary": {
+        "vi": "Tấn công quân đoàn và hạ thấp khả năng phòng thủ của nó và Kháng Hiệu Ứng .",
+        "en": "Attacks an enemy and lowers its defense and Effect RES.",
+        "zh": "攻击敌方并降低其防御和效果抵抗。"
+      },
+      "detail": {
+        "vi": "Đồng đội sát cánh sẽ đánh mạnh, lần lượt gây ra 25% sát thương và 70% sát thương cho quân vương. Kẻ địch sẽ nhận thêm lời phàn nàn và Sadaharu sẽ lần lượt đánh mạnh, kéo dài 2 hiệp.",
+        "en": "The partner fighting side by side will hit hard, causing 25% of the attack and 70% of the damage to the enemy in turn. The enemy will be additionally complained and Sadaharu will hit hard for 2 rounds respectively.",
+        "zh": "并肩作战的伙伴发出重击，依次对敌方造成攻击25%、70%伤害，分别为敌方附加吐槽和定春重击，持续2回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương của Kagura & Sadaharu Cấp 2: tăng lần lượt lên 30% và 75%",
+          "Sát thương của Kagura & Sadaharu Cấp 3: tăng lên lần lượt là 35% và 80%",
+          "Sát thương của Kagura & Sadaharu Cấp 4: tăng lần lượt lên 40% và 85%",
+          "Cấp 5: phát tán 1 mục tiêu hiệu quả có lợi"
+        ],
+        "en": [
+          "Lv.2: Kagura & Sadaharu's damage increased to 30% and 75% respectively",
+          "Lv.3: Kagura & Sadaharu's damage increased to 35% and 80% respectively",
+          "Lv.4: Kagura & Sadaharu's damage increased to 40% and 85% respectively",
+          "Lv.5: dispels 1 buffs from the target"
+        ],
+        "zh": [
+          "Lv.2神乐&定春的伤害分别提升至30%和75%",
+          "Lv.3神乐&定春的伤害分别提升至35%和80%",
+          "Lv.4神乐&定春的伤害分别提升至40%和85%",
+          "Lv.5驱散目标1个增益状态"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5002",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/5002.png",
+      "name": {
+        "vi": "Người bảo vệ phải tiếp cận",
+        "en": "Guard must reach",
+        "zh": "守护必达"
+      },
+      "summary": {
+        "vi": "Đồng đội với Khiên Khi tấn công một mục tiêu, hãy sử dụng chiến đấu thường xuyên để hỗ trợ. đồng đội với Khiên là kẻ phản địch khi phải chịu hiệu ứng xấu.",
+        "en": "When an ally with Shield attacks a single target, use normal attack to assist. When an ally with Shield is debuffed, counterattack the enemy.",
+        "zh": "带有护盾的友方单体攻击时，使用普攻助战。带有护盾的友方受到减益时，反击敌方。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. đồng đội với Umbrella Shield. Khi lựa chọn mục tiêu duy nhất của quân đoàn trong lượt, hãy sử dụng chiến đấu thường xuyên để hỗ trợ. đồng đội với Dù Khiên Khi bị hiệu ứng xấu và phản ứng chống chế, nó phản công nguồn, kích hoạt tối đa 4 lần mỗi lượt. Khi mục tiêu nhận đòn chí mạng của Sadaharu nhận một lượng sát thương duy nhất, Kagura & Sadaharu sẽ được tăng thêm 5% thanh hành động (một đòn tấn công có thể kích hoạt tối đa 1 lần).",
+        "en": "Unique Effect. When an ally with an umbrella shield selects a single enemy target during its turn, it will use normal attack to assist. When an ally with Umbrella Shield is affected by debuffs and control effects, it counterattacks the source, triggering up to 4 times per turn. When a target with Sadaharu's heavy hit receives single damage, Kagura & Sadaharu's Move Bar will be increased by 5% (can be triggered up to 1 time with a single attack).",
+        "zh": "唯一效果。带有伞之盾的友方回合内选择敌方单体目标时，使用普攻进行助战。\n带有伞之盾的友方受到减益和控制效果时，对来源进行反击，每回合最多触发4次。带有定春重击的目标受到单体伤害时，提升神乐&定春5%行动条（单次攻击最多触发1次）。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "5003",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/5003.png",
+      "name": {
+        "vi": "Cố gắng hết sức",
+        "en": "go all out",
+        "zh": "全力以赴"
+      },
+      "summary": {
+        "vi": "Làm cho đồng đội giành được Khiên và nâng cao khả năng hoạt động của cả hai bên.",
+        "en": "Gives ally a Shield and raises both players' Move Bars.",
+        "zh": "使友方获得护盾并提升双方的行动条。"
+      },
+      "detail": {
+        "vi": "Chỉ cần mọi người ở bên nhau, dù là loại ô nào cũng có thể chống chọi được với mưa gió. Hãy để đồng đội giành được Khiên Ô, tồn tại trong 3 lượt. Đồng thời, nó cải thiện bản thân và đồng đội 30% so với hành động.",
+        "en": "As long as everyone is together, no matter what kind of umbrella, they can withstand wind and rain. Grants allied target an umbrella shield that lasts 3 turns. At the same time, it increases itself and allied target by 30% Move Bar.",
+        "zh": "只要大家在一起，无论怎样的伞皆能抵挡风雨。使友方目标获得伞之盾，持续3回合。同时提升自身及友方目标30%行动条。"
+      },
+      "upgrades": {
+        "vi": [
+          "Khả năng hấp thụ của Umbrella Shield Cấp 2: tăng lên 200% đòn tấn công",
+          "Khả năng hấp thụ của Umbrella Shield Cấp 3: tăng lên 220% đòn tấn công",
+          "Cấp 4: Kagura & Sadaharu Khi gây sát thương, Khiên tương đương 80% sát thương sẽ được bổ sung cho đồng đội bằng Khiên Ô, và thời gian của hiệp đấu sẽ được làm mới. Khiên sẽ được bổ sung tới 220% sức tấn công.",
+          "Cấp 5: Nếu bạn không thể di chuyển, bạn sẽ nhận được một chiếc ô che chắn sau vòng đấu."
+        ],
+        "en": [
+          "Lv.2: Umbrella Shield absorption capacity increased to 200% of attack",
+          "Lv.3: Umbrella Shield absorption capacity increased to 220% of attack",
+          "Lv.4: Kagura & Sadaharu When damage is caused, a Shield equal to 80% of the damage will be replenished for the allied target with an umbrella shield, and the duration of the round will be refreshed. The Shield will be replenished to a maximum of 220% of the attack.",
+          "Lv.5: If you are not unable to move, you will gain an umbrella shield after the round."
+        ],
+        "zh": [
+          "Lv.2伞之盾吸收量增至攻击200%",
+          "Lv.3伞之盾吸收量增至攻击220%",
+          "Lv.4神乐&定春造成伤害时，为带有伞之盾的友方目标补充等同该次伤害80%的护盾并刷新持续回合，护盾最多补充至攻击的220%。",
+          "Lv.5若自身未处于无法动作，回合结束后自身获得伞之盾"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "397": [
+    {
+      "skill_id": "3971",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3971.png",
+      "name": {
+        "vi": "Chém hồ Toya",
+        "en": "Toya Lake Slash",
+        "zh": "洞爷湖斩击"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Sử dụng Hồ Toya để tấn công kẻ địch ở cự ly gần, gây 100% sát thương tấn công cho danh hiệu.",
+        "en": "Use Toya Lake to attack the enemy at close range, causing 100% of the attack damage to the enemy.",
+        "zh": "用洞爷湖近身攻击敌人，对敌方造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương cấp 2 tăng lên 105%",
+          "Sát thương cấp 3 tăng lên 110%",
+          "Sát thương cấp 4 tăng lên 115%",
+          "Sát thương cấp 5 tăng lên 125%, với tỷ lệ chế nhạo cơ bản 20% trong 1 hiệp."
+        ],
+        "en": [
+          "Lv.2: damage increased to 105%",
+          "Lv.3: damage increased to 110%",
+          "Lv.4: damage increased to 115%",
+          "Lv.5: damage is increased to 125%, and there is a 20% base chance to taunt the enemy for 1 round."
+        ],
+        "zh": [
+          "Lv.2伤害提升至105%",
+          "Lv.3伤害提升至110%",
+          "Lv.4伤害提升至115%",
+          "Lv.5伤害提升至125%，有20%基础概率对敌方施加嘲讽，持续1个回合"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3972",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3972.png",
+      "name": {
+        "vi": "Đường",
+        "en": "sugar",
+        "zh": "糖分"
+      },
+      "summary": {
+        "vi": "Khi kết thúc trận chiến và các hiệp đấu, hãy nhận được ký hiệu và tăng cường các thuộc tính của bạn. chiến đấu Tấn công một chiến binh khi bị chế nhạo hoặc khiêu khích.",
+        "en": "At the end of battles and rounds, gain marks and strengthen your attributes. Attack enemy when taunted or provoked.",
+        "zh": "战斗和回合结束时，获得印记并强化属性。敌方被嘲讽或挑衅时，攻击敌方。"
+      },
+      "detail": {
+        "vi": "Đã xuất hiện! Sữa dâu trên chiến trường! Hiệu ứng duy nhất. Khi bắt đầu trận chiến và các hiệp đấu, nhận được 6 đống đường. Khi mục tiêu bước vào chế nhạo hoặc khiêu khích, nếu ở trạng thái có thể hành động, nó sẽ hấp thụ 1 lớp đường, tăng vĩnh viễn sức tấn công thêm 7%, tối đa 15 lớp, sau đó sử dụng \"Sugar Chase\" để tấn công mục tiêu.",
+        "en": "Appeared! Strawberry milk on the battlefield! Unique Effect. At the beginning of combat and rounds, gain 6 stacks of sugar. When the enemy target enters taunting or provocation, if it is in an actionable state, it will absorb 1 layer of sugar, permanently increasing its attack by 7%, up to 15 layers, and then use \"Sugar Chase\" to attack the enemy target.",
+        "zh": "出现了！战场上的草莓牛奶！\n唯一效果。战斗和回合开始时，获得6层糖分。当敌方目标进入嘲讽或挑衅时，若自身处于可行动状态，吸收1层糖分，自身永久提升7%攻击，上限15层，随后使用「糖分追击」攻击敌方目标。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Đuổi theo đường",
+            "en": "sugar chase",
+            "zh": "糖分追击"
+          },
+          "desc": {
+            "vi": "Gây 198% sát thương tấn công cho mục tiêu và tăng 5% thanh hành động của bản thân, phong ấn mục tiêu trong 1 lượt và tăng sát thương lên 297% đòn tấn công khi tấn công quái vật.",
+            "en": "Causes 198% attack damage to the target and increases own Move Bar by 5%, sealing the target for 1 round. When attacking monsters, the damage is increased to 297% of the attack.",
+            "zh": "对目标造成攻击198%伤害并提升自身5%行动条，封印目标，持续1个回合，攻击怪物时伤害提升至攻击的297%。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "3973",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3973.png",
+      "name": {
+        "vi": "Tâm hồn bạc",
+        "en": "silver soul",
+        "zh": "银白之魂"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ quân đội, gây sát thương, kích động xác suất danh hiệu tiêu chuẩn quy định, chế nhạo xác suất danh hiệu danh hiệu khác.",
+        "en": "Attacks all enemies, causing damage. The specified enemy target has a probability of being provoked, and other enemies have a probability of being taunted.",
+        "zh": "攻击敌方全体，造成伤害，指定的敌方目标概率被挑衅，其他敌方概率被嘲讽。"
+      },
+      "detail": {
+        "vi": "Năng lượng kiếm cứng rắn tấn công, tấn công toàn bộ hiệp sĩ 3 lần, mỗi lần gây 62% sát thương đòn đánh và 12% tỷ lệ cơ bản để khiêu khích mục tiêu đã chọn và khiêu khích các mục tiêu còn lại, kéo dài trong 1 hiệp.",
+        "en": "The tough sword energy attacks, attacking all enemies 3 times, each time causing 62% of the attack damage, and has a 12% base chance to provoke the selected target, and taunt the remaining targets, which lasts for 1 round.",
+        "zh": "坚韧的剑气袭来，攻击敌方全体3次，每次造成攻击62%伤害，并有12%基础概率对选择的目标施加挑衅，其余目标施加嘲讽，持续1个回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương cấp 2 tăng lên 67%",
+          "Cơ sở tỷ lệ Cấp 3: tăng lên 15%",
+          "Sát thương cấp 4 tăng lên 72%",
+          "Cơ sở tỷ lệ Cấp 5: tăng lên 18%"
+        ],
+        "en": [
+          "Lv.2: damage increased to 67%",
+          "Lv.3: base chance increased to 15%",
+          "Lv.4: damage increased to 72%",
+          "Lv.5: base chance increased to 18%"
+        ],
+        "zh": [
+          "Lv.2伤害提升至67%",
+          "Lv.3基础概率增加至15%",
+          "Lv.4伤害提升至72%",
+          "Lv.5基础概率增加至18%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "387": [
+    {
+      "skill_id": "3871",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3871.png",
+      "name": {
+        "vi": "Một Nanh·Đâm Xuyên",
+        "en": "One Fang·Penetrating Stab",
+        "zh": "壹之牙·穿透刺射"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây thiệt hại",
+        "en": "Attack enemy target, causing damage",
+        "zh": "攻击敌方目标，造成伤害"
+      },
+      "detail": {
+        "vi": "Cầm hai kiếm tấn công danh hiệu gây 100% sát thương đòn đánh",
+        "en": "Swing the two swords to attack the enemy target, causing 100% damage of the attack",
+        "zh": "挥舞双刀攻击敌方目标，造成攻击100%伤害"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5: Sát thương tăng lên 120%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 120%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至120%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3872",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3872.png",
+      "name": {
+        "vi": "Hình dạng Khí·Nhận thức không gian",
+        "en": "Shape of Qi·Spatial Perception",
+        "zh": "柒之型·空间感知"
+      },
+      "summary": {
+        "vi": "Giảm sát thương và kiểm soát miễn dịch để cải thiện bản thân thành hành động. Xác suất lấy được dấu ấn .",
+        "en": "Gain damage reduction and immunity control, and improve your own Move Bar. Probability to get mark .",
+        "zh": "获得减伤和免疫控制，提升自身行动条。概率获得印记。"
+      },
+      "detail": {
+        "vi": "(Hiệu ứng duy nhất) Khi Thức Thần thanh hành động có đòn tấn công đồng đội cao nhất tăng lên, nếu Thức Thần ở trước thanh hành động của chính nó, nó sẽ ngay lập tức tăng thanh hành của chính mình lên 20%. Khi bắt đầu vòng đấu, có 80% cơ hội nhận được 1 lớp nhận thức, có thể cộng dồn tối đa 3 lớp.",
+        "en": "(Unique Effect) When the Move Bar of the Shikigami with the highest ally attack increases, if the Shikigami is in front of its own Move Bar, its Move Bar will immediately increase by 20%. At the beginning of the round, there is an 80% chance of gaining 1 layer of perception, which can be stacked up to 3 layers.",
+        "zh": "（唯一效果）当友方攻击最高的式神行动条增加后，若该式神在自身行动条前则立即增加自身20%的行动条。\n回合开始时，80%概率获得1层感知，最多可叠加3层。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sau khi tiêu thụ nhận thức ở cấp độ 2, sát thương gây ra ở vòng tiếp theo giảm xuống còn 30%.",
+          "Sau khi tiêu thụ nhận thức ở cấp độ 3, sát thương gây ra ở vòng tiếp theo giảm xuống còn 20%.",
+          "Hiệu ứng tăng thanh hành động Cấp 4: tăng lên 30%",
+          "Xác suất nhận được nhận thức ở Cấp 5: tăng lên 100%"
+        ],
+        "en": [
+          "After Lv.2: consumes perception, the damage caused in the next round is reduced to 30%.",
+          "After Lv.3: consumes perception, the damage caused in the next round is reduced to 20%.",
+          "Lv.4: Move Bar increase effect increased to 30%",
+          "The probability of obtaining perception at Lv.5: is increased to 100%"
+        ],
+        "zh": [
+          "Lv.2消耗感知后，下回合造成的伤害减少降低至30%",
+          "Lv.3消耗感知后，下回合造成的伤害减少降低至20%",
+          "Lv.4行动条增加效果增加至30%",
+          "Lv.5获得感知概率增加至100%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3873",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3873.png",
+      "name": {
+        "vi": "Wu Zhiya·Rách dữ dội",
+        "en": "Wu Zhiya·Tearing Wildly",
+        "zh": "伍之牙·狂乱撕扯"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ quân đội, gây sát thương và có xác suất gây thêm sát thương. Càng nhiều dấu ấn thì xác suất trúng càng cao.",
+        "en": "Attack all enemies, causing damage and having a probability of additional damage. The more marks, the higher the probability.",
+        "zh": "攻击敌方全体，造成伤害并有概率追加伤害，印记越多，概率越高。"
+      },
+      "detail": {
+        "vi": "Vung song kiếm gây 44% sát thương cho toàn bộ quân đoàn hai lần. Khi có nhận thức, có 40% khả năng gây thêm sát thương, tối đa 3 lần. Mỗi lớp nhận thức sẽ tăng thêm 20% khả năng gây ra thiệt hại bổ sung.",
+        "en": "Swinging the double swords causes 2 attacks of 44% damage to all enemies. When there is perception, there is a 40% chance of additional damage, up to 3 times. Each layer of perception adds a 20% probability of additional damage.",
+        "zh": "挥舞双刀对敌方全体造成2次攻击44%伤害。感知存在时有40%概率追加1次伤害，最多追加3次，每层感知附加20%的追加伤害概率。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 52%",
+          "Cấp 3: Sát thương tăng lên 60%",
+          "Cấp 4 Sát thương tăng lên 68%",
+          "Level 5 Sát thương tăng lên 76%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 52%",
+          "Lv.3: Damage increases to 60%",
+          "Lv.4: Damage increases to 68%",
+          "Lv.5: Damage increases to 76%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至52%",
+          "Lv.3伤害增加至60%",
+          "Lv.4伤害增加至68%",
+          "Lv.5伤害增加至76%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "386": [
+    {
+      "skill_id": "3861",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3861.png",
+      "name": {
+        "vi": "Một loại·Đèn flash sét",
+        "en": "One type·Thunderbolt flash",
+        "zh": "壹之型·霹雳一闪"
+      },
+      "summary": {
+        "vi": "Miễn dịch với giấc ngủ. Tấn công mục tiêu và nhận được khả năng miễn nhiễm với nhiều hiệu ứng khống chế và sát thương.",
+        "en": "Immune to sleep. Attack enemy target and gain immunity to multiple control and damage effects.",
+        "zh": "免疫沉睡。攻击敌方目标并获得免疫多次控制和伤害效果。"
+      },
+      "detail": {
+        "vi": "Có thể thi triển khi ở trạng thái Thunder Breath. Thanh kiếm được rút ra như tia sét xé toạc không khí, gây 100% sát thương cho mục tiêu. Nếu số lớp sét là 1 thì sau khi vòng đánh thường kết thúc sẽ nhận được 5 lớp sét. Khi không còn phải triệu hồi đồng đội bên ngoài thì có thể nhận được sét tới 5 lần nữa.",
+        "en": "Can be cast while in Thunder Breath state. The sword is drawn like lightning that tears the air, causing 100% attack damage to the enemy target. If the number of thunderbolt layers is 1, 5 layers of thunderbolts will be obtained after the normal attack of the round ends. When there is no non-summoned allied target outside itself, Thunderbolt can obtain up to 5 more times.",
+        "zh": "在雷之呼吸状态下可施放。\n如撕裂空气的闪电般使出拔刀斩，对敌方目标造成攻击100%伤害，若霹雳层数为1层时，回合普攻结束后获得5层霹雳。当不存在自身外非召唤物的友方目标时，霹雳可最多再获得5次。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3862",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3862.png",
+      "name": {
+        "vi": "Zenitsu đang ngủ",
+        "en": "Zenitsu sleeping",
+        "zh": "善逸沉睡"
+      },
+      "summary": {
+        "vi": "Đồng đội Khi nhận sát thương hãy cải thiện bản thân thanh hành động .",
+        "en": "When ally takes damage, it increases its Move Bar.",
+        "zh": "友方受到伤害时，提升自身行动条。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Khi bắt đầu vòng chơi, bạn sẽ vĩnh viễn vào trạng thái Thở Sấm Sét và mở khóa \"Một Loại·Tia chớp sét\" và \"Một Loại·Tia chớp Sấm sét·Chuỗi thứ sáu\". đồng đội Khi bị sát thương, tăng bản thân thêm 3% thanh hành động, kích hoạt tối đa 1 lần mỗi hiệp.",
+        "en": "Unique Effect. At the beginning of the round, you will permanently enter the Thunder Breathing state and unlock \"One Type·Thunderbolt Flash\" and \"One Type·Thunderbolt Flash·Sixth Chain\". ally receives damage and increases his own Move Bar by 3%, which can be triggered up to 1 time per round.",
+        "zh": "唯一效果。\n回合开始时，自身永久进入雷之呼吸状态并解锁『壹之型·霹雳一闪』和『壹之型·霹雳一闪·六连』。友方受到伤害，提升自身3%行动条，每回合内最多触发1次。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: tăng bản thân thêm 6% thanh hành động",
+          "Cấp 3: tăng bản thân thêm 9% thanh hành động",
+          "Cấp 4: tăng bản thân thêm 12% thanh hành động",
+          "Cấp 5: tăng bản thân thêm 15% thanh hành động"
+        ],
+        "en": [
+          "Lv.2: Increase self by 6% Move Bar",
+          "Lv.3: increases self by 9% Move Bar",
+          "Lv.4: increases self by 12% Move Bar",
+          "Lv.5: increases self by 15% Move Bar"
+        ],
+        "zh": [
+          "Lv.2增加自身6%行动条",
+          "Lv.3增加自身9%行动条",
+          "Lv.4增加自身12%行动条",
+          "Lv.5增加自身15%行动条"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3863",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3863.png",
+      "name": {
+        "vi": "Loại 1·Sét đánh·Sê-ri thứ sáu",
+        "en": "Type 1·Thunderbolt Flash·Sixth Series",
+        "zh": "壹之型·霹雳一闪·六连"
+      },
+      "summary": {
+        "vi": "Tấn công nhiều lần, gây sát thương.",
+        "en": "Attack enemy multiple times, causing damage.",
+        "zh": "攻击敌方多次，造成伤害。"
+      },
+      "detail": {
+        "vi": "Có thể thi triển khi ở trạng thái Thunder Breath. Nhanh chóng lao vào tấn công mục tiêu, gây 64% sát thương tương đương với số lớp sấm sét ngẫu nhiên lên mục tiêu. Sát thương cuối cùng phải trúng mục tiêu được chỉ định và sát thương cuối cùng được tăng lên 256% đòn đánh.",
+        "en": "Can be cast while in Thunder Breath state. Rapidly rushes to attack the enemy target, causing 64% damage equal to the number of thunderbolt layers to a random enemy target. The last damage must hit the designated target, and the last damage is increased to 256% of the attack.",
+        "zh": "在雷之呼吸状态下可施放。\n急速突进攻击敌方目标，对随机敌方目标造成等同于霹雳层数次的攻击64%伤害。其中末次伤害必定攻击指定目标，且末次伤害提升至攻击256%。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: Khi còn lại 1 người, sát thương lần này sẽ tăng thêm 5%",
+          "Cấp 3: Khi còn lại 2 người, sát thương lần này sẽ tăng thêm 20%",
+          "Cấp 4: Khi còn lại 3 người, sát thương lần này sẽ tăng thêm 30%",
+          "Cấp 5: Khi còn lại 4 người, sát thương lần này sẽ tăng thêm 30%"
+        ],
+        "en": [
+          "Lv.2: When there is 1 enemy non-summoned enemy left, the damage this time will be increased by 5%.",
+          "Lv.3: When there are 2 enemy non-summoned enemies left, the damage this time will be increased by 20%.",
+          "Lv.4: When there are 3 enemy non-summoned enemies left, the damage this time will be increased by 30%.",
+          "Lv.5: When there are 4 enemy non-summoned enemies left, the damage this time will be increased by 30%."
+        ],
+        "zh": [
+          "Lv.2当敌方非召唤物剩余1人时，本次伤害提升5%",
+          "Lv.3当敌方非召唤物剩余2人时，本次伤害提升20%",
+          "Lv.4当敌方非召唤物剩余3人时，本次伤害提升30%",
+          "Lv.5当敌方非召唤物剩余4人时，本次伤害提升30%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "373": [
+    {
+      "skill_id": "3731",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3731.png",
+      "name": {
+        "vi": "Vô tội",
+        "en": "innocent",
+        "zh": "赤子"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Thả dơi cắn mục tiêu, gây 100% sát thương đòn đánh.",
+        "en": "Release a bat to bite the enemy target, causing 100% of the attack damage.",
+        "zh": "释放1只蝙蝠对敌方目标进行撕咬，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5: Sát thương tăng lên 125% và có 50% xác suất đạt được cấp độ khiêu vũ bổ sung"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%, and there is a 50% chance of gaining an additional layer of Dancing"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%，且有50%概率额外获得1层共舞"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3732",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3732.png",
+      "name": {
+        "vi": "Lời mời ban đêm",
+        "en": "Night invitation",
+        "zh": "夜之邀约"
+      },
+      "summary": {
+        "vi": "Nhận được hút máu. Xếp chồng ký tự để phong ấn lệnh triệu hồi hoặc tấn công danh hiệu nhiều lần.",
+        "en": "Gain lifesteal. Stack mark to seal enemy summons or attack enemy multiple times.",
+        "zh": "获得吸血。叠加印记以封印敌方召唤物或攻击敌方多次。"
+      },
+      "detail": {
+        "vi": "Màn đêm vĩnh cửu buông xuống bữa tiệc của Dạ Đa Thần. Khi gây sát thương sẽ được cộng thêm 15% hút máu. Mỗi khi một con dơi được gửi đi, bản thân sẽ tăng được 1 cấp độ Khiêu vũ. Khi có tổng cộng 7 lớp, nếu không có khả năng hành động, lớp hiện tại sẽ bị tiêu hao để gây sát thương tiêu chuẩn với 77% sức tấn công trong 3 giai đoạn tới mục tiêu có lượng máu thấp nhất.",
+        "en": "The curtain of eternal night falls for Yato no Kami's dinner party. When causing damage, 15% bloodsteal will be added. Each time a bat is sent, oneself gains 1 level of Dance. When a total of 7 layers are obtained, if it is not incapable of action, the current number of layers will be consumed to cause true damage equal to 77% of the 3-stage attack to the enemy target with the lowest HP.",
+        "zh": "为了夜刀神的晚宴而落下的永夜之幕。造成伤害时，附带15%吸血。\n每派出1只蝙蝠，自身获得1层共舞。累计获得7层时，若未处于无法动作，消耗当前层数，对生命最低的敌方目标造成3段攻击77%的真实伤害。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3733",
+      "orb_cost": 4,
+      "icon_url": "/cdn-img/skill/3733.png",
+      "name": {
+        "vi": "Bí ẩn bảy đêm",
+        "en": "Seven Nights Mystery",
+        "zh": "七夜秘仪"
+      },
+      "summary": {
+        "vi": "Tăng cường thuộc tính của riêng bạn, tấn công và đánh dấu quân cờ, đồng thời chọn quân cờ tùy theo tác dụng của các dấu hiệu khác nhau.",
+        "en": "Strengthen your own attributes, attack and mark enemies, and enemies will choose based on the effects of different marks.",
+        "zh": "强化自身属性，攻击敌方并标记，敌方根据不同标记的效果进行选择。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. Trước khi trận chiến bắt đầu, nhận được sự bảo vệ của màn đêm, giảm 49% sát thương nhận vào và nhận được 70% Kháng Hiệu Ứng. [Thi triển] Ném 3 cây gậy vào mục tiêu, gây 210% sát thương tấn công và thêm Wedge of Night. Khi Wedge of Night được kích hoạt, hiệu ứng giảm sát thương lên bản thân giảm 7%, Kháng Hiệu Ứng giảm 10% và gây ra 100% sát thương tiêu chuẩn cho toàn bộ bang địch. Sát thương này không kích hoạt được Ngự Hồn của người vận chuyển và quân cờ.",
+        "en": "Unique Effect. Before the battle begins, gain the protection of the night, reduce damage taken by 49%, and gain 70% Effect RES. [Cast] Swing out 3 bats to deal 210% damage to the enemy target and add Wedge of Night. When Wedge of Night is triggered, the damage reduction effect received by itself is reduced by 7%, Effect RES is reduced by 10%, and true damage of 100% of the attack is caused to all enemies. This damage does not trigger Souls of the carrier and enemy.",
+        "zh": "唯一效果。战斗开始前，获得黑夜的庇护，受到的伤害降低49%，并获得70%效果抵抗。\n【施放】挥出3只蝙蝠对敌方目标造成攻击210%伤害并附加夜之楔。\n夜之楔触发时，自身受到的伤害降低效果减少7%，降低10%效果抵抗，对敌方全体造成攻击100%的真实伤害，此伤害不触发携带者及敌方的御魂。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: Dơi vung Sát thương tăng lên Tấn công 270%",
+          "Khi thiết lập lại Wedge of Night ở Cấp 3: , số lần tấn công tăng lên 7.",
+          "Khi cấp 4 đặt lại Wedge of Night, mỗi đòn tấn công sẽ có thêm 20% hiệu ứng đẩy lùi thanh hành động.",
+          "Tiêu hao kỹ năng Cấp 5: Quỷ Hỏa giảm 1 điểm"
+        ],
+        "en": [
+          "Lv.2: Damage of bat swing increases to attack 270%",
+          "When Lv.3: resets the Wedge of Night, the number of attacks increases to 7.",
+          "When Lv.4: resets the Wedge of Night, each attack will have a 20% Move Bar knockback effect.",
+          "Lv.5: skill consumption Orbs reduced by 1 point"
+        ],
+        "zh": [
+          "Lv.2挥出蝙蝠的伤害增加至攻击270%",
+          "Lv.3重置夜之楔时，攻击次数增加到7次",
+          "Lv.4重置夜之楔时，每次攻击附加20%行动条击退效果",
+          "Lv.5技能消耗鬼火减少1点"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Nêm của một·điểm dừng",
+            "en": "Wedge of One·Stop",
+            "zh": "一之楔·止息"
+          },
+          "desc": {
+            "vi": "Bỏ qua hiệp này, làm giảm uy quyền của Quỷ Hỏa 2 điểm; phát động sau hiệp đấu, giảm uy quyền 2 điểm của Quỷ Hỏa và giảm vĩnh viễn uy lực 2 điểm của Quỷ Hỏa.",
+            "en": "Skip this round, reduce enemy Orbs by 2 points; trigger after the round, reduce enemy Orbs by 2 points, and permanently reduce enemy Orbs limit by 2 points.",
+            "zh": "跳过此回合，减少敌方2点鬼火；\n回合后触发，减少敌方2点鬼火并永久减少敌方2点鬼火上限。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Nêm Hai·Tâm hồn khô khan",
+            "en": "Wedge of Two·Dry Soul",
+            "zh": "二之楔·涸魂"
+          },
+          "desc": {
+            "vi": "Bỏ qua vòng này, đánh trả thanh hành động top 30% thanh hành động; kích hoạt sau hiệp đấu, toàn bộ quân đoàn thanh hành động bị đẩy lùi 20%, trong khi toàn bộ đồng đội thanh hành động tăng 20%.",
+            "en": "Skip this round and repel the enemy at the front of the Move Bar by 30%. Triggered after the round, the Move Bar of all enemies will be knocked back by 20%, and the Move Bar of all allies will be increased by 20%.",
+            "zh": "跳过此回合，击退行动条最前端的敌方30%行动条；\n回合后触发，敌方全体行动条被击退20%，同时友方全体行动条增加20%。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Nêm Ba·Rút Máu",
+            "en": "Wedge of Three·Draining Blood",
+            "zh": "三之楔·竭血"
+          },
+          "desc": {
+            "vi": "Bỏ qua vòng này, toàn bộ vương quyền sẽ bị Dạ Đao Thần tấn công 100% sát thương tiêu chuẩn; kích hoạt sau hiệp đấu, toàn bộ vương quốc sẽ bị Dạ Đao Thần tấn công 200% sát thương tiêu chuẩn, còn đối với đồng đội thì hồi phục 80% sinh mạng bị tổn hại và số tiền hồi phục được chia đều cho toàn bộ đội đội.",
+            "en": "Skip this round, all enemies will receive 100% true damage from Yato no Kami's attack; trigger after the round, all enemies will receive 200% true damage from Yato no Kami's attack, and 80% of the damage's health will be restored to ally, and the recovery will be evenly distributed among all allies.",
+            "zh": "跳过此回合，敌方全体受到夜刀神攻击100%的真实伤害；\n回合后触发，敌方全体受到夜刀神攻击200%的真实伤害，且为友方恢复80%伤害的生命，恢复平均分配给全体友方。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Cái Nêm Thứ Tư·Tủy Thối",
+            "en": "The Fourth Wedge·Rotten Marrow",
+            "zh": "四之楔·腐髓"
+          },
+          "desc": {
+            "vi": "Bỏ qua lượt này, giảm 80% ST Chí Mạng của mục tiêu, kéo dài trong 2 lượt; kích hoạt sau hiệp đấu, giảm 100% ST Chí Mạng của mục tiêu và các vương miện khác giảm 80% ST Chí Mạng, kéo dài trong 2 hiệp.",
+            "en": "Skip this round, reducing the target's critical hit by 80%, lasting for 2 rounds; triggering after the round, reducing the target's critical hit by 100%, and reducing other enemies' critical hits by 80%, lasting for 2 rounds.",
+            "zh": "跳过此回合，使目标降低80%暴击，持续2回合；\n回合后触发，使目标降低100%暴击，其他敌方降低80%暴击，持续2回合。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Nêm Năm·Xương Lắc",
+            "en": "Wedge of Five·Shaking Bones",
+            "zh": "五之楔·颤骨"
+          },
+          "desc": {
+            "vi": "Bỏ qua vòng này, các kỹ năng bị động theo tỷ lệ cơ bản 100% của mục tiêu và Ngự Hồn đeo sẽ không hợp lệ, kéo dài trong 2 hiệp; kích hoạt sau hiệp đấu, mục tiêu và 3 kỹ năng thụ động cơ bản theo tỷ lệ 100% ngẫu nhiên và Ngự Hồn không hợp lệ, tồn tại trong 2 hiệp.",
+            "en": "Skip this round, the target's 100% base chance passive skills and the Souls worn will become invalid, lasting for 2 rounds; trigger after the round, the target and 3 random enemies will lose 100% base chance passive skills and the Souls worn, lasting for 2 rounds.",
+            "zh": "跳过此回合，目标100%基础概率被动技能和所佩戴的御魂失效，持续2回合；\n回合后触发，目标及3个随机敌方100%基础概率被动技能和所佩戴的御魂失效，持续2回合。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Sáu Nêm·Xui xẻo",
+            "en": "Six Wedge·Misfortune",
+            "zh": "六之楔·祸心"
+          },
+          "desc": {
+            "vi": "Bỏ qua vòng này, mục tiêu là tỷ lệ cơ bản 80%, kéo dài trong 1 vòng; kích hoạt sau hiệp đấu, mục tiêu là 100% tỷ lệ cơ bản và chiến thắng khác là 60% tỷ lệ cơ bản, kéo dài 2 hiệp.",
+            "en": "Skip this round, the target will be confused with 80% base chance, lasting for 1 round; trigger after the round, the target will be confused with 100% base chance, and other enemies will be confused with 60% base chance, lasting for 2 rounds.",
+            "zh": "跳过此回合，目标80%基础概率被混乱，持续1回合；\n回合后触发，目标100%基础概率被混乱，其他敌方60%基础概率被混乱，持续2回合。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Bảy Nêm·Số Phận",
+            "en": "Seven Wedge·Fate",
+            "zh": "七之楔·封命"
+          },
+          "desc": {
+            "vi": "Bỏ qua vòng này, Máu tối đa của mục tiêu bị giảm vĩnh viễn 50%; kích hoạt sau hiệp đấu, toàn bộ quân vương bị giảm vĩnh viễn 30% Máu tối đa.",
+            "en": "Skip this round, the target's Max HP will be permanently reduced by 50%; trigger after the round, all enemies will be permanently reduced by 30% Max HP.",
+            "zh": "跳过此回合，目标永久减少50%生命上限；\n回合后触发，敌方全体永久减少30%生命上限。"
+          }
+        }
+      ]
+    }
+  ],
+  "360": [
+    {
+      "skill_id": "3601",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3601.png",
+      "name": {
+        "vi": "Đá chân",
+        "en": "leg kick",
+        "zh": "腿踢"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương và gây thêm sát thương cho Khiên.",
+        "en": "Attack the enemy target, causing damage, and additional damage to the Shield.",
+        "zh": "攻击敌方目标，造成伤害，额外对护盾造成伤害。"
+      },
+      "detail": {
+        "vi": "Gây 80% sát thương vào sức tấn công và thêm 100% sát thương cho Khiên. Khi ở trạng thái ma quái, nó được thay thế bằng \"Đấm và Đá\", đồng thời nâng cao cấp độ bằng kỹ năng \"Đá\".",
+        "en": "Deals 80% damage to attack power, and an additional 100% damage to Shield. When in the ghost state, it is replaced by \"Punch and Kick\", and the level is enhanced with the \"Kick\" skill.",
+        "zh": "造成攻击力80%伤害，额外对护盾造成100%伤害。\n处于鬼化状态时替换为『拳打腿踢』，等级随『腿踢』技能强化。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 85%",
+          "Cấp 3: Sát thương tăng lên 90%",
+          "Cấp 4 Sát thương tăng lên 95%",
+          "Cấp 5: Sát thương tăng lên 100%, khi ở trạng thái ngủ, sau mỗi hiệp (bất kể địch hay bạn), hồi 10% máu của bản thân, xua tan hoặc giải phóng trạng thái ngủ trước khi hiệp bắt đầu"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 85%",
+          "Lv.3: Damage increases to 90%",
+          "Lv.4: Damage increases to 95%",
+          "Lv.5: Damage increases to 100%. When in the sleeping state, after each round (regardless of the enemy or friend), 10% of own Max HP will be restored. Dispel or release the sleeping state before the round begins."
+        ],
+        "zh": [
+          "Lv.2伤害增加至85%",
+          "Lv.3伤害增加至90%",
+          "Lv.4伤害增加至95%",
+          "Lv.5伤害增加至100%，当处于沉睡状态，每个回合（不论敌我）结束后，恢复自身生命上限10%的生命，回合开始前驱散或解除沉睡状态"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Cú đấm và cú đá",
+            "en": "punches and kicks",
+            "zh": "拳打腿踢"
+          },
+          "desc": {
+            "vi": "Tấn công hai lần, mỗi lần gây 80% sát thương sức tấn công và gây thêm 100% sát thương cho Khiên.",
+            "en": "Attack twice, each time causing 80% damage of attack power, and an additional 100% damage to Shield.",
+            "zh": "攻击两次，每次造成攻击力80%伤害，额外对护盾造成100%伤害。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "3603",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3604.png",
+      "name": {
+        "vi": "Ma",
+        "en": "ghost",
+        "zh": "鬼化"
+      },
+      "summary": {
+        "vi": "[Thực hiện] Chuyển đổi tư thế. Sau khi tư thế kết thúc, nó sẽ chuyển sang trạng thái ngủ và hồi phục sức khỏe khi ngủ.",
+        "en": "[Cast] Switch posture. After the posture ends, it enters a sleeping state and regains health while sleeping.",
+        "zh": "【施放】切换姿态。姿态结束后进入沉睡状态，沉睡时恢复生命。"
+      },
+      "detail": {
+        "vi": "Nó chuyển sang trạng thái ma trong 2 lượt và ngủ 1 lượt sau khi trạng thái ma kết thúc. Kỹ năng này chỉ có thể được sử dụng ở trạng thái không ma.",
+        "en": "It enters the ghost state for 2 turns, and then sleeps for 1 round after the ghost state ends. This skill can only be cast in non-ghost state.",
+        "zh": "进入鬼化状态2回合，鬼化状态结束后沉睡1回合。\n仅在非鬼化状态下可施放此技能。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: Tăng bản thân thêm 100% trong trạng thái ma. ST Chí Mạng",
+          "Cấp 3: Khi ở trạng thái ma, bạn sẽ tăng thêm 100% khả năng kháng đòn chí mạng của bản thân.",
+          "Cấp 4: Nếu bạn nhận được phản hồi chế độ ở trạng thái ma, hiệp sĩ sẽ loại bỏ hoặc loại bỏ 1 hiệp phản chế độ sau khi vòng hiệp sĩ kết thúc. Lần này bạn sẽ không dùng “đấm và đá” để tấn công.",
+          "Khi trạng thái ma cấp 5 kết thúc, kẻ địch bị Nezuko Kamado tấn công trong trạng thái ma bị đánh bật lại 40% thanh hành động"
+        ],
+        "en": [
+          "Lv.2: Increase one's own CRIT DMG by 100% when in ghost state.",
+          "Lv.3: When in the ghost state, you will additionally increase your own critical hit resistance by 100%.",
+          "Lv.4: If you receive control effects in the ghost state, after the enemy's turn ends, dispel or remove 1 control effect on yourself, and you will not use \"punching, kicking\" to attack this time.",
+          "When the Lv.5: ghost state ends, enemies that have been attacked by Nezuko Kamado in the ghost state will be knocked back by 40% Move Bar"
+        ],
+        "zh": [
+          "Lv.2鬼化状态下额外提升自身100%暴击伤害",
+          "Lv.3鬼化状态下额外提升自身100%暴击抵抗",
+          "Lv.4若在鬼化状态承受控制效果，敌方回合结束后，驱散或解除自身1个控制效果，此次不会使用『拳打腿踢』进行攻击",
+          "Lv.5鬼化状态结束时，曾受到鬼化状态下灶门祢豆子攻击的敌方，被击退40%行动条"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "359": [
+    {
+      "skill_id": "3591",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3591.png",
+      "name": {
+        "vi": "Loại Một·Thủy Chém",
+        "en": "Type One·Water Slash",
+        "zh": "壹之型·水面斩击"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Gây 90% sát thương tấn công cho quân vương và Tanjiro sẽ sử dụng kỹ năng phù hợp nhất dựa trên trạng thái của quân vương.",
+        "en": "Causes 90% attack damage to the enemy. Tanjiro will use the most suitable skill according to the enemy's status.",
+        "zh": "对敌方造成攻击90%伤害，炭治郎会根据敌方的状态使用最适合的技能。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: 『One Type·Water Slash』 Sát thương tăng lên 100%",
+          "Cấp 3: mở khóa \"Loại 2·Bánh xe nước\"",
+          "Cấp 4: mở khóa \"Loại Wu: Mưa tốt trong thời tiết khô ráo\"",
+          "Cấp 5: mở khóa \"Bảy loại·Sóng Shizuku\""
+        ],
+        "en": [
+          "Lv.2: \"One Type·Water Slash\" Damage increases to 100%",
+          "Lv.3: unlocks \"Type 2·Waterwheel\"",
+          "Lv.4: unlocks \"Wu's type: Kind rain in dry weather\"",
+          "Lv.5: unlocks \"Seven Type·Shizuku Wave Wave\""
+        ],
+        "zh": [
+          "Lv.2『壹之型·水面斩击』伤害增加至100%",
+          "Lv.3解锁『贰之型·水车』",
+          "Lv.4解锁『伍之型·旱天的慈雨』",
+          "Lv.5解锁『柒之型·雫波纹突』"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Loại 2 ·Vòng nước",
+            "en": "Type 2·Waterwheel",
+            "zh": "贰之型·水车"
+          },
+          "desc": {
+            "vi": "Khi Tanjiro bị sát thương, nếu Tanjiro không ở trạng thái không thể di chuyển thì có 30% xác suất sử dụng bánh xe nước, giảm 70% sát thương, phản công nguồn sát thương, gây 60% sát thương đòn đánh và nhận thêm một lớp Tập trung hoàn toàn. Với mỗi 20% máu của Tanjiro giảm, xác suất kích hoạt bánh xe nước tăng thêm 20%.",
+            "en": "When Tanjiro is damaged, if Tanjiro is not in a state of being unable to move, there is a 30% probability of using a water wheel, reducing the damage by 70%, counterattacking the source of damage, causing 60% of the attack damage and gaining an additional layer of Full Concentration. For every 20% decrease in Tanjiro's health, the probability of triggering the waterwheel increases by 20%.",
+            "zh": "在炭治郎受到伤害时，若炭治郎未处于无法动作的状态则有30%的概率使用水车，降低70%的伤害，反击伤害来源，造成攻击60%伤害并额外获得1层全集中。炭治郎血量每下降20%，水车触发概率提高20%。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Loại Wu: Mưa loại trong thời tiết khô",
+            "en": "Type of Wu: Kind Rain in Dry Weather",
+            "zh": "伍之型·旱天的慈雨"
+          },
+          "desc": {
+            "vi": "Gây 100% sát thương tấn công cho danh hiệu. Nếu giá trị máu của quân vương dưới 30% thì sát thương sẽ tăng thêm 40%.",
+            "en": "Causes 100% attack damage to the enemy. If the enemy's health value is less than 30%, the damage will be increased by 40%.",
+            "zh": "对敌方造成攻击100%伤害，若敌方生命值小于30%，伤害提高40%。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Hình dạng gợn sóng Qi·Shizuku",
+            "en": "Shape of Qi·Shizuku ripples",
+            "zh": "柒之型·雫波纹突"
+          },
+          "desc": {
+            "vi": "Gây 100% sát thương tấn công cho danh hiệu. Nếu giá trị máu của quân vương cao hơn 70% thì sát thương sẽ tăng thêm 40%.",
+            "en": "Causes 100% attack damage to the enemy. If the enemy's health value is higher than 70%, the damage will be increased by 40%.",
+            "zh": "对敌方造成攻击100%伤害，若敌方生命值高于70%，伤害提高40%。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "35910",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/35910.png",
+      "name": {
+        "vi": "Khuôn mẫu đón nhận và đi qua cuộc đời",
+        "en": "The pattern of picking up and passing through life",
+        "zh": "拾之型·生生流转"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu nhiều lần, gây sát thương, sau đó tăng sát thương của chính nó.",
+        "en": "Attack the enemy target multiple times, causing damage, and then increase your own damage.",
+        "zh": "攻击敌方目标多次，造成伤害，随后提升自身伤害。"
+      },
+      "detail": {
+        "vi": "Gây 50%, 60%, 70%, 80%, 80% sát thương danh hiệu trong 5 đòn đánh liên tiếp. Đạt được 1 mức độ tập trung hoàn toàn sau vòng đấu.",
+        "en": "Causes 50%, 60%, 70%, 80%, 80% attack damage to enemy target for 5 consecutive times. Gain 1 level of full concentration after the round.",
+        "zh": "对敌方目标造成连续5次攻击50%、60%、70%、80%、80%伤害。\n回合后获得1层全集中。"
+      },
+      "upgrades": {
+        "vi": [
+          "Sát thương cuối cấp 2 tăng lên 90%",
+          "Sát thương cuối cấp 3 tăng lên 100%",
+          "Sát thương cuối cấp 4 tăng lên 110%",
+          "Sát thương cuối cấp 5 tăng lên 120%"
+        ],
+        "en": [
+          "Lv.2: final damage increased to 90%",
+          "Lv.3: final damage increased to 100%",
+          "Lv.4: final damage increased to 110%",
+          "Lv.5: final damage increased to 120%"
+        ],
+        "zh": [
+          "Lv.2末次伤害提升至90%",
+          "Lv.3末次伤害提升至100%",
+          "Lv.4末次伤害提升至110%",
+          "Lv.5末次伤害提升至120%"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Thần Nhạc, Thần Lửa",
+            "en": "Kagura, God of Fire",
+            "zh": "火之神神乐"
+          },
+          "desc": {
+            "vi": "Mục tiêu gây ra 5 đòn tấn công liên tiếp 50%, 60%, 70%, 80% và 1 mục tiêu Máu tối đa 99% trừ tương đương Máu tối đa's sát thương chuẩn (không quá 1000% đòn đánh), mỗi trận chỉ được sử dụng một lần.",
+            "en": "Causes 50%, 60%, 70%, 80% of attack and 99% of the target's Max HP for 5 consecutive times to the enemy target, deducting true damage equal to the Max HP (not exceeding 1000% of the attack). It can only be used once per battle.",
+            "zh": "对敌方目标造成连续5次攻击50%、60%、70%、80%和1次目标生命上限99%的扣除等量生命上限的真实伤害（不超过攻击1000%），每场战斗仅可使用一次。"
+          }
+        }
+      ]
+    },
+    {
+      "skill_id": "3593",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3593.png",
+      "name": {
+        "vi": "Ba loại·Múa Lưu Lưu",
+        "en": "Three Types·Liu Liu Dance",
+        "zh": "叁之型·流流舞"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ nhiều lần, gây sát thương.",
+        "en": "Attack all enemies multiple times, causing damage.",
+        "zh": "攻击敌方全体多次，造成伤害。"
+      },
+      "detail": {
+        "vi": "Tấn công nhóm cướp 3 lần, mỗi lần gây 75% sát thương tấn công.",
+        "en": "Attack the enemy group 3 times, causing 75% of the attack damage each time.",
+        "zh": "攻击敌方群体3次，每次造成攻击75%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: mở khóa \"Loại Si·Tide of Strike\"",
+          "Cấp 3: mở khóa \"Loại đất·Vòng xoáy xoắn\"",
+          "Cấp 4: mở khóa \"Tám loại·Taki Pot\"",
+          "Cấp 5: mở khóa \"Cửu loại·Phun nước·Hỗn loạn\". Tanjiro tăng 30% khả năng kháng đòn chí mạng. Sau khi lượt của đơn vị kết thúc, Tanjiro nhận thêm 3% thanh hành động."
+        ],
+        "en": [
+          "Lv.2: unlocks \"Type of Si·Tide of Strike\"",
+          "Lv.3: unlocks \"Land Type·Twisting Vortex\"",
+          "Lv.4: unlocks \"Eight Type·Taki Pot\"",
+          "Lv.5: unlocks \"Nine Form·Water Spray·Chaos\". Tanjiro gains 30% critical hit resistance. After the non-summoned unit's turn ends, Tanjiro increases Move Bar by 3%."
+        ],
+        "zh": [
+          "Lv.2解锁『肆之型·打击之潮』",
+          "Lv.3解锁『陆之型·扭转旋涡』",
+          "Lv.4解锁『捌之型·滝壶』",
+          "Lv.5解锁『玖之型·水流飞沫·乱』炭治郎获得30%的暴击抵抗，非召唤物的单位回合结束后，炭治郎增加3%的行动条"
+        ]
+      },
+      "extra_skills": [
+        {
+          "name": {
+            "vi": "Loại Si·Tide of Strike",
+            "en": "Type of Si·Tide of Strike",
+            "zh": "肆之型·打击之潮"
+          },
+          "desc": {
+            "vi": "Trong chiến đấu thăm dò, gây 210% sát thương tấn công cho toàn bộ quân đội trước khi lượt bắt đầu.",
+            "en": "In exploration combat, deal 210% of attack damage to all enemies before the round starts.",
+            "zh": "在探索战斗中，回合开始前对敌方全体单位造成攻击210%伤害。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Loại đất·Vòng xoáy",
+            "en": "Land Type·Twisting Vortex",
+            "zh": "陆之型·扭转旋涡"
+          },
+          "desc": {
+            "vi": "Trước lượt của Tanjiro, nếu đi kèm với hiệu ứng chống chế , hắn sẽ sử dụng vòng xoáy xoắn để loại bỏ mọi trạng thái điều khiển và có được lượt mới.",
+            "en": "Before Tanjiro's own turn, if it is equipped with control effects, it will use the twisting vortex to remove all control states and get a new turn.",
+            "zh": "在炭治郎自身回合前，若附带控制效果，则会使用扭转漩涡解除所有控制状态，并获得一个新的回合。"
+          }
+        },
+        {
+          "name": {
+            "vi": "Tám loại·Nồi Taki",
+            "en": "Eight type·Taki pot",
+            "zh": "捌之型·滝壶"
+          },
+          "desc": {
+            "vi": "Nếu số lượng quân vương là 3 trở xuống, hãy sử dụng Takipot thay vì Vũ điệu Liuliu, sẽ gây ra 4 đòn tấn công với 75% sát thương cho toàn bộ quân vương.",
+            "en": "If the number of enemies is 3 or less, use Takitsubo instead of Liu Liuwu, causing 4 attacks of 75% damage to all enemies.",
+            "zh": "若敌方数量为3或者以下时，使用滝壶替代流流舞，对敌方全体造成4次攻击75%伤害。"
+          }
+        }
+      ]
+    }
+  ],
+  "337": [
+    {
+      "skill_id": "3371",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3371.png",
+      "name": {
+        "vi": "Zangetsu",
+        "en": "Zangetsu",
+        "zh": "斩月"
+      },
+      "summary": {
+        "vi": "Tấn công vương quốc, gây sát thương.",
+        "en": "Attack enemy, causing damage.",
+        "zh": "攻击敌方，造成伤害。"
+      },
+      "detail": {
+        "vi": "Nhảy tới trước mặt mục tiêu và dùng kiếm chém, gây 80% sát thương đòn đánh. Nếu Thức Thần đã thức tỉnh thì vương miện của không phải vật triệu hồi sẽ tăng 8% thanh hành động sau khi vòng đấu kết thúc.",
+        "en": "Jump in front of the target and slash with the sword, causing 80% of the attack damage. If Shikigami has awakened, the non-summoned enemy's Move Bar will be increased by 8% after the turn ends.",
+        "zh": "跃至目标身前挥刀斩击，造成攻击80%伤害。\n若式神已觉醒，非召唤物的敌方回合结束后，增加8%行动条。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 85%",
+          "Cấp 3: Sát thương tăng lên 90%",
+          "Cấp 4 Sát thương tăng lên 95%",
+          "Cấp 5: Sát thương tăng lên 100%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 85%",
+          "Lv.3: Damage increases to 90%",
+          "Lv.4: Damage increases to 95%",
+          "Lv.5: Damage increases to 100%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至85%",
+          "Lv.3伤害增加至90%",
+          "Lv.4伤害增加至95%",
+          "Lv.5伤害增加至100%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3373",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3373.png",
+      "name": {
+        "vi": "Trăng lưỡi liềm phản đối",
+        "en": "Crescent Moon Opposition",
+        "zh": "月牙天冲"
+      },
+      "summary": {
+        "vi": "Tấn công vương quốc, gây sát thương.",
+        "en": "Attack enemy, causing damage.",
+        "zh": "攻击敌方，造成伤害。"
+      },
+      "detail": {
+        "vi": "Tập trung áp lực tinh thần tấn công kẻ địch, gây sát thương bằng 263% đòn đánh.",
+        "en": "Concentrate spiritual pressure to attack the enemy, causing damage equal to 263% of the attack.",
+        "zh": "汇聚灵压攻击敌人，造成攻击263%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 276%",
+          "Cấp 3: Sát thương tăng lên 289%",
+          "Cấp 4 Sát thương tăng lên 302%",
+          "Cấp 5: Sát thương tăng lên 315%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 276%",
+          "Lv.3: Damage increases to 289%",
+          "Lv.4: Damage increases to 302%",
+          "Lv.5: Damage increases to 315%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至276%",
+          "Lv.3伤害增加至289%",
+          "Lv.4伤害增加至302%",
+          "Lv.5伤害增加至315%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "336": [
+    {
+      "skill_id": "3361",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3361.png",
+      "name": {
+        "vi": "Sode Shirayuki",
+        "en": "Sode Shirayuki",
+        "zh": "袖白雪"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Nhảy về phía trước và dùng Sode Shirayuki chém mục tiêu gây 100% sát thương.",
+        "en": "Leap forward and use Sode Shirayuki to slash the enemy target, causing damage equal to 100% of the attack.",
+        "zh": "前跃并使用袖白雪斩击敌方目标，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5: Sát thương tăng lên 120%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 120%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至120%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3363",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3363.png",
+      "name": {
+        "vi": "Điệu nhảy đầu tiên · trăng trắng",
+        "en": "First dance·moon white",
+        "zh": "初舞·月白"
+      },
+      "summary": {
+        "vi": "Tấn công toàn bộ quân đội, gây sát thương và có cơ hội đóng băng.",
+        "en": "Attacks all enemies, causing damage and having a chance to freeze.",
+        "zh": "攻击敌方全体，造成伤害，并有概率附加冰冻。"
+      },
+      "detail": {
+        "vi": "Gây 116% sát thương tấn công cho toàn bộ quân đội và đóng băng nó trong 1 lượt với tỷ lệ cơ bản 20%.",
+        "en": "Deals 116% attack damage to all enemies, and has a 20% base chance to freeze them for 1 round.",
+        "zh": "对敌方全体造成攻击116%伤害，并有20%基础概率将其冰冻1回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 127%",
+          "Cơ sở tỷ lệ Cấp 3: tăng lên 25%",
+          "Cấp 4 Sát thương tăng lên 134%",
+          "Cơ sở tỷ lệ Cấp 5: tăng lên 30%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 127%",
+          "Lv.3: base chance increased to 25%",
+          "Lv.4: Damage increases to 134%",
+          "Lv.5: base chance increased to 30%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至127%",
+          "Lv.3基础概率增至25%",
+          "Lv.4伤害增加至134%",
+          "Lv.5基础概率增至30%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "319": [
+    {
+      "skill_id": "3191",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3191.png",
+      "name": {
+        "vi": "Sức mạnh tinh thần bùng nổ",
+        "en": "burst of spiritual power",
+        "zh": "灵力迸发"
+      },
+      "summary": {
+        "vi": "Hãy tấn công quân vương và có cơ hội xua tan hiệu quả có lợi .",
+        "en": "Attacks enemies and has a chance to dispel buffs.",
+        "zh": "攻击敌方并有概率驱散增益。"
+      },
+      "detail": {
+        "vi": "Chớp nhoáng và tung ra đòn tấn công tâm linh mục tiêu quân, gây 80% sát thương đòn đánh và có 50% cơ hội hóa giải 1 hiệu ứng có lợi.",
+        "en": "Flashes and launches spiritual power to attack the enemy target, causing 80% of the attack damage and having a 50% chance to dispel 1 buffs.",
+        "zh": "闪现并推出灵力攻击敌方目标，造成攻击80%伤害并有50%概率驱散1个增益状态。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 85%",
+          "Cấp 3: Sát thương tăng lên 90%",
+          "Cấp 4 Sát thương tăng lên 95%",
+          "Cấp 5: Sát thương tăng lên 100%, xác suất phân tán tăng lên 100%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 85%",
+          "Lv.3: Damage increases to 90%",
+          "Lv.4: Damage increases to 95%",
+          "Lv.5: Damage increases to 100%, dispersal probability increases to 100%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至85%",
+          "Lv.3伤害增加至90%",
+          "Lv.4伤害增加至95%",
+          "Lv.5伤害增加至100%，驱散概率增至100%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3192",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3192.png",
+      "name": {
+        "vi": "Soul Kết Giới",
+        "en": "Soul Realm",
+        "zh": "灵魂结界"
+      },
+      "summary": {
+        "vi": "Nhận Khiên.",
+        "en": "Get Shield.",
+        "zh": "获得护盾。"
+      },
+      "detail": {
+        "vi": "Sau hiệp đấu, nếu không thể di chuyển, hãy giải phóng linh hồn Kết Giới để tự vệ, linh hồn này có thể hấp thụ 100% sát thương từ đòn tấn công.",
+        "en": "After the round ends, if you are not unable to move, you will release the Soul Realm to defend yourself, which can absorb 100% of the damage from the attack.",
+        "zh": "回合结束后，若自身未处于无法动作，释放灵魂结界防御自身，能吸收攻击100％的伤害。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3193",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3193.png",
+      "name": {
+        "vi": "Mũi tên phá quỷ",
+        "en": "Demon-breaking Arrow",
+        "zh": "破魔之箭"
+      },
+      "summary": {
+        "vi": "Tấn công và đánh dấu quân vương có cơ hội ngăn chặn nó đạt được hiệu ứng có lợi.",
+        "en": "Attack and mark enemy, with a probability that it will not be able to obtain buffs.",
+        "zh": "攻击并标记敌方，有概率使其无法获得增益效果。"
+      },
+      "detail": {
+        "vi": "Bắn những mũi tên uy lực mang thuộc tính thần thánh vào đai tiêu chuẩn, gây 263% sát thương tấn công và 100% tỷ lệ cơ bản cộng thêm khả năng phá kỹ năng, kéo dài 2 hiệp; đối với trò chơi phá kỹ năng, sát thương tăng thêm 100%.",
+        "en": "Shoots powerful arrows with holy attributes at the enemy target, causing 263% of the attack damage, and has a 100% base chance to break the demon, which lasts for 2 rounds; against enemies with broken demons, the damage is increased by 100%.",
+        "zh": "向敌方目标射出圣属性的强力箭矢，造成攻击263%伤害，并有100%基础概率附加破魔，持续2回合；对带有破魔的敌方，伤害提升100%。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 276%",
+          "Cấp 3: Sát thương tăng lên 289%",
+          "Cấp 4 Sát thương tăng lên 302%",
+          "Cấp 5: Nếu tiêu trừ yêu quái bị phá vỡ, bốn phong ấn linh hồn sẽ được gắn vào mục tiêu, làm mất hiệu lực tác dụng và kỹ năng bị động của Ngự Hồn mà Thức Thần đeo, tồn tại trong 2 hiệp."
+        ],
+        "en": [
+          "Lv.2: Damage increases to 276%",
+          "Lv.3: Damage increases to 289%",
+          "Lv.4: Damage increases to 302%",
+          "If the broken demon is dispelled at Lv.5: , four soul seals will be attached to the target, which will invalidate the Souls effects and passive skills worn by Shikigami for 2 rounds."
+        ],
+        "zh": [
+          "Lv.2伤害增加至276%",
+          "Lv.3伤害增加至289%",
+          "Lv.4伤害增加至302%",
+          "Lv.5若破魔被驱散，则为目标附加四魂封印，将使式神所配戴御魂效果、被动技能失效，持续2回合"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "314": [
+    {
+      "skill_id": "3141",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3141.png",
+      "name": {
+        "vi": "Móng vuốt độc",
+        "en": "Poison Claw",
+        "zh": "毒华爪"
+      },
+      "summary": {
+        "vi": "Tấn công trò chơi có cơ hội giảm khả năng phòng thủ của nó.",
+        "en": "Attacks enemy and has a chance to lower its defense.",
+        "zh": "攻击敌方并有概率降低其防御。"
+      },
+      "detail": {
+        "vi": "Dùng Vuốt Hoa Độc tấn công danh hiệu, gây 100% sát thương tấn công và 100% tỉ lệ cơ bản, giảm 20% phòng ngự trong 1 hiệp.",
+        "en": "Use Poison Flower Claw to attack enemy target, causing 100% attack damage and 100% base chance to reduce defense by 20%, lasting for 1 round.",
+        "zh": "使用毒华爪攻击敌方目标，造成攻击100%伤害并有100%基础概率降低20%防御，持续1回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3142",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3142.png",
+      "name": {
+        "vi": "Thiên Sinh Nha Kết Giới",
+        "en": "Tenseiga Realm",
+        "zh": "天生牙结界"
+      },
+      "summary": {
+        "vi": "Thiệt hại nhận được giảm.",
+        "en": "Damage taken reduced.",
+        "zh": "受到的伤害降低。"
+      },
+      "detail": {
+        "vi": "Khi nhận sát thương kháng lại 30% sát thương, tối đa 40% sinh mạng đã mất.",
+        "en": "When receiving damage, resist 30% of it, up to 40% of the lost life.",
+        "zh": "受到伤害时，抵挡其中的30%，最多不超过已损失生命的40%。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3143",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3143.png",
+      "name": {
+        "vi": "Vầng trăng khuyết của thế giới ngầm vỡ ra",
+        "en": "The waning moon of the underworld breaks",
+        "zh": "冥道残月破"
+      },
+      "summary": {
+        "vi": "Gây sát thương cho toàn bộ quân đội và có khả năng không thể hồi sinh sau khi chết.",
+        "en": "Causes damage to all enemies, and has a chance that they cannot be resurrected after death.",
+        "zh": "对敌方全体造成伤害，并有概率使其死亡后无法被复活。"
+      },
+      "detail": {
+        "vi": "Tung ra một vầng trăng khuyết của thế giới ngầm, gây 150% sát thương tấn công cho toàn bộ vương quốc và 100% tỷ lệ cơ bản cùng với thêm dấu ấn bị gãy, kéo dài 2 hiệp.",
+        "en": "Swing out a waning moon of the underworld, causing 150% of the attack damage to all enemies, and having a 100% base chance of adding a broken mark, lasting for 2 rounds.",
+        "zh": "挥出一道冥道残月，对敌方全体造成攻击150%伤害，并有100%基础概率附加破碎印记，持续2回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 158%",
+          "Cấp 3: Sát thương tăng lên 166%",
+          "Cấp 4 Sát thương tăng lên 174%",
+          "Cấp 5 Sát thương tăng lên 182%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 158%",
+          "Lv.3: Damage increases to 166%",
+          "Lv.4: Damage increases to 174%",
+          "Lv.5: Damage increases to 182%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至158%",
+          "Lv.3伤害增加至166%",
+          "Lv.4伤害增加至174%",
+          "Lv.5伤害增加至182%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "313": [
+    {
+      "skill_id": "3131",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3131.png",
+      "name": {
+        "vi": "Chấn thương do gió",
+        "en": "Wind injury",
+        "zh": "风之伤"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Xoay Thiết Toái Nha đánh mục tiêu bằng một đòn cực mạnh chứa sức mạnh của gió, gây 100% sát thương đòn đánh và có 10% cơ hội nhận được 1 lớp sức gió, tối đa là 5 lớp. Sau vòng đấu, đạt được 1 lớp năng lượng gió.",
+        "en": "Wield Tessaiga to hit the enemy target with a powerful blow containing the power of wind, causing 100% damage of the attack, and giving yourself a 10% chance to gain 1 layer of wind power, with a maximum of 5 layers. After the round, gain 1 layer of wind power.",
+        "zh": "挥动铁碎牙打出蕴含风之力的强力一击攻击敌方目标，造成攻击100%伤害，并使自身有10%概率获得1层风劲，上限5层。\n回合结束后，获得1层风劲。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3132",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3132.png",
+      "name": {
+        "vi": "Dòng nổ",
+        "en": "Explosive flow",
+        "zh": "爆流破"
+      },
+      "summary": {
+        "vi": "Cờ vua Khi sử dụng kỹ năng sẽ có cơ hội khắc chế cờ vua.",
+        "en": "When enemy uses skill, there is a chance to counterattack enemy.",
+        "zh": "敌方使用妖术技能时，有概率反击敌方。"
+      },
+      "detail": {
+        "vi": "Khi Ma Vương tiêu diệt Quỷ Hỏa, nếu đang ở trạng thái có thể hành động thì có 10% (mỗi lớp sức gió tăng thêm 16%) phản công, gây 176% sát thương tấn công và tiêu hao tất cả các lớp sức gió. Mỗi lớp tăng sát thương thêm 10%.",
+        "en": "After the enemy consumes Orbs, if it is in an actionable state, there is a 10% chance (each layer of wind power increases by an additional 16%) to counterattack it, causing 176% of the attack damage and consuming all wind power layers. Each layer increases the damage by an additional 10%.",
+        "zh": "当敌方消耗鬼火后，若自身处于可行动状态，有10%概率（每层风劲额外提升16%）对其进行反击，造成攻击176%伤害并消耗所有风劲层数，每层额外提升该次伤害10%。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3133",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3133.png",
+      "name": {
+        "vi": "Thiết Toái Nha",
+        "en": "Tessaiga",
+        "zh": "铁碎牙"
+      },
+      "summary": {
+        "vi": "Tấn công nhiều lần, gây sát thương.",
+        "en": "Attack enemy multiple times, causing damage.",
+        "zh": "攻击敌方多次，造成伤害。"
+      },
+      "detail": {
+        "vi": "Dùng hết sức vung Thiết Toái Nha giải phóng nhiều năng lượng kiếm, tấn công 7 lần, mỗi lần gây 40% sát thương tấn công cho một danh hiệu ngẫu nhiên và có 80% xác suất tấn công thêm một danh hiệu ngẫu nhiên.",
+        "en": "Swing Tessaiga with all its strength to release multiple sword auras, attacking 7 times, causing 40% of the attack damage to a random enemy target each time, and having an 80% chance of attacking an additional random enemy target.",
+        "zh": "使出全力挥舞铁碎牙释放多重刀气，攻击7次，每次对随机敌方目标造成攻击40%伤害，并有80%的概率额外攻击一个随机敌方目标。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 42%",
+          "Cấp 3: Sát thương tăng lên 44%",
+          "Cấp 4 Sát thương tăng lên 46%",
+          "Cấp 5: Sát thương tăng lên 50%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 42%",
+          "Lv.3: Damage increases to 44%",
+          "Lv.4: Damage increases to 46%",
+          "Lv.5: Damage increases to 50%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至42%",
+          "Lv.3伤害增加至44%",
+          "Lv.4伤害增加至46%",
+          "Lv.5伤害增加至50%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "310": [
+    {
+      "skill_id": "3101",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3101.png",
+      "name": {
+        "vi": "Thỏ cai ngục · Quở trách",
+        "en": "Rabbit Jailer·Rebuke",
+        "zh": "兔狱卒·叱责"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Nhảy tới trước mục tiêu và tấn công, gây 100% sát thương cho đòn tấn công.",
+        "en": "Jump in front of the enemy target and attack, causing 100% damage.",
+        "zh": "跳到敌方目标面前攻击，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3103",
+      "orb_cost": 2,
+      "icon_url": "/cdn-img/skill/3103.png",
+      "name": {
+        "vi": "Mật Đào ·Thần tượng địa ngục",
+        "en": "Maki·Hell Idol",
+        "zh": "蜜桃·地狱偶像"
+      },
+      "summary": {
+        "vi": "Làm toàn bộ đồng đội tăng thanh hành động và chữa lành cuộc sống.",
+        "en": "Makes all allies increase Move Bar and heal health.",
+        "zh": "使友方全体增加行动条，并治疗生命。"
+      },
+      "detail": {
+        "vi": "Mật Đào Maki và Giới Tử cùng nhau cổ vũ đồng đội, tăng toàn bộ đồng đội thêm 15% thanh hành động và hồi máu tối đa thêm 6%.",
+        "en": "Maki and Karashi work together to cheer up their teammates, increasing the Move Bar of all allies by 15% and healing Max HP by 6%.",
+        "zh": "蜜桃真纪和芥子一起为队友打气，使友方全体增加15%行动条，并治疗生命上限6%的生命。"
+      },
+      "upgrades": {
+        "vi": [
+          "Điều trị Cấp 2: tăng lên 8%",
+          "Cấp 3: tăng thanh hành động lên 20%",
+          "Điều trị cấp 4 tăng lên 10%",
+          "Cấp 5: tăng thanh hành động lên 25%"
+        ],
+        "en": [
+          "Lv.2: treatment increased to 8%",
+          "Lv.3: increases Move Bar to 20%",
+          "Lv.4: treatment increased to 10%",
+          "Lv.5: increases Move Bar to 25%"
+        ],
+        "zh": [
+          "Lv.2治疗增至8%",
+          "Lv.3增加行动条增至20%",
+          "Lv.4治疗增至10%",
+          "Lv.5增加行动条增至25%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "309": [
+    {
+      "skill_id": "3091",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3091.png",
+      "name": {
+        "vi": "Rắn Tốt·Nanh",
+        "en": "Snake Pawn·Fang",
+        "zh": "蛇卒·毒牙"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Ra lệnh cho con rắn phía sau vồ tiêu lục, gây 100% sát thương cho đòn đánh.",
+        "en": "Command the snake behind you to pounce on the enemy target, causing damage equal to 100% of the attack.",
+        "zh": "命令身后的蛇突袭敌方目标，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3092",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3092.png",
+      "name": {
+        "vi": "Bóng của con rắn",
+        "en": "Snake's Shadow",
+        "zh": "蛇之影"
+      },
+      "summary": {
+        "vi": "Khi tấn công khả năng cao là vua sẽ giảm khả năng phòng thủ.",
+        "en": "When attacking, there is a high probability that the enemy will lower its defense.",
+        "zh": "攻击时，大概率使敌方降低防御。"
+      },
+      "detail": {
+        "vi": "Khi tấn công có 100% tỷ lệ cơ bản thêm 1 lớp bóng rắn vào cúp vô địch, tối đa 3 lớp, kéo dài 3 hiệp.",
+        "en": "When attacking, there is a 100% base chance to add 1 layer of Snake Shadow to the enemy, with a maximum of 3 layers, lasting for 3 rounds.",
+        "zh": "攻击时，有100%基础概率为敌方附加1层蛇之影，上限3层，持续3回合。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3093",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3093.png",
+      "name": {
+        "vi": "Rắn tốt·Cơn thịnh nộ",
+        "en": "Snake Pawn·Rage",
+        "zh": "蛇卒·狂暴"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu, gây sát thương, có khả năng cao làm choáng mục tiêu bị giảm khả năng phòng thủ.",
+        "en": "Attacks the enemy target, causing damage, and has a high probability of stunning the target with reduced defense.",
+        "zh": "攻击敌方目标，造成伤害，大概率使降低防御的目标眩晕。"
+      },
+      "detail": {
+        "vi": "Triệu hồi sức mạnh của rắn tấn công danh hiệu, gây 180% sát thương tấn công (mỗi lớp bóng rắn tăng thêm 40%). Nó có 100% tỷ lệ cơ bản cho chức vô địch với 3 lớp bóng rắn khiến nó bị choáng trong 1 hiệp.",
+        "en": "Summons the power of the snake to attack the enemy target, causing 180% of the attack damage (an additional 40% increase for each layer of snake shadow). Enemies with 3 layers of snake shadow have a 100% base chance to stun them for 1 round.",
+        "zh": "召唤蛇之力攻击敌方目标，造成攻击180%伤害（每层蛇之影额外提升40%），对有3层蛇之影的敌方有100%基础概率使其眩晕1回合。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 189%",
+          "Cấp 3: Sát thương tăng lên 198%",
+          "Cấp 4 Sát thương tăng lên 207%",
+          "Cấp 5: Sát thương tăng lên 216%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 189%",
+          "Lv.3: Damage increases to 198%",
+          "Lv.4: Damage increases to 207%",
+          "Lv.5: Damage increases to 216%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至189%",
+          "Lv.3伤害增加至198%",
+          "Lv.4伤害增加至207%",
+          "Lv.5伤害增加至216%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "308": [
+    {
+      "skill_id": "3081",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3081.png",
+      "name": {
+        "vi": "Sự đập búa",
+        "en": "hammering",
+        "zh": "锤击"
+      },
+      "summary": {
+        "vi": "Tấn công quân đoàn 2 lần, gây sát thương.",
+        "en": "Attacks enemy 2 times, causing damage.",
+        "zh": "对敌方攻击2次，造成伤害。"
+      },
+      "detail": {
+        "vi": "Vẫy chùy trên tay và tấn công tiêu chuẩn hai lần, gây sát thương lần lượt là 30% đòn đánh và 70% đòn đánh.",
+        "en": "Wave the mace in your hand and attack the enemy target twice, causing damage of 30% of the attack and 70% of the attack in sequence.",
+        "zh": "挥舞手中的狼牙棒，对敌方目标攻击2次，依序造成攻击30%、攻击70%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: theo thứ tự Sát thương tăng lên 32%, 74%",
+          "Cấp 3: theo thứ tự Sát thương tăng lên 33%, 77%",
+          "Cấp 4: theo thứ tự Sát thương tăng lên 35%, 81%",
+          "Cấp 5: theo thứ tự Sát thương tăng lên 38%, 88%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 32%, 74% in sequence",
+          "Lv.3: Damage increases to 33%, 77% in sequence",
+          "Lv.4: Damage increases to 35%, 81% in sequence",
+          "Lv.5: Damage increases to 38%, 88% in sequence"
+        ],
+        "zh": [
+          "Lv.2依序伤害增加至32%、74%",
+          "Lv.3依序伤害增加至33%、77%",
+          "Lv.4依序伤害增加至35%、81%",
+          "Lv.5依序伤害增加至38%、88%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3082",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3082.png",
+      "name": {
+        "vi": "Nắm quyền kiểm soát",
+        "en": "take control",
+        "zh": "掌控"
+      },
+      "summary": {
+        "vi": "Có khả năng bị choáng khi tấn công. Sau lượt đi, loại bỏ quyền kiểm soát của đồng đội và tăng thanh hành động của nó.",
+        "en": "There is a chance of being stunned when attacking. After the turn ends, remove ally's control and increase its Move Bar.",
+        "zh": "攻击时概率附加晕眩。回合结束后，解除友方的控制并增加其行动条。"
+      },
+      "detail": {
+        "vi": "Khi tấn công, tỷ lệ cơ bản 22% sẽ làm choáng nó trong 1 hiệp. Sau hiệp đấu, nếu bạn đang ở trạng thái có thể hành động, hãy tấn công một đồng đội ngẫu nhiên bằng hiệu ứng phản chế 2 lần, mỗi lần gây ra 10% sát thương tấn công, sau đó loại bỏ hoặc loại bỏ tất cả các phản ứng chống chế độ với nó và tăng 30% thanh hành động của nó.",
+        "en": "When attacking, there is a 22% base chance to stun it for 1 round. After the round, if you are in an actionable state, attack a random allied target with control effects 2 times, causing 10% of the attack damage each time, then dispel or remove all control effects it has, and increase its Move Bar by 30%.",
+        "zh": "攻击时，有22%基础概率使其眩晕1回合。\n回合结束后，若自身处于可行动状态，则攻击带有控制效果的随机友方目标2次，每次造成攻击10%伤害，然后驱散或解除其带有的所有控制效果，并增加其30%行动条。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3083",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3083.png",
+      "name": {
+        "vi": "Ma địa ngục",
+        "en": "hell ghost",
+        "zh": "地狱之鬼"
+      },
+      "summary": {
+        "vi": "Tấn công nhiều lần, gây sát thương.",
+        "en": "Attack enemy multiple times, causing damage.",
+        "zh": "攻击敌方多次，造成伤害。"
+      },
+      "detail": {
+        "vi": "Giơ chùy tấn công mục tiêu 3 lần nhanh và dữ dội, gây sát thương lần lượt là 44% đòn đánh, 88% đòn đánh và 132% đòn đánh.",
+        "en": "Wield the mace and rapidly and violently attack the enemy target 3 times in succession, causing damage of 44% of the attack, 88% of the attack and 132% of the attack in sequence.",
+        "zh": "挥舞狼牙棒，快速猛烈的连续攻击敌方目标3次，依序造成攻击44%、攻击88%和攻击132%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2: theo thứ tự Sát thương tăng lên 47%, 93%, 139%",
+          "Cấp 3: theo thứ tự Sát thương tăng lên 49%, 97%, 146%",
+          "Cấp 4: theo thứ tự Sát thương tăng lên 51%, 102%, 152%",
+          "Cấp 5: theo thứ tự Sát thương tăng lên 55%, 110%, 165%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 47%, 93%, 139% in sequence",
+          "Lv.3: Damage increases to 49%, 97%, 146% in sequence",
+          "Lv.4: Damage increases to 51%, 102%, 152% in sequence",
+          "Lv.5: Damage increases to 55%, 110%, 165% in sequence"
+        ],
+        "zh": [
+          "Lv.2依序伤害增加至47%、93%、139%",
+          "Lv.3依序伤害增加至49%、97%、146%",
+          "Lv.4依序伤害增加至51%、102%、152%",
+          "Lv.5依序伤害增加至55%、110%、165%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "305": [
+    {
+      "skill_id": "3051",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3051.png",
+      "name": {
+        "vi": "Hình thức phát hành",
+        "en": "form of release",
+        "zh": "释物之形"
+      },
+      "summary": {
+        "vi": "Tấn công vương quốc, gây sát thương.",
+        "en": "Attack enemy, causing damage.",
+        "zh": "攻击敌方，造成伤害。"
+      },
+      "detail": {
+        "vi": "Dùng bùa tấn công mục tiêu, làm lộ “danh tướng” của mục tiêu, gây 100% sát thương đòn đánh.",
+        "en": "Use the spell to attack the enemy target, reveal the target's \"shape\", and cause damage equal to 100% of the attack.",
+        "zh": "使用符咒攻击敌方目标，揭示目标之『形』，造成攻击100%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 105%",
+          "Cấp 3: Sát thương tăng lên 110%",
+          "Cấp 4 Sát thương tăng lên 115%",
+          "Cấp 5 Sát thương tăng lên 125%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 105%",
+          "Lv.3: Damage increases to 110%",
+          "Lv.4: Damage increases to 115%",
+          "Lv.5: Damage increases to 125%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至105%",
+          "Lv.3伤害增加至110%",
+          "Lv.4伤害增加至115%",
+          "Lv.5伤害增加至125%"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3052",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/3052.png",
+      "name": {
+        "vi": "Sự thật của mọi thứ",
+        "en": "truth of things",
+        "zh": "道物之真理"
+      },
+      "summary": {
+        "vi": "Gắn một dấu hiệu vào vương miện và tấn công vương miện được đánh dấu để gây thêm sát thương.",
+        "en": "Attach a mark to the enemy, and attack the marked enemy to cause increased damage.",
+        "zh": "为敌方附加标记，攻击带有标记的敌方造成伤害提升。"
+      },
+      "detail": {
+        "vi": "Hiệu ứng duy nhất. cờ vua Sau vòng đấu có 40% khả năng dùng thang để đánh dấu, tối đa là 3 thang. Khi tấn công quân đoàn bằng vảy, mỗi vảy tăng sát thương thêm 33%. Một trận chiến có 1, 2 hoặc 3 vảy sẽ chuyển tất cả các vảy thành nhìn xuyên thấu trong 2 hiệp khi máu của nó dưới 30%, 40% hoặc 60%.",
+        "en": "Unique Effect. After the enemy's turn ends, there is a 40% probability of using scales to mark it, with a maximum of 3 scales. When attacking enemies with scales, each scale increases damage by 33%. An enemy with 1, 2, or 3 scales will convert all scales into see-through when its health is below 30%, 40%, or 60%, which lasts for 2 rounds.",
+        "zh": "唯一效果。\n敌方回合结束后，有40%概率使用天平将之标记，上限3个天平。攻击带有天平的敌方时，每个天平提升33%伤害。\n带有1、2、3个天平的敌方，在生命低于30%、40%、60%时，将会把所有天平转化为看破，持续2回合。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "3053",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/3053.png",
+      "name": {
+        "vi": "Trừ tà",
+        "en": "Exorcism",
+        "zh": "退魔"
+      },
+      "summary": {
+        "vi": "Tấn công một đội quân bị đánh dấu sẽ gây sát thương cao.",
+        "en": "Attacking marked enemies causes high damage.",
+        "zh": "攻击带有标记的敌方造成高额伤害。"
+      },
+      "detail": {
+        "vi": "Rút Thoái Ma Kiếm ra, hóa thành thần vàng, gây 263% sát thương vật phẩm tiêu chuẩn và đánh dấu nó bằng thang đo. Nếu Hiệp Chủng có trí tuệ, thay vào đó nó sẽ gây 300% sát thương cho mạng sống hiện tại (không quá 600% lực tấn công). Sát thương này bỏ qua Khiên, không thể chia sẻ và không kích hoạt Ngự Hồn và nội tại của nó.",
+        "en": "Pull out the Exorcism Sword and transform into a golden god, causing 263% of the attack damage to the enemy target and marking it with a scale. If the enemy has Seethrough, it will instead cause damage equal to 300% of its current life (not exceeding 600% of its attack). This damage ignores Shield, cannot be shared, and does not trigger its Souls or passive.",
+        "zh": "拔出退魔剑，变身为金色神灵，对敌方目标造成攻击263%伤害并使用天平将之标记。\n若敌方带有看破，则改为造成其当前生命300%伤害（不超过攻击600%），此次伤害无视护盾、无法分担、不触发其御魂及被动。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 276%",
+          "Cấp 3: Sát thương tăng lên 289%",
+          "Cấp 4 Sát thương tăng lên 302%",
+          "Cấp 5: Sát thương tăng lên 329%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 276%",
+          "Lv.3: Damage increases to 289%",
+          "Lv.4: Damage increases to 302%",
+          "Lv.5: Damage increases to 329%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至276%",
+          "Lv.3伤害增加至289%",
+          "Lv.4伤害增加至302%",
+          "Lv.5伤害增加至329%"
+        ]
+      },
+      "extra_skills": []
+    }
+  ],
+  "294": [
+    {
+      "skill_id": "2941",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/2941.png",
+      "name": {
+        "vi": "Miyaki Maru",
+        "en": "Miyaki Maru",
+        "zh": "弥弥切丸"
+      },
+      "summary": {
+        "vi": "Tấn công mục tiêu , gây sát thương.",
+        "en": "Attack enemy target, causing damage.",
+        "zh": "攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Rút \"Quỷ kiếm·Mimi Kirimaru\" ra chém mục tiêu gây 80% sát thương đòn đánh.",
+        "en": "Pull out the \"Demon Exorcist Knife·Yami-Kirimaru\" and slash the enemy target, causing 80% of the attack damage.",
+        "zh": "拔出『退魔刀·弥弥切丸』砍击敌方目标，造成攻击80%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 84%",
+          "Cấp 3: Sát thương tăng lên 88%",
+          "Cấp 4 Sát thương tăng lên 92%",
+          "Cấp 5: có xác suất 25% mời đánh cùng 1~2 đồng đội ngẫu nhiên"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 84%",
+          "Lv.3: Damage increases to 88%",
+          "Lv.4: Damage increases to 92%",
+          "Lv.5: has 25% probability of assisted attack 1~2 random ally"
+        ],
+        "zh": [
+          "Lv.2伤害增加至84%",
+          "Lv.3伤害增加至88%",
+          "Lv.4伤害增加至92%",
+          "Lv.5有25%概率邀战1～2名随机友方"
+        ]
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "2942",
+      "orb_cost": 0,
+      "icon_url": "/cdn-img/skill/2942.png",
+      "name": {
+        "vi": "Qua Kính Nhìn",
+        "en": "Through the Looking Glass",
+        "zh": "镜花水月"
+      },
+      "summary": {
+        "vi": "Khi nhận sát thương hoặc kích hoạt kháng cự sẽ có cơ hội phản công và tăng sát thương cho bản thân.",
+        "en": "When receiving damage or triggering resistance, there is a chance to counterattack the enemy and increase its own damage.",
+        "zh": "受到伤害或触发抵抗时，有概率反击敌方并提升自身伤害。"
+      },
+      "detail": {
+        "vi": "Khi nhận sát thương hoặc kích hoạt kháng cự, có 35% cơ hội nhận được 1 lớp sợ hãi. Nếu không thể di chuyển, bạn sẽ phản công. Có thể được kích hoạt nhiều nhất một lần trong một đòn tấn công. Giới hạn trên của nỗi sợ hãi là 4 cấp độ và mỗi cấp độ kéo dài trong 4 vòng.",
+        "en": "When receiving damage or triggering resistance, there is a 35% chance to gain 1 layer of fear. If you are not unable to move, you will counterattack the enemy. Can be triggered at most once in a single attack. The upper limit of fear is 4 levels, and each level lasts for 4 rounds.",
+        "zh": "受到伤害或触发抵抗时，有35%概率获得1层畏，若自身未处于无法动作则反击敌方。\n单次攻击内最多触发1次。\n畏上限4层，每层持续4回合。"
+      },
+      "upgrades": {
+        "vi": [],
+        "en": [],
+        "zh": []
+      },
+      "extra_skills": []
+    },
+    {
+      "skill_id": "2943",
+      "orb_cost": 3,
+      "icon_url": "/cdn-img/skill/2943.png",
+      "name": {
+        "vi": "Hàng trăm bóng ma trong đêm",
+        "en": "Hundreds of Ghosts at Night",
+        "zh": "百鬼夜行"
+      },
+      "summary": {
+        "vi": "Tăng sát thương của bản thân, tấn công danh hiệu và gây sát thương.",
+        "en": "Increase own damage, attack enemy target, and cause damage.",
+        "zh": "提升自身伤害，攻击敌方目标，造成伤害。"
+      },
+      "detail": {
+        "vi": "Đạt được 1 lớp sợ hãi kéo dài 4 hiệp, rút ra \"Quỷ kiếm·Mimi Kirimaru\" chém mục tiêu mạnh mẽ, gây 120% sát thương đòn đánh.",
+        "en": "Acquire 1 layer of fear that lasts for 4 rounds, and pull out the \"Demon Sword·Yimi Kirimaru\" to powerfully slash the enemy target, causing damage equal to 120% of the attack.",
+        "zh": "获得1层持续4回合的畏，并拔出『退魔刀·弥弥切丸』强力斩击敌方目标，造成攻击120%伤害。"
+      },
+      "upgrades": {
+        "vi": [
+          "Cấp 2 Sát thương tăng lên 126%",
+          "Cấp 3: Sát thương tăng lên 132%",
+          "Cấp 4 Sát thương tăng lên 138%",
+          "Cấp 5: Sát thương tăng lên 150%"
+        ],
+        "en": [
+          "Lv.2: Damage increases to 126%",
+          "Lv.3: Damage increases to 132%",
+          "Lv.4: Damage increases to 138%",
+          "Lv.5: Damage increases to 150%"
+        ],
+        "zh": [
+          "Lv.2伤害增加至126%",
+          "Lv.3伤害增加至132%",
+          "Lv.4伤害增加至138%",
+          "Lv.5伤害增加至150%"
         ]
       },
       "extra_skills": []
