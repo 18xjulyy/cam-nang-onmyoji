@@ -15,6 +15,7 @@
     souls: `<img class="nav-game-icon" src="/assets/icons/souls_icon.png" alt="" />`,
     pvp: `<img class="nav-game-icon" src="/assets/icons/pvp_icon.png" alt="" />`,
     builder: `<img class="nav-game-icon" src="/assets/icons/onmyouji_arts.png" alt="" />`,
+    cg: `<img class="nav-game-icon" src="/assets/icons/talisman_missions.png" alt="" />`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>`,
     speed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7Z"/></svg>`,
@@ -53,6 +54,7 @@
       navSouls: "Ngự Hồn & Khế Linh",
       navPvp: "Đấu Kỹ & Cờ Tự Động",
       navBuilder: "Xếp Đội & Trục Tốc",
+      navCg: "Phim CG & Cốt Truyện",
       mobOverview: "Tổng Quan",
       mobEncounter: "Phùng Ma",
       mobShikigami: "Thức Thần",
@@ -167,7 +169,15 @@
       builderSlotPrefix: "Vị trí",
       builderSpeedInput: "Tốc độ",
       builderOnmyojiName: "Anh Kiệt / Âm Dương Sư",
+      builderSize5Btn: "5 Thức Thần (Đội chuẩn)",
+      builderSize6Btn: "6 Thức Thần (Ca Kỹ)",
       speedTimelineTitle: "Thứ Tự Ra Chiêu Thực Tế (Từ Nhanh Đến Chậm)",
+      cgSearchPlaceholder: "Tìm phim CG theo tên thức thần, cốt truyện...",
+      cgSynopsisLabel: "Bối Cảnh & Tóm Tắt Cốt Truyện",
+      cgDialogueLabel: "Bản Dịch Lời Thoại Tiêu Biểu Trong CG",
+      cgFeaturedHeroesLabel: "Thức Thần Xuất Hiện",
+      cgDirectMp4Btn: "Mở video HD gốc",
+      cgWatchFromDossier: "Xem Phim CG Cốt Truyện",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
       toastSynced: "Đã đồng bộ dữ liệu mới nhất!",
       toastLoadedBuilder: "Đã nạp đội hình vào bàn mô phỏng!",
@@ -209,6 +219,7 @@
       navSouls: "Souls & Bondlings",
       navPvp: "PvP & Auto-Chess",
       navBuilder: "Team & Speed Builder",
+      navCg: "Story CG Cinematics",
       mobOverview: "Overview",
       mobEncounter: "Bosses",
       mobShikigami: "Shikigami",
@@ -323,7 +334,15 @@
       builderSlotPrefix: "Slot",
       builderSpeedInput: "Speed",
       builderOnmyojiName: "Champion / Onmyoji",
+      builderSize5Btn: "5 Shikigami (Standard)",
+      builderSize6Btn: "6 Shikigami (Songstress)",
       speedTimelineTitle: "Computed Turn-Order Timeline (Fastest to Slowest)",
+      cgSearchPlaceholder: "Search CG cinematics by Shikigami or arc...",
+      cgSynopsisLabel: "Story Context & Translated Synopsis",
+      cgDialogueLabel: "Translated Iconic CG Dialogue",
+      cgFeaturedHeroesLabel: "Featured Shikigami",
+      cgDirectMp4Btn: "Open Direct HD Video",
+      cgWatchFromDossier: "Watch Official Story CG",
       toastCopied: "Copied to clipboard!",
       toastSynced: "Database synchronized!",
       toastLoadedBuilder: "Preset loaded into Team Builder!",
@@ -365,6 +384,7 @@
       navSouls: "御魂与契灵",
       navPvp: "斗技与百鬼弈",
       navBuilder: "阵容与配速模拟",
+      navCg: "剧情CG剧场",
       mobOverview: "总览",
       mobEncounter: "逢魔",
       mobShikigami: "式神",
@@ -479,7 +499,15 @@
       builderSlotPrefix: "位置",
       builderSpeedInput: "速度",
       builderOnmyojiName: "英杰 / 阴阳师",
+      builderSize5Btn: "5人常规阵容",
+      builderSize6Btn: "6人歌伎阵容",
       speedTimelineTitle: "实战出手顺序时间轴（由快至慢）",
+      cgSearchPlaceholder: "按式神名称或篇章搜索官方CG...",
+      cgSynopsisLabel: "剧情背景与篇章梗概",
+      cgDialogueLabel: "CG经典台词摘录",
+      cgFeaturedHeroesLabel: "登场相关式神",
+      cgDirectMp4Btn: "打开原画视频",
+      cgWatchFromDossier: "观看专属剧情CG",
       toastCopied: "已复制到剪贴板！",
       toastSynced: "最新数据同步完成！",
       toastLoadedBuilder: "已导入阵容配速模拟器！",
@@ -517,14 +545,15 @@
     pvpFilter: { subtab: "duel", tier: "all", q: "" },
     activeDrawerHeroId: null,
     dossierAwakeMode: "post",
+    cgFilter: { cat: "all", q: "", activeId: "cg_01" },
     builderSlots: [
-      { heroid: 597, soulId: 300074, spd: 192 },
-      { heroid: 596, soulId: 300036, spd: 185 },
-      { heroid: 557, soulId: 300083, spd: 178 },
-      { heroid: 554, soulId: 300048, spd: 152 },
-      { heroid: 372, soulId: 300073, spd: 132 },
-      { heroid: 591, soulId: 300074, spd: 125 },
+      { heroid: 596, soulId: 300019, spd: 192 },
+      { heroid: 554, soulId: 300079, spd: 182 },
+      { heroid: 557, soulId: 300089, spd: 155 },
+      { heroid: 372, soulId: 300034, spd: 132 },
+      { heroid: 597, soulId: 300048, spd: 124 },
     ],
+    builderExtraSlot: { heroid: 251, soulId: 300048, spd: 131 },
     builderOnmyojiSpd: 142,
   };
 
@@ -717,6 +746,7 @@
       { id: "souls", label: ui("navSouls"), icon: ICONS.souls },
       { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp },
       { id: "builder", label: ui("navBuilder"), icon: ICONS.builder },
+      { id: "cg", label: ui("navCg"), icon: ICONS.cg },
     ];
 
     const currentDef = navDefs.find((n) => n.id === STATE.view) || navDefs[0];
@@ -1760,21 +1790,49 @@
      View 6: Interactive Team Builder & Live Turn-Order Speed Simulator
      ======================================================================== */
 
+  function extractEstimatedMemberSpd(member, team, idx, totalSlots) {
+    const noteVi = (member.note && (member.note.vi || member.note.en)) || "";
+    const rangeMatch = noteVi.match(/(?:Tốc|SPD)[^0-9<>]*(\d{2,3}(?:\.\d+)?)\s*[-~]\s*(\d{2,3}(?:\.\d+)?)/i);
+    if (rangeMatch) {
+      return Math.round(( parseFloat(rangeMatch[1]) + parseFloat(rangeMatch[2]) ) / 2);
+    }
+    const gtMatch = noteVi.match(/(?:Tốc|SPD)\s*>\s*(\d{2,3})/i);
+    if (gtMatch) {
+      return Number(gtMatch[1]) + 3;
+    }
+    const ltMatch = noteVi.match(/(?:Tốc|SPD)\s*<\s*(\d{2,3})/i);
+    if (ltMatch) {
+      return Number(ltMatch[1]) - 4;
+    }
+    const exactMatch = noteVi.match(/(?:Tốc|SPD)[^0-9]*(\d{3})/i);
+    if (exactMatch) {
+      return Number(exactMatch[1]);
+    }
+    return Math.max(115, 190 - idx * Math.floor(68 / Math.max(1, totalSlots - 1)));
+  }
+
   function loadEncounterTeamIntoBuilder(team) {
-    const newSlots = [];
-    team.members.slice(0, 6).forEach((m, idx) => {
+    const members = (team.members || []).slice(0, 6);
+    if (!members.length) return;
+    const newSlots = members.map((m, idx) => {
       const hero = findHeroByCn(m.cn_key) || STATE.hub.shikigami[idx];
-      const soulMatch = STATE.hub.souls.find((s) => t(m.souls).includes(t(s.name))) || STATE.hub.souls[0];
-      newSlots.push({
+      const primarySoulPart = t(m.souls).split("+")[0].split("/")[0].trim().toLowerCase();
+      const soulMatch =
+        STATE.hub.souls.find((s) => t(s.name).toLowerCase() === primarySoulPart) ||
+        STATE.hub.souls.find((s) => t(m.souls).toLowerCase().includes(t(s.name).toLowerCase())) ||
+        STATE.hub.souls[0];
+      return {
         heroid: hero.heroid,
         soulId: soulMatch.soul_id,
-        spd: 195 - idx * 12,
-      });
+        spd: extractEstimatedMemberSpd(m, team, idx, members.length),
+      };
     });
-    while (newSlots.length < 6) {
-      newSlots.push({ heroid: STATE.hub.shikigami[newSlots.length].heroid, soulId: STATE.hub.souls[0].soul_id, spd: 125 });
-    }
     STATE.builderSlots = newSlots;
+    if (team.champion_setup && team.champion_setup.key === "seimei") {
+      STATE.builderOnmyojiSpd = 128;
+    } else {
+      STATE.builderOnmyojiSpd = 142;
+    }
     showToast(ui("toastLoadedBuilder"));
     setView("builder");
   }
@@ -1801,6 +1859,7 @@
       }
     });
 
+    const isSix = STATE.builderSlots.length === 6;
     const heroOptions = STATE.hub.shikigami
       .map((h) => ({ id: h.heroid, label: `${t(h.name)} (${h.rarity})` }));
     const soulOptions = STATE.hub.souls.map((s) => ({ id: s.soul_id, label: t(s.name) }));
@@ -1818,18 +1877,25 @@
       </div>
 
       <div class="filter-toolbar">
-        <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">${esc(ui("builderLoadPresetLabel"))}</span>
-        <select id="builderPresetSelect" class="builder-select" style="max-width:380px;">
-          <option value="">${esc(ui("builderSelectPreset"))}</option>
-          ${presets.map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}
-        </select>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:12.5px;color:var(--text-secondary);">${esc(ui("builderOnmyojiName"))}:</span>
-          <input type="number" id="builderOnmSpd" class="builder-input mono" style="width:86px;" min="100" max="300" value="${STATE.builderOnmyojiSpd}" />
+        <div class="pill-group" role="group">
+          <button type="button" class="filter-pill ${!isSix ? "active" : ""}" data-builder-size="5">${esc(ui("builderSize5Btn"))}</button>
+          <button type="button" class="filter-pill ${isSix ? "active" : ""}" data-builder-size="6">${esc(ui("builderSize6Btn"))}</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;">
+          <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">${esc(ui("builderLoadPresetLabel"))}</span>
+          <select id="builderPresetSelect" class="builder-select" style="max-width:340px;">
+            <option value="">${esc(ui("builderSelectPreset"))}</option>
+            ${presets.map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}
+          </select>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;color:var(--text-secondary);white-space:nowrap;">${esc(ui("builderOnmyojiName"))}:</span>
+            <input type="number" id="builderOnmSpd" class="builder-input mono" style="width:82px;" min="100" max="300" value="${STATE.builderOnmyojiSpd}" />
+          </div>
         </div>
       </div>
 
-      <div class="builder-grid">
+      <div class="builder-grid ${isSix ? "slots-6" : "slots-5"}">
         ${STATE.builderSlots
           .map((sl, idx) => {
             const hero = findHeroById(sl.heroid) || STATE.hub.shikigami[0];
@@ -1882,6 +1948,21 @@
         )
         .join("");
     };
+
+    container.querySelectorAll("[data-builder-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetLen = Number(btn.dataset.builderSize);
+        if (targetLen === 5 && STATE.builderSlots.length > 5) {
+          STATE.builderExtraSlot = STATE.builderSlots[5];
+          STATE.builderSlots = STATE.builderSlots.slice(0, 5);
+          renderBuilder(container);
+        } else if (targetLen === 6 && STATE.builderSlots.length < 6) {
+          const sixth = STATE.builderExtraSlot || { heroid: 251, soulId: 300048, spd: 131 };
+          STATE.builderSlots = [...STATE.builderSlots, { ...sixth }];
+          renderBuilder(container);
+        }
+      });
+    });
 
     container.querySelector("#builderPresetSelect")?.addEventListener("change", (e) => {
       const found = presets.find((p) => p.id === e.target.value);
@@ -2207,6 +2288,27 @@
         </div>`
         : "";
 
+    const heroCgHtml =
+      hero.cg_videos && hero.cg_videos.length
+        ? `
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:7px;">${esc(ui("cgWatchFromDossier"))}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${hero.cg_videos
+              .map(
+                (cg) => `
+              <button type="button" class="btn" style="justify-content:space-between;height:auto;padding:8px 11px;" data-jump-cg="${esc(cg.id)}">
+                <span style="display:inline-flex;align-items:center;gap:9px;text-align:left;">
+                  ${ICONS.video}
+                  <span><strong>${esc(t(cg.title))}</strong></span>
+                </span>
+                ${ICONS.arrowRight}
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        : "";
     const pvpTeamsHtml =
       bonds.pvp_teams && bonds.pvp_teams.length
         ? `
@@ -2302,6 +2404,7 @@
 
             ${demonBondHtml}
             ${partnersHtml}
+            ${heroCgHtml}
             ${encTeamsHtml}
             ${pvpTeamsHtml}
           </section>
@@ -2349,6 +2452,14 @@
         STATE.pvpFilter.subtab = btn.dataset.jumpPvp || "duel";
         closeHeroDrawer();
         setView("pvp");
+      });
+    });
+
+    body.querySelectorAll("[data-jump-cg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.cgFilter.activeId = btn.dataset.jumpCg;
+        closeHeroDrawer();
+        setView("cg");
       });
     });
 
@@ -2453,6 +2564,178 @@
     `;
   }
 
+  function renderCgGallery(container) {
+    const cgs = STATE.hub.cg_videos || [];
+    if (!cgs.length) {
+      container.innerHTML = `<div style="color:var(--text-muted);padding:24px;">${esc(ui("searchEmpty"))}</div>`;
+      return;
+    }
+
+    const cf = STATE.cgFilter;
+    const activeCg = cgs.find((x) => x.id === cf.activeId) || cgs[0];
+    cf.activeId = activeCg.id;
+
+    const cats = ["all", "shikigami", "story", "collab", "onmyoji"];
+    const getCatLabel = (ck) => {
+      if (ck === "all") return ui("filterAll");
+      const sample = cgs.find((x) => x.category === ck);
+      return sample ? t(sample.category_label) : ck;
+    };
+
+    const quotesArr = (activeCg.dialogue && activeCg.dialogue[STATE.lang]) || [];
+    const quotesHtml = quotesArr.length
+      ? `
+      <div>
+        <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("cgDialogueLabel"))}</div>
+        <div class="cg-dialogue-stack">
+          ${quotesArr.map((q) => `<div class="cg-quote-card">${esc(q)}</div>`).join("")}
+        </div>
+      </div>`
+      : "";
+
+    const featHeroesHtml =
+      activeCg.featured_heroes && activeCg.featured_heroes.length
+        ? `
+      <div>
+        <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("cgFeaturedHeroesLabel"))}</div>
+        <div class="cg-featured-heroes">
+          ${activeCg.featured_heroes
+            .map(
+              (fh) => `
+            <button type="button" class="cg-hero-chip" data-open-heroid="${fh.heroid}">
+              <img src="${esc(fh.avatar_url)}" alt="${esc(t(fh.name))}" loading="lazy" />
+              <span>${esc(t(fh.name))}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+        : "";
+
+    container.innerHTML = `
+      <section class="cg-theater-card">
+        <div class="cg-video-stage">
+          <video
+            id="cgActivePlayer"
+            class="cg-native-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="${esc(activeCg.cover_url)}"
+            src="${esc(activeCg.mp4_url)}"
+          ></video>
+        </div>
+        <div class="cg-lore-panel">
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span class="tag tag-gold">${esc(t(activeCg.category_label))}</span>
+              ${activeCg.date ? `<span class="tag mono">${esc(activeCg.date)}</span>` : ""}
+            </div>
+            <h2 class="cg-theater-title">${esc(t(activeCg.title))}</h2>
+          </div>
+
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("cgSynopsisLabel"))}</div>
+            <div class="cg-synopsis-box">${esc(t(activeCg.synopsis))}</div>
+          </div>
+
+          ${quotesHtml}
+          ${featHeroesHtml}
+
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+            <a class="btn btn-xs btn-primary" href="${esc(activeCg.mp4_url)}" target="_blank" rel="noopener noreferrer">
+              ${ICONS.external}
+              <span>${esc(ui("cgDirectMp4Btn"))}</span>
+            </a>
+            <button type="button" class="btn btn-xs" data-copy="${esc(activeCg.mp4_url)}">
+              ${ICONS.copy}
+              <span>${esc(ui("copyLinkBtn"))}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="filter-toolbar">
+        <div class="pill-group">
+          ${cats
+            .map(
+              (ck) =>
+                `<button type="button" class="filter-pill ${cf.cat === ck ? "active" : ""}" data-cg-cat="${ck}">${esc(
+                  getCatLabel(ck)
+                )}</button>`
+            )
+            .join("")}
+        </div>
+        <input type="search" id="cgInlineSearch" class="inline-search" value="${esc(cf.q)}" placeholder="${esc(
+      ui("cgSearchPlaceholder")
+    )}" />
+      </div>
+
+      <div id="cgGalleryMount" class="cg-gallery-grid"></div>
+    `;
+
+    const paintCgGrid = () => {
+      const q = STATE.cgFilter.q.trim().toLowerCase();
+      const filtered = cgs.filter((item) => {
+        if (STATE.cgFilter.cat !== "all" && item.category !== STATE.cgFilter.cat) return false;
+        if (q) {
+          const matchTitle = t(item.title).toLowerCase().includes(q);
+          const matchSyn = t(item.synopsis).toLowerCase().includes(q);
+          const matchHero = (item.featured_heroes || []).some((fh) => t(fh.name).toLowerCase().includes(q));
+          if (!matchTitle && !matchSyn && !matchHero) return false;
+        }
+        return true;
+      });
+      const mount = container.querySelector("#cgGalleryMount");
+      mount.innerHTML = filtered.length
+        ? filtered
+            .map(
+              (item) => `
+            <article class="cg-card ${item.id === STATE.cgFilter.activeId ? "active" : ""}" data-select-cg="${esc(item.id)}">
+              <div class="cg-thumb-wrap">
+                <img src="${esc(item.cover_url)}" alt="${esc(t(item.title))}" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="cg-play-pill">${ICONS.video}</span>
+              </div>
+              <div class="cg-card-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <span class="tag tag-gold">${esc(t(item.category_label))}</span>
+                  ${item.date ? `<span style="font-size:11px;color:var(--text-muted);" class="mono">${esc(item.date)}</span>` : ""}
+                </div>
+                <div class="cg-card-title">${esc(t(item.title))}</div>
+                <div class="cg-card-desc">${esc(t(item.synopsis))}</div>
+              </div>
+            </article>`
+            )
+            .join("")
+        : `<div style="color:var(--text-muted);padding:24px;">${esc(ui("searchEmpty"))}</div>`;
+
+      mount.querySelectorAll("[data-select-cg]").forEach((card) => {
+        card.addEventListener("click", () => {
+          STATE.cgFilter.activeId = card.dataset.selectCg;
+          renderCgGallery(container);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          const vid = container.querySelector("#cgActivePlayer");
+          vid?.play().catch(() => {});
+        });
+      });
+    };
+
+    container.querySelectorAll("[data-cg-cat]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.cgFilter.cat = b.dataset.cgCat;
+        renderCgGallery(container);
+      });
+    });
+
+    container.querySelector("#cgInlineSearch")?.addEventListener("input", (e) => {
+      STATE.cgFilter.q = e.target.value;
+      paintCgGrid();
+    });
+
+    paintCgGrid();
+    bindCommonCardActions(container);
+  }
+
   function renderViewport() {
     const vp = document.getElementById("mainViewport");
     if (!vp || !STATE.hub) return;
@@ -2463,6 +2746,7 @@
     else if (STATE.view === "souls") renderSouls(vp);
     else if (STATE.view === "pvp") renderPvp(vp);
     else if (STATE.view === "builder") renderBuilder(vp);
+    else if (STATE.view === "cg") renderCgGallery(vp);
   }
 
   /* Global Search Dropdown (Active Language Only) */

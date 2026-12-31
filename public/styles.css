@@ -1820,9 +1820,225 @@ img {
 
 .builder-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 20px;
+}
+
+.builder-grid.slots-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1260px) {
+  .builder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   CG Story Cinema Theater & Translated Lore Gallery
+   ========================================================================== */
+
+.cg-theater-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.cg-video-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #050608;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.cg-native-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+
+.cg-lore-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.cg-theater-title {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+}
+
+.cg-synopsis-box {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+.cg-dialogue-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cg-quote-card {
+  background: var(--bg-surface-2);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: 4px 10px 10px 4px;
+  padding: 9px 13px;
+  font-size: 12.8px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.56;
+}
+
+.cg-featured-heroes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cg-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 99px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.cg-hero-chip:hover {
+  border-color: var(--border-accent);
+}
+
+.cg-hero-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cg-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+
+.cg-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.cg-card:hover,
+.cg-card.active {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+}
+
+.cg-card.active {
+  box-shadow: 0 0 0 1px var(--border-accent), var(--shadow-card);
+}
+
+.cg-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-surface-2);
+  overflow: hidden;
+}
+
+.cg-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.cg-card:hover .cg-thumb-wrap img {
+  transform: scale(1.04);
+}
+
+.cg-play-pill {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(11, 12, 15, 0.78);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-gold);
+  display: grid;
+  place-items: center;
+}
+
+.cg-play-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cg-card-body {
+  padding: 12px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.cg-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.cg-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1040px) {
+  .cg-theater-card {
+    grid-template-columns: 1fr;
+  }
 }
 
 .builder-slot {
@@ -2933,7 +3149,8 @@ img {
     text-align: center;
   }
 
-  .builder-grid {
+  .builder-grid,
+  .builder-grid.slots-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -3132,7 +3349,8 @@ img {
   }
 
   .soul-grid,
-  .builder-grid {
+  .builder-grid,
+  .builder-grid.slots-6 {
     grid-template-columns: 1fr;
   }
 

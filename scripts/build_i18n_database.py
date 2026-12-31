@@ -38,6 +38,7 @@ from awakening_and_bonds import (
     build_merged_awake_skills,
     collect_awake_zh_strings,
 )
+from cg_story_catalog import build_cg_archive_i18n
 
 RARITY_MAP = {6: "UR", 5: "SP", 4: "SSR", 3: "SR", 2: "R", 1: "N"}
 CJK_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
@@ -2166,6 +2167,7 @@ def main():
         SHIKIGAMI_CATALOG,
         en_lower_to_hero,
     )
+    cg_videos_out = build_cg_archive_i18n(shikigami_out)
 
     schedules_i18n = {
         "duel": {
@@ -2197,6 +2199,7 @@ def main():
             "collab": sum(1 for x in shikigami_out if x.get("is_collab")),
             "souls": len(souls_out),
             "videos": 31,
+            "cg_videos": len(cg_videos_out),
             "draft": len(draft_out),
             "demon": len(demon_out),
         },
@@ -2209,6 +2212,7 @@ def main():
         "draft_duel": draft_out,
         "demon_duel": demon_out,
         "pvp_archetypes": pvp_out,
+        "cg_videos": cg_videos_out,
     }
 
     # KIỂM ĐỊNH NGHIÊM NGẶT: Đảm bảo 0% chữ Hán lọt vào bất kỳ trường 'vi' hoặc 'en' nào, và 0% dấu Tiếng Việt lọt vào 'en' hoặc 'zh'!

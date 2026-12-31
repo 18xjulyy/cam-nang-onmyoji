@@ -27,10 +27,12 @@ import fetch_awakening_data  # noqa: E402
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
-def download_img(kind: str, item_id: str, dst_fp: str):
+def download_img(kind: str, item_id: str, dst_fp: str, custom_url: str = ""):
     if os.path.isfile(dst_fp) and os.path.getsize(dst_fp) > 120:
         return True
-    if kind == "shishen":
+    if custom_url:
+        urls = [custom_url]
+    elif kind == "shishen":
         urls = [
             f"https://yys.res.netease.com/pc/zt/20161108171335/data/shishen/{item_id}.png",
             f"https://cbg-yys.res.netease.com/game_res/hero/{item_id}/{item_id}.png",
@@ -119,19 +121,28 @@ def main():
     tasks = []
     for h in hub["shikigami"]:
         hid = str(h["heroid"])
-        tasks.append(("shishen", hid, os.path.join(PUBLIC_DIR, "cdn-img", "shishen", f"{hid}.png")))
+        tasks.append(("shishen", hid, os.path.join(PUBLIC_DIR, "cdn-img", "shishen", f"{hid}.png"), ""))
         for sk in h.get("skills", []):
             ic = sk["icon_url"].rsplit("/", 1)[-1].replace(".png", "")
             if ic.isdigit():
-                tasks.append(("skill", ic, os.path.join(PUBLIC_DIR, "cdn-img", "skill", f"{ic}.png")))
+                tasks.append(("skill", ic, os.path.join(PUBLIC_DIR, "cdn-img", "skill", f"{ic}.png"), ""))
             for ex in (sk.get("extra_skills") or []) + (sk.get("extra_skills_pre") or []):
                 ex_ic = str(ex.get("icon_url") or "").rsplit("/", 1)[-1].replace(".png", "")
                 if ex_ic.isdigit():
-                    tasks.append(("skill", ex_ic, os.path.join(PUBLIC_DIR, "cdn-img", "skill", f"{ex_ic}.png")))
+                    tasks.append(("skill", ex_ic, os.path.join(PUBLIC_DIR, "cdn-img", "skill", f"{ex_ic}.png"), ""))
     for s in hub["souls"]:
         if s["icon_url"].startswith("/cdn-img/suit/"):
             sid = str(s["soul_id"])
-            tasks.append(("suit", sid, os.path.join(PUBLIC_DIR, "cdn-img", "suit", f"{sid}.png")))
+            tasks.append(("suit", sid, os.path.join(PUBLIC_DIR, "cdn-img", "suit", f"{sid}.png"), ""))
+
+    cg_cov_dir = os.path.join(PUBLIC_DIR, "cdn-img", "cg_covers")
+    os.makedirs(cg_cov_dir, exist_ok=True)
+    for cg in hub.get("cg_videos", []):
+        rc = cg.get("remote_cover") or ""
+        lc = cg.get("cover_url") or ""
+        if rc and lc.startswith("/cdn-img/cg_covers/"):
+            fn = lc.rsplit("/", 1)[-1]
+            tasks.append(("cg", cg["id"], os.path.join(cg_cov_dir, fn), rc))
 
     print(f"Verifying / downloading {len(tasks)} static CDN images into public/cdn-img/...")
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
