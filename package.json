@@ -9,5 +9,9 @@
   },
   "scripts": {
     "build": "echo \"Static bundle ready in public/\""
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.10",
+    "mongodb": "^8.0.0"
   }
 }

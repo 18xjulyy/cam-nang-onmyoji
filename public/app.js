@@ -367,6 +367,12 @@
       shardAllWishesFullTag: "✓ Đã lấp đủ mảnh cầu",
       toastWishAlreadyFull: "Mục tiêu cầu Thức Thần này đã được lấp đủ mảnh!",
       toastTradeActionError: "Không thể xử lý yêu cầu lúc này, vui lòng tải lại trang và thử lại!",
+      cgFavFilter: "★ Đã lưu",
+      cgFavAddBtn: "★ Lưu CG",
+      cgFavSavedBtn: "★ Đã lưu CG",
+      cgViewsUnit: "lượt xem",
+      toastCgFavSaved: "Đã lưu phim CG vào tủ phim cá nhân!",
+      toastCgFavRemoved: "Đã bỏ lưu phim CG khỏi tủ phim cá nhân.",
       notifNewTradeToast: "Có yêu cầu đổi mảnh mới gửi tới bài cầu nguyện của bạn!",
       notifAcceptedToast: "Yêu cầu đổi mảnh của bạn vừa được chủ bài chấp nhận!",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
@@ -715,6 +721,12 @@
       shardAllWishesFullTag: "✓ All Wishes Filled",
       toastWishAlreadyFull: "This Shikigami wish target is already completely filled!",
       toastTradeActionError: "Could not process this trade request right now, please refresh and try again!",
+      cgFavFilter: "★ Saved",
+      cgFavAddBtn: "★ Save CG",
+      cgFavSavedBtn: "★ Saved CG",
+      cgViewsUnit: "views",
+      toastCgFavSaved: "Saved CG to your personal library!",
+      toastCgFavRemoved: "Removed CG from your saved library.",
       notifNewTradeToast: "New shard trade request arrived on your listing!",
       notifAcceptedToast: "Your shard trade request was accepted!",
       toastCopied: "Copied to clipboard!",
@@ -1063,6 +1075,12 @@
       shardAllWishesFullTag: "✓ 祈愿碎片已集满",
       toastWishAlreadyFull: "该式神祈愿目标碎片已集满，无需继续补片！",
       toastTradeActionError: "暂时无法处理该换片请求，请刷新页面后重试！",
+      cgFavFilter: "★ 已收藏",
+      cgFavAddBtn: "★ 收藏CG",
+      cgFavSavedBtn: "★ 已收藏CG",
+      cgViewsUnit: "次观看",
+      toastCgFavSaved: "已将该CG收藏至您的个人剧场库！",
+      toastCgFavRemoved: "已从个人剧场库移除该CG。",
       notifNewTradeToast: "您收到一条新的式神碎片交换申请！",
       notifAcceptedToast: "帖主已同意您的碎片交换申请！",
       toastCopied: "已复制到剪贴板！",
@@ -1161,6 +1179,8 @@
     activeDrawerHeroId: null,
     dossierAwakeMode: "post",
     cgFilter: { cat: "all", q: "", activeId: "cg_01" },
+    mongoUser: null,
+    cgViewedSession: {},
     cgPlayerSource: "youtube",
     cgSubEnabled: localStorage.getItem("onmyoji_cg_sub") !== "0",
     _activeVttUrl: null,
@@ -4545,12 +4565,20 @@
     const activeCg = cgs.find((x) => x.id === cf.activeId) || cgs[0];
     cf.activeId = activeCg.id;
 
-    const cats = ["all", "shikigami", "story", "collab", "onmyoji"];
+    const cats = ["all", "shikigami", "story", "collab", "onmyoji", ...(STATE.authUser ? ["fav"] : [])];
     const getCatLabel = (ck) => {
       if (ck === "all") return ui("filterAll");
+      if (ck === "fav") return ui("cgFavFilter");
       const sample = cgs.find((x) => x.category === ck);
       return sample ? t(sample.category_label) : ck;
     };
+    const favIds = Array.isArray(STATE.mongoUser?.cgLibrary?.favoriteCgIds) ? STATE.mongoUser.cgLibrary.favoriteCgIds : [];
+    const isFavCg = favIds.includes(activeCg.id);
+
+    if (!STATE.cgViewedSession[activeCg.id]) {
+      STATE.cgViewedSession[activeCg.id] = true;
+      recordCgViewMongo(activeCg.id);
+    }
 
     const subs = Array.isArray(activeCg.subtitles)
       ? activeCg.subtitles.filter((s) => getCgSubLineText(s).trim().length > 0)
@@ -4697,6 +4725,11 @@
                      </button>`
                   : ""
               }
+              <button type="button" id="btnToggleCgFav" class="btn btn-xs ${isFavCg ? "btn-primary" : ""}">
+                <span>${esc(isFavCg ? ui("cgFavSavedBtn") : ui("cgFavAddBtn"))}${
+        Number(activeCg.likesCount) > 0 ? ` (${Number(activeCg.likesCount)})` : ""
+      }</span>
+              </button>
               <button type="button" id="btnCgFullscreen" class="btn btn-xs">
                 ${ICONS.expand}
                 <span>${esc(ui("cgFullscreenBtn"))}</span>
@@ -4721,6 +4754,11 @@
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <span class="tag tag-gold">${esc(t(activeCg.category_label))}</span>
               ${activeCg.date ? `<span class="tag mono">${esc(activeCg.date)}</span>` : ""}
+              ${
+                Number(activeCg.viewsCount) > 0
+                  ? `<span class="tag mono" id="cgLiveViewsTag">${Number(activeCg.viewsCount)} ${esc(ui("cgViewsUnit"))}</span>`
+                  : ""
+              }
             </div>
             <h2 class="cg-theater-title">${esc(t(activeCg.title))}</h2>
           </div>
@@ -4843,6 +4881,15 @@
       syncCgSubtitleAtTime(videoEl ? videoEl.currentTime || 0 : 0);
     });
 
+    container.querySelector("#btnToggleCgFav")?.addEventListener("click", async () => {
+      if (!STATE.authUser) {
+        openAuthModal();
+        return;
+      }
+      await toggleCgFavoriteMongo(activeCg.id);
+      renderCgGallery(container);
+    });
+
     container.querySelector("#btnCgFullscreen")?.addEventListener("click", () => {
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
@@ -4873,8 +4920,10 @@
 
     const paintCgGrid = () => {
       const q = STATE.cgFilter.q.trim().toLowerCase();
+      const curFavSet = new Set(Array.isArray(STATE.mongoUser?.cgLibrary?.favoriteCgIds) ? STATE.mongoUser.cgLibrary.favoriteCgIds : []);
       const filtered = cgs.filter((item) => {
-        if (STATE.cgFilter.cat !== "all" && item.category !== STATE.cgFilter.cat) return false;
+        if (STATE.cgFilter.cat === "fav" && !curFavSet.has(item.id)) return false;
+        if (STATE.cgFilter.cat !== "all" && STATE.cgFilter.cat !== "fav" && item.category !== STATE.cgFilter.cat) return false;
         if (q) {
           const matchTitle = matchesI18nQuery(item.title, q);
           const matchSyn = matchesI18nQuery(item.synopsis, q);
@@ -5140,6 +5189,89 @@
     return Array.isArray(v.offers) && v.offers.some((o) => Number(o?.heroid) > 0 && Number(o?.count) > 0);
   }
 
+  async function getSupabaseAccessToken() {
+    if (!STATE.sbClient) return "";
+    try {
+      const { data } = await STATE.sbClient.auth.getSession();
+      return data?.session?.access_token || "";
+    } catch {
+      return "";
+    }
+  }
+
+  async function mongoApiFetch(urlPath, { method = "GET", body = null, auth = false } = {}) {
+    try {
+      const headers = {};
+      if (body !== null) headers["Content-Type"] = "application/json";
+      if (auth) {
+        const tok = await getSupabaseAccessToken();
+        if (!tok) return null;
+        headers.Authorization = `Bearer ${tok}`;
+      }
+      const res = await fetch(urlPath, {
+        method,
+        headers,
+        body: body !== null ? JSON.stringify(body) : undefined,
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function hydrateCgStoriesFromMongo() {
+    const data = await mongoApiFetch("/api/db/cg-stories");
+    if (data && data.ok && Array.isArray(data.items) && data.items.length && STATE.hub) {
+      STATE.hub.cg_videos = data.items;
+      if (STATE.view === "cg") renderViewport();
+    }
+  }
+
+  async function recordCgViewMongo(cgId) {
+    const data = await mongoApiFetch("/api/db/cg-stories", {
+      method: "POST",
+      body: { action: "view", cgId },
+    });
+    if (data && data.ok && STATE.hub && Array.isArray(STATE.hub.cg_videos)) {
+      const item = STATE.hub.cg_videos.find((x) => x.id === cgId);
+      if (item) {
+        item.viewsCount = Number(data.viewsCount) || (Number(item.viewsCount) || 0) + 1;
+      }
+    }
+  }
+
+  async function toggleCgFavoriteMongo(cgId) {
+    const data = await mongoApiFetch("/api/db/cg-stories", {
+      method: "POST",
+      auth: true,
+      body: { action: "toggle_favorite", cgId },
+    });
+    if (data && data.ok) {
+      if (!STATE.mongoUser) STATE.mongoUser = { cgLibrary: { favoriteCgIds: [], watchHistory: [] } };
+      if (!STATE.mongoUser.cgLibrary) STATE.mongoUser.cgLibrary = { favoriteCgIds: [], watchHistory: [] };
+      STATE.mongoUser.cgLibrary.favoriteCgIds = Array.isArray(data.favoriteCgIds) ? data.favoriteCgIds : [];
+      if (STATE.hub && Array.isArray(STATE.hub.cg_videos)) {
+        const item = STATE.hub.cg_videos.find((x) => x.id === cgId);
+        if (item && typeof data.likesCount === "number") item.likesCount = data.likesCount;
+      }
+      showToast(data.favorited ? ui("toastCgFavSaved") : ui("toastCgFavRemoved"));
+    }
+  }
+
+  async function syncMongoUserProfile(extraPayload = null) {
+    if (!STATE.authUser) {
+      STATE.mongoUser = null;
+      return;
+    }
+    const data = extraPayload
+      ? await mongoApiFetch("/api/db/users", { method: "POST", auth: true, body: extraPayload })
+      : await mongoApiFetch("/api/db/users", { method: "GET", auth: true });
+    if (data && data.ok && data.user) {
+      STATE.mongoUser = data.user;
+    }
+  }
+
   async function flushShardVaultCloudNow() {
     try {
       localStorage.setItem(getVaultLocalStorageKey(), JSON.stringify(STATE.shardVault));
@@ -5163,6 +5295,7 @@
         },
         { onConflict: "user_id" }
       );
+      await mongoApiFetch("/api/db/shards", { method: "POST", auth: true, body: { action: "save_vault", vault: v } });
     } catch {}
   }
 
@@ -5252,6 +5385,7 @@
             },
             { onConflict: "user_id" }
           );
+          await mongoApiFetch("/api/db/shards", { method: "POST", auth: true, body: { action: "save_vault", vault: v } });
         } catch {}
       }, 350);
     }
@@ -5471,7 +5605,7 @@
       const { data } = await STATE.sbClient.auth.getSession();
       if (data?.session?.user) {
         STATE.authUser = data.session.user;
-        await Promise.all([loadCloudShardVault(), fetchTradeRequests()]);
+        await Promise.all([loadCloudShardVault(), fetchTradeRequests(), syncMongoUserProfile({ preferences: { lang: STATE.lang, theme: STATE.theme } })]);
         await handleResumeAfterSignIn();
       }
     } catch {}
@@ -5484,7 +5618,7 @@
       STATE.authUser = session?.user || null;
       if (nextId && nextId !== prevId) {
         closeAuthModal(true);
-        await Promise.all([loadCloudShardVault(), fetchTradeRequests()]);
+        await Promise.all([loadCloudShardVault(), fetchTradeRequests(), syncMongoUserProfile({ preferences: { lang: STATE.lang, theme: STATE.theme } })]);
         setupSupabaseRealtime();
         if (STATE._pendingShardHeroId) {
           const hid = STATE._pendingShardHeroId;
@@ -5496,6 +5630,7 @@
       } else if (!nextId) {
         clearTimeout(STATE._vaultSyncTimer);
         STATE.tradeRequests = [];
+        STATE.mongoUser = null;
         setPendingTradeResume(null);
         STATE.shardVault = createEmptyShardVault();
       }
@@ -5928,6 +6063,7 @@
     };
 
     try {
+      let savedId = draft.id || "";
       let errObj = null;
       if (draft.id) {
         const { error } = await STATE.sbClient
@@ -5937,7 +6073,8 @@
           .eq("user_id", STATE.authUser.id);
         errObj = error;
       } else {
-        const { error } = await STATE.sbClient.from("shard_listings").insert(rowPayload);
+        const { data: insRow, error } = await STATE.sbClient.from("shard_listings").insert(rowPayload).select("id").maybeSingle();
+        if (insRow?.id) savedId = insRow.id;
         errObj = error;
       }
       if (errObj) {
@@ -5946,6 +6083,24 @@
         }
         return;
       }
+      mongoApiFetch("/api/db/shards", {
+        method: "POST",
+        auth: true,
+        body: {
+          action: "save_listing",
+          listing: {
+            id: savedId,
+            wantWishes: cleanWishes,
+            server: rowPayload.server,
+            guildRule: rowPayload.guild_rule,
+            ratio: rowPayload.ratio,
+            ign: rowPayload.ign,
+            guildName: rowPayload.guild_name,
+            contactUrl: rowPayload.contact_url,
+            note: rowPayload.note,
+          },
+        },
+      });
       await fetchShardListings();
       STATE.shardFilter.subtab = "board";
       renderViewport();
@@ -6590,7 +6745,7 @@
           }
         } catch {}
         try {
-          const { error } = await STATE.sbClient.from("shard_trade_requests").insert({
+          const { data: insReq, error } = await STATE.sbClient.from("shard_trade_requests").insert({
             listing_id: listing.id,
             owner_id: listing.userId,
             requester_id: STATE.authUser.id,
@@ -6604,13 +6759,28 @@
               heroid: Number(o.heroid),
               count: Number(o.count) || 1,
             })),
-          });
+          }).select("id").maybeSingle();
           if (error) {
             const em = String(error.message || "");
             if (em.includes("WISH_ALREADY_FULL")) {
               showToast(ui("toastWishAlreadyFull"));
               await fetchShardListings();
-              closeTradeReqModal();
+              mongoApiFetch("/api/db/shards", {
+            method: "POST",
+            auth: true,
+            body: {
+              action: "create_trade",
+              id: insReq?.id || "",
+              listingId: listing.id,
+              wantHeroId: Number(form.giveHeroId),
+              offerHeroId: Number(form.offerHeroId) || 0,
+              shardQty: form.qty,
+              requesterIgn: form.ign.trim().slice(0, 60),
+              requesterContact: form.contact.trim().slice(0, 200),
+              message: form.msg.trim().slice(0, 200),
+            },
+          });
+          closeTradeReqModal();
               if (STATE.view === "shards") renderViewport();
             } else if (em.includes("REQUESTER_INSUFFICIENT_SHARD") || em.includes("INVALID_WANTED_SHARD")) {
               showToast(ui("toastRequesterMissingShard"));
@@ -6624,6 +6794,21 @@
             }
             return;
           }
+          mongoApiFetch("/api/db/shards", {
+            method: "POST",
+            auth: true,
+            body: {
+              action: "create_trade",
+              id: insReq?.id || "",
+              listingId: listing.id,
+              wantHeroId: Number(form.giveHeroId),
+              offerHeroId: Number(form.offerHeroId) || 0,
+              shardQty: form.qty,
+              requesterIgn: form.ign.trim().slice(0, 60),
+              requesterContact: form.contact.trim().slice(0, 200),
+              message: form.msg.trim().slice(0, 200),
+            },
+          });
           closeTradeReqModal();
           await Promise.all([fetchTradeRequests(), fetchShardListings()]);
           if (STATE.view === "shards") renderViewport();
@@ -6998,6 +7183,24 @@
               .eq("id", pid)
               .eq("user_id", STATE.authUser.id);
             if (!error) {
+              mongoApiFetch("/api/db/shards", {
+                method: "POST",
+                auth: true,
+                body: {
+                  action: "save_listing",
+                  listing: {
+                    id: pid,
+                    wantWishes: wishesClone,
+                    server: curItem.server,
+                    guildRule: curItem.guildRule,
+                    ratio: curItem.ratio,
+                    ign: curItem.ign,
+                    guildName: curItem.guildName,
+                    contactUrl: curItem.contactUrl,
+                    note: curItem.note,
+                  },
+                },
+              });
               if (STATE.shardVault && Array.isArray(STATE.shardVault.wishes)) {
                 const vw = STATE.shardVault.wishes.find((w) => Number(w.heroid) === Number(tw.heroid));
                 if (vw) {
@@ -7030,6 +7233,7 @@
               .eq("id", pid)
               .eq("user_id", STATE.authUser.id);
             if (!error) {
+              mongoApiFetch("/api/db/shards", { method: "POST", auth: true, body: { action: "delete_listing", id: pid } });
               await fetchShardListings();
               renderShardsView(container);
               showToast(ui("toastShardDeleted"));
@@ -7260,6 +7464,11 @@
                 btn.disabled = false;
                 return;
               }
+              mongoApiFetch("/api/db/shards", {
+                method: "POST",
+                auth: true,
+                body: { action: "respond_trade", requestId: rid, decision: dec },
+              });
               await Promise.all([loadCloudShardVault(), fetchTradeRequests(), fetchShardListings()]);
               renderShardsView(container);
               if (dec === "accept") showToast(ui("toastTradeAccepted"));
@@ -8119,6 +8328,7 @@
 
     await initSupabaseAuth();
     STATE.hub = await fetchHubPayload(false);
+    hydrateCgStoriesFromMongo();
     try {
       const sp = new URLSearchParams(window.location.search);
       const qView = sp.get("view");
