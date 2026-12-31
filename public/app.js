@@ -1421,18 +1421,22 @@
 
     const mobNavEl = document.getElementById("mobileBottomNav");
     if (mobNavEl) {
+      const unreadTrade = getUnreadTradeCount();
       const mobDefs = [
         { id: "overview", label: ui("mobOverview"), icon: ICONS.overview },
         { id: "encounter", label: ui("mobEncounter"), icon: ICONS.encounter },
         { id: "shikigami", label: ui("mobShikigami"), icon: ICONS.shikigami },
-        { id: "shards", label: ui("mobShards"), icon: ICONS.shards },
+        { id: "shards", label: ui("mobShards"), icon: ICONS.shards, badgeCount: unreadTrade },
         { id: "pvp", label: ui("mobPvp"), icon: ICONS.pvp },
       ];
       mobNavEl.innerHTML = mobDefs
         .map(
           (m) => `
           <button type="button" class="mob-nav-btn ${STATE.view === m.id ? "active" : ""}" data-mob-nav="${m.id}">
-            ${m.icon}
+            <span class="mob-nav-icon-wrap">
+              ${m.icon}
+              ${m.badgeCount > 0 ? `<span class="mob-nav-badge">${m.badgeCount}</span>` : ""}
+            </span>
             <span>${esc(m.label)}</span>
           </button>`
         )
@@ -5415,11 +5419,11 @@
 
         <div>
           <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("shardVaultWishesTitle"))}</div>
-          <div style="display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap;">
-            <input type="search" id="modalWantSearch" class="vault-input" style="flex:0 1 150px;min-width:120px;" value="${esc(
+          <div class="wish-add-bar">
+            <input type="search" id="modalWantSearch" class="vault-input wish-add-search" value="${esc(
               draft.wantQ || ""
             )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
-            <select id="modalWantSelect" class="vault-input" style="flex:1;min-width:180px;">
+            <select id="modalWantSelect" class="vault-input wish-add-select">
               ${wantPool
                 .map(
                   (h) =>
@@ -5429,7 +5433,7 @@
                 )
                 .join("")}
             </select>
-            <button type="button" id="btnModalAddWish" class="btn btn-xs btn-primary" ${draft.wishes.length >= 4 ? "disabled" : ""}>
+            <button type="button" id="btnModalAddWish" class="btn btn-xs btn-primary wish-add-btn" ${draft.wishes.length >= 4 ? "disabled" : ""}>
               <span>${esc(ui("shardAddWishBtn"))}</span>
             </button>
           </div>
@@ -6571,20 +6575,24 @@
                               : `data-open-heroid="${oh.heroid}"`
                           }>
                               <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
-                              <span class="offer-shard-name">${esc(t(oh.name))}</span>
-                              ${
-                                soldOut
-                                  ? `<span class="offer-shard-sold">${esc(ui("shardStockSoldOut"))}</span>`
-                                  : `<span class="offer-shard-qty">${esc(ui("shardStockLeftPrefix"))} ${avail}</span>`
-                              }
-                              ${resv > 0 ? `<span class="offer-shard-reserved">${esc(ui("shardStockLockedPrefix"))} ${resv}</span>` : ""}
-                              ${
-                                pInfo && pInfo.reqs > 0 && !soldOut
-                                  ? `<span class="offer-shard-pending">⏳ ${pInfo.reqs} ${esc(ui("shardStockPendingPrefix"))} (${
-                                      pInfo.qty
-                                    })</span>`
-                                  : ""
-                              }
+                              <span class="offer-shard-meta">
+                                <span class="offer-shard-name">${esc(t(oh.name))}</span>
+                                <span class="offer-shard-badges">
+                                  ${
+                                    soldOut
+                                      ? `<span class="offer-shard-sold">${esc(ui("shardStockSoldOut"))}</span>`
+                                      : `<span class="offer-shard-qty">${esc(ui("shardStockLeftPrefix"))} ${avail}</span>`
+                                  }
+                                  ${resv > 0 ? `<span class="offer-shard-reserved">${esc(ui("shardStockLockedPrefix"))} ${resv}</span>` : ""}
+                                  ${
+                                    pInfo && pInfo.reqs > 0 && !soldOut
+                                      ? `<span class="offer-shard-pending">⏳ ${pInfo.reqs} ${esc(ui("shardStockPendingPrefix"))} (${
+                                          pInfo.qty
+                                        })</span>`
+                                      : ""
+                                  }
+                                </span>
+                              </span>
                             </button>`;
                         })
                         .join("")}
@@ -7118,11 +7126,11 @@
 
             <div>
               <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("shardVaultWishesTitle"))}</div>
-              <div style="display:flex;gap:8px;margin-bottom:9px;flex-wrap:wrap;">
-                <input type="search" id="vWishHeroSearch" class="vault-input" style="flex:0 1 140px;min-width:115px;" value="${esc(
+              <div class="wish-add-bar">
+                <input type="search" id="vWishHeroSearch" class="vault-input wish-add-search" value="${esc(
                   sf.wishPickQ || ""
                 )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
-                <select id="vWishHeroPicker" class="vault-input" style="flex:1;min-width:170px;">
+                <select id="vWishHeroPicker" class="vault-input wish-add-select">
                   ${vaultWishPool
                     .map(
                       (h) =>
@@ -7132,7 +7140,7 @@
                     )
                     .join("")}
                 </select>
-                <button type="button" id="btnVaultAddWish" class="btn btn-xs btn-primary" ${(v.wishes || []).length >= 4 ? "disabled" : ""}>
+                <button type="button" id="btnVaultAddWish" class="btn btn-xs btn-primary wish-add-btn" ${(v.wishes || []).length >= 4 ? "disabled" : ""}>
                   <span>${esc(ui("shardAddWishBtn"))}</span>
                 </button>
               </div>
@@ -7294,7 +7302,7 @@
               <button type="button" id="btnExportShardPng" class="btn btn-primary" style="justify-content:center;height:38px;">
                 <span>${esc(ui("shardExportPngBtn"))}</span>
               </button>
-              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
+              <div class="vault-export-subgrid">
                 <button type="button" id="btnCopyShardFbText" class="btn" style="justify-content:center;">
                   ${ICONS.copy}
                   <span>${esc(ui("shardCopyPostBtn"))}</span>

@@ -5183,3 +5183,579 @@ img {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Comprehensive Mobile UX, Touch Ergonomics & Anti-Overflow Polish (2026)
+   ========================================================================== */
+
+.offer-shard-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.offer-shard-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.wish-add-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+
+.wish-add-search {
+  flex: 0 1 150px;
+  min-width: 120px;
+}
+
+.wish-add-select {
+  flex: 1;
+  min-width: 175px;
+}
+
+.vault-export-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.mob-nav-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mob-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--accent-vermilion);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+button,
+a,
+select,
+input {
+  touch-action: manipulation;
+}
+
+@media (max-width: 820px) {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .workspace,
+  .viewport,
+  .spotlight-card > *,
+  .formation-card > *,
+  .pvp-card > *,
+  .wish-scroll-card > *,
+  .vault-panel-card > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .workspace,
+  .viewport {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  /* Prevent iOS Safari 16px auto-zoom across ALL form controls */
+  input,
+  select,
+  textarea,
+  .vault-input,
+  .shard-select,
+  .vault-mini-num,
+  .vault-owned-chip input {
+    font-size: 16px !important;
+  }
+
+  .vault-input,
+  .shard-select {
+    height: 38px;
+  }
+
+  .vault-mini-num {
+    width: 54px;
+    height: 34px;
+  }
+
+  .vault-owned-chip input {
+    width: 50px;
+    height: 30px;
+  }
+
+  .vault-remove-x {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  /* Turn ALL drawer-overlay dialogs into smooth native mobile bottom-sheets */
+  .shard-modal-card,
+  .auth-modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 90dvh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shard-modal-body,
+  .auth-modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 15px 15px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .drawer-kicker {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Comfortable swipeable 5-slot formation cards on mobile */
+  .formation-slots-grid {
+    grid-template-columns: repeat(var(--slot-count, 5), minmax(168px, 66vw));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Compact Topbar so Title + Controls never crowd on 360px–390px phones */
+  .topbar {
+    padding: 6px 8px;
+    gap: 5px;
+    min-height: 48px;
+  }
+
+  .topbar-left {
+    gap: 6px;
+  }
+
+  .topbar-title {
+    font-size: 13.2px;
+    white-space: nowrap;
+  }
+
+  .topbar-right {
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .notice-bell-btn {
+    display: none;
+  }
+
+  .lang-switcher {
+    padding: 2px;
+  }
+
+  .lang-btn {
+    height: 26px;
+    padding: 0 5.5px;
+    font-size: 10.8px;
+  }
+
+  .auth-signin-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .trade-inbox-topbtn {
+    height: 30px;
+    padding: 0 6px;
+    gap: 3px;
+  }
+
+  .auth-user-chip {
+    height: 28px;
+    padding: 0 5px;
+  }
+
+  /* Shard Exchange Mobile Layout Polish */
+  .shard-hero-banner {
+    padding: 14px 13px;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .shard-banner-left {
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .shard-torii-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+
+  .shard-torii-badge img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .shard-banner-title {
+    font-size: 15.5px;
+    line-height: 1.32;
+  }
+
+  .shard-banner-desc {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .shard-banner-actions {
+    width: 100%;
+  }
+
+  .shard-banner-actions .btn {
+    width: 100%;
+    height: 38px;
+    justify-content: center;
+  }
+
+  .shard-subtabs-bar {
+    margin-bottom: 12px;
+  }
+
+  .shard-subtabs-bar .pill-group {
+    width: 100%;
+  }
+
+  .shard-filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .shard-filter-row > .pill-group,
+  .shard-filter-row > .match-toggle-pill,
+  .shard-filter-row > #shardBoardSearch {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .shard-filter-row > .match-toggle-pill {
+    height: 36px;
+    justify-content: center;
+  }
+
+  .shard-filter-row > .shard-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wish-scroll-card {
+    padding: 13px 12px;
+    gap: 11px;
+    border-radius: 12px;
+  }
+
+  .wish-player-meta {
+    gap: 5px;
+  }
+
+  .wish-exchange-grid {
+    gap: 10px;
+  }
+
+  .wish-target-box {
+    padding: 10px 11px;
+    gap: 11px;
+  }
+
+  .shard-medallion-wrap,
+  .shard-medallion-ring {
+    width: 56px;
+    height: 56px;
+  }
+
+  .shard-crystal-notch {
+    width: 21px;
+    height: 21px;
+  }
+
+  .shard-step-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .wish-swap-seal {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    margin: -2px auto;
+  }
+
+  .wish-offers-box {
+    padding: 10px 10px;
+    min-height: 0;
+  }
+
+  .wish-offers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .offer-shard-chip {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 7px 6px 6px;
+    gap: 7px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .offer-shard-chip img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .offer-shard-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .offer-shard-name {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    font-size: 11.6px;
+    line-height: 1.25;
+  }
+
+  .offer-shard-badges {
+    width: 100%;
+    gap: 3px;
+  }
+
+  .offer-shard-qty,
+  .offer-shard-sold,
+  .offer-shard-reserved,
+  .offer-shard-pending {
+    font-size: 10px;
+    padding: 1px 5px;
+    flex-shrink: 0;
+  }
+
+  .wish-card-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .wish-foot-actions {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+  }
+
+  .wish-foot-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 34px;
+    font-size: 11.5px;
+  }
+
+  /* Vault & Multi-Wish Picker Mobile Polish */
+  .vault-panel-card {
+    padding: 14px 12px;
+    gap: 13px;
+  }
+
+  .offer-shard-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.offer-shard-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.wish-add-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .wish-add-search,
+  .wish-add-select,
+  .wish-add-btn {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  .wish-add-btn {
+    height: 36px;
+    justify-content: center;
+  }
+
+  .vault-wish-item {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .vault-picker-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: 210px;
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .poster-preview-scroll {
+    padding: 13px 11px;
+    gap: 11px;
+  }
+
+  .poster-preview-title {
+    font-size: 14.8px;
+  }
+
+  .vault-export-subgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-export-subgrid .btn {
+    height: 38px;
+  }
+
+  /* Secret Zone Speedrun Mobile Polish */
+  .secret-hero-banner {
+    padding: 13px 12px;
+  }
+
+  .secret-hero-left {
+    gap: 11px;
+  }
+
+  .secret-boss-portrait {
+    width: 46px;
+    height: 46px;
+  }
+
+  .secret-hero-title {
+    font-size: 15.2px;
+    line-height: 1.34;
+  }
+
+  .secret-hero-desc {
+    font-size: 12px;
+  }
+
+  .secret-stage-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .secret-stage-pill {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 11px;
+  }
+
+  /* CG Cinema & Subtitles Mobile Fit */
+  .cg-theater-card {
+    padding: 12px;
+    gap: 13px;
+  }
+
+  .cg-theater-title {
+    font-size: 16px;
+  }
+
+  .cg-live-sub-overlay {
+    bottom: 32px;
+    font-size: 11.8px;
+    line-height: 1.38;
+    padding: 4px 10px;
+    max-width: 92%;
+  }
+
+  .cg-transcript-box {
+    max-height: 195px;
+  }
+
+  .cg-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  /* Welcome Banner Mobile Un-Squish (< 480px) */
+  .welcome-banner {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    padding: 12px 10px;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .welcome-banner-mascot {
+    width: 44px;
+    height: 44px;
+    margin-top: 4px;
+  }
+
+  .welcome-banner-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .welcome-banner-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
