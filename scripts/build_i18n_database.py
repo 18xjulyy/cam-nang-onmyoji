@@ -32,6 +32,12 @@ from core.encounter_catalog import (
 from core.draft_duel_catalog import DRAFT_DUEL_SHIKIGAMI_DB
 from core.demon_duel_catalog import DEMON_DUEL_STRATEGIES, SHIKIGAMI_CATALOG
 from curated_souls_bondlings import CURATED_BONDLING_EFFECTS, CURATED_SOUL_EFFECTS, SOUL_2PC_EXACT
+from awakening_and_bonds import (
+    build_awakening_info,
+    build_hero_bonds_system,
+    build_merged_awake_skills,
+    collect_awake_zh_strings,
+)
 
 RARITY_MAP = {6: "UR", 5: "SP", 4: "SSR", 3: "SR", 2: "R", 1: "N"}
 CJK_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
@@ -500,6 +506,8 @@ def batch_translate(texts, sl: str, tl: str):
         t_clean = (t or "").strip()
         if not t_clean:
             continue
+        if sl == "zh-CN" and not CJK_RE.search(t_clean):
+            continue
         ck = f"{sl}->{tl}:{t_clean}"
         if ck not in _TR_CACHE and ck not in seen:
             seen.add(ck)
@@ -810,6 +818,25 @@ ZH_COMBAT_GLOSSARY = [
     ("悬赏", "Bounty", "Truy Nã"),
     ("通缉", "Wanted", "Truy Nã"),
     ("式神", "Shikigami", "Thức Thần"),
+    ("月暗之冰·清辉", "Dark Moon Ice • Moonbeam", "Hàn Băng Ám Nguyệt • Thanh Huy"),
+    ("月暗之冰", "Dark Moon Ice", "Hàn Băng Ám Nguyệt"),
+    ("审判之矢·清辉", "Arrow of Judgment • Moonbeam", "Mũi Tên Phán Quyết • Thanh Huy"),
+    ("审判之矢", "Arrow of Judgment", "Mũi Tên Phán Quyết"),
+    ("月盈之刻", "Full Moon Moment", "Thời Khắc Trăng Tròn"),
+    ("满盈状态下", "while in Full Moon", "trong trạng thái Trăng Tròn"),
+    ("满盈结束后", "after Full Moon ends", "sau khi kết thúc Trăng Tròn"),
+    ("进入满盈", "enters Full Moon", "tiến vào trạng thái Trăng Tròn"),
+    ("无法进入满盈", "cannot enter Full Moon", "không thể vào trạng thái Trăng Tròn"),
+    ("当友方仅剩自身存活时", "when no other allies remain alive", "khi phe ta chỉ còn bản thân sống sót"),
+    ("受到致命伤害时", "when taking lethal damage", "khi chịu sát thương chí tử"),
+    ("自身造成击杀时", "when defeating an enemy", "khi tự mình hạ gục kẻ địch"),
+    ("造成击杀时", "when defeating an enemy", "khi hạ gục kẻ địch"),
+    ("满盈", "Full Moon", "Trăng Tròn"),
+    ("暗月", "Dark Moon", "Ám Nguyệt"),
+    ("血红铁碎牙", "Red Tessaiga", "Huyết Hồng Thiết Toái Nha"),
+    ("金刚铁碎牙", "Adamant Tessaiga", "Kim Cương Thiết Toái Nha"),
+    ("龙鳞铁碎牙", "Dragon-Scaled Tessaiga", "Long Lân Thiết Toái Nha"),
+    ("漆黑铁碎牙", "Meido Tessaiga", "Hắc Thiết Toái Nha"),
 ]
 
 
@@ -881,6 +908,8 @@ def get_tr(text: str, sl: str, tl: str) -> str:
         q = prep_vi_for_target(t, tl)
     elif sl == "zh-CN":
         q = prep_zh_for_target(t, tl)
+        if not CJK_RE.search(q):
+            return polish_vi_terms(q) if tl == "vi" else (polish_en_terms(q) if tl == "en" else q.strip())
     else:
         q = t
     raw = _TR_CACHE.get(f"{sl}->{tl}:{q}", q)
@@ -1373,9 +1402,15 @@ def main():
     with open(skills_cache_path, encoding="utf-8") as f:
         skills_cache = json.load(f)
 
-    # 1. Thu thập toàn bộ câu Tiếng Trung (Ngự hồn, Khế linh, Kỹ năng) & Tiếng Việt (Chiến thuật Boss, PvP, Draft) để dịch hàng loạt
+    attrs_cache_path = os.path.join(DATA_DIR, "attrs_cache.json")
+    attrs_cache = json.load(open(attrs_cache_path, encoding="utf-8")) if os.path.isfile(attrs_cache_path) else {}
+    sk_awake_path = os.path.join(DATA_DIR, "skills_awake_cache.json")
+    sk_awake_cache = json.load(open(sk_awake_path, encoding="utf-8")) if os.path.isfile(sk_awake_path) else {}
+
+    # 1. Thu thập toàn bộ câu Tiếng Trung (Ngự hồn, Khế linh, Kỹ năng Trước & Sau Thức Tỉnh) & Tiếng Việt để dịch hàng loạt
     zh_pool = []
     vi_pool = []
+    zh_pool.extend(collect_awake_zh_strings(sk_awake_cache))
 
     for row in cbg.get("yuhun_list", []):
         if row[3]:
@@ -1698,6 +1733,19 @@ def main():
                 "zh": f"{rarity}阶式神，定位为{r_obj['zh']}。",
             }
 
+        merged_skills, awk_sk_name = build_merged_awake_skills(hid, sk_awake_cache.get(str(hid), {}), get_tr)
+        if not merged_skills:
+            merged_skills = i18n_skills_cache.get(str(hid), [])
+        else:
+            i18n_skills_cache[str(hid)] = merged_skills
+
+        awk_block = build_awakening_info(
+            rarity,
+            attrs_cache.get(str(hid), {}),
+            sk_awake_cache.get(str(hid), {}),
+            awk_sk_name,
+        )
+
         shikigami_out.append(
             {
                 "heroid": hid,
@@ -1713,10 +1761,14 @@ def main():
                 "summary": summary_i18n,
                 "avatar_url": f"/cdn-img/shishen/{hid}.png",
                 "full_art_url": f"/cdn-img/hero/{hid}.png",
-                "skills": i18n_skills_cache.get(str(hid), []),
+                "awakening": awk_block,
+                "skills": merged_skills,
                 "encounter_teams": enc_uses[:8],
             }
         )
+
+    with open(os.path.join(DATA_DIR, "i18n_skills_cache.json"), "w", encoding="utf-8") as f:
+        json.dump(i18n_skills_cache, f, ensure_ascii=False, indent=2)
 
     # 4. Xuất 70 Bộ Ngự Hồn Chuẩn Xác Thủ Công 100% (Loại bỏ 8 ID rỗng không phải ngự hồn)
     BOSS_SOUL_IDS = {300050, 300051, 300052, 300053, 300054, 300077, 300091}
@@ -2104,6 +2156,16 @@ def main():
                 }
             )
         p["units"] = u_fmt
+
+    build_hero_bonds_system(
+        shikigami_out,
+        souls_out,
+        bondlings_out,
+        encounter_bosses_out,
+        pvp_out,
+        SHIKIGAMI_CATALOG,
+        en_lower_to_hero,
+    )
 
     schedules_i18n = {
         "duel": {

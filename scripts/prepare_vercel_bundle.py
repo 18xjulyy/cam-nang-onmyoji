@@ -22,6 +22,7 @@ SCRATCH_BRAIN = r"C:\Users\Admin\.gemini\antigravity\brain\20b375ec-1be5-4a8c-ad
 sys.path.insert(0, SCRIPTS_DIR)
 import build_dataset  # noqa: E402
 import build_i18n_database  # noqa: E402
+import fetch_awakening_data  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0"}
 
@@ -92,7 +93,10 @@ def main():
             json.dump(skills_cache, f, ensure_ascii=False, indent=2)
         print(f"Updated skills_cache.json -> now covers {len(skills_cache)} Shikigami!")
 
-    # Biên dịch lại hub_i18n.json với đủ 222/222 bộ kỹ năng đơn ngữ VI / EN / ZH
+    # Bảo đảm đã có đủ chỉ số & kỹ năng Trước/Sau Thức Tỉnh cho cả 251 Thức Thần
+    fetch_awakening_data.main()
+
+    # Biên dịch lại hub_i18n.json với đủ 251/251 bộ kỹ năng, chỉ số thức tỉnh & hệ thống Bond đơn ngữ VI / EN / ZH
     build_i18n_database.main()
 
     # Copy dữ liệu tĩnh sang public/data/hub_i18n.json cho Vercel Edge CDN
@@ -120,6 +124,10 @@ def main():
             ic = sk["icon_url"].rsplit("/", 1)[-1].replace(".png", "")
             if ic.isdigit():
                 tasks.append(("skill", ic, os.path.join(PUBLIC_DIR, "cdn-img", "skill", f"{ic}.png")))
+            for ex in (sk.get("extra_skills") or []) + (sk.get("extra_skills_pre") or []):
+                ex_ic = str(ex.get("icon_url") or "").rsplit("/", 1)[-1].replace(".png", "")
+                if ex_ic.isdigit():
+                    tasks.append(("skill", ex_ic, os.path.join(PUBLIC_DIR, "cdn-img", "skill", f"{ex_ic}.png")))
     for s in hub["souls"]:
         if s["icon_url"].startswith("/cdn-img/suit/"):
             sid = str(s["soul_id"])
@@ -129,6 +137,21 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
         results = list(pool.map(lambda args: download_img(*args), tasks))
     print(f"Static images ready: {sum(1 for r in results if r)}/{len(tasks)}")
+
+    # Clear virtual non-existent extra_skills icon_url entries so browser never hits 404
+    pub_skill_dir = os.path.join(PUBLIC_DIR, "cdn-img", "skill")
+    for js_path in (os.path.join(DATA_DIR, "hub_i18n.json"), os.path.join(pub_data_dir, "hub_i18n.json")):
+        with open(js_path, encoding="utf-8") as f:
+            hdata = json.load(f)
+        for h in hdata["shikigami"]:
+            for sk in h.get("skills", []):
+                for fld in ("extra_skills", "extra_skills_pre"):
+                    for ex in (sk.get(fld) or []):
+                        ic = ex.get("icon_url") or ""
+                        if ic and not os.path.isfile(os.path.join(pub_skill_dir, ic.rsplit("/", 1)[-1])):
+                            ex["icon_url"] = ""
+        with open(js_path, "w", encoding="utf-8") as f:
+            json.dump(hdata, f, ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":

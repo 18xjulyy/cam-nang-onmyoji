@@ -127,6 +127,34 @@
       passiveTag: "Bị động",
       skillUpgradesTitle: "Hiệu ứng nâng cấp kỹ năng",
       featuredBossTeams: "Xuất hiện trong đội hình Phùng Ma",
+      featuredPvpTeams: "Góp mặt trong đội hình Đấu Kỹ",
+      preAwakeBtn: "Trước Thức Tỉnh",
+      postAwakeBtn: "Sau Thức Tỉnh",
+      ascendedBadge: "Hoàn Chỉnh (Không Cần Thức Tỉnh)",
+      statsCompareTitle: "Chỉ Số Cơ Bản Lv.40 • 6★ (Trước & Sau Thức Tỉnh)",
+      statsSingleTitle: "Chỉ Số Cơ Bản Lv.40 • 6★",
+      statColName: "Thuộc tính",
+      statColPre: "Trước Thức Tỉnh",
+      statColPost: "Sau Thức Tỉnh",
+      statColValue: "Chỉ số",
+      statAtk: "Tấn Công",
+      statHp: "Máu Tối Đa",
+      statDef: "Phòng Thủ",
+      statSpd: "Tốc Độ",
+      statCrit: "Chí Mạng",
+      statCritDmg: "ST Chí Mạng",
+      statEffHit: "Chính Xác",
+      statEffRes: "Kháng Hiệu Ứng",
+      awakeMatsLabel: "Nguyên liệu Thức Tỉnh",
+      skillsPanelTitle: "Bộ Kỹ Năng Chính Thức",
+      awakeEnhancedBadge: "Cường hóa Thức Tỉnh",
+      awakeUnlockedBadge: "Mở khóa Thức Tỉnh",
+      awakeLockedHint: "Kỹ năng này chỉ mở khóa sau khi Thức Tỉnh (chuyển sang chế độ Sau Thức Tỉnh để xem chi tiết).",
+      bondSectionTitle: "Bond & Liên Kết Phối Hợp",
+      bondLoadoutLabel: "Ngự Hồn & Chỉ Số 2 / 4 / 6 Chuẩn",
+      bondBondlingLabel: "Khế Linh (Bondling) Tương Thích",
+      bondDemonLabel: "Bond Hệ Tộc (Bách Quỷ Kỳ Cục)",
+      bondPartnersLabel: "Bond Đồng Đội & Nhân Vật Liên Kết",
       loadingSkills: "Đang tải bộ kỹ năng chi tiết...",
       noSkillsData: "Chưa có dữ liệu kỹ năng chi tiết.",
       coreUnitTag: "Chủ lực",
@@ -255,6 +283,34 @@
       passiveTag: "Passive",
       skillUpgradesTitle: "Skill Level Upgrades",
       featuredBossTeams: "Featured in Encounter Lineups",
+      featuredPvpTeams: "Featured in Celebrity PvP Lineups",
+      preAwakeBtn: "Pre-Awakened",
+      postAwakeBtn: "Post-Awakened",
+      ascendedBadge: "Fully Ascended (No Awakening Required)",
+      statsCompareTitle: "Lv.40 • 6★ Base Stats (Pre vs. Post-Awakening)",
+      statsSingleTitle: "Lv.40 • 6★ Base Stats",
+      statColName: "Attribute",
+      statColPre: "Pre-Awakened",
+      statColPost: "Post-Awakened",
+      statColValue: "Base Value",
+      statAtk: "ATK",
+      statHp: "Max HP",
+      statDef: "DEF",
+      statSpd: "SPD",
+      statCrit: "CRIT",
+      statCritDmg: "CRIT DMG",
+      statEffHit: "Effect HIT",
+      statEffRes: "Effect RES",
+      awakeMatsLabel: "Awakening Materials",
+      skillsPanelTitle: "Official Skill Kit",
+      awakeEnhancedBadge: "Awakening Enhanced",
+      awakeUnlockedBadge: "Unlocked on Awakening",
+      awakeLockedHint: "This skill unlocks upon Awakening (switch to Post-Awakened to inspect full details).",
+      bondSectionTitle: "Bonds, Bondling & Team Synergies",
+      bondLoadoutLabel: "Optimal Souls & Slot 2 / 4 / 6 Main Stats",
+      bondBondlingLabel: "Best-in-Slot Bondling Pairing",
+      bondDemonLabel: "Demon Duel Trait Bonds",
+      bondPartnersLabel: "Character Bonds & Best Synergy Teammates",
       loadingSkills: "Loading official skill data...",
       noSkillsData: "No skill details available.",
       coreUnitTag: "Core Carry",
@@ -383,6 +439,34 @@
       passiveTag: "被动",
       skillUpgradesTitle: "技能升级效果",
       featuredBossTeams: "登场逢魔冲榜阵容",
+      featuredPvpTeams: "登场名士斗技阵容",
+      preAwakeBtn: "觉醒前",
+      postAwakeBtn: "觉醒后",
+      ascendedBadge: "完全体形态（无需觉醒）",
+      statsCompareTitle: "Lv.40 • 六星满级基础面板（觉醒前 vs 觉醒后）",
+      statsSingleTitle: "Lv.40 • 六星满级基础面板",
+      statColName: "基础属性",
+      statColPre: "觉醒前",
+      statColPost: "觉醒后",
+      statColValue: "满级数值",
+      statAtk: "攻击",
+      statHp: "生命",
+      statDef: "防御",
+      statSpd: "速度",
+      statCrit: "暴击",
+      statCritDmg: "暴击伤害",
+      statEffHit: "效果命中",
+      statEffRes: "效果抵抗",
+      awakeMatsLabel: "觉醒所需材料",
+      skillsPanelTitle: "官方技能详情",
+      awakeEnhancedBadge: "觉醒强化",
+      awakeUnlockedBadge: "觉醒解锁",
+      awakeLockedHint: "该技能在式神觉醒后解锁（切换至「觉醒后」即可查看完整效果）。",
+      bondSectionTitle: "羁绊关系与实战搭配",
+      bondLoadoutLabel: "推荐御魂与二/四/六号位主属性",
+      bondBondlingLabel: "契灵（Bondling）最佳搭配",
+      bondDemonLabel: "百鬼棋局羁绊特性",
+      bondPartnersLabel: "角色羁绊与最佳协同队友",
       loadingSkills: "正在加载官方技能数据...",
       noSkillsData: "暂无详细技能数据。",
       coreUnitTag: "核心主C",
@@ -432,6 +516,7 @@
     soulFilter: { subtab: "souls", cat: "all", q: "" },
     pvpFilter: { subtab: "duel", tier: "all", q: "" },
     activeDrawerHeroId: null,
+    dossierAwakeMode: "post",
     builderSlots: [
       { heroid: 597, soulId: 300074, spd: 192 },
       { heroid: 596, soulId: 300036, spd: 185 },
@@ -1852,10 +1937,13 @@
     const hero = findHeroById(heroid);
     if (!hero) return;
     STATE.activeDrawerHeroId = hero.heroid;
+    STATE.dossierAwakeMode = "post";
     const overlay = document.getElementById("heroDrawerOverlay");
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
     renderDrawerContent(hero);
+    const dBody = document.getElementById("drawerBody");
+    if (dBody) dBody.scrollTop = 0;
 
     if (!hero.skills || !hero.skills.length) {
       try {
@@ -1877,35 +1965,165 @@
     const body = document.getElementById("drawerBody");
     if (!body) return;
 
+    const awk = hero.awakening || { can_awake: false };
+    const isPre = Boolean(awk.can_awake && STATE.dossierAwakeMode === "pre");
+    const bonds = hero.bonds || {};
+
+    // 1. Awakening Mode Toggle or Ascended Badge
+    const awakeSwitchHtml = awk.can_awake
+      ? `
+      <div class="awake-mode-switch" role="group">
+        <button type="button" class="awake-switch-btn ${!isPre ? "active" : ""}" data-set-awake="post">${esc(ui("postAwakeBtn"))}</button>
+        <button type="button" class="awake-switch-btn ${isPre ? "active" : ""}" data-set-awake="pre">${esc(ui("preAwakeBtn"))}</button>
+      </div>`
+      : `<span class="tag tag-gold">${esc(ui("ascendedBadge"))}</span>`;
+
+    // 2. Base Stats Pre vs Post-Awakening Table
+    const preS = awk.pre_stats || {};
+    const postS = awk.post_stats || {};
+    const preG = awk.pre_grades || {};
+    const postG = awk.post_grades || {};
+
+    const fmtNum = (n) => Number(n || 0).toLocaleString("en-US");
+    const renderGrade = (g) => (g ? `<span class="stat-grade-pill grade-${esc(g)}">${esc(g)}</span>` : "");
+
+    const statRows = [
+      { label: ui("statAtk"), preVal: fmtNum(preS.atk), postVal: fmtNum(postS.atk), preGr: preG.atk, postGr: postG.atk, diff: (postS.atk || 0) - (preS.atk || 0), suffix: "" },
+      { label: ui("statHp"), preVal: fmtNum(preS.hp), postVal: fmtNum(postS.hp), preGr: preG.hp, postGr: postG.hp, diff: (postS.hp || 0) - (preS.hp || 0), suffix: "" },
+      { label: ui("statDef"), preVal: fmtNum(preS.def), postVal: fmtNum(postS.def), preGr: preG.def, postGr: postG.def, diff: (postS.def || 0) - (preS.def || 0), suffix: "" },
+      { label: ui("statSpd"), preVal: fmtNum(preS.spd), postVal: fmtNum(postS.spd), preGr: preG.spd, postGr: postG.spd, diff: (postS.spd || 0) - (preS.spd || 0), suffix: "" },
+      { label: ui("statCrit"), preVal: preS.crit || "0%", postVal: postS.crit || "0%", preGr: preG.crit, postGr: postG.crit, diff: (postS.crit_num || 0) - (preS.crit_num || 0), suffix: "%" },
+      { label: ui("statCritDmg"), preVal: preS.crit_dmg || "150%", postVal: postS.crit_dmg || "150%", preGr: "", postGr: "", diff: (postS.crit_dmg_num || 150) - (preS.crit_dmg_num || 150), suffix: "%" },
+      { label: ui("statEffHit"), preVal: preS.eff_hit || "0%", postVal: postS.eff_hit || "0%", preGr: "", postGr: "", diff: (postS.eff_hit_num || 0) - (preS.eff_hit_num || 0), suffix: "%" },
+      { label: ui("statEffRes"), preVal: preS.eff_res || "0%", postVal: postS.eff_res || "0%", preGr: "", postGr: "", diff: (postS.eff_res_num || 0) - (preS.eff_res_num || 0), suffix: "%" },
+    ];
+
+    const statsTableHtml = awk.can_awake
+      ? `
+      <table class="awake-stats-table mono">
+        <thead>
+          <tr>
+            <th>${esc(ui("statColName"))}</th>
+            <th class="is-num ${isPre ? "col-active" : ""}">${esc(ui("statColPre"))}</th>
+            <th class="is-num ${!isPre ? "col-active" : ""}">${esc(ui("statColPost"))}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${statRows
+            .map((r) => {
+              const deltaHtml = r.diff > 0 ? `<span class="stat-delta-pos">+${r.suffix ? r.diff + r.suffix : fmtNum(r.diff)}</span>` : "";
+              return `
+              <tr>
+                <td style="font-family:inherit;font-weight:600;color:var(--text-secondary);">${esc(r.label)}</td>
+                <td class="is-num ${isPre ? "col-active" : ""}">${renderGrade(r.preGr)}<span>${esc(r.preVal)}</span></td>
+                <td class="is-num ${!isPre ? "col-active" : ""}">${renderGrade(r.postGr)}<span>${esc(r.postVal)}</span>${deltaHtml}</td>
+              </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>`
+      : `
+      <table class="awake-stats-table mono">
+        <thead>
+          <tr>
+            <th>${esc(ui("statColName"))}</th>
+            <th class="is-num col-active">${esc(ui("statColValue"))}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${statRows
+            .map(
+              (r) => `
+            <tr>
+              <td style="font-family:inherit;font-weight:600;color:var(--text-secondary);">${esc(r.label)}</td>
+              <td class="is-num col-active">${renderGrade(r.postGr)}<span>${esc(r.postVal)}</span></td>
+            </tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>`;
+
+    const matsHtml =
+      awk.materials && awk.materials.length
+        ? `
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${esc(
+            ui("awakeMatsLabel")
+          )}</div>
+          <div class="awake-mats-grid">
+            ${awk.materials
+              .map(
+                (m) => `
+              <div class="awake-mat-chip">
+                <span style="display:inline-flex;align-items:center;gap:7px;min-width:0;">
+                  <span class="mat-elem-dot mat-elem-${esc(m.element)}"></span>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(t(m.name))}</span>
+                </span>
+                <span class="mono" style="font-weight:700;color:var(--accent-gold);">×${m.count}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        : "";
+
+    // 3. Skills Panel (Dynamic Pre-Awakened vs Post-Awakened state!)
     let skillsHtml = "";
     if (!hero.skills || !hero.skills.length) {
       skillsHtml = `<div style="color:var(--text-muted);font-size:13px;">${esc(ui("loadingSkills"))}</div>`;
     } else {
       skillsHtml = hero.skills
         .map((sk) => {
-          const ups = (sk.upgrades && sk.upgrades[STATE.lang]) || [];
-          const orbLabel =
-            sk.orb_cost > 0 ? `${sk.orb_cost} ${ui("orbUnit")}` : `0 ${ui("orbUnit")}`;
-          const extraHtml = (sk.extra_skills || [])
+          const isUnlockedOnly = sk.awake_mode === "unlocked";
+          const isEnhanced = sk.awake_mode === "enhanced";
+          const lockedInPre = isPre && isUnlockedOnly;
+
+          let awakeBadge = "";
+          if (isEnhanced) {
+            awakeBadge = `<span class="tag tag-gold">${esc(ui("awakeEnhancedBadge"))}</span>`;
+          } else if (isUnlockedOnly) {
+            awakeBadge = `<span class="tag tag-vermilion">${esc(ui("awakeUnlockedBadge"))}</span>`;
+          }
+
+          const descObj = isPre && sk.detail_pre ? sk.detail_pre : sk.detail;
+          const descText = lockedInPre ? ui("awakeLockedHint") : t(descObj) || t(sk.summary);
+
+          const rawUps = isPre && sk.upgrades_pre ? sk.upgrades_pre : sk.upgrades;
+          const ups = (!lockedInPre && rawUps && rawUps[STATE.lang]) || [];
+
+          const extrasSource = lockedInPre ? [] : isPre && Array.isArray(sk.extra_skills_pre) ? sk.extra_skills_pre : sk.extra_skills || [];
+          const extraHtml = extrasSource
             .map(
               (ex) => `
-              <div style="padding:9px 11px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:12px;">
-                <div style="font-weight:700;color:var(--accent-gold);margin-bottom:3px;">${esc(t(ex.name))}</div>
-                <div style="color:var(--text-secondary);">${esc(t(ex.desc))}</div>
+              <div style="padding:10px 12px;border-radius:9px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:12.2px;display:flex;gap:10px;align-items:flex-start;">
+                ${
+                  ex.icon_url
+                    ? `<img src="${esc(ex.icon_url)}" alt="" style="width:32px;height:32px;border-radius:7px;border:1px solid var(--border-accent);flex-shrink:0;" onerror="this.style.display='none'" />`
+                    : ""
+                }
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:700;color:var(--accent-gold);margin-bottom:3px;">${esc(t(ex.name))}</div>
+                  <div style="color:var(--text-secondary);line-height:1.55;">${esc(t(ex.desc))}</div>
+                </div>
               </div>`
             )
             .join("");
 
+          const orbLabel = sk.orb_cost > 0 ? `${sk.orb_cost} ${ui("orbUnit")}` : `0 ${ui("orbUnit")}`;
+
           return `
-          <article class="skill-card">
+          <article class="skill-card ${lockedInPre ? "is-awake-locked" : ""}">
             <div class="skill-head">
-              <div class="skill-head-left">
+              <div class="skill-head-left" style="flex-wrap:wrap;">
                 <img class="skill-icon" src="${esc(sk.icon_url)}" alt="${esc(t(sk.name))}" loading="lazy" />
-                <span class="skill-name">${esc(t(sk.name))}</span>
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span class="skill-name">${esc(t(sk.name))}</span>
+                  ${awakeBadge}
+                </div>
               </div>
               <span class="tag tag-gold mono">${esc(orbLabel)}</span>
             </div>
-            <div class="skill-desc">${esc(t(sk.detail) || t(sk.summary))}</div>
+            <div class="skill-desc">${esc(descText)}</div>
             ${
               ups.length
                 ? `<ul class="skill-upgrades">${ups.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>`
@@ -1917,21 +2135,67 @@
         .join("");
     }
 
+    // 4. Comprehensive Bond & Synergy Panel
+    const soulIconsHtml = (bonds.soul_icons || [])
+      .map((u) => `<img src="${esc(u)}" alt="" loading="lazy" />`)
+      .join("");
+
+    const demonBondHtml = bonds.demon_duel
+      ? `
+      <div class="bond-loadout-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">${esc(ui("bondDemonLabel"))}</span>
+          <span class="tag mono">${bonds.demon_duel.cost} ${esc(ui("goldCostUnit"))} • ${esc(t(bonds.demon_duel.row))}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          ${(bonds.demon_duel.traits || [])
+            .map((tr) => `<button type="button" class="tag tag-gold" style="cursor:pointer;" data-jump-demon="1">${esc(t(tr))}</button>`)
+            .join("")}
+        </div>
+      </div>`
+      : "";
+
+    const partnersHtml =
+      bonds.partners && bonds.partners.length
+        ? `
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">${esc(ui("bondPartnersLabel"))}</span>
+            ${bonds.group_title ? `<span class="tag tag-jade">${esc(t(bonds.group_title))}</span>` : ""}
+          </div>
+          <div class="bond-partners-grid">
+            ${bonds.partners
+              .map(
+                (p) => `
+              <button type="button" class="bond-partner-btn" data-switch-heroid="${p.heroid}">
+                <img src="${esc(p.avatar_url)}" alt="${esc(t(p.name))}" loading="lazy" />
+                <div style="display:flex;align-items:center;gap:3px;">
+                  <span class="rarity-pill rarity-${esc(p.rarity)}" style="font-size:9.5px;padding:0 4px;">${esc(p.rarity)}</span>
+                  ${p.is_collab ? `<span class="rarity-pill rarity-COLLAB" style="font-size:9.5px;padding:0 4px;">${esc(ui("collabTag"))}</span>` : ""}
+                </div>
+                <span class="bond-partner-name">${esc(t(p.name))}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        : "";
+
     const encTeamsHtml =
       hero.encounter_teams && hero.encounter_teams.length
         ? `
         <div>
-          <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("featuredBossTeams"))}</div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:7px;">${esc(ui("featuredBossTeams"))}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
             ${hero.encounter_teams
               .map(
                 (et) => `
-              <button type="button" class="btn" style="justify-content:space-between;height:auto;padding:9px 12px;" data-jump-boss="${esc(
+              <button type="button" class="btn" style="justify-content:space-between;height:auto;padding:8px 11px;" data-jump-boss="${esc(
                 et.boss_key
               )}" data-jump-buff="${esc(et.buff_key)}">
                 <span style="text-align:left;">
                   <strong>${esc(t(et.boss_name))}</strong> • ${esc(t(et.buff_name))}
-                  <span style="display:block;font-size:11.5px;color:var(--text-muted);font-weight:400;">${esc(t(et.souls))} (${esc(
+                  <span style="display:block;font-size:11.3px;color:var(--text-muted);font-weight:400;">${esc(t(et.souls))} (${esc(
                   t(et.stats)
                 )})</span>
                 </span>
@@ -1943,30 +2207,150 @@
         </div>`
         : "";
 
-    body.innerHTML = `
-      <div class="drawer-hero-banner">
-        <img class="drawer-hero-art" src="${esc(hero.avatar_url)}" alt="${esc(t(hero.name))}" />
+    const pvpTeamsHtml =
+      bonds.pvp_teams && bonds.pvp_teams.length
+        ? `
         <div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="rarity-pill rarity-${esc(hero.rarity)}">${esc(hero.rarity)}</span>
-            ${hero.is_collab ? `<span class="rarity-pill rarity-COLLAB">${esc(ui("collabTag"))}</span>` : ""}
-            <span class="tag">${esc(t(hero.role_label))}</span>
-            ${hero.pve_tier ? `<span class="tag tag-gold mono">${esc(formatTierLabel(hero.pve_tier))}</span>` : ""}
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:7px;">${esc(ui("featuredPvpTeams"))}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${bonds.pvp_teams
+              .map(
+                (pt) => `
+              <button type="button" class="btn" style="justify-content:space-between;height:auto;padding:8px 11px;" data-jump-pvp="duel">
+                <span style="text-align:left;">
+                  <strong>${esc(t(pt.title))}</strong>
+                  <span style="display:block;font-size:11px;color:var(--accent-gold);font-weight:600;">${esc(t(pt.badge))}</span>
+                </span>
+                ${ICONS.arrowRight}
+              </button>`
+              )
+              .join("")}
           </div>
-          <h2 class="drawer-hero-title">${esc(t(hero.name))}</h2>
-          ${
-            hero.best_souls
-              ? `<div style="font-size:12.5px;color:var(--accent-gold);font-weight:600;">${esc(ui("recommendedSouls"))}: ${esc(
-                  t(hero.best_souls)
-                )}</div>`
-              : ""
-          }
+        </div>`
+        : "";
+
+    body.innerHTML = `
+      <div class="dossier-header-card">
+        <div class="drawer-hero-banner">
+          <img class="drawer-hero-art" src="${esc(hero.avatar_url)}" alt="${esc(t(hero.name))}" />
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="rarity-pill rarity-${esc(hero.rarity)}">${esc(hero.rarity)}</span>
+              ${hero.is_collab ? `<span class="rarity-pill rarity-COLLAB">${esc(ui("collabTag"))}</span>` : ""}
+              <span class="tag">${esc(t(hero.role_label))}</span>
+              ${hero.pve_tier ? `<span class="tag tag-gold mono">${esc(formatTierLabel(hero.pve_tier))}</span>` : ""}
+              ${bonds.group_title ? `<span class="tag tag-jade">${esc(t(bonds.group_title))}</span>` : ""}
+            </div>
+            <h2 class="drawer-hero-title">${esc(t(hero.name))}</h2>
+            <div class="dossier-summary-line">${esc(t(hero.summary))}</div>
+          </div>
+        </div>
+        ${awakeSwitchHtml}
+      </div>
+
+      <div class="dossier-two-col">
+        <div class="dossier-col dossier-col-left">
+          <section class="dossier-panel">
+            <div class="dossier-panel-head">
+              <span class="dossier-panel-title">${esc(awk.can_awake ? ui("statsCompareTitle") : ui("statsSingleTitle"))}</span>
+            </div>
+            ${statsTableHtml}
+            ${awk.bonus ? `<div class="awake-bonus-banner">${ICONS.speed}<span>${esc(t(awk.bonus))}</span></div>` : ""}
+            ${matsHtml}
+          </section>
+
+          <section class="dossier-panel">
+            <div class="dossier-panel-head">
+              <span class="dossier-panel-title">${esc(ui("bondSectionTitle"))}</span>
+            </div>
+
+            ${
+              bonds.souls
+                ? `
+              <div class="bond-loadout-box">
+                <span style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">${esc(ui("bondLoadoutLabel"))}</span>
+                <div class="bond-soul-row">
+                  ${soulIconsHtml ? `<div class="bond-soul-icons">${soulIconsHtml}</div>` : ""}
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:13px;font-weight:700;color:var(--accent-gold);">${esc(t(bonds.souls))}</div>
+                    ${
+                      bonds.stats_246
+                        ? `<div class="mono" style="font-size:11.5px;color:var(--text-primary);margin-top:2px;">${esc(t(bonds.stats_246))}</div>`
+                        : ""
+                    }
+                  </div>
+                </div>
+              </div>`
+                : ""
+            }
+
+            ${
+              bonds.bondling
+                ? `
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">${esc(ui("bondBondlingLabel"))}</div>
+                <div class="bond-bondling-box">
+                  <img src="${esc(bonds.bondling.icon_url)}" alt="${esc(t(bonds.bondling.name))}" loading="lazy" />
+                  <div style="min-width:0;">
+                    <div style="font-size:13px;font-weight:700;color:var(--text-primary);">${esc(t(bonds.bondling.name))}</div>
+                    <div style="font-size:11.8px;color:var(--text-secondary);line-height:1.45;margin-top:2px;">${esc(t(bonds.bondling.note))}</div>
+                  </div>
+                </div>
+              </div>`
+                : ""
+            }
+
+            ${demonBondHtml}
+            ${partnersHtml}
+            ${encTeamsHtml}
+            ${pvpTeamsHtml}
+          </section>
+        </div>
+
+        <div class="dossier-col dossier-col-right">
+          <section class="dossier-panel">
+            <div class="dossier-panel-head">
+              <span class="dossier-panel-title">${esc(ui("skillsPanelTitle"))}</span>
+              ${
+                awk.can_awake
+                  ? `<span class="tag ${isPre ? "" : "tag-gold"}">${esc(isPre ? ui("preAwakeBtn") : ui("postAwakeBtn"))}</span>`
+                  : ""
+              }
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">${skillsHtml}</div>
+          </section>
         </div>
       </div>
-      <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">${esc(t(hero.summary))}</div>
-      <div style="display:flex;flex-direction:column;gap:12px;">${skillsHtml}</div>
-      ${encTeamsHtml}
     `;
+
+    body.querySelectorAll("[data-set-awake]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.dossierAwakeMode = btn.dataset.setAwake;
+        renderDrawerContent(hero);
+      });
+    });
+
+    body.querySelectorAll("[data-switch-heroid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openHeroDrawer(Number(btn.dataset.switchHeroid));
+      });
+    });
+
+    body.querySelectorAll("[data-jump-demon]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.pvpFilter.subtab = "demon";
+        closeHeroDrawer();
+        setView("pvp");
+      });
+    });
+
+    body.querySelectorAll("[data-jump-pvp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.pvpFilter.subtab = btn.dataset.jumpPvp || "duel";
+        closeHeroDrawer();
+        setView("pvp");
+      });
+    });
 
     body.querySelectorAll("[data-jump-boss]").forEach((btn) => {
       btn.addEventListener("click", () => {

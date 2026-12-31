@@ -1875,17 +1875,19 @@ img {
 }
 
 /* ==========================================================================
-   Slide-Over Character & Skill Sheet Drawer
+   Centered Wide Two-Column Character Dossier Modal (Pre/Post-Awakening & Bonds)
    ========================================================================== */
 
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(5, 6, 10, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 80;
-  display: flex;
-  justify-content: flex-end;
+  display: grid;
+  place-items: center;
+  padding: 20px;
 }
 
 .notice-bell-btn {
@@ -2149,23 +2151,39 @@ img {
 }
 
 .drawer-panel {
-  width: min(580px, 100vw);
-  height: 100vh;
+  position: relative;
+  width: min(1180px, 95vw);
+  max-height: 90vh;
+  height: auto;
   background: var(--bg-surface);
-  border-left: 1px solid var(--border-strong);
+  border: 1px solid var(--border-accent);
+  border-radius: 18px;
   box-shadow: var(--shadow-elevated);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.drawer-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-vermilion), var(--accent-gold), transparent);
+  pointer-events: none;
 }
 
 .drawer-topbar {
-  height: 58px;
-  padding: 0 22px;
+  height: 54px;
+  padding: 0 24px;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
+  background: var(--bg-surface-2);
 }
 
 .drawer-kicker {
@@ -2177,35 +2195,344 @@ img {
 }
 
 .drawer-body {
-  padding: 22px;
+  padding: 22px 24px 26px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+.dossier-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
 .drawer-hero-banner {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+  flex: 1;
 }
 
 .drawer-hero-art {
-  width: 88px;
-  height: 88px;
+  width: 86px;
+  height: 86px;
   border-radius: 16px;
   object-fit: cover;
   border: 1.5px solid var(--border-accent);
   background: var(--bg-surface-2);
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
 }
 
 .drawer-hero-title {
-  margin: 6px 0 4px;
-  font-size: 21px;
+  margin: 5px 0 4px;
+  font-size: 22px;
   font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.dossier-summary-line {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 680px;
+}
+
+.awake-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.awake-switch-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.awake-switch-btn:hover {
+  color: var(--text-primary);
+}
+
+.awake-switch-btn.active {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  box-shadow: inset 0 0 0 1px var(--border-accent);
+}
+
+.dossier-two-col {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.94fr) minmax(0, 1.24fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dossier-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dossier-panel {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dossier-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dossier-panel-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-gold);
+}
+
+/* Pre & Post-Awakening Base Stats Comparison Table */
+.awake-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.awake-stats-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.awake-stats-table th.is-num,
+.awake-stats-table td.is-num {
+  text-align: right;
+}
+
+.awake-stats-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.awake-stats-table tr:last-child td {
+  border-bottom: none;
+}
+
+.awake-stats-table .col-active {
+  background: rgba(214, 178, 110, 0.06);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-grade-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+.grade-SS { color: #ff7a5c; background: rgba(255, 122, 92, 0.16); border: 1px solid rgba(255, 122, 92, 0.42); }
+.grade-S { color: var(--accent-gold); background: var(--accent-gold-soft); border: 1px solid var(--border-accent); }
+.grade-A { color: #b592f6; background: rgba(157, 127, 232, 0.15); border: 1px solid rgba(157, 127, 232, 0.34); }
+.grade-B { color: #6d9bcf; background: rgba(109, 155, 207, 0.14); border: 1px solid rgba(109, 155, 207, 0.3); }
+.grade-C, .grade-D { color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+
+.stat-delta-pos {
+  display: inline-block;
+  margin-left: 5px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--accent-jade);
+}
+
+.awake-bonus-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12.4px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.awake-bonus-banner svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.awake-mats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.awake-mat-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.6px;
+}
+
+.mat-elem-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mat-elem-fire { background: #df5440; box-shadow: 0 0 6px rgba(223, 84, 64, 0.5); }
+.mat-elem-wind { background: #38b887; box-shadow: 0 0 6px rgba(56, 184, 135, 0.5); }
+.mat-elem-water { background: #4ea1ff; box-shadow: 0 0 6px rgba(78, 161, 255, 0.5); }
+.mat-elem-thunder { background: #9d7fe8; box-shadow: 0 0 6px rgba(157, 127, 232, 0.5); }
+
+/* Bond & Tactical Loadout Cards */
+.bond-loadout-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bond-soul-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.bond-soul-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bond-soul-icons img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-surface-2);
+}
+
+.bond-bondling-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.bond-bondling-box img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-accent);
+  flex-shrink: 0;
+}
+
+.bond-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bond-partner-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.bond-partner-btn:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-1px);
+}
+
+.bond-partner-btn img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border-strong);
+}
+
+.bond-partner-name {
+  font-size: 11.4px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.skill-card.is-awake-locked {
+  opacity: 0.68;
+  border-style: dashed;
 }
 
 .skill-card {
@@ -2366,7 +2693,8 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .spotlight-card,
-  .tactical-spec-grid {
+  .tactical-spec-grid,
+  .dossier-two-col {
     grid-template-columns: 1fr;
   }
 }
@@ -2558,15 +2886,22 @@ img {
 
   /* Bottom Sheet Skill Drawer on Mobile */
   .drawer-overlay {
+    display: flex;
     align-items: flex-end;
+    padding: 0;
   }
 
   .drawer-panel {
     width: 100%;
-    height: 88dvh;
-    border-left: none;
-    border-top: 1px solid var(--border-strong);
+    height: 90dvh;
+    max-height: 90dvh;
+    border: none;
+    border-top: 1px solid var(--border-accent);
     border-radius: 18px 18px 0 0;
+  }
+
+  .awake-mats-grid {
+    grid-template-columns: 1fr;
   }
 
   .drawer-topbar {
