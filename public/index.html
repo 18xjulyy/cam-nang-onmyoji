@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang Onmyoji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Architectural Navigation Rail -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="16" cy="16" r="12.5" stroke-opacity="0.35" />
+            <path d="M7 11.5h18M9.5 11.5c2.2-2.2 10.8-2.2 13 0M11.5 11.5v13M20.5 11.5v13M8.5 16h15" stroke-linecap="round" />
+            <circle cx="16" cy="6.2" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span id="brandTitle" class="brand-title">Cẩm Nang Onmyoji</span>
+          <span id="brandSubtitle" class="brand-subtitle">Chiến Thuật &amp; Đội Hình</span>
+        </div>
+      </div>
+
+      <div class="nav-group-label" id="navGroupMain">DANH MỤC</div>
+      <nav id="mainNav" class="nav-list" aria-label="Primary"></nav>
+
+      <div class="sidebar-footer">
+        <div class="telemetry-card">
+          <div class="telemetry-row">
+            <span id="lblLocalClock" class="telemetry-label">Giờ Việt Nam</span>
+            <span id="valLocalClock" class="telemetry-mono">--:--:--</span>
+          </div>
+          <div class="telemetry-row">
+            <span id="lblServerClock" class="telemetry-label">Giờ Máy Chủ</span>
+            <span id="valServerClock" class="telemetry-mono">--:--:--</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace">
+      <!-- Sticky Top Command Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" class="icon-btn sidebar-toggle-btn" type="button" aria-label="Toggle Sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" />
+              <path d="M9 4v16" />
+            </svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbarTitle" class="topbar-title">Tổng Quan Chiến Thuật</h1>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+            </svg>
+            <input id="globalSearchInput" type="search" autocomplete="off" class="global-search-input" placeholder="Tìm thức thần, ngự hồn, đội hình..." />
+            <kbd class="search-kbd">/</kbd>
+            <div id="globalSearchDropdown" class="search-dropdown" hidden></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Strict Pure Single-Language Segmented Switcher -->
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-btn active" data-lang="vi">Tiếng Việt</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+          </div>
+
+          <button id="btnThemeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">
+            <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+            <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" hidden>
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+            </svg>
+          </button>
+
+          <button id="btnSyncData" class="icon-btn" type="button" aria-label="Sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 11a8 8 0 0 0-14.5-4.6M4 4v4h4M4 13a8 8 0 0 0 14.5 4.6M20 20v-4h-4" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Viewport -->
+      <main id="mainViewport" class="viewport"></main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shikigami & Official Skill Sheet Drawer -->
+  <div id="heroDrawerOverlay" class="drawer-overlay" hidden>
+    <aside id="heroDrawer" class="drawer-panel" role="dialog" aria-modal="true">
+      <div class="drawer-topbar">
+        <span id="drawerHeaderLabel" class="drawer-kicker">Hồ Sơ Thức Thần & Kỹ Năng</span>
+        <button id="btnCloseDrawer" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

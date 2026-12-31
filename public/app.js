@@ -1,0 +1,2073 @@
+/* ==========================================================================
+   Onmyoji Editorial Atelier v2 — Pure Single-Language Client Architecture
+   Strict Rule: Active language ('vi' | 'en' | 'zh') displays 100% pure text
+   in that exact language ONLY across all UI controls and game datasets.
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const ICONS = {
+    overview: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.8"/></svg>`,
+    encounter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3"/></svg>`,
+    uber: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l2-5 3.5 3.5L12 5l1.5 2.5L17 4l2 5"/><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M9 13.5h1.5M13.5 13.5H15M9.5 16.5h5"/></svg>`,
+    shikigami: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.4"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17c.9-1.8 2.1-2.6 3.5-2.6s2.6.8 3.5 2.6"/></svg>`,
+    souls: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a4.25 4.25 0 0 1 0 8.5 4.25 4.25 0 0 0 0 8.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor"/><circle cx="12" cy="16.2" r="1" fill="currentColor"/></svg>`,
+    pvp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3.5 6.5V3.5h3l11 11"/><path d="M13 19l6-6M16 16l4 4"/><path d="M9.5 17.5l11-11V3.5h-3l-11 11"/><path d="M11 19l-6-6M8 16l-4 4"/></svg>`,
+    builder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>`,
+    copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+    external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>`,
+    speed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7Z"/></svg>`,
+    steps: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>`,
+    arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+    author: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.6-3.6 4.4-5.4 7.5-5.4s5.9 1.8 7.5 5.4"/></svg>`,
+    video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>`,
+    expand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
+  };
+
+  const UI = {
+    vi: {
+      pageTitle: "Cẩm Nang Onmyoji",
+      brandTitle: "Cẩm Nang Onmyoji",
+      brandSubtitle: "Chiến Thuật & Đội Hình",
+      navGroup: "DANH MỤC",
+      navOverview: "Tổng Quan",
+      navEncounter: "Phùng Ma 7 Ngày",
+      navUber: "Siêu Quỷ Vương",
+      uberNavBadge: "Sắp mở",
+      uberKicker: "SỰ KIỆN TRỌNG ĐIỂM • SẮP RA MẮT",
+      uberTitle: "Siêu Quỷ Vương — Đang Chuẩn Bị Cập Nhật",
+      uberDesc: "Chuyên mục tổng hợp giáo án chinh phạt Siêu Quỷ Vương sẽ tự động mở khóa ngay khi kỳ sự kiện mới khởi tranh trên máy chủ, bao gồm đầy đủ đội hình theo từng bậc sao và danh sách Thức Thần Đặc Công mỗi ngày.",
+      uberMod1Title: "Đội Hình Dọn Nhanh 1★ – 4★",
+      uberMod1Desc: "Các biến thể đội hình dọn quái diện rộng tiết kiệm thể lực, kết thúc trong 1 lượt mà không cần đổi ngự hồn phức tạp.",
+      uberMod2Title: "Đội Hình Công Phá 5★ – 6★ & Quỷ Vương Độc Nhất",
+      uberMod2Desc: "Giáo án đơn mục tiêu & sát thương gián tiếp chuyên trị các hệ Quỷ Vương có cơ chế miễn nhiễm khống chế hoặc phản đòn.",
+      uberMod3Title: "Lịch Thức Thần Đặc Công 7 Ngày",
+      uberMod3Desc: "Bảng tra cứu Thức Thần được tăng 125%–150% Công và ST Chí Mạng theo từng ngày để xoay tua chủ lực tối ưu điểm chiến công.",
+      uberMod4Title: "Mã Đội Hình & Cấu Hình Anh Kiệt / Khế Linh",
+      uberMod4Desc: "Tích hợp mã sao chép 1 chạm, trục tốc độ chuẩn xác và video thực chiến mới nhất cho từng ngày sự kiện.",
+      navShikigami: "Thức Thần & Kỹ Năng",
+      navSouls: "Ngự Hồn & Khế Linh",
+      navPvp: "Đấu Kỹ & Cờ Tự Động",
+      navBuilder: "Xếp Đội & Trục Tốc",
+      localClock: "Giờ Việt Nam",
+      serverClock: "Giờ Máy Chủ",
+      modeEncounter: "Phùng Ma",
+      modeDuel: "Đấu Kỹ",
+      modeDraft: "Đấu Kỹ Chọn Tướng",
+      modeDemon: "Bách Quỷ Dịch",
+      statusOpen: "Đang mở",
+      statusClosed: "Tạm đóng",
+      searchPlaceholder: "Tìm thức thần, ngự hồn, boss tuần...",
+      searchEmpty: "Không tìm thấy kết quả phù hợp.",
+      kindHero: "Thức Thần",
+      kindSoul: "Ngự Hồn",
+      kindBoss: "Boss Phùng Ma",
+      drawerHeader: "Hồ Sơ Thức Thần & Kỹ Năng",
+      todaySpotlightKicker: "TIÊU ĐIỂM PHÙNG MA HÔM NAY",
+      openFormationBtn: "Mở Sơ Đồ Đội Hình",
+      copyCodeBtn: "Sao chép mã đội hình",
+      watchVideoBtn: "Mở trên Bilibili",
+      authorLabel: "Tác giả:",
+      videoLinkLabel: "Link video:",
+      copyLinkBtn: "Sao chép link",
+      wideVideoBtn: "Khung rộng",
+      normalVideoBtn: "Khung chuẩn",
+      hideVideoBtn: "Thu gọn video",
+      showVideoBtn: "Hiện video thao tác",
+      loadBuilderBtn: "Nạp vào Xếp Đội",
+      scheduleKicker: "LỊCH HOẠT ĐỘNG MÁY CHỦ",
+      scheduleTitle: "Khung Giờ Chiến Đấu Hàng Ngày",
+      metaShowcaseKicker: "THỨC THẦN CHỦ LỰC",
+      metaShowcaseTitle: "Đội Ngũ Thức Thần Trọng Tâm 2026",
+      viewAllShikigami: "Xem toàn bộ 222 thức thần",
+      todayTag: "Hôm nay",
+      thisWeekTag: "Tuần này",
+      nextWeekTag: "Tuần sau",
+      ultraTag: "Cực",
+      normalTag: "Thường",
+      buffStepperKicker: "CHU KỲ 7 TỪ TỐ BIẾN DỊ TUẦN",
+      buffStepperTitle: "Chọn Hiệu Ứng Tuần Của Boss Cực",
+      greenMark: "Dấu Xanh",
+      brokenShort: "Lẻ",
+      speedAxisOnlyTitle: "Trục Tốc Độ Chuẩn",
+      championSkillsTitle: "Anh Kiệt / Âm Dương Sư & Kỹ Năng Sử Dụng",
+      bondlingCardTitle: "Khế Linh & Thuộc Tính Ấn",
+      phaseStepsTitle: "Quy Trình Thao Tác Chiến Đấu Theo Pha",
+      clickHeroHint: "Bấm ảnh thức thần để xem kỹ năng",
+      filterAll: "Tất cả",
+      filterMetaOnly: "Chủ lực 2026",
+      heroSearchPlaceholder: "Lọc theo tên thức thần...",
+      soulSearchPlaceholder: "Lọc theo tên hoặc hiệu ứng ngự hồn...",
+      recommendedSouls: "Ngự hồn đề xuất",
+      viewSkillSheet: "Chi tiết kỹ năng",
+      tabSouls: "Ngự Hồn",
+      tabBondlings: "Khế Linh",
+      tabChampions: "Anh Kiệt & Âm Dương Sư",
+      bonus2pc: "Bộ 2 món",
+      effect4pc: "Hiệu ứng 4 món",
+      activeSkillsLabel: "Kỹ năng mang theo",
+      passiveSkillLabel: "Nội tại cốt lõi",
+      tacticalNoteLabel: "Lưu ý vận hành",
+      pvpTabDuel: "Đấu Kỹ Danh Sĩ",
+      pvpTabDraft: "Sách Chọn Tướng",
+      pvpTabDemon: "Đội Hình Bách Quỷ Dịch",
+      trapTier: "Bẫy Tự Động",
+      scoreLabel: "Điểm ưu tiên",
+      orbUnit: "Lửa",
+      passiveTag: "Bị động",
+      skillUpgradesTitle: "Hiệu ứng nâng cấp kỹ năng",
+      featuredBossTeams: "Xuất hiện trong đội hình Phùng Ma",
+      loadingSkills: "Đang tải bộ kỹ năng chi tiết...",
+      noSkillsData: "Chưa có dữ liệu kỹ năng chi tiết.",
+      coreUnitTag: "Chủ lực",
+      goldCostUnit: "Vàng",
+      builderKicker: "MÔ PHỎNG TRỤC TỐC ĐỘ",
+      builderTitle: "Bàn Xếp Đội Hình & Thứ Tự Hành Động",
+      builderLoadPresetLabel: "Nạp nhanh từ đội hình Boss mẫu:",
+      builderSelectPreset: "— Chọn đội hình mẫu để nạp —",
+      builderExportBtn: "Sao chép bản phối đội hình",
+      builderSlotPrefix: "Vị trí",
+      builderSpeedInput: "Tốc độ",
+      builderOnmyojiName: "Anh Kiệt / Âm Dương Sư",
+      speedTimelineTitle: "Thứ Tự Ra Chiêu Thực Tế (Từ Nhanh Đến Chậm)",
+      toastCopied: "Đã sao chép vào bộ nhớ tạm!",
+      toastSynced: "Đã đồng bộ dữ liệu mới nhất!",
+      toastLoadedBuilder: "Đã nạp đội hình vào bàn mô phỏng!",
+      ariaTheme: "Đổi giao diện Sáng / Tối",
+      ariaSync: "Đồng bộ dữ liệu",
+      ariaClose: "Đóng",
+      ariaMenu: "Đóng / Mở thanh danh mục",
+    },
+    en: {
+      pageTitle: "Onmyoji Handbook",
+      brandTitle: "Onmyoji Handbook",
+      brandSubtitle: "Strategy & Lineups",
+      navGroup: "DIRECTORY",
+      navOverview: "Overview",
+      navEncounter: "7-Day Encounter",
+      navUber: "Uber Boss",
+      uberNavBadge: "Coming Soon",
+      uberKicker: "MAJOR SEASONAL EVENT • COMING SOON",
+      uberTitle: "Uber Boss Compendium — Coming Soon",
+      uberDesc: "Our dedicated Uber Boss event hub will unlock automatically as soon as the new season goes live, featuring tier-by-tier clear formations and daily Bonus Shikigami rotations.",
+      uberMod1Title: "1★ – 4★ Fast AoE Clear Lineups",
+      uberMod1Desc: "High-efficiency 1-turn wave-clearing setups designed to conserve fatigue without constant Soul swapping.",
+      uberMod2Title: "5★ – 6★ Elite Single-Target Boss Killers",
+      uberMod2Desc: "Specialized single-target burst and indirect-damage teams tailored against high-modifier 6-Star bosses.",
+      uberMod3Title: "7-Day Featured Bonus Shikigami Schedule",
+      uberMod3Desc: "Daily lookup table of Shikigami receiving +125%–150% ATK and CRIT DMG bonuses to maximize event points.",
+      uberMod4Title: "One-Click Lineup Codes & Champion Loadouts",
+      uberMod4Desc: "Ready-to-paste lineup codes, exact turn-order speed axes, and verified clear videos for every event day.",
+      navShikigami: "Shikigami & Skills",
+      navSouls: "Souls & Bondlings",
+      navPvp: "PvP & Auto-Chess",
+      navBuilder: "Team & Speed Builder",
+      localClock: "Vietnam Time",
+      serverClock: "Server Time",
+      modeEncounter: "Encounter",
+      modeDuel: "Celebrity Duel",
+      modeDraft: "Draft Duel",
+      modeDemon: "Demon Duel",
+      statusOpen: "Live",
+      statusClosed: "Closed",
+      searchPlaceholder: "Search shikigami, souls, weekly bosses...",
+      searchEmpty: "No matching entries found.",
+      kindHero: "Shikigami",
+      kindSoul: "Soul Set",
+      kindBoss: "Encounter Boss",
+      drawerHeader: "Shikigami Dossier & Official Skills",
+      todaySpotlightKicker: "TODAY'S ACTIVE ENCOUNTER SPOTLIGHT",
+      openFormationBtn: "Open Formation Board",
+      copyCodeBtn: "Copy Lineup Code",
+      watchVideoBtn: "Open on Bilibili",
+      authorLabel: "Author:",
+      videoLinkLabel: "Video URL:",
+      copyLinkBtn: "Copy Link",
+      wideVideoBtn: "Theater Size",
+      normalVideoBtn: "Standard Size",
+      hideVideoBtn: "Collapse Video",
+      showVideoBtn: "Show Gameplay Video",
+      loadBuilderBtn: "Load in Builder",
+      scheduleKicker: "SERVER SCHEDULE TELEMETRY",
+      scheduleTitle: "Daily Combat Windows",
+      metaShowcaseKicker: "META VANGUARD",
+      metaShowcaseTitle: "2026 Tier-0 Featured Shikigami",
+      viewAllShikigami: "Browse all 222 Shikigami",
+      todayTag: "Today",
+      thisWeekTag: "This Week",
+      nextWeekTag: "Next Week",
+      ultraTag: "Ultra",
+      normalTag: "Standard",
+      buffStepperKicker: "7-WEEK ULTRA MUTATION ROTATION",
+      buffStepperTitle: "Select Weekly Ultra Boss Modifier",
+      greenMark: "Green Mark",
+      brokenShort: "Brk",
+      speedAxisOnlyTitle: "Turn-Order Speed Axis",
+      championSkillsTitle: "Champion / Onmyoji & Equipped Skills",
+      bondlingCardTitle: "Bondling & Skill Imprints",
+      phaseStepsTitle: "Phase-by-Phase Battle Execution",
+      clickHeroHint: "Click portrait to inspect skills",
+      filterAll: "All",
+      filterMetaOnly: "2026 Meta",
+      heroSearchPlaceholder: "Filter shikigami by name...",
+      soulSearchPlaceholder: "Filter souls by name or effect...",
+      recommendedSouls: "Recommended Souls",
+      viewSkillSheet: "Inspect Skills",
+      tabSouls: "Soul Sets",
+      tabBondlings: "Bondlings",
+      tabChampions: "Champions & Onmyoji",
+      bonus2pc: "2-Piece Bonus",
+      effect4pc: "4-Piece Effect",
+      activeSkillsLabel: "Equipped Active Skills",
+      passiveSkillLabel: "Core Passive",
+      tacticalNoteLabel: "Operational Note",
+      pvpTabDuel: "Celebrity 3000+ Lineups",
+      pvpTabDraft: "Draft Duel Tier Book",
+      pvpTabDemon: "Demon Duel Synergies",
+      trapTier: "Auto Trap",
+      scoreLabel: "Draft Score",
+      orbUnit: "Orbs",
+      passiveTag: "Passive",
+      skillUpgradesTitle: "Skill Level Upgrades",
+      featuredBossTeams: "Featured in Encounter Lineups",
+      loadingSkills: "Loading official skill data...",
+      noSkillsData: "No skill details available.",
+      coreUnitTag: "Core Carry",
+      goldCostUnit: "Gold",
+      builderKicker: "SPEED AXIS SIMULATOR",
+      builderTitle: "Interactive Lineup & Turn-Order Planner",
+      builderLoadPresetLabel: "Quick-load from Encounter Boss preset:",
+      builderSelectPreset: "— Select a boss preset to load —",
+      builderExportBtn: "Copy Lineup Build Sheet",
+      builderSlotPrefix: "Slot",
+      builderSpeedInput: "Speed",
+      builderOnmyojiName: "Champion / Onmyoji",
+      speedTimelineTitle: "Computed Turn-Order Timeline (Fastest to Slowest)",
+      toastCopied: "Copied to clipboard!",
+      toastSynced: "Database synchronized!",
+      toastLoadedBuilder: "Preset loaded into Team Builder!",
+      ariaTheme: "Toggle Light / Dark Theme",
+      ariaSync: "Sync Database",
+      ariaClose: "Close",
+      ariaMenu: "Toggle Navigation Sidebar",
+    },
+    zh: {
+      pageTitle: "阴阳师指南",
+      brandTitle: "阴阳师指南",
+      brandSubtitle: "战术与阵容库",
+      navGroup: "导航目录",
+      navOverview: "战术总览",
+      navEncounter: "逢魔七日首领",
+      navUber: "超鬼王征伐",
+      uberNavBadge: "即将上线",
+      uberKicker: "大型限时活动 · 即将上线",
+      uberTitle: "超鬼王全星级攻略专区 — 即将开放",
+      uberDesc: "超鬼王活动开启后将第一时间同步更新全星级速刷阵容、高星黑名单克制解法以及每日特攻式神轮换表。",
+      uberMod1Title: "1★ – 4★ 群体一轮速刷阵容",
+      uberMod1Desc: "低疲劳高效清场方案，减少频繁预设切换，快速清理中低星鬼王。",
+      uberMod2Title: "5★ – 6★ 极恶词缀单体攻坚",
+      uberMod2Desc: "针对高星特殊黑名单词缀（免疫、反击、扣火）定制的单体爆发与间伤阵容。",
+      uberMod3Title: "七日特攻式神轮换日历",
+      uberMod3Desc: "每日特攻加成式神速查表，充分利用攻击与暴伤加成最大化战功收益。",
+      uberMod4Title: "一键阵容码与英杰契灵配置",
+      uberMod4Desc: "同步提供游戏内一键导入阵容码、精准配速轴与每日实测冲分视频。",
+      navShikigami: "式神与技能图鉴",
+      navSouls: "御魂与契灵",
+      navPvp: "斗技与百鬼弈",
+      navBuilder: "阵容与配速模拟",
+      localClock: "越南时间",
+      serverClock: "服务器时间",
+      modeEncounter: "逢魔之时",
+      modeDuel: "名士斗技",
+      modeDraft: "协同 / 百鬼弈",
+      modeDemon: "平安京麻将棋",
+      statusOpen: "开放中",
+      statusClosed: "未开放",
+      searchPlaceholder: "搜索式神、御魂、逢魔首领...",
+      searchEmpty: "未找到匹配条目。",
+      kindHero: "式神",
+      kindSoul: "御魂",
+      kindBoss: "逢魔首领",
+      drawerHeader: "式神档案与官方技能详情",
+      todaySpotlightKicker: "今日逢魔首领焦点",
+      openFormationBtn: "打开阵容配置面板",
+      copyCodeBtn: "复制阵容码",
+      watchVideoBtn: "在 Bilibili 打开",
+      authorLabel: "作者：",
+      videoLinkLabel: "视频链接：",
+      copyLinkBtn: "复制链接",
+      wideVideoBtn: "宽屏模式",
+      normalVideoBtn: "标准尺寸",
+      hideVideoBtn: "收起视频",
+      showVideoBtn: "展开实操视频",
+      loadBuilderBtn: "导入配速器",
+      scheduleKicker: "全服活动日程",
+      scheduleTitle: "每日玩法开放时段",
+      metaShowcaseKicker: "版本核心式神",
+      metaShowcaseTitle: "2026 版本主流核心式神",
+      viewAllShikigami: "查看全部 222 位式神",
+      todayTag: "今日",
+      thisWeekTag: "本周词缀",
+      nextWeekTag: "下周预告",
+      ultraTag: "极首领",
+      normalTag: "常规",
+      buffStepperKicker: "极首领七周词缀轮换",
+      buffStepperTitle: "选择极首领每周变异词缀",
+      greenMark: "绿标",
+      brokenShort: "散",
+      speedAxisOnlyTitle: "标准配速轴",
+      championSkillsTitle: "英杰 / 阴阳师与携带技能",
+      bondlingCardTitle: "契灵与术印配置",
+      phaseStepsTitle: "分阶段实战操作流程",
+      clickHeroHint: "点击式神头像查看技能",
+      filterAll: "全部",
+      filterMetaOnly: "2026主流",
+      heroSearchPlaceholder: "输入式神名称筛选...",
+      soulSearchPlaceholder: "输入御魂名称或效果筛选...",
+      recommendedSouls: "推荐御魂",
+      viewSkillSheet: "查看技能",
+      tabSouls: "御魂图鉴",
+      tabBondlings: "契灵图鉴",
+      tabChampions: "英杰与阴阳师",
+      bonus2pc: "二件套属性",
+      effect4pc: "四件套效果",
+      activeSkillsLabel: "携带主动技能",
+      passiveSkillLabel: "核心被动",
+      tacticalNoteLabel: "实战注意事项",
+      pvpTabDuel: "名士 3000+ 斗技阵容",
+      pvpTabDraft: "百鬼弈梯度宝典",
+      pvpTabDemon: "麻将棋九大羁绊阵容",
+      trapTier: "挂机陷阱",
+      scoreLabel: "抓位评分",
+      orbUnit: "鬼火",
+      passiveTag: "被动",
+      skillUpgradesTitle: "技能升级效果",
+      featuredBossTeams: "登场逢魔冲榜阵容",
+      loadingSkills: "正在加载官方技能数据...",
+      noSkillsData: "暂无详细技能数据。",
+      coreUnitTag: "核心主C",
+      goldCostUnit: "金币",
+      builderKicker: "配速轴模拟器",
+      builderTitle: "阵容搭配与出手顺序模拟",
+      builderLoadPresetLabel: "从逢魔首领预设快速导入：",
+      builderSelectPreset: "— 选择一套逢魔阵容导入 —",
+      builderExportBtn: "复制完整阵容配置单",
+      builderSlotPrefix: "位置",
+      builderSpeedInput: "速度",
+      builderOnmyojiName: "英杰 / 阴阳师",
+      speedTimelineTitle: "实战出手顺序时间轴（由快至慢）",
+      toastCopied: "已复制到剪贴板！",
+      toastSynced: "最新数据同步完成！",
+      toastLoadedBuilder: "已导入阵容配速模拟器！",
+      ariaTheme: "切换深色 / 浅色主题",
+      ariaSync: "同步最新数据",
+      ariaClose: "关闭",
+      ariaMenu: "收起 / 展开导航侧栏",
+    },
+  };
+
+  const ROLE_KEYS = ["all", "dps", "orb", "sustain", "cc_speed"];
+  const SOUL_CATS = ["all", "boss", "atk", "crit", "hp", "def", "hit", "res"];
+
+  const STATE = {
+    hub: null,
+    lang: localStorage.getItem("onmyoji_lang") || "vi",
+    theme: localStorage.getItem("onmyoji_theme") || "dark",
+    sidebarCollapsed: localStorage.getItem("onmyoji_sidebar_collapsed") === "1",
+    videoCollapsed: false,
+    videoWide: false,
+    view: "overview",
+    selectedBossKey: null,
+    selectedBuffKeyByBoss: {},
+    heroFilter: { q: "", rarity: "all", role: "all", metaOnly: false },
+    soulFilter: { subtab: "souls", cat: "all", q: "" },
+    pvpFilter: { subtab: "duel", tier: "all", q: "" },
+    activeDrawerHeroId: null,
+    builderSlots: [
+      { heroid: 605, soulId: 300074, spd: 192 },
+      { heroid: 598, soulId: 300036, spd: 185 },
+      { heroid: 584, soulId: 300083, spd: 178 },
+      { heroid: 575, soulId: 300048, spd: 152 },
+      { heroid: 543, soulId: 300073, spd: 132 },
+      { heroid: 603, soulId: 300074, spd: 125 },
+    ],
+    builderOnmyojiSpd: 142,
+  };
+
+  if (!["vi", "en", "zh"].includes(STATE.lang)) {
+    STATE.lang = "vi";
+  }
+
+  function ui(key) {
+    return (UI[STATE.lang] && UI[STATE.lang][key]) || UI.vi[key] || key;
+  }
+
+  function t(field) {
+    if (!field) return "";
+    if (typeof field === "string") return field;
+    return field[STATE.lang] ?? field.vi ?? field.en ?? "";
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatTierLabel(tierStr) {
+    if (!tierStr) return "";
+    if (tierStr === "T2_TRAP") return ui("trapTier");
+    return tierStr;
+  }
+
+  function cleanScheduleText(obj) {
+    const raw = t(obj);
+    if (STATE.lang === "zh") {
+      return raw.replace(/\bEST\b/g, "美东");
+    }
+    return raw;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      el.hidden = true;
+    }, 2400);
+  }
+
+  async function copyText(str) {
+    try {
+      await navigator.clipboard.writeText(str);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    showToast(ui("toastCopied"));
+  }
+
+  function findHeroByCn(cnKey) {
+    if (!STATE.hub || !cnKey) return null;
+    return STATE.hub.shikigami.find((h) => h.name.zh === cnKey) || null;
+  }
+
+  function findHeroById(hid) {
+    if (!STATE.hub) return null;
+    return STATE.hub.shikigami.find((h) => Number(h.heroid) === Number(hid)) || null;
+  }
+
+  function getActiveTeamForBoss(boss) {
+    if (!boss) return { buff: null, team: null };
+    if (!boss.is_ultra) {
+      return { buff: null, team: (boss.normal_teams && boss.normal_teams[0]) || null };
+    }
+    const wantedBuffKey =
+      STATE.selectedBuffKeyByBoss[boss.boss_key] ||
+      boss.this_week_buff_key ||
+      (boss.buff_steps[0] && boss.buff_steps[0].buff_key);
+    const buff = boss.buff_steps.find((b) => b.buff_key === wantedBuffKey) || boss.buff_steps[0];
+    return { buff, team: (buff && buff.teams && buff.teams[0]) || null };
+  }
+
+  /* ========================================================================
+     Theme & Shell Chrome Rendering
+     ======================================================================== */
+
+  function applySidebarState() {
+    const shell = document.querySelector(".app-shell");
+    const btn = document.getElementById("btnToggleSidebar");
+    if (shell) {
+      shell.classList.toggle("sidebar-collapsed", Boolean(STATE.sidebarCollapsed));
+    }
+    if (btn) {
+      btn.classList.toggle("is-collapsed", Boolean(STATE.sidebarCollapsed));
+    }
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", STATE.theme);
+    const sun = document.getElementById("iconSun");
+    const moon = document.getElementById("iconMoon");
+    if (sun && moon) {
+      sun.hidden = STATE.theme === "light";
+      moon.hidden = STATE.theme === "dark";
+    }
+  }
+
+  function setLanguage(lang) {
+    if (!["vi", "en", "zh"].includes(lang)) return;
+    STATE.lang = lang;
+    localStorage.setItem("onmyoji_lang", lang);
+    document.documentElement.lang = lang;
+    renderChrome();
+    renderViewport();
+    if (STATE.activeDrawerHeroId) {
+      const hero = findHeroById(STATE.activeDrawerHeroId);
+      if (hero) renderDrawerContent(hero);
+    }
+  }
+
+  function setView(viewName) {
+    STATE.view = viewName;
+    document.getElementById("sidebar")?.classList.remove("open");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (bd) bd.hidden = true;
+    renderChrome();
+    renderViewport();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderChrome() {
+    document.title = ui("pageTitle");
+    document.documentElement.lang = STATE.lang;
+
+    document.getElementById("brandTitle").textContent = ui("brandTitle");
+    document.getElementById("brandSubtitle").textContent = ui("brandSubtitle");
+    document.getElementById("navGroupMain").textContent = ui("navGroup");
+    document.getElementById("lblLocalClock").textContent = ui("localClock");
+    document.getElementById("lblServerClock").textContent = ui("serverClock");
+    document.getElementById("globalSearchInput").placeholder = ui("searchPlaceholder");
+    document.getElementById("drawerHeaderLabel").textContent = ui("drawerHeader");
+    document.getElementById("btnThemeToggle")?.setAttribute("aria-label", ui("ariaTheme"));
+    document.getElementById("btnThemeToggle")?.setAttribute("title", ui("ariaTheme"));
+    document.getElementById("btnSyncData")?.setAttribute("aria-label", ui("ariaSync"));
+    document.getElementById("btnSyncData")?.setAttribute("title", ui("ariaSync"));
+    document.getElementById("btnCloseDrawer")?.setAttribute("aria-label", ui("ariaClose"));
+    document.getElementById("btnToggleSidebar")?.setAttribute("aria-label", ui("ariaMenu"));
+    document.getElementById("btnToggleSidebar")?.setAttribute("title", ui("ariaMenu"));
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === STATE.lang);
+    });
+
+    const counts = STATE.hub ? STATE.hub.counts : { shikigami: 222, souls: 78, draft: 70 };
+    const navDefs = [
+      { id: "overview", label: ui("navOverview"), icon: ICONS.overview, count: "" },
+      { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter, count: "7" },
+      { id: "uber", label: ui("navUber"), icon: ICONS.uber, count: ui("uberNavBadge"), isSoon: true },
+      { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami, count: String(counts.shikigami) },
+      { id: "souls", label: ui("navSouls"), icon: ICONS.souls, count: String(counts.souls) },
+      { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp, count: String(counts.draft) },
+      { id: "builder", label: ui("navBuilder"), icon: ICONS.builder, count: "6" },
+    ];
+
+    const currentDef = navDefs.find((n) => n.id === STATE.view) || navDefs[0];
+    document.getElementById("topbarTitle").textContent = currentDef.label;
+
+    const navEl = document.getElementById("mainNav");
+    navEl.innerHTML = navDefs
+      .map(
+        (n) => `
+        <button type="button" class="nav-item ${STATE.view === n.id ? "active" : ""}" data-nav="${n.id}">
+          <span class="nav-item-left">${n.icon}<span>${esc(n.label)}</span></span>
+          ${n.count ? `<span class="${n.isSoon ? "nav-soon-badge" : "nav-count"}">${esc(n.count)}</span>` : ""}
+        </button>`
+      )
+      .join("");
+
+    navEl.querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.dataset.nav));
+    });
+
+    renderTelemetry();
+  }
+
+  function renderTelemetry() {
+    const now = new Date();
+    const fmt = (offsetHours) => {
+      const d = new Date(now.getTime() + offsetHours * 3600 * 1000);
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      const ss = String(d.getUTCSeconds()).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    };
+    const elVn = document.getElementById("valLocalClock");
+    const elEst = document.getElementById("valServerClock");
+    if (elVn) elVn.textContent = fmt(7);
+    if (elEst) elEst.textContent = fmt(-5);
+  }
+
+  /* ========================================================================
+     Soul Medallions Helper (Pure Single-Language + Broken Monogram)
+     ======================================================================== */
+
+  function renderSoulMedallionsHtml(fourIcons, twoIcons) {
+    const renderIcon = (u) => {
+      if (!u || u === "BROKEN") {
+        return `<span class="soul-broken-badge">${esc(ui("brokenShort"))}</span>`;
+      }
+      return `<img class="soul-medallion" src="${esc(u)}" alt="" loading="lazy" />`;
+    };
+    const leftHtml = (fourIcons || ["BROKEN"]).map(renderIcon).join("");
+    const rightHtml = (twoIcons || []).length
+      ? `<span class="soul-plus-sep">+</span>${twoIcons.map(renderIcon).join("")}`
+      : "";
+    return `<div class="soul-medallions-row">${leftHtml}${rightHtml}</div>`;
+  }
+
+  /* ========================================================================
+     View 1: Overview (Editorial Command Center)
+     ======================================================================== */
+
+  function renderOverview(container) {
+    const hub = STATE.hub;
+    const todayBoss =
+      hub.encounter_bosses.find((b) => b.is_today) || hub.encounter_bosses[0];
+    const { buff, team } = getActiveTeamForBoss(todayBoss);
+    const ls = hub.live_status || {};
+
+    const rosterHtml = team
+      ? team.members
+          .map((m) => {
+            const hero = findHeroByCn(m.cn_key);
+            const firstSoul = (m.four_icons && m.four_icons[0] !== "BROKEN" && m.four_icons[0]) || "";
+            return `
+            <div class="mini-unit" data-open-cn="${esc(m.cn_key)}">
+              <div class="mini-unit-avatar-wrap">
+                <img class="mini-unit-avatar" src="${esc(hero ? hero.avatar_url : m.avatar_url)}" alt="${esc(t(m.name))}" loading="lazy" />
+                ${firstSoul ? `<img class="mini-unit-soul" src="${esc(firstSoul)}" alt="" loading="lazy" />` : ""}
+              </div>
+              <span class="mini-unit-name">${esc(t(m.name))}</span>
+            </div>`;
+          })
+          .join("")
+      : "";
+
+    const schedules = [
+      { title: ui("modeEncounter"), open: ls.encounter_open, text: cleanScheduleText(hub.schedules.encounter) },
+      { title: ui("modeDuel"), open: ls.duel_open, text: cleanScheduleText(hub.schedules.duel) },
+      { title: ui("modeDraft"), open: ls.draft_open, text: cleanScheduleText(hub.schedules.draft) },
+      { title: ui("modeDemon"), open: ls.demon_duel_open, text: cleanScheduleText(hub.schedules.demon) },
+    ];
+
+    const topHeroes = hub.shikigami.filter((h) => h.is_meta_2026).slice(0, 12);
+
+    container.innerHTML = `
+      <section class="spotlight-card">
+        <div>
+          <div class="section-kicker">${esc(ui("todaySpotlightKicker"))} • ${esc(t(todayBoss.day_full))}</div>
+          <div class="spotlight-boss-head">
+            <img class="spotlight-boss-icon" src="${esc(todayBoss.boss_icon_url)}" alt="${esc(t(todayBoss.name))}" />
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${todayBoss.is_ultra ? "tag-vermilion" : ""}">${esc(todayBoss.is_ultra ? ui("ultraTag") : ui("normalTag"))}</span>
+                ${buff ? `<span class="tag tag-gold">${esc(ui("thisWeekTag"))}: ${esc(t(buff.name))}</span>` : ""}
+                ${team ? `<span class="tag tag-jade">${esc(t(team.score_badge))}</span>` : ""}
+              </div>
+              <h2 class="spotlight-title">${esc(t(todayBoss.name))}</h2>
+            </div>
+          </div>
+          <p class="spotlight-mech">${esc(buff ? t(buff.mechanic) : team ? t(team.title) : "")}</p>
+          <div class="spotlight-actions">
+            <button type="button" class="btn btn-primary" id="btnJumpTodayBoss">
+              <span>${esc(ui("openFormationBtn"))}</span>
+              ${ICONS.arrowRight}
+            </button>
+            ${
+              team && team.lineup_code
+                ? `<button type="button" class="btn" data-copy="${esc(team.lineup_code)}">${ICONS.copy}<span>${esc(ui("copyCodeBtn"))}</span></button>`
+                : ""
+            }
+            ${
+              team && team.video_url
+                ? `<a class="btn" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(ui("watchVideoBtn"))}</span></a>`
+                : ""
+            }
+          </div>
+        </div>
+
+        <div class="spotlight-preview">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12px;font-weight:700;color:var(--accent-gold);">${esc(team ? t(team.title) : "")}</span>
+          </div>
+          <div class="spotlight-roster" style="--slot-count: ${team ? team.members.length : 5};">${rosterHtml}</div>
+          ${
+            team
+              ? `<div style="font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:9px;">${esc(t(team.speed_axis))}</div>`
+              : ""
+          }
+        </div>
+      </section>
+
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">${esc(ui("scheduleKicker"))}</div>
+          <h2 class="section-title">${esc(ui("scheduleTitle"))}</h2>
+        </div>
+      </div>
+
+      <section class="schedule-grid">
+        ${schedules
+          .map(
+            (s) => `
+          <article class="schedule-card">
+            <span class="schedule-card-title">${esc(s.title)}</span>
+            <div class="schedule-card-time">${esc(s.text)}</div>
+          </article>`
+          )
+          .join("")}
+      </section>
+
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">${esc(ui("metaShowcaseKicker"))}</div>
+          <h2 class="section-title">${esc(ui("metaShowcaseTitle"))}</h2>
+        </div>
+        <button type="button" class="btn" id="btnBrowseAllHeroes">
+          <span>${esc(ui("viewAllShikigami"))}</span>
+          ${ICONS.arrowRight}
+        </button>
+      </div>
+
+      <section class="hero-grid">
+        ${topHeroes.map(renderHeroCardHtml).join("")}
+      </section>
+    `;
+
+    container.querySelector("#btnJumpTodayBoss")?.addEventListener("click", () => {
+      STATE.selectedBossKey = todayBoss.boss_key;
+      setView("encounter");
+    });
+
+    container.querySelector("#btnBrowseAllHeroes")?.addEventListener("click", () => {
+      setView("shikigami");
+    });
+
+    bindCommonCardActions(container);
+  }
+
+  /* ========================================================================
+     View 2: 7-Day Encounter Bosses & Native Visual Formation Board
+     ======================================================================== */
+
+  function renderEncounter(container) {
+    const bosses = STATE.hub.encounter_bosses;
+    if (!STATE.selectedBossKey) {
+      const tb = bosses.find((b) => b.is_today) || bosses[0];
+      STATE.selectedBossKey = tb.boss_key;
+    }
+    const boss = bosses.find((b) => b.boss_key === STATE.selectedBossKey) || bosses[0];
+    const { buff, team } = getActiveTeamForBoss(boss);
+
+    const railHtml = bosses
+      .map((b) => {
+        const isActive = b.boss_key === boss.boss_key;
+        return `
+        <button type="button" class="boss-day-btn ${isActive ? "active" : ""}" data-boss-key="${esc(b.boss_key)}">
+          <div class="boss-day-top">
+            <span class="boss-day-code">${esc(t(b.day_short))}</span>
+            ${
+              b.is_today
+                ? `<span class="tag tag-jade">${esc(ui("todayTag"))}</span>`
+                : `<span class="tag ${b.is_ultra ? "tag-vermilion" : ""}">${esc(b.is_ultra ? ui("ultraTag") : ui("normalTag"))}</span>`
+            }
+          </div>
+          <div class="boss-day-main">
+            <img class="boss-day-avatar" src="${esc(b.boss_icon_url)}" alt="${esc(t(b.name))}" loading="lazy" />
+            <span class="boss-day-name">${esc(t(b.name))}</span>
+          </div>
+        </button>`;
+      })
+      .join("");
+
+    let stepperHtml = "";
+    if (boss.is_ultra && boss.buff_steps.length) {
+      stepperHtml = `
+        <section class="buff-stepper-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="section-kicker">${esc(ui("buffStepperKicker"))}</div>
+              <div style="font-size:15px;font-weight:700;">${esc(ui("buffStepperTitle"))}</div>
+            </div>
+          </div>
+          <div class="buff-stepper-grid">
+            ${boss.buff_steps
+              .map((bs) => {
+                const isAct = buff && bs.buff_key === buff.buff_key;
+                let weekBadge = "";
+                if (bs.is_this_week) {
+                  weekBadge = `<span class="buff-week-pill tag-gold">${esc(ui("thisWeekTag"))}</span>`;
+                } else if (bs.is_next_week) {
+                  weekBadge = `<span class="buff-week-pill tag-jade">${esc(ui("nextWeekTag"))}</span>`;
+                }
+                return `
+                <button type="button" class="buff-step-btn ${isAct ? "active" : ""}" data-buff-key="${esc(bs.buff_key)}">
+                  <img class="buff-step-icon" src="${esc(bs.medallion_url)}" alt="${esc(t(bs.name))}" loading="lazy" />
+                  <span class="buff-step-name">${esc(t(bs.name))}</span>
+                  ${weekBadge}
+                </button>`;
+              })
+              .join("")}
+          </div>
+          ${buff ? `<div class="buff-mechanic-banner">${esc(t(buff.mechanic))}</div>` : ""}
+        </section>`;
+    }
+
+    let formationHtml = "";
+    if (team) {
+      const slotsHtml = team.members
+        .map((m) => {
+          const hero = findHeroByCn(m.cn_key);
+          const avatarSrc = hero ? hero.avatar_url : m.avatar_url;
+          return `
+          <article class="slot-column ${m.is_green_mark ? "is-green-mark" : ""}">
+            <div class="slot-top-bar">
+              <span class="slot-index">#${m.slot_num}</span>
+              ${m.is_green_mark ? `<span class="tag tag-jade">${esc(ui("greenMark"))}</span>` : ""}
+            </div>
+            <div class="slot-hero-box" data-open-cn="${esc(m.cn_key)}" title="${esc(ui("clickHeroHint"))}">
+              <img class="slot-hero-avatar" src="${esc(avatarSrc)}" alt="${esc(t(m.name))}" loading="lazy" />
+              <div class="slot-hero-name">${esc(t(m.name))}</div>
+            </div>
+            <div class="slot-soul-dock">
+              ${renderSoulMedallionsHtml(m.four_icons, m.two_icons)}
+              <div class="slot-soul-label">${esc(t(m.souls))}</div>
+            </div>
+            <div class="slot-stats-pill">${esc(t(m.stats))}</div>
+            <div class="slot-meta-notes">
+              <div class="slot-lock-line">${esc(t(m.skill_lock))}</div>
+              <div>${esc(t(m.note))}</div>
+            </div>
+          </article>`;
+        })
+        .join("");
+
+      const stepsArr = (team.battle_steps && team.battle_steps[STATE.lang]) || [];
+      const speedParts = [];
+      {
+        const rawSpd = t(team.speed_axis);
+        let cur = "";
+        let depth = 0;
+        for (let i = 0; i < rawSpd.length; i++) {
+          const ch0 = rawSpd[i];
+          if (ch0 === "(" || ch0 === "（") depth++;
+          else if ((ch0 === ")" || ch0 === "）") && depth > 0) depth--;
+          if (ch0 === ">" && depth === 0) {
+            if (cur.trim()) speedParts.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch0;
+          }
+        }
+        if (cur.trim()) speedParts.push(cur.trim());
+      }
+      const speedChainHtml = speedParts
+        .map(
+          (seg, i) =>
+            `<span class="speed-chain-pill">${esc(seg)}</span>${
+              i < speedParts.length - 1 ? `<span class="speed-chain-sep">&gt;</span>` : ""
+            }`
+        )
+        .join("");
+
+      const ch = team.champion_setup;
+      const bd = team.bondling_setup;
+      const champSkillsHtml = ch
+        ? [
+            ...(ch.equipped_skills || []).map(
+              (sk) => `
+              <div class="champ-skill-chip">
+                <div class="champ-skill-icon-wrap">
+                  <img class="champ-skill-icon" src="${esc(sk.icon_url)}" alt="${esc(t(sk.name))}" loading="lazy" />
+                </div>
+                <div class="champ-skill-copy">
+                  <span class="champ-skill-name">${esc(t(sk.name))}</span>
+                  <span class="champ-skill-kind">${esc(t(sk.kind))}</span>
+                </div>
+              </div>`
+            ),
+            ch.unequip_skill
+              ? `
+              <div class="champ-skill-chip is-unequip">
+                <div class="champ-skill-icon-wrap">
+                  <img class="champ-skill-icon" src="${esc(ch.unequip_skill.icon_url)}" alt="${esc(t(ch.unequip_skill.name))}" loading="lazy" />
+                  <span class="champ-skill-ban">×</span>
+                </div>
+                <div class="champ-skill-copy">
+                  <span class="champ-skill-name">${esc(t(ch.unequip_skill.name))}</span>
+                  <span class="champ-skill-kind">${esc(t(ch.unequip_skill.kind))}</span>
+                </div>
+              </div>`
+              : "",
+          ].join("")
+        : "";
+
+      const embedUrl = team.bvid
+        ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+            team.bvid
+          )}&p=1&high_quality=1&danmaku=0&autoplay=0`
+        : "";
+      const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
+
+      formationHtml = `
+        <section class="formation-card">
+          <div class="formation-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <span class="tag tag-gold">${esc(t(boss.day_full))}</span>
+                ${buff ? `<span class="tag tag-vermilion">${esc(t(buff.name))}</span>` : ""}
+                <span class="tag tag-jade">${esc(t(team.score_badge))}</span>
+                <span class="tag mono">${esc(team.bvid)}</span>
+              </div>
+              <h2 class="formation-title">${esc(t(team.title))}</h2>
+            </div>
+            <div class="formation-actions">
+              <button type="button" class="btn" id="btnLoadTeamToBuilder">${ICONS.builder}<span>${esc(ui("loadBuilderBtn"))}</span></button>
+              ${
+                team.lineup_code
+                  ? `<button type="button" class="btn btn-primary" data-copy="${esc(team.lineup_code)}">${ICONS.copy}<span>${esc(ui("copyCodeBtn"))}</span></button>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          ${
+            team.video_url
+              ? `
+          <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
+            <div class="video-credit-strip">
+              <div class="video-credit-meta">
+                ${
+                  authorDisplay
+                    ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
+                        ui("authorLabel")
+                      )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
+                    : ""
+                }
+                <span class="video-meta-item">
+                  ${ICONS.video}
+                  <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
+                  <a class="video-direct-link" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${esc(
+                team.video_url
+              )}</a>
+                </span>
+              </div>
+              <div class="video-stage-controls">
+                <button type="button" class="btn btn-xs" data-copy="${esc(team.video_url)}">${ICONS.copy}<span>${esc(
+                ui("copyLinkBtn")
+              )}</span></button>
+                ${
+                  !STATE.videoCollapsed
+                    ? `<button type="button" class="btn btn-xs" id="btnToggleVideoWide">${ICONS.expand}<span>${esc(
+                        STATE.videoWide ? ui("normalVideoBtn") : ui("wideVideoBtn")
+                      )}</span></button>`
+                    : ""
+                }
+                <button type="button" class="btn btn-xs" id="btnToggleVideoCollapse"><span>${esc(
+                  STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
+                )}</span></button>
+                <a class="btn btn-xs btn-primary" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${
+                ICONS.external
+              }<span>${esc(ui("watchVideoBtn"))}</span></a>
+              </div>
+            </div>
+            ${
+              !STATE.videoCollapsed && embedUrl
+                ? `<div class="video-player-stage ${STATE.videoWide ? "is-wide" : ""}">
+                    <iframe
+                      class="bili-embed-frame"
+                      src="${esc(embedUrl)}"
+                      scrolling="no"
+                      frameborder="0"
+                      allowfullscreen="true"
+                      allow="fullscreen; autoplay; encrypted-media"
+                    ></iframe>
+                  </div>`
+                : ""
+            }
+          </div>`
+              : ""
+          }
+
+          <div class="formation-slots-scroll">
+            <div class="formation-slots-grid" style="--slot-count: ${team.members.length};">${slotsHtml}</div>
+          </div>
+
+          <div class="tactical-spec-grid">
+            <div class="tactical-left-stack">
+              <div class="spec-box">
+                <div class="spec-box-title">${ICONS.speed}<span>${esc(ui("speedAxisOnlyTitle"))}</span></div>
+                <div class="speed-chain-wrap">${speedChainHtml}</div>
+              </div>
+
+              ${
+                ch
+                  ? `
+              <div class="spec-box">
+                <div class="spec-box-title">${ICONS.shikigami}<span>${esc(ui("championSkillsTitle"))}</span></div>
+                <div class="champ-header-row">
+                  <img class="champ-portrait" src="${esc(ch.avatar_url)}" alt="${esc(t(ch.name))}" loading="lazy" />
+                  <div>
+                    <div class="champ-name">${esc(t(ch.name))}</div>
+                    <span class="tag tag-gold" style="margin-top:4px;">${esc(t(ch.role_tag))}</span>
+                  </div>
+                </div>
+                <div class="champ-skills-grid">${champSkillsHtml}</div>
+              </div>`
+                  : ""
+              }
+
+              ${
+                bd
+                  ? `
+              <div class="spec-box">
+                <div class="spec-box-title">${ICONS.souls}<span>${esc(ui("bondlingCardTitle"))}</span></div>
+                <div class="bondling-row">
+                  <img src="${esc(bd.icon_url)}" alt="${esc(t(bd.name))}" loading="lazy" />
+                  <div>
+                    <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">${esc(t(bd.name))}</div>
+                    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${esc(t(bd.imprint_note))}</div>
+                  </div>
+                </div>
+              </div>`
+                  : ""
+              }
+            </div>
+
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.steps}<span>${esc(ui("phaseStepsTitle"))}</span></div>
+              <div class="phase-timeline">
+                ${stepsArr
+                  .map(
+                    (st, idx) => `
+                  <div class="phase-step">
+                    <span class="phase-num">${idx + 1}</span>
+                    <div>${esc(st)}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    container.innerHTML = `
+      <div class="boss-day-rail">${railHtml}</div>
+      ${stepperHtml}
+      ${formationHtml}
+    `;
+
+    container.querySelectorAll("[data-boss-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.selectedBossKey = btn.dataset.bossKey;
+        renderEncounter(container);
+      });
+    });
+
+    container.querySelectorAll("[data-buff-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.selectedBuffKeyByBoss[boss.boss_key] = btn.dataset.buffKey;
+        renderEncounter(container);
+      });
+    });
+
+    container.querySelector("#btnLoadTeamToBuilder")?.addEventListener("click", () => {
+      if (team) loadEncounterTeamIntoBuilder(team);
+    });
+
+    container.querySelector("#btnToggleVideoWide")?.addEventListener("click", () => {
+      STATE.videoWide = !STATE.videoWide;
+      renderEncounter(container);
+    });
+
+    container.querySelector("#btnToggleVideoCollapse")?.addEventListener("click", () => {
+      STATE.videoCollapsed = !STATE.videoCollapsed;
+      renderEncounter(container);
+    });
+
+    bindCommonCardActions(container);
+  }
+
+  /* ========================================================================
+     View 3: Shikigami & Official Skills Codex (222 Shikigami)
+     ======================================================================== */
+
+  function renderHeroCardHtml(h) {
+    const tierBadge = h.pve_tier
+      ? `<span class="tag tag-gold mono">${esc(formatTierLabel(h.pve_tier))}</span>`
+      : h.pvp_tier
+      ? `<span class="tag mono">${esc(formatTierLabel(h.pvp_tier))}</span>`
+      : "";
+    return `
+      <article class="hero-card" data-open-heroid="${h.heroid}">
+        <div class="hero-card-top">
+          <img class="hero-avatar" src="${esc(h.avatar_url)}" alt="${esc(t(h.name))}" loading="lazy" />
+          <div class="hero-meta">
+            <div class="hero-badges-row">
+              <span class="rarity-pill rarity-${esc(h.rarity)}">${esc(h.rarity)}</span>
+              ${tierBadge}
+            </div>
+            <div class="hero-name">${esc(t(h.name))}</div>
+            <div class="hero-role">${esc(t(h.role_label))}</div>
+          </div>
+        </div>
+        <div class="hero-summary">${esc(t(h.summary))}</div>
+        <div class="hero-card-foot">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(h.best_souls ? t(h.best_souls) : ui("viewSkillSheet"))}</span>
+          ${ICONS.arrowRight}
+        </div>
+      </article>`;
+  }
+
+  function getRoleLabel(roleKey) {
+    if (roleKey === "all") return ui("filterAll");
+    const sample = STATE.hub.shikigami.find((h) => h.role === roleKey);
+    return sample ? t(sample.role_label) : roleKey;
+  }
+
+  function renderShikigami(container) {
+    const rarities = ["all", "UR", "SP", "SSR", "SR", "R"];
+    const f = STATE.heroFilter;
+
+    container.innerHTML = `
+      <div class="filter-toolbar">
+        <div class="pill-group" id="rarityPills">
+          ${rarities
+            .map(
+              (r) =>
+                `<button type="button" class="filter-pill ${f.rarity === r ? "active" : ""}" data-rarity="${r}">${esc(
+                  r === "all" ? ui("filterAll") : r
+                )}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="pill-group" id="rolePills">
+          ${ROLE_KEYS.map(
+            (rk) =>
+              `<button type="button" class="filter-pill ${f.role === rk ? "active" : ""}" data-role="${rk}">${esc(
+                getRoleLabel(rk)
+              )}</button>`
+          ).join("")}
+          <button type="button" class="filter-pill ${f.metaOnly ? "active" : ""}" id="btnToggleMetaOnly">${esc(
+            ui("filterMetaOnly")
+          )}</button>
+        </div>
+        <input type="search" id="heroInlineSearch" class="inline-search" value="${esc(f.q)}" placeholder="${esc(
+      ui("heroSearchPlaceholder")
+    )}" />
+      </div>
+      <div id="heroGridMount" class="hero-grid"></div>
+    `;
+
+    const paintGrid = () => {
+      const q = STATE.heroFilter.q.trim().toLowerCase();
+      const list = STATE.hub.shikigami.filter((h) => {
+        if (STATE.heroFilter.rarity !== "all" && h.rarity !== STATE.heroFilter.rarity) return false;
+        if (STATE.heroFilter.role !== "all" && h.role !== STATE.heroFilter.role) return false;
+        if (STATE.heroFilter.metaOnly && !h.is_meta_2026) return false;
+        if (q && !t(h.name).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const mount = container.querySelector("#heroGridMount");
+      mount.innerHTML = list.length
+        ? list.map(renderHeroCardHtml).join("")
+        : `<div style="color:var(--text-muted);padding:24px;">${esc(ui("searchEmpty"))}</div>`;
+      bindCommonCardActions(mount);
+    };
+
+    container.querySelectorAll("[data-rarity]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.heroFilter.rarity = b.dataset.rarity;
+        renderShikigami(container);
+      });
+    });
+
+    container.querySelectorAll("[data-role]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.heroFilter.role = b.dataset.role;
+        renderShikigami(container);
+      });
+    });
+
+    container.querySelector("#btnToggleMetaOnly")?.addEventListener("click", () => {
+      STATE.heroFilter.metaOnly = !STATE.heroFilter.metaOnly;
+      renderShikigami(container);
+    });
+
+    container.querySelector("#heroInlineSearch")?.addEventListener("input", (e) => {
+      STATE.heroFilter.q = e.target.value;
+      paintGrid();
+    });
+
+    paintGrid();
+  }
+
+  /* ========================================================================
+     View 4: Souls, Bondlings & Champions Directory
+     ======================================================================== */
+
+  function getSoulCatLabel(cat) {
+    if (cat === "all") return ui("filterAll");
+    const sample = STATE.hub.souls.find((s) => s.category === cat);
+    return sample ? t(sample.category_label) : cat;
+  }
+
+  function renderSouls(container) {
+    const sf = STATE.soulFilter;
+    const subtabs = [
+      { id: "souls", label: `${ui("tabSouls")} (${STATE.hub.souls.length})` },
+      { id: "bondlings", label: `${ui("tabBondlings")} (${STATE.hub.bondlings.length})` },
+      { id: "champions", label: `${ui("tabChampions")} (${STATE.hub.champions.length})` },
+    ];
+
+    let bodyHtml = "";
+    if (sf.subtab === "souls") {
+      const q = sf.q.trim().toLowerCase();
+      const filtered = STATE.hub.souls.filter((s) => {
+        if (sf.cat !== "all" && s.category !== sf.cat) return false;
+        if (q && !t(s.name).toLowerCase().includes(q) && !t(s.effect_4pc).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      bodyHtml = `
+        <div class="filter-toolbar">
+          <div class="pill-group">
+            ${SOUL_CATS.map(
+              (c) =>
+                `<button type="button" class="filter-pill ${sf.cat === c ? "active" : ""}" data-soul-cat="${c}">${esc(
+                  getSoulCatLabel(c)
+                )}</button>`
+            ).join("")}
+          </div>
+          <input type="search" id="soulInlineSearch" class="inline-search" value="${esc(sf.q)}" placeholder="${esc(
+        ui("soulSearchPlaceholder")
+      )}" />
+        </div>
+        <div class="soul-grid" id="soulCardsMount">
+          ${filtered
+            .map(
+              (s) => `
+            <article class="soul-card">
+              <img class="soul-card-icon" src="${esc(s.icon_url)}" alt="${esc(t(s.name))}" loading="lazy" />
+              <div class="soul-card-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span class="soul-card-title">${esc(t(s.name))}</span>
+                  <span class="tag ${s.is_boss_soul ? "tag-vermilion" : "tag-gold"}">${esc(t(s.bonus_2pc))}</span>
+                </div>
+                <div class="soul-card-effect">${esc(t(s.effect_4pc))}</div>
+              </div>
+            </article>`
+            )
+            .join("")}
+        </div>`;
+    } else if (sf.subtab === "bondlings") {
+      bodyHtml = `
+        <div class="soul-grid">
+          ${STATE.hub.bondlings
+            .map(
+              (b) => `
+            <article class="soul-card">
+              <img class="soul-card-icon" src="${esc(b.icon_url)}" alt="${esc(t(b.name))}" loading="lazy" />
+              <div class="soul-card-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="soul-card-title">${esc(t(b.name))}</span>
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--accent-gold);">${esc(t(b.usage))}</div>
+                <div class="soul-card-effect">${esc(t(b.effect))}</div>
+              </div>
+            </article>`
+            )
+            .join("")}
+        </div>`;
+    } else {
+      bodyHtml = `
+        <div class="pvp-stack">
+          ${STATE.hub.champions
+            .map(
+              (c) => `
+            <article class="pvp-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+                <div class="champ-header-row">
+                  ${c.avatar_url ? `<img class="champ-portrait" src="${esc(c.avatar_url)}" alt="${esc(t(c.name))}" loading="lazy" />` : ""}
+                  <div>
+                    <span class="tag tag-gold">${esc(t(c.role))}</span>
+                    <h3 style="margin:5px 0 0;font-size:17px;">${esc(t(c.name))}</h3>
+                  </div>
+                </div>
+                <span class="tag mono">${esc(ui("builderSpeedInput"))}: ${c.spd}</span>
+              </div>
+              ${
+                c.skills && c.skills.length
+                  ? `<div class="champ-skills-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:14px;">
+                      ${c.skills
+                        .map(
+                          (sk) => `
+                        <div class="champ-skill-chip">
+                          <div class="champ-skill-icon-wrap">
+                            <img class="champ-skill-icon" src="${esc(sk.icon_url)}" alt="${esc(t(sk.name))}" loading="lazy" />
+                          </div>
+                          <div class="champ-skill-copy">
+                            <span class="champ-skill-name">${esc(t(sk.name))}</span>
+                            <span class="champ-skill-kind">${esc(t(sk.kind))}</span>
+                          </div>
+                        </div>`
+                        )
+                        .join("")}
+                    </div>`
+                  : ""
+              }
+              <div style="display:grid;gap:8px;font-size:13px;color:var(--text-secondary);">
+                <div><strong style="color:var(--text-primary);">${esc(ui("activeSkillsLabel"))}:</strong> ${esc(t(c.active))}</div>
+                <div><strong style="color:var(--text-primary);">${esc(ui("passiveSkillLabel"))}:</strong> ${esc(t(c.passive))}</div>
+                <div><strong style="color:var(--accent-gold);">${esc(ui("tacticalNoteLabel"))}:</strong> ${esc(t(c.warning))}</div>
+              </div>
+            </article>`
+            )
+            .join("")}
+        </div>`;
+    }
+
+    container.innerHTML = `
+      <div class="pill-group" style="margin-bottom:16px;">
+        ${subtabs
+          .map(
+            (st) =>
+              `<button type="button" class="filter-pill ${sf.subtab === st.id ? "active" : ""}" data-soul-subtab="${st.id}">${esc(
+                st.label
+              )}</button>`
+          )
+          .join("")}
+      </div>
+      ${bodyHtml}
+    `;
+
+    container.querySelectorAll("[data-soul-subtab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.soulFilter.subtab = b.dataset.soulSubtab;
+        renderSouls(container);
+      });
+    });
+
+    container.querySelectorAll("[data-soul-cat]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.soulFilter.cat = b.dataset.soulCat;
+        renderSouls(container);
+      });
+    });
+
+    container.querySelector("#soulInlineSearch")?.addEventListener("input", (e) => {
+      STATE.soulFilter.q = e.target.value;
+      renderSouls(container);
+      const inp = container.querySelector("#soulInlineSearch");
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    });
+  }
+
+  /* ========================================================================
+     View 5: PvP Celebrity 3000+, Draft Duel Book & Demon Duel Synergies
+     ======================================================================== */
+
+  function renderPvp(container) {
+    const pf = STATE.pvpFilter;
+    const subtabs = [
+      { id: "duel", label: ui("pvpTabDuel") },
+      { id: "draft", label: `${ui("pvpTabDraft")} (${STATE.hub.draft_duel.length})` },
+      { id: "demon", label: `${ui("pvpTabDemon")} (${STATE.hub.demon_duel.length})` },
+    ];
+
+    let contentHtml = "";
+    if (pf.subtab === "duel") {
+      contentHtml = `
+        <div class="pvp-stack">
+          ${STATE.hub.pvp_archetypes
+            .map(
+              (arch) => `
+            <article class="pvp-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+                <div>
+                  <span class="tag tag-gold">${esc(t(arch.badge))}</span>
+                  <h3 style="margin:7px 0 4px;font-size:17px;">${esc(t(arch.title))}</h3>
+                  <div style="font-size:12.5px;color:var(--text-muted);">${esc(t(arch.style))}</div>
+                </div>
+                <a class="btn" href="${esc(arch.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(
+                ui("watchVideoBtn")
+              )}</span></a>
+              </div>
+              <p style="margin:12px 0 0;font-size:13px;color:var(--text-secondary);">${esc(t(arch.summary))}</p>
+              <div class="pvp-units-grid">
+                ${arch.units
+                  .map((u) => {
+                    const hero = findHeroByCn(u.cn_key);
+                    return `
+                    <div class="slot-column" style="padding:12px;" data-open-cn="${esc(u.cn_key)}">
+                      <div class="slot-hero-box">
+                        ${
+                          hero
+                            ? `<img class="slot-hero-avatar" style="width:54px;height:54px;" src="${esc(hero.avatar_url)}" alt="${esc(
+                                t(u.name)
+                              )}" loading="lazy" />`
+                            : ""
+                        }
+                        <div class="slot-hero-name" style="font-size:12.8px;">${esc(t(u.name))}</div>
+                      </div>
+                      <div class="slot-soul-label" style="text-align:center;">${esc(t(u.souls))}</div>
+                      <div class="slot-stats-pill">${esc(t(u.stats))}</div>
+                    </div>`;
+                  })
+                  .join("")}
+              </div>
+            </article>`
+            )
+            .join("")}
+        </div>`;
+    } else if (pf.subtab === "draft") {
+      const tiers = ["all", "T0+", "T0", "T1", "T2_TRAP"];
+      const list = STATE.hub.draft_duel.filter((d) => {
+        if (pf.tier !== "all" && d.tier !== pf.tier) return false;
+        return true;
+      });
+      contentHtml = `
+        <div class="filter-toolbar">
+          <div class="pill-group">
+            ${tiers
+              .map(
+                (tr) =>
+                  `<button type="button" class="filter-pill ${pf.tier === tr ? "active" : ""}" data-draft-tier="${tr}">${esc(
+                    tr === "all" ? ui("filterAll") : formatTierLabel(tr)
+                  )}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="soul-grid">
+          ${list
+            .map((d) => {
+              const hero = findHeroByCn(d.cn_key);
+              return `
+              <article class="soul-card" style="cursor:pointer;" data-open-cn="${esc(d.cn_key)}">
+                ${
+                  hero
+                    ? `<img class="hero-avatar" src="${esc(hero.avatar_url)}" alt="${esc(t(d.name))}" loading="lazy" />`
+                    : ""
+                }
+                <div class="soul-card-body">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="rarity-pill rarity-${esc(d.rarity)}">${esc(d.rarity)}</span>
+                    <span class="tag ${d.is_trap ? "tag-vermilion" : "tag-gold"}">${esc(formatTierLabel(d.tier))}</span>
+                    <span class="tag mono">${esc(ui("scoreLabel"))}: ${d.base_score}</span>
+                  </div>
+                  <div class="soul-card-title">${esc(t(d.name))}</div>
+                  ${d.best_souls ? `<div style="font-size:11.8px;color:var(--accent-gold);">${esc(t(d.best_souls))}</div>` : ""}
+                  <div class="soul-card-effect">${esc(t(d.analysis))}</div>
+                </div>
+              </article>`;
+            })
+            .join("")}
+        </div>`;
+    } else {
+      contentHtml = `
+        <div class="pvp-stack">
+          ${STATE.hub.demon_duel
+            .map(
+              (syn) => `
+            <article class="pvp-card">
+              <h3 style="margin:0 0 12px;font-size:16.5px;">${esc(t(syn.title))}</h3>
+              <div class="hero-grid">
+                ${syn.units
+                  .map((u) => {
+                    const hero = findHeroByCn(u.cn_key);
+                    return `
+                    <div class="slot-column" style="padding:12px;" data-open-cn="${esc(u.cn_key)}">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <span class="tag mono">${u.cost} ${esc(ui("goldCostUnit"))}</span>
+                        ${u.is_core ? `<span class="tag tag-gold">${esc(ui("coreUnitTag"))}</span>` : `<span class="tag">${esc(t(u.row))}</span>`}
+                      </div>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        ${
+                          hero
+                            ? `<img class="hero-avatar" style="width:42px;height:42px;" src="${esc(hero.avatar_url)}" alt="${esc(
+                                t(u.name)
+                              )}" loading="lazy" />`
+                            : ""
+                        }
+                        <div>
+                          <div style="font-weight:700;font-size:13px;">${esc(t(u.name))}</div>
+                          <div style="font-size:11.5px;color:var(--accent-gold);">${esc(t(u.souls))}</div>
+                        </div>
+                      </div>
+                    </div>`;
+                  })
+                  .join("")}
+              </div>
+            </article>`
+            )
+            .join("")}
+        </div>`;
+    }
+
+    container.innerHTML = `
+      <div class="pill-group" style="margin-bottom:16px;">
+        ${subtabs
+          .map(
+            (st) =>
+              `<button type="button" class="filter-pill ${pf.subtab === st.id ? "active" : ""}" data-pvp-subtab="${st.id}">${esc(
+                st.label
+              )}</button>`
+          )
+          .join("")}
+      </div>
+      ${contentHtml}
+    `;
+
+    container.querySelectorAll("[data-pvp-subtab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.pvpFilter.subtab = b.dataset.pvpSubtab;
+        renderPvp(container);
+      });
+    });
+
+    container.querySelectorAll("[data-draft-tier]").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.pvpFilter.tier = b.dataset.draftTier;
+        renderPvp(container);
+      });
+    });
+
+    bindCommonCardActions(container);
+  }
+
+  /* ========================================================================
+     View 6: Interactive Team Builder & Live Turn-Order Speed Simulator
+     ======================================================================== */
+
+  function loadEncounterTeamIntoBuilder(team) {
+    const newSlots = [];
+    team.members.slice(0, 6).forEach((m, idx) => {
+      const hero = findHeroByCn(m.cn_key) || STATE.hub.shikigami[idx];
+      const soulMatch = STATE.hub.souls.find((s) => t(m.souls).includes(t(s.name))) || STATE.hub.souls[0];
+      newSlots.push({
+        heroid: hero.heroid,
+        soulId: soulMatch.soul_id,
+        spd: 195 - idx * 12,
+      });
+    });
+    while (newSlots.length < 6) {
+      newSlots.push({ heroid: STATE.hub.shikigami[newSlots.length].heroid, soulId: STATE.hub.souls[0].soul_id, spd: 125 });
+    }
+    STATE.builderSlots = newSlots;
+    showToast(ui("toastLoadedBuilder"));
+    setView("builder");
+  }
+
+  function renderBuilder(container) {
+    const presets = [];
+    STATE.hub.encounter_bosses.forEach((b) => {
+      if (b.is_ultra) {
+        b.buff_steps.forEach((bs) => {
+          if (bs.teams[0]) {
+            presets.push({
+              id: `${b.boss_key}__${bs.buff_key}`,
+              label: `${t(b.name)} — ${t(bs.name)}`,
+              team: bs.teams[0],
+            });
+          }
+        });
+      } else if (b.normal_teams[0]) {
+        presets.push({
+          id: `${b.boss_key}__normal`,
+          label: t(b.name),
+          team: b.normal_teams[0],
+        });
+      }
+    });
+
+    const heroOptions = STATE.hub.shikigami
+      .map((h) => ({ id: h.heroid, label: `${t(h.name)} (${h.rarity})` }));
+    const soulOptions = STATE.hub.souls.map((s) => ({ id: s.soul_id, label: t(s.name) }));
+
+    container.innerHTML = `
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">${esc(ui("builderKicker"))}</div>
+          <h2 class="section-title">${esc(ui("builderTitle"))}</h2>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnExportBuildSheet">
+          ${ICONS.copy}
+          <span>${esc(ui("builderExportBtn"))}</span>
+        </button>
+      </div>
+
+      <div class="filter-toolbar">
+        <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">${esc(ui("builderLoadPresetLabel"))}</span>
+        <select id="builderPresetSelect" class="builder-select" style="max-width:380px;">
+          <option value="">${esc(ui("builderSelectPreset"))}</option>
+          ${presets.map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}
+        </select>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12.5px;color:var(--text-secondary);">${esc(ui("builderOnmyojiName"))}:</span>
+          <input type="number" id="builderOnmSpd" class="builder-input mono" style="width:86px;" min="100" max="300" value="${STATE.builderOnmyojiSpd}" />
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        ${STATE.builderSlots
+          .map((sl, idx) => {
+            const hero = findHeroById(sl.heroid) || STATE.hub.shikigami[0];
+            return `
+            <div class="builder-slot">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="slot-index">${esc(ui("builderSlotPrefix"))} #${idx + 1}</span>
+                <img class="hero-avatar" style="width:38px;height:38px;cursor:pointer;" src="${esc(hero.avatar_url)}" alt="" data-open-heroid="${hero.heroid}" />
+              </div>
+              <select class="builder-select" data-slot-hero="${idx}">
+                ${heroOptions
+                  .map((o) => `<option value="${o.id}" ${Number(o.id) === Number(sl.heroid) ? "selected" : ""}>${esc(o.label)}</option>`)
+                  .join("")}
+              </select>
+              <select class="builder-select" data-slot-soul="${idx}">
+                ${soulOptions
+                  .map((o) => `<option value="${o.id}" ${Number(o.id) === Number(sl.soulId) ? "selected" : ""}>${esc(o.label)}</option>`)
+                  .join("")}
+              </select>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-size:12px;color:var(--text-muted);">${esc(ui("builderSpeedInput"))}</span>
+                <input type="number" class="builder-input mono" style="width:100px;" min="90" max="320" value="${sl.spd}" data-slot-spd="${idx}" />
+              </div>
+            </div>`;
+          })
+          .join("")}
+      </div>
+
+      <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("speedTimelineTitle"))}</div>
+      <div id="speedRibbonMount" class="speed-ribbon"></div>
+    `;
+
+    const paintRibbon = () => {
+      const entries = STATE.builderSlots.map((sl) => {
+        const h = findHeroById(sl.heroid) || STATE.hub.shikigami[0];
+        return { name: t(h.name), spd: Number(sl.spd) || 100, avatar: h.avatar_url };
+      });
+      entries.push({ name: ui("builderOnmyojiName"), spd: Number(STATE.builderOnmyojiSpd) || 128, avatar: "" });
+      entries.sort((a, b) => b.spd - a.spd);
+
+      container.querySelector("#speedRibbonMount").innerHTML = entries
+        .map(
+          (e, i) => `
+          <div class="speed-node">
+            ${e.avatar ? `<img src="${esc(e.avatar)}" alt="" />` : ""}
+            <span style="font-weight:600;font-size:12.5px;">${esc(e.name)}</span>
+            <span class="tag tag-gold mono">${e.spd}</span>
+          </div>
+          ${i < entries.length - 1 ? `<span class="mono" style="color:var(--text-muted);">&gt;</span>` : ""}`
+        )
+        .join("");
+    };
+
+    container.querySelector("#builderPresetSelect")?.addEventListener("change", (e) => {
+      const found = presets.find((p) => p.id === e.target.value);
+      if (found) loadEncounterTeamIntoBuilder(found.team);
+    });
+
+    container.querySelector("#builderOnmSpd")?.addEventListener("input", (e) => {
+      STATE.builderOnmyojiSpd = Number(e.target.value) || 128;
+      paintRibbon();
+    });
+
+    container.querySelectorAll("[data-slot-hero]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const idx = Number(sel.dataset.slotHero);
+        STATE.builderSlots[idx].heroid = Number(sel.value);
+        renderBuilder(container);
+      });
+    });
+
+    container.querySelectorAll("[data-slot-soul]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const idx = Number(sel.dataset.slotSoul);
+        STATE.builderSlots[idx].soulId = Number(sel.value);
+      });
+    });
+
+    container.querySelectorAll("[data-slot-spd]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const idx = Number(inp.dataset.slotSpd);
+        STATE.builderSlots[idx].spd = Number(inp.value) || 100;
+        paintRibbon();
+      });
+    });
+
+    container.querySelector("#btnExportBuildSheet")?.addEventListener("click", () => {
+      const lines = STATE.builderSlots.map((sl, i) => {
+        const h = findHeroById(sl.heroid) || STATE.hub.shikigami[0];
+        const s = STATE.hub.souls.find((x) => Number(x.soul_id) === Number(sl.soulId)) || STATE.hub.souls[0];
+        return `#${i + 1} ${t(h.name)} — ${t(s.name)} (${ui("builderSpeedInput")}: ${sl.spd})`;
+      });
+      copyText(lines.join("\n"));
+    });
+
+    paintRibbon();
+    bindCommonCardActions(container);
+  }
+
+  /* ========================================================================
+     Slide-Over Character & Official Skill Sheet Drawer (100% Pure Language)
+     ======================================================================== */
+
+  async function openHeroDrawer(heroid) {
+    const hero = findHeroById(heroid);
+    if (!hero) return;
+    STATE.activeDrawerHeroId = hero.heroid;
+    const overlay = document.getElementById("heroDrawerOverlay");
+    overlay.hidden = false;
+    renderDrawerContent(hero);
+
+    if (!hero.skills || !hero.skills.length) {
+      try {
+        const res = await fetch(`/api/hero/${hero.heroid}`);
+        const data = await res.json();
+        if (data && Array.isArray(data.skills) && data.skills.length) {
+          hero.skills = data.skills;
+          if (STATE.activeDrawerHeroId === hero.heroid) {
+            renderDrawerContent(hero);
+          }
+        }
+      } catch {
+        /* ignore network errors */
+      }
+    }
+  }
+
+  function renderDrawerContent(hero) {
+    const body = document.getElementById("drawerBody");
+    if (!body) return;
+
+    let skillsHtml = "";
+    if (!hero.skills || !hero.skills.length) {
+      skillsHtml = `<div style="color:var(--text-muted);font-size:13px;">${esc(ui("loadingSkills"))}</div>`;
+    } else {
+      skillsHtml = hero.skills
+        .map((sk) => {
+          const ups = (sk.upgrades && sk.upgrades[STATE.lang]) || [];
+          const orbLabel =
+            sk.orb_cost > 0 ? `${sk.orb_cost} ${ui("orbUnit")}` : `0 ${ui("orbUnit")}`;
+          const extraHtml = (sk.extra_skills || [])
+            .map(
+              (ex) => `
+              <div style="padding:9px 11px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:12px;">
+                <div style="font-weight:700;color:var(--accent-gold);margin-bottom:3px;">${esc(t(ex.name))}</div>
+                <div style="color:var(--text-secondary);">${esc(t(ex.desc))}</div>
+              </div>`
+            )
+            .join("");
+
+          return `
+          <article class="skill-card">
+            <div class="skill-head">
+              <div class="skill-head-left">
+                <img class="skill-icon" src="${esc(sk.icon_url)}" alt="${esc(t(sk.name))}" loading="lazy" />
+                <span class="skill-name">${esc(t(sk.name))}</span>
+              </div>
+              <span class="tag tag-gold mono">${esc(orbLabel)}</span>
+            </div>
+            <div class="skill-desc">${esc(t(sk.detail) || t(sk.summary))}</div>
+            ${
+              ups.length
+                ? `<ul class="skill-upgrades">${ups.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>`
+                : ""
+            }
+            ${extraHtml}
+          </article>`;
+        })
+        .join("");
+    }
+
+    const encTeamsHtml =
+      hero.encounter_teams && hero.encounter_teams.length
+        ? `
+        <div>
+          <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("featuredBossTeams"))}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${hero.encounter_teams
+              .map(
+                (et) => `
+              <button type="button" class="btn" style="justify-content:space-between;height:auto;padding:9px 12px;" data-jump-boss="${esc(
+                et.boss_key
+              )}" data-jump-buff="${esc(et.buff_key)}">
+                <span style="text-align:left;">
+                  <strong>${esc(t(et.boss_name))}</strong> • ${esc(t(et.buff_name))}
+                  <span style="display:block;font-size:11.5px;color:var(--text-muted);font-weight:400;">${esc(t(et.souls))} (${esc(
+                  t(et.stats)
+                )})</span>
+                </span>
+                ${ICONS.arrowRight}
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        : "";
+
+    body.innerHTML = `
+      <div class="drawer-hero-banner">
+        <img class="drawer-hero-art" src="${esc(hero.avatar_url)}" alt="${esc(t(hero.name))}" />
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="rarity-pill rarity-${esc(hero.rarity)}">${esc(hero.rarity)}</span>
+            <span class="tag">${esc(t(hero.role_label))}</span>
+            ${hero.pve_tier ? `<span class="tag tag-gold mono">${esc(formatTierLabel(hero.pve_tier))}</span>` : ""}
+          </div>
+          <h2 class="drawer-hero-title">${esc(t(hero.name))}</h2>
+          ${
+            hero.best_souls
+              ? `<div style="font-size:12.5px;color:var(--accent-gold);font-weight:600;">${esc(ui("recommendedSouls"))}: ${esc(
+                  t(hero.best_souls)
+                )}</div>`
+              : ""
+          }
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">${esc(t(hero.summary))}</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">${skillsHtml}</div>
+      ${encTeamsHtml}
+    `;
+
+    body.querySelectorAll("[data-jump-boss]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bk = btn.dataset.jumpBoss;
+        const bfk = btn.dataset.jumpBuff;
+        STATE.selectedBossKey = bk;
+        if (bfk && bfk !== "normal") {
+          STATE.selectedBuffKeyByBoss[bk] = bfk;
+        }
+        closeHeroDrawer();
+        setView("encounter");
+      });
+    });
+  }
+
+  function closeHeroDrawer() {
+    STATE.activeDrawerHeroId = null;
+    document.getElementById("heroDrawerOverlay").hidden = true;
+  }
+
+  /* ========================================================================
+     Viewport Router & Event Delegation
+     ======================================================================== */
+
+  function bindCommonCardActions(root) {
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(btn.dataset.copy);
+      });
+    });
+
+    root.querySelectorAll("[data-open-heroid]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openHeroDrawer(Number(el.dataset.openHeroid));
+      });
+    });
+
+    root.querySelectorAll("[data-open-cn]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const h = findHeroByCn(el.dataset.openCn);
+        if (h) openHeroDrawer(h.heroid);
+      });
+    });
+  }
+
+  function renderUberBoss(container) {
+    const mods = [
+      { title: ui("uberMod1Title"), desc: ui("uberMod1Desc"), icon: ICONS.speed },
+      { title: ui("uberMod2Title"), desc: ui("uberMod2Desc"), icon: ICONS.pvp },
+      { title: ui("uberMod3Title"), desc: ui("uberMod3Desc"), icon: ICONS.shikigami },
+      { title: ui("uberMod4Title"), desc: ui("uberMod4Desc"), icon: ICONS.builder },
+    ];
+
+    container.innerHTML = `
+      <section class="coming-soon-hero">
+        <div class="coming-soon-crest">${ICONS.uber}</div>
+        <span class="tag tag-vermilion">${esc(ui("uberKicker"))}</span>
+        <h2 style="margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-0.02em;">${esc(ui("uberTitle"))}</h2>
+        <p style="margin:0;max-width:640px;font-size:13.5px;color:var(--text-secondary);line-height:1.65;">${esc(ui("uberDesc"))}</p>
+      </section>
+
+      <section class="coming-soon-grid">
+        ${mods
+          .map(
+            (m) => `
+          <article class="spec-box" style="background:var(--bg-surface);">
+            <div class="spec-box-title">${m.icon}<span>${esc(m.title)}</span></div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.58;">${esc(m.desc)}</div>
+          </article>`
+          )
+          .join("")}
+      </section>
+    `;
+  }
+
+  function renderViewport() {
+    const vp = document.getElementById("mainViewport");
+    if (!vp || !STATE.hub) return;
+    if (STATE.view === "overview") renderOverview(vp);
+    else if (STATE.view === "encounter") renderEncounter(vp);
+    else if (STATE.view === "uber") renderUberBoss(vp);
+    else if (STATE.view === "shikigami") renderShikigami(vp);
+    else if (STATE.view === "souls") renderSouls(vp);
+    else if (STATE.view === "pvp") renderPvp(vp);
+    else if (STATE.view === "builder") renderBuilder(vp);
+  }
+
+  /* Global Search Dropdown (Active Language Only) */
+  function setupGlobalSearch() {
+    const inp = document.getElementById("globalSearchInput");
+    const dd = document.getElementById("globalSearchDropdown");
+
+    inp.addEventListener("input", () => {
+      const q = inp.value.trim().toLowerCase();
+      if (!q || !STATE.hub) {
+        dd.hidden = true;
+        return;
+      }
+
+      const hits = [];
+      STATE.hub.encounter_bosses.forEach((b) => {
+        if (t(b.name).toLowerCase().includes(q)) {
+          hits.push({ kind: ui("kindBoss"), name: t(b.name), img: b.boss_icon_url, act: () => { STATE.selectedBossKey = b.boss_key; setView("encounter"); } });
+        }
+      });
+      STATE.hub.shikigami.forEach((h) => {
+        if (hits.length < 14 && t(h.name).toLowerCase().includes(q)) {
+          hits.push({ kind: `${ui("kindHero")} • ${h.rarity}`, name: t(h.name), img: h.avatar_url, act: () => openHeroDrawer(h.heroid) });
+        }
+      });
+      STATE.hub.souls.forEach((s) => {
+        if (hits.length < 18 && t(s.name).toLowerCase().includes(q)) {
+          hits.push({
+            kind: ui("kindSoul"),
+            name: t(s.name),
+            img: s.icon_url,
+            act: () => {
+              STATE.soulFilter.subtab = "souls";
+              STATE.soulFilter.q = t(s.name);
+              setView("souls");
+            },
+          });
+        }
+      });
+
+      if (!hits.length) {
+        dd.innerHTML = `<div style="padding:10px 12px;font-size:12.5px;color:var(--text-muted);">${esc(ui("searchEmpty"))}</div>`;
+      } else {
+        dd.innerHTML = hits
+          .map(
+            (h, idx) => `
+            <button type="button" class="search-hit" data-hit-idx="${idx}">
+              <img src="${esc(h.img)}" alt="" />
+              <div class="search-hit-meta">
+                <span class="search-hit-name">${esc(h.name)}</span>
+                <span class="search-hit-kind">${esc(h.kind)}</span>
+              </div>
+            </button>`
+          )
+          .join("");
+        dd.querySelectorAll("[data-hit-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const h = hits[Number(btn.dataset.hitIdx)];
+            dd.hidden = true;
+            inp.value = "";
+            if (h) h.act();
+          });
+        });
+      }
+      dd.hidden = false;
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".global-search-wrap")) {
+        dd.hidden = true;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== inp && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        inp.focus();
+      } else if (e.key === "Escape") {
+        dd.hidden = true;
+        closeHeroDrawer();
+      }
+    });
+  }
+
+  /* ========================================================================
+     Initialization & Live Clock Polling
+     ======================================================================== */
+
+  async function bootstrap() {
+    applyTheme();
+    applySidebarState();
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("btnThemeToggle")?.addEventListener("click", () => {
+      STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("onmyoji_theme", STATE.theme);
+      applyTheme();
+    });
+
+    document.getElementById("btnCloseDrawer")?.addEventListener("click", closeHeroDrawer);
+    document.getElementById("heroDrawerOverlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "heroDrawerOverlay") closeHeroDrawer();
+    });
+
+    document.getElementById("btnToggleSidebar")?.addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        const sb = document.getElementById("sidebar");
+        const bd = document.getElementById("sidebarBackdrop");
+        const open = sb.classList.toggle("open");
+        bd.hidden = !open;
+      } else {
+        STATE.sidebarCollapsed = !STATE.sidebarCollapsed;
+        localStorage.setItem("onmyoji_sidebar_collapsed", STATE.sidebarCollapsed ? "1" : "0");
+        applySidebarState();
+      }
+    });
+
+    document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").hidden = true;
+    });
+
+    document.getElementById("btnSyncData")?.addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/sync", { method: "POST" });
+        const json = await res.json();
+        if (json && json.hub) {
+          STATE.hub = json.hub;
+          renderChrome();
+          renderViewport();
+          showToast(ui("toastSynced"));
+        }
+      } catch {
+        /* ignore */
+      }
+    });
+
+    setupGlobalSearch();
+
+    const res = await fetch("/api/hub");
+    STATE.hub = await res.json();
+    renderChrome();
+    renderViewport();
+
+    setInterval(renderTelemetry, 1000);
+  }
+
+  bootstrap();
+})();
