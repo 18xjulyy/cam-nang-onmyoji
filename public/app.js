@@ -287,6 +287,18 @@
       toastShardSaved: "Đã đăng thẻ Cầu & Đổi Mảnh thành công!",
       toastShardDeleted: "Đã xóa bài cầu mảnh.",
       toastShardIgnReq: "Vui lòng nhập Tên Ingame / ID của bạn!",
+      toastShardOffersReq: "Vui lòng chọn ít nhất 1 mảnh mang đổi trong Kho Mảnh trước khi đăng hoặc giao dịch!",
+      toastNeedVaultBeforeTrade: "Vui lòng tạo Kho Mảnh Cá Nhân (Tên Ingame + ít nhất 1 mảnh dư) trước khi đổi mảnh!",
+      vaultGateTitle: "Bước 1/2: Tạo Kho Mảnh Cá Nhân Trước Khi Đổi Mảnh",
+      vaultGateDesc: "Để chống spam và đính kèm hồ sơ mảnh đối ứng cho chủ bài xem, bạn chỉ cần nhập Tên Ingame & bấm chọn ít nhất 1 mảnh đang dư bên dưới rồi bấm nút tiếp tục.",
+      vaultGateResumeTradeBtn: "✓ Lưu Kho Mảnh & Mở Lại Kèo Đổi Ngay",
+      vaultGateResumePostBtn: "✓ Lưu Kho Mảnh & Tiếp Tục Đăng Bài",
+      vaultGateCancelBtn: "Để sau",
+      tradeYourVaultHas: "★ Kho bạn có",
+      tradeYourVaultZero: "Kho bạn: 0",
+      tradeOrProposeVaultLabel: "Hoặc đề xuất mảnh khác đang có trong Kho Mảnh của bạn:",
+      tradeVaultAttachedNote: "✓ Tự động đính kèm hồ sơ Kho Mảnh của bạn để chủ bài đối chiếu",
+      tradeReqVaultSnapshotTitle: "KHO MẢNH HIỆN CÓ CỦA NGƯỜI GỬI",
       toastPosterReady: "Đã xuất ảnh Bảng Đổi Mảnh HD (.PNG)!",
       shardPosterHeader: "BẢNG CẦU NGUYỆN & TRAO ĐỔI MẢNH THỨC THẦN",
       shardPosterFooter: "Tạo tự động tại Cẩm Nang Onmyoji",
@@ -612,6 +624,18 @@
       toastShardSaved: "Shard wish published to the board!",
       toastShardDeleted: "Shard listing removed.",
       toastShardIgnReq: "Please enter your In-Game Name / ID!",
+      toastShardOffersReq: "Please add at least 1 offered shard to your Shard Vault before posting or trading!",
+      toastNeedVaultBeforeTrade: "Please set up your Personal Shard Vault (IGN + at least 1 offered shard) before trading!",
+      vaultGateTitle: "Step 1/2: Set Up Your Personal Shard Vault Before Trading",
+      vaultGateDesc: "To prevent empty spam requests and share your trade inventory with the listing owner, enter your IGN & select at least 1 excess shard below, then click continue.",
+      vaultGateResumeTradeBtn: "✓ Save Vault & Resume Trade Request",
+      vaultGateResumePostBtn: "✓ Save Vault & Continue Posting",
+      vaultGateCancelBtn: "Dismiss",
+      tradeYourVaultHas: "★ Your vault:",
+      tradeYourVaultZero: "Your vault: 0",
+      tradeOrProposeVaultLabel: "Or propose another shard from your Personal Shard Vault:",
+      tradeVaultAttachedNote: "✓ Your Personal Shard Vault inventory will be attached for the owner to verify",
+      tradeReqVaultSnapshotTitle: "REQUESTER'S AVAILABLE SHARD VAULT",
       toastPosterReady: "HD Shard Trade Poster (.PNG) downloaded!",
       shardPosterHeader: "SHIKIGAMI SHARD WISH & EXCHANGE SHEET",
       shardPosterFooter: "Generated via Onmyoji Handbook",
@@ -937,6 +961,18 @@
       toastShardSaved: "已成功发布祈愿换片卡！",
       toastShardDeleted: "已移除该条祈愿帖。",
       toastShardIgnReq: "请先填写您的游戏昵称与ID！",
+      toastShardOffersReq: "请先在碎片库中添加至少 1 种可交换碎片后再发布或发起换片！",
+      toastNeedVaultBeforeTrade: "发起换片前请先设置您的个人碎片库（填写游戏昵称并添加至少 1 种可换碎片）！",
+      vaultGateTitle: "第 1/2 步：换片前请先完善个人可换碎片库",
+      vaultGateDesc: "为防止空号骚扰并向帖主展示您的可换库存，请在下方填写游戏昵称并点选至少 1 种多余碎片，随后点击继续即可无缝回到刚才的操作。",
+      vaultGateResumeTradeBtn: "✓ 保存碎片库并继续发起换片",
+      vaultGateResumePostBtn: "✓ 保存碎片库并继续发布祈愿",
+      vaultGateCancelBtn: "稍后再说",
+      tradeYourVaultHas: "★ 您的库存：",
+      tradeYourVaultZero: "您的库存：0",
+      tradeOrProposeVaultLabel: "或从您的个人碎片库中提议其他碎片：",
+      tradeVaultAttachedNote: "✓ 将自动附带您的可换碎片库清单供帖主核对",
+      tradeReqVaultSnapshotTitle: "申请人当前可换碎片库",
       toastPosterReady: "已导出高清换片海报 (.PNG)！",
       shardPosterHeader: "阴阳师式神契约书碎片祈愿与交换单",
       shardPosterFooter: "由阴阳师指南自动生成",
@@ -1116,6 +1152,7 @@
     oauthExternalSettings: null,
     authNoticeMsg: "",
     _vaultSyncTimer: null,
+    _pendingTradeResume: null,
     shardVault: createEmptyShardVault(),
     builderSlots: [
       { heroid: 596, soulId: 300019, spd: 192 },
@@ -4971,10 +5008,13 @@
     });
   }
 
-  function closeAuthModal() {
+  function closeAuthModal(preservePending = false) {
     const ov = document.getElementById("authModalOverlay");
     if (ov) ov.hidden = true;
     STATE.authNoticeMsg = "";
+    if (!preservePending && !STATE.authUser) {
+      setPendingTradeResume(null);
+    }
   }
 
   function openAuthModal() {
@@ -5059,6 +5099,56 @@
       STATE.authNoticeMsg = error.message || String(error);
       if (repaintModal) repaintModal();
     }
+  }
+
+  function hasValidPersonalShardVault() {
+    const v = STATE.shardVault;
+    if (!v || !String(v.ign || "").trim()) return false;
+    return Array.isArray(v.offers) && v.offers.some((o) => Number(o?.heroid) > 0 && Number(o?.count) > 0);
+  }
+
+  async function flushShardVaultCloudNow() {
+    try {
+      localStorage.setItem(getVaultLocalStorageKey(), JSON.stringify(STATE.shardVault));
+    } catch {}
+    clearTimeout(STATE._vaultSyncTimer);
+    if (!STATE.sbClient || !STATE.authUser) return;
+    const v = STATE.shardVault;
+    try {
+      await STATE.sbClient.from("user_shard_vaults").upsert(
+        {
+          user_id: STATE.authUser.id,
+          ign: String(v.ign || "").slice(0, 60),
+          guild_name: String(v.guildName || "").slice(0, 60),
+          server: ["global", "asia", "cn", "jp", "twhk"].includes(v.server) ? v.server : "global",
+          guild_rule: ["can_move", "stay_here", "flexible", "friend_3"].includes(v.guildRule) ? v.guildRule : "flexible",
+          ratio: ["1:1", "1:2", "2:1", "flex"].includes(v.ratio) ? v.ratio : "1:1",
+          contact_url: String(v.contactUrl || "").slice(0, 200),
+          note: String(v.note || "").slice(0, 200),
+          wishes: Array.isArray(v.wishes) ? v.wishes.slice(0, 4) : [],
+          offers: Array.isArray(v.offers) ? v.offers.slice(0, 30) : [],
+        },
+        { onConflict: "user_id" }
+      );
+    } catch {}
+  }
+
+  function setPendingTradeResume(payload) {
+    STATE._pendingTradeResume = payload || null;
+    try {
+      if (payload) sessionStorage.setItem("onmyoji_pending_trade_resume", JSON.stringify(payload));
+      else sessionStorage.removeItem("onmyoji_pending_trade_resume");
+    } catch {}
+  }
+
+  function redirectToVaultSetupForAction(resumePayload) {
+    setPendingTradeResume(resumePayload);
+    STATE.view = "shards";
+    STATE.shardFilter.subtab = "vault";
+    renderChrome();
+    renderViewport();
+    showToast(ui("toastNeedVaultBeforeTrade"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function getVaultLocalStorageKey() {
@@ -5304,10 +5394,37 @@
     });
 
     try {
+      const savedPending = JSON.parse(sessionStorage.getItem("onmyoji_pending_trade_resume") || "null");
+      if (savedPending && savedPending.type) STATE._pendingTradeResume = savedPending;
+    } catch {}
+
+    const handleResumeAfterSignIn = async () => {
+      if (!STATE._pendingTradeResume) return;
+      const pending = STATE._pendingTradeResume;
+      if (hasValidPersonalShardVault()) {
+        setPendingTradeResume(null);
+        if (pending.type === "trade") {
+          await fetchShardListings();
+          const target = STATE.shardListings.find((x) => x.id === pending.listingId);
+          if (target) openTradeRequestModal(target, pending.offerHid || 0);
+        } else if (pending.type === "post") {
+          openShardPostModal(pending.seed || null);
+        }
+      } else {
+        STATE.view = "shards";
+        STATE.shardFilter.subtab = "vault";
+        renderChrome();
+        renderViewport();
+        showToast(ui("toastNeedVaultBeforeTrade"));
+      }
+    };
+
+    try {
       const { data } = await STATE.sbClient.auth.getSession();
       if (data?.session?.user) {
         STATE.authUser = data.session.user;
         await Promise.all([loadCloudShardVault(), fetchTradeRequests()]);
+        await handleResumeAfterSignIn();
       }
     } catch {}
 
@@ -5318,17 +5435,20 @@
       const nextId = session?.user?.id || null;
       STATE.authUser = session?.user || null;
       if (nextId && nextId !== prevId) {
-        closeAuthModal();
+        closeAuthModal(true);
         await Promise.all([loadCloudShardVault(), fetchTradeRequests()]);
         setupSupabaseRealtime();
         if (STATE._pendingShardHeroId) {
           const hid = STATE._pendingShardHeroId;
           STATE._pendingShardHeroId = null;
           openShardPostModal({ wantHeroId: hid });
+        } else if (STATE._pendingTradeResume) {
+          await handleResumeAfterSignIn();
         }
       } else if (!nextId) {
         clearTimeout(STATE._vaultSyncTimer);
         STATE.tradeRequests = [];
+        setPendingTradeResume(null);
         STATE.shardVault = createEmptyShardVault();
       }
       renderAuthHeader();
@@ -5388,7 +5508,13 @@
 
   function openShardPostModal(seed = null) {
     if (!STATE.authUser) {
+      setPendingTradeResume({ type: "post", seed: seed || null });
       openAuthModal();
+      return;
+    }
+    const isEditingExisting = Boolean(seed && seed.id);
+    if (!isEditingExisting && !hasValidPersonalShardVault()) {
+      redirectToVaultSetupForAction({ type: "post", seed: seed || null });
       return;
     }
     const ov = document.getElementById("shardModalOverlay");
@@ -5398,7 +5524,6 @@
     if (titleEl) titleEl.textContent = ui("shardEditModalTitle");
 
     const heroes = getTradableHeroes();
-    const isEditingExisting = Boolean(seed && seed.id);
     const seedWishes =
       Array.isArray(seed?.wantWishes) && seed.wantWishes.length
         ? seed.wantWishes.map((w) => ({
@@ -5797,6 +5922,11 @@
           bodyEl.querySelector("#modalIgn")?.focus();
           return;
         }
+        if (!(draft.haveShards || []).some((o) => Number(o.count) > 0)) {
+          showToast(ui("toastShardOffersReq"));
+          bodyEl.querySelector("#modalOfferSearch")?.focus();
+          return;
+        }
         await publishShardListing(draft);
         closeShardModal();
       });
@@ -5814,6 +5944,10 @@
 
     const cleanWishes = normalizeWishTargets(draft.wishes, draft.wantHeroId, draft.curCount, draft.maxCount);
     if (!cleanWishes.length) return;
+    if (!(draft.haveShards || []).some((o) => Number(o.count) > 0)) {
+      showToast(ui("toastShardOffersReq"));
+      return;
+    }
     const primaryWish = cleanWishes[0];
 
     STATE.shardVault.ign = draft.ign.trim();
@@ -6231,23 +6365,40 @@
   }
 
   function openTradeRequestModal(listing, preselectedOfferHid = 0) {
+    if (!listing) return;
     if (!STATE.authUser) {
+      setPendingTradeResume({ type: "trade", listingId: listing.id, offerHid: preselectedOfferHid });
       openAuthModal();
       return;
     }
-    if (!listing || listing.userId === STATE.authUser.id) return;
+    if (listing.userId === STATE.authUser.id) return;
+    if (!hasValidPersonalShardVault()) {
+      redirectToVaultSetupForAction({ type: "trade", listingId: listing.id, offerHid: preselectedOfferHid });
+      return;
+    }
     const ov = document.getElementById("tradeReqModalOverlay");
     const kickerEl = document.getElementById("tradeReqModalKicker");
     const bodyEl = document.getElementById("tradeReqModalBody");
     if (!ov || !bodyEl) return;
     if (kickerEl) kickerEl.textContent = ui("tradeModalTitle");
 
+    const myVaultOffers = (STATE.shardVault.offers || []).filter((o) => Number(o.heroid) > 0 && Number(o.count) > 0);
+    const myOfferMap = new Map(myVaultOffers.map((o) => [Number(o.heroid), Number(o.count)]));
+
     const listingWishes =
       Array.isArray(listing.wantWishes) && listing.wantWishes.length
         ? listing.wantWishes
         : [{ heroid: listing.wantHeroId, curCount: listing.curCount, maxCount: listing.maxCount }];
+    const matchedVaultWish = listingWishes.find(
+      (w) => myOfferMap.get(Number(w.heroid)) > 0 && (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0
+    );
     const firstIncompleteWish =
-      listingWishes.find((w) => (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0) || listingWishes[0];
+      matchedVaultWish ||
+      listingWishes.find((w) => (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0) ||
+      listingWishes[0];
+    const listingWishIdSet = new Set(listingWishes.map((w) => Number(w.heroid)));
+    const extraVaultProposals = myVaultOffers.filter((o) => !listingWishIdSet.has(Number(o.heroid)));
+
     const offers = Array.isArray(listing.haveShards) ? listing.haveShards : [];
     const firstAvail = offers.find((o) => Number(o.count) > 0);
     const initHid =
@@ -6267,56 +6418,73 @@
     };
 
     const getSelectedGiveWish = () =>
-      listingWishes.find((w) => Number(w.heroid) === Number(form.giveHeroId)) || listingWishes[0];
+      listingWishes.find((w) => Number(w.heroid) === Number(form.giveHeroId)) || null;
 
     const getMaxAllowedQty = () => {
       const gw = getSelectedGiveWish();
-      const wishRemain = Math.max(1, (Number(gw?.maxCount) || 50) - (Number(gw?.curCount) || 0));
-      if (!form.offerHeroId) return wishRemain;
+      const wishRemain = gw ? Math.max(1, (Number(gw.maxCount) || 50) - (Number(gw.curCount) || 0)) : 50;
+      const myOwnedOfGive = myOfferMap.get(Number(form.giveHeroId)) || 0;
+      const giveCap = myOwnedOfGive > 0 ? Math.min(wishRemain, myOwnedOfGive) : wishRemain;
+      if (!form.offerHeroId) return giveCap;
       const found = offers.find((o) => Number(o.heroid) === Number(form.offerHeroId));
       const avail = found ? Math.max(0, Number(found.count) || 0) : 0;
-      return Math.max(1, Math.min(avail || 1, wishRemain));
+      return Math.max(1, Math.min(avail || 1, giveCap));
     };
     form.qty = Math.min(form.qty, getMaxAllowedQty());
 
     const paintModal = () => {
       const maxAllowed = getMaxAllowedQty();
       if (form.qty > maxAllowed) form.qty = maxAllowed;
-      const selGiveWish = getSelectedGiveWish();
-      const wantHero = findHeroById(selGiveWish?.heroid);
 
       bodyEl.innerHTML = `
         <div class="vault-field">
           <label>${esc(ui("tradeYouGiveLabel"))} (${esc(listing.ign)})</label>
-          ${
-            listingWishes.length > 1
-              ? `<div style="display:flex;flex-direction:column;gap:6px;">
-                  ${listingWishes
-                    .map((w) => {
-                      const wh = findHeroById(w.heroid);
-                      if (!wh) return "";
-                      const isSel = Number(form.giveHeroId) === Number(w.heroid);
-                      return `
-                        <div class="trade-pick-option ${isSel ? "active" : ""}" data-pick-give-hid="${w.heroid}">
-                          <div style="display:flex;align-items:center;gap:8px;">
-                            <img src="${esc(wh.avatar_url)}" alt="" style="width:30px;height:30px;border-radius:50%;" />
-                            <span style="font-size:13px;font-weight:700;">${esc(t(wh.name))}</span>
-                          </div>
-                          ${renderMissingShardBadge(w.curCount, w.maxCount, "is-compact")}
-                        </div>`;
-                    })
-                    .join("")}
-                </div>`
-              : `<div class="wish-target-box" style="padding:10px 12px;justify-content:space-between;flex-wrap:wrap;">
-                  <div style="display:flex;align-items:center;gap:10px;">
-                    <img src="${esc(wantHero?.avatar_url || "")}" alt="" style="width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border-accent);" />
-                    <div>
-                      <div style="font-size:14px;font-weight:700;">${esc(t(wantHero?.name))}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${listingWishes
+              .map((w) => {
+                const wh = findHeroById(w.heroid);
+                if (!wh) return "";
+                const isSel = Number(form.giveHeroId) === Number(w.heroid);
+                const myCnt = myOfferMap.get(Number(w.heroid)) || 0;
+                return `
+                  <div class="trade-pick-option ${isSel ? "active" : ""}" data-pick-give-hid="${w.heroid}">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                      <img src="${esc(wh.avatar_url)}" alt="" style="width:30px;height:30px;border-radius:50%;flex-shrink:0;" />
+                      <div style="min-width:0;">
+                        <div style="font-size:13px;font-weight:700;">${esc(t(wh.name))}</div>
+                        <div style="font-size:11px;color:${myCnt > 0 ? "#4ade80" : "var(--text-muted)"};font-weight:600;">
+                          ${myCnt > 0 ? `${esc(ui("tradeYourVaultHas"))} ${myCnt} ${esc(ui("shardPieceUnit"))}` : esc(ui("tradeYourVaultZero"))}
+                        </div>
+                      </div>
                     </div>
+                    ${renderMissingShardBadge(w.curCount, w.maxCount, "is-compact")}
+                  </div>`;
+              })
+              .join("")}
+          </div>
+          ${
+            extraVaultProposals.length
+              ? `<div style="margin-top:7px;">
+                  <div style="font-size:11.2px;color:var(--text-secondary);margin-bottom:5px;">${esc(ui("tradeOrProposeVaultLabel"))}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${extraVaultProposals
+                      .map((vo) => {
+                        const vh = findHeroById(vo.heroid);
+                        if (!vh) return "";
+                        const isSel = Number(form.giveHeroId) === Number(vo.heroid);
+                        return `
+                          <button type="button" class="offer-shard-chip ${isSel ? "is-search-hit" : ""}" data-pick-give-hid="${vo.heroid}">
+                            <img src="${esc(vh.avatar_url)}" alt="" style="width:24px;height:24px;" />
+                            <span style="font-size:11.8px;font-weight:600;">${esc(t(vh.name))}</span>
+                            <span class="offer-shard-qty">×${vo.count}</span>
+                          </button>`;
+                      })
+                      .join("")}
                   </div>
-                  ${renderMissingShardBadge(selGiveWish?.curCount, selGiveWish?.maxCount, "is-compact")}
                 </div>`
+              : ""
           }
+          <div class="vault-attached-proof">${esc(ui("tradeVaultAttachedNote"))} (${myVaultOffers.length})</div>
         </div>
 
         <div class="vault-field">
@@ -6441,6 +6609,10 @@
             requester_ign: form.ign.trim().slice(0, 60),
             requester_contact: form.contact.trim().slice(0, 200),
             message: form.msg.trim().slice(0, 200),
+            requester_vault_snapshot: myVaultOffers.slice(0, 24).map((o) => ({
+              heroid: Number(o.heroid),
+              count: Number(o.count) || 1,
+            })),
           });
           if (!error) {
             closeTradeReqModal();
@@ -6995,6 +7167,30 @@
 
               ${r.message ? `<div class="wish-card-note" style="padding:6px 10px;">${esc(r.message)}</div>` : ""}
 
+              ${
+                Array.isArray(r.requester_vault_snapshot) && r.requester_vault_snapshot.length
+                  ? `<div class="req-vault-snapshot-box">
+                      <div class="section-kicker" style="font-size:10px;margin-bottom:5px;">${esc(ui("tradeReqVaultSnapshotTitle"))}</div>
+                      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                        ${r.requester_vault_snapshot
+                          .map((sv) => {
+                            const sh = findHeroById(sv.heroid);
+                            if (!sh) return "";
+                            const matchesOwnerWish =
+                              isIncoming && (STATE.shardVault.wishes || []).some((w) => Number(w.heroid) === Number(sv.heroid));
+                            return `
+                              <span class="offer-shard-chip ${matchesOwnerWish ? "is-wanted-by-me" : ""}" style="cursor:default;padding:3px 7px 3px 4px;">
+                                <img src="${esc(sh.avatar_url)}" alt="" style="width:22px;height:22px;" />
+                                <span style="font-size:11.3px;font-weight:600;">${esc(t(sh.name))}</span>
+                                <span class="offer-shard-qty">×${Number(sv.count) || 0}</span>
+                              </span>`;
+                          })
+                          .join("")}
+                      </div>
+                    </div>`
+                  : ""
+              }
+
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   ${
@@ -7126,8 +7322,28 @@
         ? heroes.filter((h) => matchesHeroQuery(h, sf.wishPickQ) || Number(h.heroid) === Number(sf.wishPickHeroId))
         : heroes;
 
+      const pendingGate = STATE._pendingTradeResume;
+      const gateCalloutHtml = pendingGate
+        ? `
+        <div class="vault-gate-callout">
+          <div style="flex:1;min-width:220px;">
+            <div class="vault-gate-title">${esc(ui("vaultGateTitle"))}</div>
+            <div class="vault-gate-desc">${esc(ui("vaultGateDesc"))}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnVaultSaveAndResume" class="btn btn-primary">
+              <span>${esc(pendingGate.type === "post" ? ui("vaultGateResumePostBtn") : ui("vaultGateResumeTradeBtn"))}</span>
+            </button>
+            <button type="button" id="btnVaultCancelResume" class="btn">
+              <span>${esc(ui("vaultGateCancelBtn"))}</span>
+            </button>
+          </div>
+        </div>`
+        : "";
+
       container.innerHTML = `
         ${bannerHtml}
+        ${gateCalloutHtml}
         <div class="cloud-sync-strip ${STATE.authUser ? "is-synced" : ""}" style="margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="live-dot" style="background:${STATE.authUser ? "#4ade80" : "var(--accent-gold)"};"></span>
@@ -7554,6 +7770,36 @@
           copyText(buildFacebookShardPostText());
         });
 
+        container.querySelector("#btnVaultSaveAndResume")?.addEventListener("click", async () => {
+          readProfile();
+          if (!v.ign.trim()) {
+            showToast(ui("toastShardIgnReq"));
+            container.querySelector("#vIgn")?.focus();
+            return;
+          }
+          if (!(v.offers || []).some((o) => Number(o.count) > 0)) {
+            showToast(ui("toastShardOffersReq"));
+            container.querySelector("#vOfferSearch")?.focus();
+            return;
+          }
+          await flushShardVaultCloudNow();
+          const pending = STATE._pendingTradeResume;
+          setPendingTradeResume(null);
+          sf.subtab = "board";
+          renderShardsView(container);
+          if (pending?.type === "trade") {
+            const target = STATE.shardListings.find((x) => x.id === pending.listingId);
+            if (target) openTradeRequestModal(target, pending.offerHid || 0);
+          } else if (pending?.type === "post") {
+            openShardPostModal(pending.seed || null);
+          }
+        });
+
+        container.querySelector("#btnVaultCancelResume")?.addEventListener("click", () => {
+          setPendingTradeResume(null);
+          renderShardsView(container);
+        });
+
         container.querySelector("#btnPublishVaultToBoard")?.addEventListener("click", async () => {
           readProfile();
           if (!STATE.authUser) {
@@ -7563,6 +7809,11 @@
           if (!v.ign.trim()) {
             showToast(ui("toastShardIgnReq"));
             container.querySelector("#vIgn")?.focus();
+            return;
+          }
+          if (!(v.offers || []).some((o) => Number(o.count) > 0)) {
+            showToast(ui("toastShardOffersReq"));
+            container.querySelector("#vOfferSearch")?.focus();
             return;
           }
           const myExisting = STATE.shardListings.find((x) => x.userId === STATE.authUser.id);
