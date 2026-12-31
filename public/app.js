@@ -214,11 +214,9 @@
       shardWishingLabel: "ĐANG CẦU NGUYỆN",
       shardOfferingLabel: "KHO MẢNH MANG ĐỔI",
       shardNoOffersHint: "Thương lượng mảnh theo yêu cầu",
-      shardBowlOpen: "Đã mở bát",
-      shardBowlClosed: "Chưa mở bát (Cần mồi)",
       shardRemainPrefix: "Còn thiếu",
       shardPieceUnit: "mảnh",
-      shardCompleteTag: "Đã đủ mảnh!",
+      shardCompleteTag: "Đã đủ mảnh",
       shardServerAll: "Tất cả máy chủ",
       shardServerGlobal: "Quốc Tế (Global)",
       shardServerAsia: "Châu Á / VN",
@@ -266,7 +264,6 @@
       shardSubmitPostBtn: "Đăng Lên Sàn Cầu Nguyện",
       shardSelectWantLabel: "Chọn Thức Thần Cần Cầu Nguyện (*)",
       shardCurMaxLabel: "Tiến độ mảnh hiện tại / Tổng mảnh cần ghép",
-      shardBowlToggleLabel: "Trạng thái mở bát (mảnh mồi)",
       shardWishFromDossierBtn: "Cầu & Đổi Mảnh Thức Thần Này",
       toastShardSaved: "Đã đăng thẻ Cầu & Đổi Mảnh thành công!",
       toastShardDeleted: "Đã xóa bài cầu mảnh.",
@@ -304,7 +301,7 @@
       tradeFlexibleOption: "Thương lượng mảnh bất kỳ",
       tradeQtyLabel: "Số lượng mảnh muốn đổi",
       tradeMsgLabel: "Lời nhắn gửi chủ bài",
-      tradeMsgPlaceholder: "VD: Mình có đủ mảnh mồi và qua Hội bạn ngay tối nay được nhé...",
+      tradeMsgPlaceholder: "VD: Mình online mỗi tối và có thể sang Hội bạn ngay hôm nay nhé...",
       tradeSubmitBtn: "Gửi Yêu Cầu & Báo Cho Chủ Bài",
       tradeInboxIncomingTitle: "Yêu Cầu Đổi Mảnh Gửi Tới Bạn",
       tradeInboxOutgoingTitle: "Yêu Cầu Bạn Đã Gửi Đi",
@@ -524,11 +521,9 @@
       shardWishingLabel: "WISHING FOR",
       shardOfferingLabel: "OFFERING SHARDS",
       shardNoOffersHint: "Open to flexible shard offers",
-      shardBowlOpen: "Bowl Opened",
-      shardBowlClosed: "Need Starter Shard",
-      shardRemainPrefix: "Need",
-      shardPieceUnit: "more",
-      shardCompleteTag: "Completed!",
+      shardRemainPrefix: "Missing",
+      shardPieceUnit: "shards",
+      shardCompleteTag: "Completed",
       shardServerAll: "All Servers",
       shardServerGlobal: "Global",
       shardServerAsia: "Asia",
@@ -576,7 +571,6 @@
       shardSubmitPostBtn: "Publish to Wish Board",
       shardSelectWantLabel: "Select Wanted Shikigami (*)",
       shardCurMaxLabel: "Current Shards / Required Total",
-      shardBowlToggleLabel: "Starter Shard (Bowl) Status",
       shardWishFromDossierBtn: "Wish & Trade Shards for This Shikigami",
       toastShardSaved: "Shard wish published to the board!",
       toastShardDeleted: "Shard listing removed.",
@@ -614,7 +608,7 @@
       tradeFlexibleOption: "Negotiate flexible shard",
       tradeQtyLabel: "Number of shards to trade",
       tradeMsgLabel: "Message to listing owner",
-      tradeMsgPlaceholder: "e.g. Starter shard ready, can join your guild tonight after reset...",
+      tradeMsgPlaceholder: "e.g. Online daily, can join your guild tonight after reset...",
       tradeSubmitBtn: "Send Request & Notify Owner",
       tradeInboxIncomingTitle: "Incoming Trade Requests to You",
       tradeInboxOutgoingTitle: "Trade Requests You Sent",
@@ -834,11 +828,9 @@
       shardWishingLabel: "当前祈愿目标",
       shardOfferingLabel: "可交换碎片库存",
       shardNoOffersHint: "具体碎片可私聊商议",
-      shardBowlOpen: "已开碗",
-      shardBowlClosed: "未开碗（需碗）",
-      shardRemainPrefix: "还差",
+      shardRemainPrefix: "还缺",
       shardPieceUnit: "片",
-      shardCompleteTag: "已集齐！",
+      shardCompleteTag: "已集齐",
       shardServerAll: "全部服务器",
       shardServerGlobal: "国际服 (Global)",
       shardServerAsia: "亚服 (Asia)",
@@ -886,7 +878,6 @@
       shardSubmitPostBtn: "发布至祈愿大厅",
       shardSelectWantLabel: "选择祈愿目标式神 (*)",
       shardCurMaxLabel: "当前已有片数 / 召唤所需总片数",
-      shardBowlToggleLabel: "开碗状态（是否有碗）",
       shardWishFromDossierBtn: "祈愿与交换该式神碎片",
       toastShardSaved: "已成功发布祈愿换片卡！",
       toastShardDeleted: "已移除该条祈愿帖。",
@@ -924,7 +915,7 @@
       tradeFlexibleOption: "私聊商议碎片",
       tradeQtyLabel: "申请交换片数",
       tradeMsgLabel: "给帖主的留言",
-      tradeMsgPlaceholder: "例如：已开碗，今晚即可跨寮准时互换...",
+      tradeMsgPlaceholder: "例如：每晚准时在线，今晚即可跨寮互换...",
       tradeSubmitBtn: "发送请求并即时通知帖主",
       tradeInboxIncomingTitle: "收到的换片申请",
       tradeInboxOutgoingTitle: "我发出的换片申请",
@@ -4095,9 +4086,7 @@
                   <input type="number" id="modalCurCount" class="vault-mini-num" min="0" max="80" value="${draft.curCount}" />
                   <span>/</span>
                   <input type="number" id="modalMaxCount" class="vault-mini-num" min="1" max="80" value="${draft.maxCount}" />
-                  <button type="button" id="modalBowlToggle" class="bowl-pill ${draft.bowlOpened ? "is-open" : "is-closed"}" style="cursor:pointer;margin-left:6px;">
-                    ${esc(draft.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
-                  </button>
+                  ${renderMissingShardBadge(draft.curCount, draft.maxCount, "is-compact")}
                 </div>
               </div>
             </div>
@@ -4261,12 +4250,6 @@
         syncTextDraft();
         draft.maxCount = Math.max(1, Math.min(80, Number(e.target.value) || 50));
         draft.curCount = Math.min(draft.curCount, draft.maxCount);
-        renderModalForm();
-      });
-
-      bodyEl.querySelector("#modalBowlToggle")?.addEventListener("click", () => {
-        syncTextDraft();
-        draft.bowlOpened = !draft.bowlOpened;
         renderModalForm();
       });
 
@@ -4552,16 +4535,24 @@
       ctx.lineWidth = 2.4;
       ctx.stroke();
 
-      // Name + Bowl badge
+      // Name + Missing shard count highlight
       ctx.fillStyle = "#fff8eb";
       ctx.font = "700 16px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
       const hName = `[${hero.is_collab ? ui("collabTag") : hero.rarity}] ${t(hero.name)}`;
-      ctx.fillText(hName.slice(0, 32), cx + 90, cy + 32);
+      ctx.fillText(hName.slice(0, 32), cx + 90, cy + 31);
 
-      const bowlTxt = w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed");
-      ctx.fillStyle = w.bowlOpened ? "#4ade80" : "#f87171";
-      ctx.font = "700 12px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
-      ctx.fillText(bowlTxt, cx + 90, cy + 50);
+      const remCnt = Math.max(0, (Number(w.maxCount) || 50) - (Number(w.curCount) || 0));
+      const missTxt = remCnt > 0 ? `${ui("shardRemainPrefix")} ${remCnt} ${ui("shardPieceUnit")}` : `✓ ${ui("shardCompleteTag")}`;
+      ctx.font = "700 12.5px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+      const mtw = ctx.measureText(missTxt).width + 16;
+      rRect(cx + 90, cy + 36, mtw, 20, 6);
+      ctx.fillStyle = remCnt > 0 ? "rgba(224, 82, 54, 0.26)" : "rgba(39, 174, 122, 0.24)";
+      ctx.fill();
+      ctx.strokeStyle = remCnt > 0 ? "rgba(235, 110, 82, 0.65)" : "rgba(74, 222, 128, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = remCnt > 0 ? "#ffb09c" : "#6ee7b7";
+      ctx.fillText(missTxt, cx + 98, cy + 50.5);
 
       // Golden Progress Bar
       const bx = cx + 90;
@@ -4689,9 +4680,9 @@
       .map((w) => {
         const h = findHeroById(w.heroid);
         if (!h) return "";
-        return `• [${h.is_collab ? ui("collabTag") : h.rarity}] ${t(h.name)}: ${w.curCount}/${w.maxCount} (${
-          w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed")
-        })`;
+        const rem = Math.max(0, (Number(w.maxCount) || 50) - (Number(w.curCount) || 0));
+        const remLabel = rem > 0 ? `${ui("shardRemainPrefix")} ${rem} ${ui("shardPieceUnit")}` : ui("shardCompleteTag");
+        return `• [${h.is_collab ? ui("collabTag") : h.rarity}] ${t(h.name)}: ${w.curCount}/${w.maxCount} (${remLabel})`;
       })
       .filter(Boolean)
       .join("\n");
@@ -4720,6 +4711,22 @@
       .filter((line) => line !== null)
       .join("\n")
       .trim();
+  }
+
+  function renderMissingShardBadge(curCount, maxCount, extraClass = "") {
+    const remain = Math.max(0, (Number(maxCount) || 50) - (Number(curCount) || 0));
+    if (remain <= 0) {
+      return `<div class="wish-missing-callout is-complete ${extraClass}">
+        <span class="wish-missing-check">✓</span>
+        <span>${esc(ui("shardCompleteTag"))}</span>
+      </div>`;
+    }
+    return `<div class="wish-missing-callout ${extraClass}">
+      <span class="wish-missing-icon">${ICONS.shardCrystal}</span>
+      <span class="wish-missing-prefix">${esc(ui("shardRemainPrefix"))}</span>
+      <strong class="wish-missing-num">${remain}</strong>
+      <span class="wish-missing-unit">${esc(ui("shardPieceUnit"))}</span>
+    </div>`;
   }
 
   function closeTradeReqModal() {
@@ -4771,12 +4778,15 @@
       if (form.qty > maxAllowed) form.qty = maxAllowed;
 
       bodyEl.innerHTML = `
-        <div class="wish-target-box" style="padding:10px 12px;">
-          <img src="${esc(wantHero?.avatar_url || "")}" alt="" style="width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border-accent);" />
-          <div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("tradeYouGiveLabel"))}</div>
-            <div style="font-size:14px;font-weight:700;">${esc(t(wantHero?.name))} (${esc(listing.ign)})</div>
+        <div class="wish-target-box" style="padding:10px 12px;justify-content:space-between;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="${esc(wantHero?.avatar_url || "")}" alt="" style="width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border-accent);" />
+            <div>
+              <div style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("tradeYouGiveLabel"))}</div>
+              <div style="font-size:14px;font-weight:700;">${esc(t(wantHero?.name))} (${esc(listing.ign)})</div>
+            </div>
           </div>
+          ${renderMissingShardBadge(listing.curCount, listing.maxCount, "is-compact")}
         </div>
 
         <div class="vault-field">
@@ -5081,9 +5091,6 @@
                       <div class="wish-target-info">
                         <div class="wish-target-top">
                           <span class="wish-target-name" data-open-heroid="${wantHero.heroid}">${esc(t(wantHero.name))}</span>
-                          <span class="bowl-pill ${item.bowlOpened ? "is-open" : "is-closed"}">
-                            ${esc(item.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
-                          </span>
                         </div>
                         <div class="shard-progress-row">
                           ${
@@ -5101,13 +5108,7 @@
                               : ""
                           }
                         </div>
-                        <span class="wish-remain-hint">
-                          ${
-                            remain > 0
-                              ? `${esc(ui("shardRemainPrefix"))} ${remain} ${esc(ui("shardPieceUnit"))}`
-                              : esc(ui("shardCompleteTag"))
-                          }
-                        </span>
+                        ${renderMissingShardBadge(item.curCount, item.maxCount)}
                       </div>
                     </div>
 
@@ -5617,10 +5618,8 @@
                         <div class="vault-wish-left">
                           <img src="${esc(wh.avatar_url)}" alt="${esc(t(wh.name))}" />
                           <div>
-                            <div style="font-size:13px;font-weight:700;">${esc(t(wh.name))}</div>
-                            <button type="button" class="bowl-pill ${w.bowlOpened ? "is-open" : "is-closed"}" style="cursor:pointer;margin-top:3px;" data-vwish-bowl="${idx}">
-                              ${esc(w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
-                            </button>
+                            <div style="font-size:13px;font-weight:700;margin-bottom:3px;">${esc(t(wh.name))}</div>
+                            ${renderMissingShardBadge(w.curCount, w.maxCount, "is-compact")}
                           </div>
                         </div>
                         <div class="vault-num-pair">
@@ -5729,14 +5728,12 @@
                           <div class="wish-target-info">
                             <div class="wish-target-top">
                               <span style="font-size:14px;font-weight:700;color:#fff8eb;">${esc(t(wh.name))}</span>
-                              <span class="bowl-pill ${w.bowlOpened ? "is-open" : "is-closed"}">
-                                ${esc(w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
-                              </span>
                             </div>
                             <div class="shard-progress-track">
                               <div class="shard-progress-fill" style="width:${pct}%;"></div>
                               <div class="shard-progress-label">${w.curCount} / ${w.maxCount}</div>
                             </div>
+                            ${renderMissingShardBadge(w.curCount, w.maxCount, "is-poster-dark")}
                           </div>
                         </div>`;
                     })
@@ -5823,18 +5820,6 @@
             saveShardVaultLocal();
             renderShardsView(container);
           }
-        });
-
-        container.querySelectorAll("[data-vwish-bowl]").forEach((b) => {
-          b.addEventListener("click", () => {
-            readProfile();
-            const idx = Number(b.dataset.vwishBowl);
-            if (v.wishes[idx]) {
-              v.wishes[idx].bowlOpened = !v.wishes[idx].bowlOpened;
-              saveShardVaultLocal();
-              renderShardsView(container);
-            }
-          });
         });
 
         container.querySelectorAll("[data-vwish-cur]").forEach((inp) => {
