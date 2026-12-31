@@ -23,7 +23,10 @@
     author: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.6-3.6 4.4-5.4 7.5-5.4s5.9 1.8 7.5 5.4"/></svg>`,
     video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>`,
     expand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
+    facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>`,
   };
+
+  const ADMIN_FB_URL = "https://www.facebook.com/share/19NyKgmiDV/";
 
   const UI = {
     vi: {
@@ -144,6 +147,15 @@
       ariaSync: "Đồng bộ dữ liệu",
       ariaClose: "Đóng",
       ariaMenu: "Đóng / Mở thanh danh mục",
+      ariaNotice: "Xem thông báo trang & liên hệ Admin",
+      welcomeKicker: "THÔNG BÁO TRANG",
+      welcomeTitle: "Chào mừng mọi người đến với Cẩm Nang Onmyoji!",
+      welcomeIntro: "Chào mừng các đại nhân ghé thăm Cẩm Nang Onmyoji! Trang web được xây dựng nhằm tổng hợp miễn phí đội hình Phùng Ma 7 ngày, toàn bộ Thức Thần & Collab, Ngự Hồn, Khế Linh cùng giáo án Đấu Kỹ trực quan, dễ tra cứu nhất.",
+      welcomeContact: "Trong quá trình sử dụng, nếu mọi người cần bổ sung thêm thông tin đội hình, góp ý tính năng hoặc phát hiện lỗi cần chỉnh sửa, xin vui lòng liên hệ trực tiếp với Admin qua Facebook. Tỳ Mộc & Tửu Thôn xin đa tạ mọi người!",
+      welcomeBannerDesc: "Chào mừng các đại nhân đến với trang tổng hợp chiến thuật & đội hình Onmyoji! Nếu mọi người cần bổ sung thông tin, góp ý hoặc báo sửa lỗi, hãy nhắn trực tiếp cho Admin qua Facebook nhé.",
+      welcomeFbBtn: "Liên hệ Admin qua Facebook",
+      welcomeDetailBtn: "Xem lời chào",
+      welcomeEnterBtn: "Bắt đầu khám phá",
     },
     en: {
       pageTitle: "Onmyoji Handbook",
@@ -263,6 +275,15 @@
       ariaSync: "Sync Database",
       ariaClose: "Close",
       ariaMenu: "Toggle Navigation Sidebar",
+      ariaNotice: "Site Announcement & Contact Admin",
+      welcomeKicker: "SITE ANNOUNCEMENT",
+      welcomeTitle: "Welcome Everyone to the Onmyoji Handbook!",
+      welcomeIntro: "Welcome, Onmyoji Masters! This community handbook brings together verified 7-Day Encounter Boss lineups, the complete Shikigami & Collab codex, Souls, Bondlings, and PvP strategies in one clean hub.",
+      welcomeContact: "If you need additional lineup information, have feature suggestions, or spot any bugs or errors that need fixing, please contact the Admin directly on Facebook below. Ibaraki & Shuten thank you for visiting!",
+      welcomeBannerDesc: "Welcome to the Onmyoji strategy & lineup hub! Need extra game info, lineup updates, or want to report a bug for fixing? Reach out directly to the Admin on Facebook.",
+      welcomeFbBtn: "Contact Admin on Facebook",
+      welcomeDetailBtn: "Read Notice",
+      welcomeEnterBtn: "Start Exploring",
     },
     zh: {
       pageTitle: "阴阳师指南",
@@ -382,6 +403,15 @@
       ariaSync: "同步最新数据",
       ariaClose: "关闭",
       ariaMenu: "收起 / 展开导航侧栏",
+      ariaNotice: "查看站点公告与联系管理员",
+      welcomeKicker: "站点公告",
+      welcomeTitle: "欢迎大家来到阴阳师指南！",
+      welcomeIntro: "欢迎各位阴阳师大人造访本站！阴阳师指南致力于免费汇总逢魔七日首领阵容、全式神与联动图鉴、御魂契灵配置及斗技攻略，方便随时查阅。",
+      welcomeContact: "如果您在使用过程中需要补充攻略资讯、提出建议或发现任何需要修复的错误，请通过下方 Facebook 链接直接联系管理员。茨木与酒吞在此拜谢各位支持！",
+      welcomeBannerDesc: "欢迎来到阴阳师战术与阵容指南！如需补充游戏资讯或反馈页面错误修复，欢迎随时通过 Facebook 联系管理员。",
+      welcomeFbBtn: "通过 Facebook 联系管理员",
+      welcomeDetailBtn: "查看公告",
+      welcomeEnterBtn: "开始探索",
     },
   };
 
@@ -569,8 +599,26 @@
     document.getElementById("btnSyncData")?.setAttribute("aria-label", ui("ariaSync"));
     document.getElementById("btnSyncData")?.setAttribute("title", ui("ariaSync"));
     document.getElementById("btnCloseDrawer")?.setAttribute("aria-label", ui("ariaClose"));
+    document.getElementById("btnCloseWelcome")?.setAttribute("aria-label", ui("ariaClose"));
+    document.getElementById("btnOpenWelcome")?.setAttribute("aria-label", ui("ariaNotice"));
+    document.getElementById("btnOpenWelcome")?.setAttribute("title", ui("ariaNotice"));
     document.getElementById("btnToggleSidebar")?.setAttribute("aria-label", ui("ariaMenu"));
     document.getElementById("btnToggleSidebar")?.setAttribute("title", ui("ariaMenu"));
+
+    const wKicker = document.getElementById("welcomeModalKicker");
+    const wTitle = document.getElementById("welcomeModalTitle");
+    const wIntro = document.getElementById("welcomeModalIntro");
+    const wContact = document.getElementById("welcomeModalContact");
+    const wFbText = document.getElementById("welcomeFbBtnText");
+    const wEnter = document.getElementById("btnConfirmWelcome");
+    const wFbLink = document.getElementById("welcomeFbLink");
+    if (wKicker) wKicker.textContent = ui("welcomeKicker");
+    if (wTitle) wTitle.textContent = ui("welcomeTitle");
+    if (wIntro) wIntro.textContent = ui("welcomeIntro");
+    if (wContact) wContact.textContent = ui("welcomeContact");
+    if (wFbText) wFbText.textContent = ui("welcomeFbBtn");
+    if (wEnter) wEnter.textContent = ui("welcomeEnterBtn");
+    if (wFbLink) wFbLink.href = ADMIN_FB_URL;
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === STATE.lang);
@@ -701,6 +749,27 @@
     const topHeroes = hub.shikigami.filter((h) => h.is_meta_2026).slice(0, 12);
 
     container.innerHTML = `
+      <section class="welcome-banner">
+        <img class="welcome-banner-mascot is-left" src="/assets/mascots/ibaraki_bow.png" alt="Tỳ Mộc Đồng Tử" />
+        <div class="welcome-banner-content">
+          <div class="welcome-banner-top">
+            <span class="tag tag-gold">${esc(ui("welcomeKicker"))}</span>
+            <h2 class="welcome-banner-title">${esc(ui("welcomeTitle"))}</h2>
+          </div>
+          <p class="welcome-banner-desc">${esc(ui("welcomeBannerDesc"))}</p>
+          <div class="welcome-banner-actions">
+            <a class="btn btn-fb" href="${esc(ADMIN_FB_URL)}" target="_blank" rel="noopener noreferrer">
+              ${ICONS.facebook}
+              <span>${esc(ui("welcomeFbBtn"))}</span>
+            </a>
+            <button type="button" class="btn" id="btnBannerOpenWelcome">
+              <span>${esc(ui("welcomeDetailBtn"))}</span>
+            </button>
+          </div>
+        </div>
+        <img class="welcome-banner-mascot is-right" src="/assets/mascots/shuten_bow.png" alt="Tửu Thôn Đồng Tử" />
+      </section>
+
       <section class="spotlight-card">
         <div>
           <div class="section-kicker">${esc(ui("todaySpotlightKicker"))} • ${esc(t(todayBoss.day_full))}</div>
@@ -789,6 +858,10 @@
 
     container.querySelector("#btnBrowseAllHeroes")?.addEventListener("click", () => {
       setView("shikigami");
+    });
+
+    container.querySelector("#btnBannerOpenWelcome")?.addEventListener("click", () => {
+      openWelcomeModal();
     });
 
     bindCommonCardActions(container);
@@ -1912,7 +1985,30 @@
   function closeHeroDrawer() {
     STATE.activeDrawerHeroId = null;
     document.getElementById("heroDrawerOverlay").hidden = true;
-    if (!document.getElementById("sidebar")?.classList.contains("open")) {
+    if (
+      !document.getElementById("sidebar")?.classList.contains("open") &&
+      document.getElementById("welcomeModalOverlay")?.hidden !== false
+    ) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function openWelcomeModal() {
+    const ov = document.getElementById("welcomeModalOverlay");
+    if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeWelcomeModal() {
+    const ov = document.getElementById("welcomeModalOverlay");
+    if (!ov) return;
+    ov.hidden = true;
+    localStorage.setItem("onmyoji_welcome_v1", "1");
+    if (
+      !document.getElementById("sidebar")?.classList.contains("open") &&
+      document.getElementById("heroDrawerOverlay")?.hidden !== false
+    ) {
       document.body.style.overflow = "";
     }
   }
@@ -2064,6 +2160,7 @@
       } else if (e.key === "Escape") {
         dd.hidden = true;
         closeHeroDrawer();
+        closeWelcomeModal();
       }
     });
   }
@@ -2154,6 +2251,13 @@
       if (e.target.id === "heroDrawerOverlay") closeHeroDrawer();
     });
 
+    document.getElementById("btnOpenWelcome")?.addEventListener("click", openWelcomeModal);
+    document.getElementById("btnCloseWelcome")?.addEventListener("click", closeWelcomeModal);
+    document.getElementById("btnConfirmWelcome")?.addEventListener("click", closeWelcomeModal);
+    document.getElementById("welcomeModalOverlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "welcomeModalOverlay") closeWelcomeModal();
+    });
+
     document.getElementById("btnToggleSidebar")?.addEventListener("click", () => {
       if (window.innerWidth <= 820) {
         const sb = document.getElementById("sidebar");
@@ -2217,6 +2321,10 @@
     renderChrome();
     renderViewport();
     renderTelemetry();
+
+    if (!localStorage.getItem("onmyoji_welcome_v1")) {
+      openWelcomeModal();
+    }
 
     setInterval(renderTelemetry, 1000);
     setInterval(() => {

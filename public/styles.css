@@ -1888,7 +1888,263 @@ img {
   justify-content: flex-end;
 }
 
-.drawer-overlay[hidden] {
+.notice-bell-btn {
+  position: relative;
+}
+
+.notice-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 0 2px var(--bg-surface);
+}
+
+/* ==========================================================================
+   Welcome Announcement Banner & Modal (Ibaraki & Shuten Bowing Mascots)
+   ========================================================================== */
+
+@keyframes mascotGentleBow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(3px) rotate(1.8deg); }
+}
+
+@keyframes mascotGentleBowRight {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(3px) rotate(-1.8deg); }
+}
+
+.welcome-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-vermilion), var(--accent-gold), transparent);
+}
+
+.welcome-banner-mascot {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+  user-select: none;
+}
+
+.welcome-banner-mascot.is-left {
+  animation: mascotGentleBow 3.2s ease-in-out infinite;
+}
+
+.welcome-banner-mascot.is-right {
+  animation: mascotGentleBowRight 3.2s ease-in-out infinite;
+}
+
+.welcome-banner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.welcome-banner-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.welcome-banner-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.welcome-banner-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.welcome-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn-fb {
+  background: rgba(24, 119, 242, 0.14);
+  border-color: rgba(24, 119, 242, 0.42);
+  color: #4ea1ff;
+  font-weight: 600;
+}
+
+[data-theme="light"] .btn-fb {
+  background: rgba(24, 119, 242, 0.1);
+  border-color: rgba(24, 119, 242, 0.35);
+  color: #1565d8;
+}
+
+.btn-fb:hover {
+  background: rgba(24, 119, 242, 0.22);
+  border-color: rgba(24, 119, 242, 0.65);
+}
+
+.btn-fb svg {
+  width: 15.5px;
+  height: 15.5px;
+  flex-shrink: 0;
+}
+
+.welcome-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(5, 6, 9, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.welcome-modal-card {
+  position: relative;
+  width: min(650px, 100%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 16px;
+  padding: 24px 26px 22px;
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.welcome-modal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-vermilion), var(--accent-gold), transparent);
+}
+
+.welcome-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+}
+
+.welcome-mascot-stage {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.welcome-mascot-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-mascot-img {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.34));
+}
+
+.mascot-left .welcome-mascot-img {
+  animation: mascotGentleBow 3s ease-in-out infinite;
+}
+
+.mascot-right .welcome-mascot-img {
+  animation: mascotGentleBowRight 3s ease-in-out infinite;
+}
+
+.welcome-center-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.welcome-modal-title {
+  margin: 0;
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+.welcome-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.64;
+}
+
+.welcome-modal-body p {
+  margin: 0;
+}
+
+.welcome-contact-box {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.welcome-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.welcome-enter-btn {
+  min-width: 160px;
+  justify-content: center;
+}
+
+.drawer-overlay[hidden],
+.welcome-modal-overlay[hidden] {
   display: none !important;
 }
 
@@ -2556,5 +2812,46 @@ img {
 
   .drawer-hero-title {
     font-size: 18px;
+  }
+
+  .welcome-banner {
+    grid-template-columns: 60px minmax(0, 1fr) 60px;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .welcome-banner-mascot {
+    width: 60px;
+    height: 60px;
+  }
+
+  .welcome-banner-title {
+    font-size: 14.5px;
+  }
+
+  .welcome-banner-desc {
+    font-size: 12.2px;
+  }
+
+  .welcome-modal-card {
+    padding: 20px 16px 18px;
+  }
+
+  .welcome-mascot-stage {
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    gap: 8px;
+  }
+
+  .welcome-mascot-img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .welcome-modal-title {
+    font-size: 16px;
+  }
+
+  .welcome-enter-btn {
+    width: 100%;
   }
 }
