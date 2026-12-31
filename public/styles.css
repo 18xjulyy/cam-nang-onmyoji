@@ -3357,6 +3357,12 @@ img {
 }
 
 /* Authentic In-Game Shard Wish Left Box */
+.wish-targets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
 .wish-target-box {
   background: var(--bg-surface-2);
   border: 1px solid var(--border-accent);
@@ -3366,6 +3372,11 @@ img {
   align-items: center;
   gap: 14px;
   position: relative;
+}
+
+.wish-target-box.is-search-hit {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 1.5px var(--accent-gold);
 }
 
 .shard-medallion-wrap {
