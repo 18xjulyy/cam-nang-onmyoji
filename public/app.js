@@ -1235,23 +1235,6 @@
     if (navGrpEl) navGrpEl.textContent = ui("navGroup");
     document.getElementById("lblLocalClock").textContent = ui("localClock");
     document.getElementById("lblServerClock").textContent = ui("serverClock");
-    const ytKickerEl = document.getElementById("ytSubKicker");
-    const ytNameEl = document.getElementById("ytSubChannelName");
-    const ytDescEl = document.getElementById("ytSubDesc");
-    const ytBtnEl = document.getElementById("ytSubBtnLabel");
-    const ytCgBtnEl = document.getElementById("ytSubCgBtnLabel");
-    const ytDockLblEl = document.getElementById("ytLeftDockLabel");
-    if (ytKickerEl) ytKickerEl.textContent = ui("ytSubKicker");
-    if (ytNameEl) ytNameEl.textContent = ui("ytSubChannelName");
-    if (ytDescEl) ytDescEl.textContent = ui("ytSubDesc");
-    if (ytBtnEl) ytBtnEl.textContent = ui("ytSubBtn");
-    if (ytCgBtnEl) ytCgBtnEl.textContent = ui("ytSubCgBtn");
-    if (ytDockLblEl) ytDockLblEl.textContent = ui("ytLeftDockLabel");
-    const quickCgBtn = document.getElementById("btnQuickOpenCg");
-    if (quickCgBtn && !quickCgBtn.dataset.bound) {
-      quickCgBtn.dataset.bound = "1";
-      quickCgBtn.addEventListener("click", () => setView("cg"));
-    }
     document.getElementById("globalSearchInput").placeholder = ui("searchPlaceholder");
     document.getElementById("drawerHeaderLabel").textContent = ui("drawerHeader");
     document.getElementById("btnThemeToggle")?.setAttribute("aria-label", ui("ariaTheme"));
@@ -4432,15 +4415,33 @@
                   <div id="cgLiveSubOverlay" class="cg-live-sub-overlay" aria-live="polite"></div>`
             }
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <div class="cg-yt-inline-bar">
+            <div class="cg-yt-inline-brand">
+              <img src="/assets/icons/yt_channel_avatar.png" alt="${esc(ui("ytSubChannelName"))}" class="cg-yt-inline-avatar" loading="lazy" />
+              <div class="cg-yt-inline-copy">
+                <span class="cg-yt-inline-name">${esc(ui("ytSubChannelName"))}</span>
+                <span class="cg-yt-inline-handle mono">@TramCotTruyenGame</span>
+              </div>
+              <a
+                class="cg-yt-inline-sub-btn"
+                href="https://www.youtube.com/@TramCotTruyenGame?sub_confirmation=1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.27 3.6-6.27 3.6Z"/>
+                </svg>
+                <span>${esc(ui("ytSubBtn"))}</span>
+              </a>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               ${
                 hasYoutube
                   ? `<button type="button" id="btnToggleCgSource" class="btn btn-xs ${useYoutubeEmbed ? "btn-primary" : ""}">
                        ${ICONS.video}
                        <span>${esc(useYoutubeEmbed ? ui("cgSourceYoutubeBtn") : ui("cgSourceDirectBtn"))}</span>
                      </button>
-                     <a class="btn btn-xs btn-primary" href="${esc(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+                     <a class="btn btn-xs" href="${esc(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
                        ${ICONS.external}
                        <span>${esc(ui("cgWatchYoutubeBtn"))}</span>
                      </a>`
