@@ -7,6 +7,9 @@ thuần đơn ngữ 100% (Tiếng Việt / English / 简体中文).
 
 from __future__ import annotations
 
+import json
+import os
+
 CG_CAT_LABELS_I18N = {
     "shikigami": {"vi": "CG Thức Thần", "en": "Shikigami CG", "zh": "式神CG"},
     "story": {"vi": "Cốt Truyện Chính", "en": "Main Story Arc", "zh": "主线剧情"},
@@ -1287,6 +1290,10 @@ def build_cg_archive_i18n(all_heroes_list: list[dict]) -> list[dict]:
     cg_list_out = []
     hero_cg_map: dict[int, list[dict]] = {}
 
+    web_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sub_path = os.path.join(web_root, "data", "cg_subtitles_i18n.json")
+    subs_map = json.load(open(sub_path, encoding="utf-8")) if os.path.isfile(sub_path) else {}
+
     for cg_id, cat, dt, mp4, r_cov, h_cns, title_i18n, syn_i18n, dlg_i18n in OFFICIAL_CG_ARCHIVE_RAW:
         ext = ".png" if r_cov.lower().endswith(".png") else ".jpg"
         local_cover = f"/cdn-img/cg_covers/{cg_id}{ext}"
@@ -1326,6 +1333,7 @@ def build_cg_archive_i18n(all_heroes_list: list[dict]) -> list[dict]:
                 "title": title_i18n,
                 "synopsis": syn_i18n,
                 "dialogue": dlg_i18n,
+                "subtitles": subs_map.get(cg_id, []),
                 "featured_heroes": feat_heroes,
             }
         )

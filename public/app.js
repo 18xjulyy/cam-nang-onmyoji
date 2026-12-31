@@ -174,10 +174,17 @@
       speedTimelineTitle: "Thứ Tự Ra Chiêu Thực Tế (Từ Nhanh Đến Chậm)",
       cgSearchPlaceholder: "Tìm phim CG theo tên thức thần, cốt truyện...",
       cgSynopsisLabel: "Bối Cảnh & Tóm Tắt Cốt Truyện",
-      cgDialogueLabel: "Bản Dịch Lời Thoại Tiêu Biểu Trong CG",
+      cgDialogueLabel: "Bản Dịch Lời Thoại Tiêu Biểu",
+      cgTranscriptLabel: "Phụ Đề Lời Thoại Theo Giây (Bấm Để Tua)",
+      cgNoSpeechHint: "Phim CG âm nhạc / hành động (không có lời thoại)",
+      cgSubLiveBadge: "VIETSUB ĐỒNG BỘ",
+      cgSubOnBtn: "Phụ đề: Bật",
+      cgSubOffBtn: "Phụ đề: Tắt",
+      cgFullscreenBtn: "Toàn màn hình",
+      cgDownloadSrtBtn: "Tải .SRT",
       cgFeaturedHeroesLabel: "Thức Thần Xuất Hiện",
       cgDirectMp4Btn: "Mở video HD gốc",
-      cgWatchFromDossier: "Xem Phim CG Cốt Truyện",
+      cgWatchFromDossier: "Xem Phim CG Có Vietsub",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
       toastSynced: "Đã đồng bộ dữ liệu mới nhất!",
       toastLoadedBuilder: "Đã nạp đội hình vào bàn mô phỏng!",
@@ -340,9 +347,16 @@
       cgSearchPlaceholder: "Search CG cinematics by Shikigami or arc...",
       cgSynopsisLabel: "Story Context & Translated Synopsis",
       cgDialogueLabel: "Translated Iconic CG Dialogue",
+      cgTranscriptLabel: "Time-Synced Subtitle Script (Click to Seek)",
+      cgNoSpeechHint: "Instrumental / Action CG (No Spoken Dialogue)",
+      cgSubLiveBadge: "ENGSUB SYNCED",
+      cgSubOnBtn: "Subtitles: ON",
+      cgSubOffBtn: "Subtitles: OFF",
+      cgFullscreenBtn: "Fullscreen",
+      cgDownloadSrtBtn: "Save .SRT",
       cgFeaturedHeroesLabel: "Featured Shikigami",
       cgDirectMp4Btn: "Open Direct HD Video",
-      cgWatchFromDossier: "Watch Official Story CG",
+      cgWatchFromDossier: "Watch Subtitled Story CG",
       toastCopied: "Copied to clipboard!",
       toastSynced: "Database synchronized!",
       toastLoadedBuilder: "Preset loaded into Team Builder!",
@@ -505,9 +519,16 @@
       cgSearchPlaceholder: "按式神名称或篇章搜索官方CG...",
       cgSynopsisLabel: "剧情背景与篇章梗概",
       cgDialogueLabel: "CG经典台词摘录",
+      cgTranscriptLabel: "逐句同步台词轴（点击跳转播放）",
+      cgNoSpeechHint: "纯音乐 / 战斗演出CG（无配音对白）",
+      cgSubLiveBadge: "同步中文字幕",
+      cgSubOnBtn: "字幕：开启",
+      cgSubOffBtn: "字幕：关闭",
+      cgFullscreenBtn: "全屏播放",
+      cgDownloadSrtBtn: "下载 .SRT",
       cgFeaturedHeroesLabel: "登场相关式神",
       cgDirectMp4Btn: "打开原画视频",
-      cgWatchFromDossier: "观看专属剧情CG",
+      cgWatchFromDossier: "观看带字幕剧情CG",
       toastCopied: "已复制到剪贴板！",
       toastSynced: "最新数据同步完成！",
       toastLoadedBuilder: "已导入阵容配速模拟器！",
@@ -546,6 +567,8 @@
     activeDrawerHeroId: null,
     dossierAwakeMode: "post",
     cgFilter: { cat: "all", q: "", activeId: "cg_01" },
+    cgSubEnabled: localStorage.getItem("onmyoji_cg_sub") !== "0",
+    _activeVttUrl: null,
     builderSlots: [
       { heroid: 596, soulId: 300019, spd: 192 },
       { heroid: 554, soulId: 300079, spd: 182 },
@@ -2564,6 +2587,59 @@
     `;
   }
 
+  function formatCgMmSs(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }
+
+  function formatCgCueTime(sec, sep) {
+    const totalMs = Math.max(0, Math.round((Number(sec) || 0) * 1000));
+    const hh = String(Math.floor(totalMs / 3600000)).padStart(2, "0");
+    const mm = String(Math.floor((totalMs % 3600000) / 60000)).padStart(2, "0");
+    const ss = String(Math.floor((totalMs % 60000) / 1000)).padStart(2, "0");
+    const ms = String(totalMs % 1000).padStart(3, "0");
+    return `${hh}:${mm}:${ss}${sep}${ms}`;
+  }
+
+  function getCgSubLineText(seg) {
+    if (!seg) return "";
+    return seg[STATE.lang] || seg.vi || seg.en || seg.zh || "";
+  }
+
+  function buildCgSrtContent(subs) {
+    return subs
+      .map((seg, i) => {
+        const line = getCgSubLineText(seg).trim();
+        if (!line) return "";
+        return `${i + 1}\n${formatCgCueTime(seg.start, ",")} --> ${formatCgCueTime(seg.end, ",")}\n${line}\n`;
+      })
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  function makeCgVttBlobUrl(subs) {
+    if (STATE._activeVttUrl) {
+      try {
+        URL.revokeObjectURL(STATE._activeVttUrl);
+      } catch {}
+      STATE._activeVttUrl = null;
+    }
+    if (!subs || !subs.length) return "";
+    const cues = subs
+      .map((seg) => {
+        const line = getCgSubLineText(seg).trim();
+        if (!line) return "";
+        return `${formatCgCueTime(seg.start, ".")} --> ${formatCgCueTime(seg.end, ".")}\n${line}\n`;
+      })
+      .filter(Boolean)
+      .join("\n");
+    const blob = new Blob([`WEBVTT\n\n${cues}`], { type: "text/vtt;charset=utf-8" });
+    STATE._activeVttUrl = URL.createObjectURL(blob);
+    return STATE._activeVttUrl;
+  }
+
   function renderCgGallery(container) {
     const cgs = STATE.hub.cg_videos || [];
     if (!cgs.length) {
@@ -2582,8 +2658,29 @@
       return sample ? t(sample.category_label) : ck;
     };
 
+    const subs = Array.isArray(activeCg.subtitles)
+      ? activeCg.subtitles.filter((s) => getCgSubLineText(s).trim().length > 0)
+      : [];
+    const vttBlobUrl = subs.length ? makeCgVttBlobUrl(subs) : "";
+
     const quotesArr = (activeCg.dialogue && activeCg.dialogue[STATE.lang]) || [];
-    const quotesHtml = quotesArr.length
+    const dialogueOrTranscriptHtml = subs.length
+      ? `
+      <div>
+        <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("cgTranscriptLabel"))}</div>
+        <div id="cgTranscriptBox" class="cg-transcript-box">
+          ${subs
+            .map(
+              (seg, idx) => `
+            <button type="button" class="cg-sub-line" data-sub-idx="${idx}" data-sub-start="${Number(seg.start) || 0}">
+              <span class="cg-sub-time mono">${esc(formatCgMmSs(seg.start))}</span>
+              <span class="cg-sub-text">${esc(getCgSubLineText(seg))}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+      : quotesArr.length
       ? `
       <div>
         <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("cgDialogueLabel"))}</div>
@@ -2591,7 +2688,7 @@
           ${quotesArr.map((q) => `<div class="cg-quote-card">${esc(q)}</div>`).join("")}
         </div>
       </div>`
-      : "";
+      : `<div style="font-size:12.5px;color:var(--text-muted);font-style:italic;">${esc(ui("cgNoSpeechHint"))}</div>`;
 
     const featHeroesHtml =
       activeCg.featured_heroes && activeCg.featured_heroes.length
@@ -2614,16 +2711,62 @@
 
     container.innerHTML = `
       <section class="cg-theater-card">
-        <div class="cg-video-stage">
-          <video
-            id="cgActivePlayer"
-            class="cg-native-video"
-            controls
-            playsinline
-            preload="metadata"
-            poster="${esc(activeCg.cover_url)}"
-            src="${esc(activeCg.mp4_url)}"
-          ></video>
+        <div class="cg-left-col">
+          <div id="cgStageWrap" class="cg-video-stage">
+            ${
+              subs.length
+                ? `<div id="cgSubTopBadge" class="cg-sub-badge-top" ${STATE.cgSubEnabled ? "" : "hidden"}>
+                     <span class="live-dot"></span>
+                     <span>${esc(ui("cgSubLiveBadge"))}</span>
+                   </div>`
+                : ""
+            }
+            <video
+              id="cgActivePlayer"
+              class="cg-native-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="${esc(activeCg.cover_url)}"
+              src="${esc(activeCg.mp4_url)}"
+            >${
+              vttBlobUrl
+                ? `<track kind="subtitles" srclang="${esc(STATE.lang)}" label="${esc(
+                    ui("cgSubLiveBadge")
+                  )}" src="${esc(vttBlobUrl)}" ${STATE.cgSubEnabled ? "default" : ""} />`
+                : ""
+            }</video>
+            <div id="cgLiveSubOverlay" class="cg-live-sub-overlay" aria-live="polite"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              ${
+                subs.length
+                  ? `<button type="button" id="btnToggleCgSub" class="btn btn-xs ${
+                      STATE.cgSubEnabled ? "btn-primary" : ""
+                    }">
+                       <span>${esc(STATE.cgSubEnabled ? ui("cgSubOnBtn") : ui("cgSubOffBtn"))}</span>
+                     </button>`
+                  : ""
+              }
+              <button type="button" id="btnCgFullscreen" class="btn btn-xs">
+                ${ICONS.expand}
+                <span>${esc(ui("cgFullscreenBtn"))}</span>
+              </button>
+              ${
+                subs.length
+                  ? `<button type="button" id="btnDownloadCgSrt" class="btn btn-xs">
+                       <span>${esc(ui("cgDownloadSrtBtn"))}</span>
+                     </button>`
+                  : ""
+              }
+              <a class="btn btn-xs" href="${esc(activeCg.mp4_url)}" target="_blank" rel="noopener noreferrer">
+                ${ICONS.external}
+                <span>${esc(ui("cgDirectMp4Btn"))}</span>
+              </a>
+            </div>
+          </div>
+          ${featHeroesHtml}
         </div>
         <div class="cg-lore-panel">
           <div>
@@ -2639,19 +2782,7 @@
             <div class="cg-synopsis-box">${esc(t(activeCg.synopsis))}</div>
           </div>
 
-          ${quotesHtml}
-          ${featHeroesHtml}
-
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
-            <a class="btn btn-xs btn-primary" href="${esc(activeCg.mp4_url)}" target="_blank" rel="noopener noreferrer">
-              ${ICONS.external}
-              <span>${esc(ui("cgDirectMp4Btn"))}</span>
-            </a>
-            <button type="button" class="btn btn-xs" data-copy="${esc(activeCg.mp4_url)}">
-              ${ICONS.copy}
-              <span>${esc(ui("copyLinkBtn"))}</span>
-            </button>
-          </div>
+          ${dialogueOrTranscriptHtml}
         </div>
       </section>
 
@@ -2673,6 +2804,112 @@
 
       <div id="cgGalleryMount" class="cg-gallery-grid"></div>
     `;
+
+    const videoEl = container.querySelector("#cgActivePlayer");
+    const stageWrap = container.querySelector("#cgStageWrap");
+    const liveOverlay = container.querySelector("#cgLiveSubOverlay");
+    const transcriptBox = container.querySelector("#cgTranscriptBox");
+    const topSubBadge = container.querySelector("#cgSubTopBadge");
+    const subLineBtns = transcriptBox ? Array.from(transcriptBox.querySelectorAll(".cg-sub-line")) : [];
+    let lastActiveSubIdx = -1;
+
+    const syncCgSubtitleAtTime = (tNow) => {
+      if (!subs.length) return;
+      let activeIdx = -1;
+      for (let i = 0; i < subs.length; i += 1) {
+        const st = Number(subs[i].start) || 0;
+        const en = Number(subs[i].end) || st + 1.5;
+        if (tNow >= st - 0.08 && tNow <= en + 0.2) {
+          activeIdx = i;
+          break;
+        }
+      }
+
+      if (liveOverlay) {
+        if (STATE.cgSubEnabled && activeIdx >= 0) {
+          const txt = getCgSubLineText(subs[activeIdx]).trim();
+          liveOverlay.textContent = txt;
+          liveOverlay.classList.toggle("is-visible", Boolean(txt));
+        } else {
+          liveOverlay.classList.remove("is-visible");
+        }
+      }
+
+      if (activeIdx !== lastActiveSubIdx) {
+        if (lastActiveSubIdx >= 0 && subLineBtns[lastActiveSubIdx]) {
+          subLineBtns[lastActiveSubIdx].classList.remove("is-active");
+        }
+        if (activeIdx >= 0 && subLineBtns[activeIdx]) {
+          const rowEl = subLineBtns[activeIdx];
+          rowEl.classList.add("is-active");
+          if (transcriptBox) {
+            const targetScroll =
+              rowEl.offsetTop - transcriptBox.offsetTop - transcriptBox.clientHeight / 2 + rowEl.clientHeight / 2;
+            transcriptBox.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
+          }
+        }
+        lastActiveSubIdx = activeIdx;
+      }
+    };
+
+    if (videoEl && subs.length) {
+      ["timeupdate", "seeked", "play", "loadedmetadata"].forEach((ev) => {
+        videoEl.addEventListener(ev, () => syncCgSubtitleAtTime(videoEl.currentTime || 0));
+      });
+    }
+
+    subLineBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!videoEl) return;
+        const targetSec = Math.max(0, (Number(btn.dataset.subStart) || 0) + 0.03);
+        try {
+          videoEl.currentTime = targetSec;
+        } catch {}
+        syncCgSubtitleAtTime(targetSec);
+        videoEl.play().catch(() => {});
+      });
+    });
+
+    container.querySelector("#btnToggleCgSub")?.addEventListener("click", (e) => {
+      STATE.cgSubEnabled = !STATE.cgSubEnabled;
+      localStorage.setItem("onmyoji_cg_sub", STATE.cgSubEnabled ? "1" : "0");
+      const btn = e.currentTarget;
+      btn.classList.toggle("btn-primary", STATE.cgSubEnabled);
+      btn.innerHTML = `<span>${esc(STATE.cgSubEnabled ? ui("cgSubOnBtn") : ui("cgSubOffBtn"))}</span>`;
+      if (topSubBadge) topSubBadge.hidden = !STATE.cgSubEnabled;
+      if (videoEl && videoEl.textTracks && videoEl.textTracks[0]) {
+        videoEl.textTracks[0].mode = STATE.cgSubEnabled ? "showing" : "disabled";
+      }
+      syncCgSubtitleAtTime(videoEl ? videoEl.currentTime || 0 : 0);
+    });
+
+    container.querySelector("#btnCgFullscreen")?.addEventListener("click", () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+      if (stageWrap && stageWrap.requestFullscreen) {
+        stageWrap.requestFullscreen().catch(() => {
+          if (videoEl && videoEl.requestFullscreen) videoEl.requestFullscreen().catch(() => {});
+        });
+      } else if (videoEl && videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen();
+      }
+    });
+
+    container.querySelector("#btnDownloadCgSrt")?.addEventListener("click", () => {
+      const srtText = buildCgSrtContent(subs);
+      if (!srtText) return;
+      const blob = new Blob([srtText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${activeCg.id}_${STATE.lang}.srt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
 
     const paintCgGrid = () => {
       const q = STATE.cgFilter.q.trim().toLowerCase();
