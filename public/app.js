@@ -71,6 +71,12 @@
       mobShards: "Đổi Mảnh",
       localClock: "Giờ Việt Nam",
       serverClock: "Giờ Máy Chủ",
+      ytSubKicker: "KÊNH YOUTUBE CHÍNH THỨC",
+      ytSubChannelName: "Trạm Cốt Truyện Game",
+      ytSubDesc: "Xem trọn bộ 69 Phim CG & Cốt truyện Âm Dương Sư Vietsub 1080p.",
+      ytSubBtn: "Đăng Ký Nhanh",
+      ytSubCgBtn: "Kho CG",
+      ytLeftDockLabel: "Đăng Ký YouTube",
       modeEncounter: "Phùng Ma",
       modeDuel: "Đấu Kỹ",
       modeDraft: "Đấu Kỹ Chọn Tướng",
@@ -378,6 +384,12 @@
       mobShards: "Shards",
       localClock: "Vietnam Time",
       serverClock: "Server Time",
+      ytSubKicker: "OFFICIAL YOUTUBE CHANNEL",
+      ytSubChannelName: "Tram Cot Truyen Game",
+      ytSubDesc: "Watch all 69 Full HD 1080p Subtitled Onmyoji CGs & Story Arcs.",
+      ytSubBtn: "Quick Subscribe",
+      ytSubCgBtn: "CG Vault",
+      ytLeftDockLabel: "Subscribe YouTube",
       modeEncounter: "Encounter",
       modeDuel: "Celebrity Duel",
       modeDraft: "Draft Duel",
@@ -685,6 +697,12 @@
       mobShards: "换片",
       localClock: "越南时间",
       serverClock: "服务器时间",
+      ytSubKicker: "官方 YOUTUBE 频道",
+      ytSubChannelName: "游戏剧情驿站",
+      ytSubDesc: "观看全套 69 部 1080p 高清阴阳师剧情 CG 与主线故事。",
+      ytSubBtn: "一键快速订阅",
+      ytSubCgBtn: "CG 影院",
+      ytLeftDockLabel: "订阅频道",
       modeEncounter: "逢魔之时",
       modeDuel: "名士斗技",
       modeDraft: "协同 / 百鬼弈",
@@ -1185,6 +1203,23 @@
     if (navGrpEl) navGrpEl.textContent = ui("navGroup");
     document.getElementById("lblLocalClock").textContent = ui("localClock");
     document.getElementById("lblServerClock").textContent = ui("serverClock");
+    const ytKickerEl = document.getElementById("ytSubKicker");
+    const ytNameEl = document.getElementById("ytSubChannelName");
+    const ytDescEl = document.getElementById("ytSubDesc");
+    const ytBtnEl = document.getElementById("ytSubBtnLabel");
+    const ytCgBtnEl = document.getElementById("ytSubCgBtnLabel");
+    const ytDockLblEl = document.getElementById("ytLeftDockLabel");
+    if (ytKickerEl) ytKickerEl.textContent = ui("ytSubKicker");
+    if (ytNameEl) ytNameEl.textContent = ui("ytSubChannelName");
+    if (ytDescEl) ytDescEl.textContent = ui("ytSubDesc");
+    if (ytBtnEl) ytBtnEl.textContent = ui("ytSubBtn");
+    if (ytCgBtnEl) ytCgBtnEl.textContent = ui("ytSubCgBtn");
+    if (ytDockLblEl) ytDockLblEl.textContent = ui("ytLeftDockLabel");
+    const quickCgBtn = document.getElementById("btnQuickOpenCg");
+    if (quickCgBtn && !quickCgBtn.dataset.bound) {
+      quickCgBtn.dataset.bound = "1";
+      quickCgBtn.addEventListener("click", () => setView("cg"));
+    }
     document.getElementById("globalSearchInput").placeholder = ui("searchPlaceholder");
     document.getElementById("drawerHeaderLabel").textContent = ui("drawerHeader");
     document.getElementById("btnThemeToggle")?.setAttribute("aria-label", ui("ariaTheme"));
