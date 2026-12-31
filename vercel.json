@@ -14,13 +14,13 @@
       "destination": "/api/cdn-img?kind=:kind&file=:file"
     },
     {
-      "source": "/((?!api/|cdn-img/|local-assets/|assets/|data/).*)",
+      "source": "/((?!api/|cdn-img/|local-assets/|assets/|vendor/|data/).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/(cdn-img|local-assets|assets)/(.*)",
+      "source": "/(cdn-img|local-assets|assets|vendor)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

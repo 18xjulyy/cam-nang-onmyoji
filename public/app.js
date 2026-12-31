@@ -27,9 +27,13 @@
     video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>`,
     expand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
     facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>`,
+    google: `<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.8 12.23c0-.72-.06-1.4-.19-2.05H12v3.88h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.47Z"/><path fill="#34A853" d="M12 22.2c2.76 0 5.07-.91 6.76-2.48l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.72-4.21H2.87v2.64A10.2 10.2 0 0 0 12 22.2Z"/><path fill="#FBBC05" d="M6.28 13.93a6.12 6.12 0 0 1 0-3.86V7.43H2.87a10.2 10.2 0 0 0 0 9.14l3.41-2.64Z"/><path fill="#EA4335" d="M12 5.86c1.5 0 2.84.52 3.9 1.53l2.93-2.93C17.06 2.81 14.75 1.8 12 1.8A10.2 10.2 0 0 0 2.87 7.43l3.41 2.64C7.09 7.66 9.34 5.86 12 5.86Z"/></svg>`,
+    userShield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16c.9-1.5 2.1-2.2 3.5-2.2s2.6.7 3.5 2.2"/></svg>`,
   };
 
   const ADMIN_FB_URL = "https://www.facebook.com/share/19NyKgmiDV/";
+  const SUPABASE_URL = "https://nsupwllvnvessxdvtcqj.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rkPKu-NwBR13tDd6TL81vQ_0fUw4GTp";
 
   const UI = {
     vi: {
@@ -264,6 +268,25 @@
       toastPosterReady: "Đã xuất ảnh Bảng Đổi Mảnh HD (.PNG)!",
       shardPosterHeader: "BẢNG CẦU NGUYỆN & TRAO ĐỔI MẢNH THỨC THẦN",
       shardPosterFooter: "Tạo tự động tại Cẩm Nang Onmyoji",
+      authSignInBtn: "Đăng nhập",
+      authSignOutBtn: "Thoát",
+      authModalKicker: "XÁC THỰC TÀI KHOẢN ÂM DƯƠNG SƯ",
+      authModalTitle: "Đăng Nhập Để Cầu & Đổi Mảnh Trực Tuyến",
+      authModalDesc: "Đăng nhập 1 chạm bằng tài khoản Google hoặc Facebook thật để đăng thẻ cầu mảnh, chống giả mạo ID và đồng bộ Kho Mảnh giữa Điện thoại & Máy tính.",
+      authGoogleBtn: "Tiếp tục với Google",
+      authFacebookBtn: "Tiếp tục với Facebook",
+      authBenefit1: "Đồng bộ Kho Mảnh Cá Nhân & tiến độ xin mảnh (+1/ngày) trên mọi thiết bị.",
+      authBenefit2: "Gắn nhãn tài khoản xác thực chính chủ (Google / Facebook), chống spam sàn.",
+      authBenefit3: "Xem sàn và xuất ảnh Bảng Đổi Mảnh HD (.PNG) vẫn luôn mở tự do không cần đăng nhập.",
+      authProviderPendingGoogle: "Đăng nhập Google đang chờ Admin bật Client ID trên bảng điều khiển Supabase Auth.",
+      authProviderPendingFacebook: "Đăng nhập Facebook đang chờ Admin bật App ID trên bảng điều khiển Supabase Auth.",
+      authCloudSyncedText: "Đã đồng bộ Kho Mảnh đám mây theo tài khoản của bạn",
+      authCloudGuestText: "Đang lưu tạm trên thiết bị này — Đăng nhập để đồng bộ Điện thoại & PC",
+      authSyncLoginBtn: "Đăng nhập đồng bộ",
+      authVerifiedGoogle: "✓ Google",
+      authVerifiedFacebook: "✓ Facebook",
+      toastSignedOut: "Đã đăng xuất tài khoản.",
+      toastQuotaReached: "Mỗi tài khoản chỉ đăng tối đa 6 thẻ cầu mảnh cùng lúc!",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
       toastSynced: "Đã đồng bộ dữ liệu mới nhất!",
       toastLoadedBuilder: "Đã nạp đội hình vào bàn mô phỏng!",
@@ -513,6 +536,25 @@
       toastPosterReady: "HD Shard Trade Poster (.PNG) downloaded!",
       shardPosterHeader: "SHIKIGAMI SHARD WISH & EXCHANGE SHEET",
       shardPosterFooter: "Generated via Onmyoji Handbook",
+      authSignInBtn: "Sign In",
+      authSignOutBtn: "Sign Out",
+      authModalKicker: "ONMYOJI ACCOUNT VERIFICATION",
+      authModalTitle: "Sign In to Post & Sync Shard Trades",
+      authModalDesc: "Sign in with your real Google or Facebook account to publish shard wishes, prevent impersonation, and sync your Shard Vault across Mobile & Desktop.",
+      authGoogleBtn: "Continue with Google",
+      authFacebookBtn: "Continue with Facebook",
+      authBenefit1: "Automatically sync your Shard Vault and daily +1 wish progress across devices.",
+      authBenefit2: "Displays a verified Google / Facebook badge on your listings to prevent spam.",
+      authBenefit3: "Browsing listings and exporting HD Trade Posters (.PNG) remain 100% free without login.",
+      authProviderPendingGoogle: "Google Sign-In is awaiting Admin Client ID activation in Supabase Auth.",
+      authProviderPendingFacebook: "Facebook Sign-In is awaiting Admin App ID activation in Supabase Auth.",
+      authCloudSyncedText: "Cloud-synced Shard Vault linked to your account",
+      authCloudGuestText: "Saved locally on this device — Sign in to sync across Mobile & PC",
+      authSyncLoginBtn: "Sign in to sync",
+      authVerifiedGoogle: "✓ Google",
+      authVerifiedFacebook: "✓ Facebook",
+      toastSignedOut: "Signed out successfully.",
+      toastQuotaReached: "Maximum 6 active shard wish cards allowed per account!",
       toastCopied: "Copied to clipboard!",
       toastSynced: "Database synchronized!",
       toastLoadedBuilder: "Preset loaded into Team Builder!",
@@ -762,6 +804,25 @@
       toastPosterReady: "已导出高清换片海报 (.PNG)！",
       shardPosterHeader: "阴阳师式神契约书碎片祈愿与交换单",
       shardPosterFooter: "由阴阳师指南自动生成",
+      authSignInBtn: "登录",
+      authSignOutBtn: "退出",
+      authModalKicker: "阴阳师账号实名认证",
+      authModalTitle: "登录以发布祈愿及跨端同步碎片库",
+      authModalDesc: "使用真实 Google 或 Facebook 账号一键登录，即可在大厅发布换片卡、防冒充防刷屏，并在手机与电脑间实时同步碎片库存。",
+      authGoogleBtn: "使用 Google 账号继续",
+      authFacebookBtn: "使用 Facebook 账号继续",
+      authBenefit1: "手机与电脑多端实时云同步个人碎片库及每日 +1 祈愿进度。",
+      authBenefit2: "祈愿卡展示 Google / Facebook 认证标识，杜绝恶意刷屏与冒充。",
+      authBenefit3: "浏览换片大厅与导出高清换片海报 (.PNG) 无需登录即可免费使用。",
+      authProviderPendingGoogle: "Google 登录正等待管理员在 Supabase Auth 后台启用 Client ID。",
+      authProviderPendingFacebook: "Facebook 登录正等待管理员在 Supabase Auth 后台启用 App ID。",
+      authCloudSyncedText: "已开启云端实时同步（绑定当前登录账号）",
+      authCloudGuestText: "当前仅保存在本机浏览器 — 登录后可跨手机与电脑同步",
+      authSyncLoginBtn: "登录同步",
+      authVerifiedGoogle: "✓ Google",
+      authVerifiedFacebook: "✓ Facebook",
+      toastSignedOut: "已安全退出登录。",
+      toastQuotaReached: "每个账号最多同时发布 6 张祈愿换片卡！",
       toastCopied: "已复制到剪贴板！",
       toastSynced: "最新数据同步完成！",
       toastLoadedBuilder: "已导入阵容配速模拟器！",
@@ -816,20 +877,11 @@
     },
     shardListings: [],
     shardLoadedOnce: false,
-    shardTokens: (() => {
-      try {
-        return JSON.parse(localStorage.getItem("onmyoji_shard_tokens_v1") || "{}") || {};
-      } catch {
-        return {};
-      }
-    })(),
-    myShardPostsCache: (() => {
-      try {
-        return JSON.parse(localStorage.getItem("onmyoji_my_shard_posts_v1") || "[]") || [];
-      } catch {
-        return [];
-      }
-    })(),
+    sbClient: null,
+    authUser: null,
+    oauthExternalSettings: null,
+    authNoticeMsg: "",
+    _vaultSyncTimer: null,
     shardVault: (() => {
       try {
         const saved = JSON.parse(localStorage.getItem("onmyoji_shard_vault_v1") || "null");
@@ -1097,6 +1149,7 @@
       });
     }
 
+    renderAuthHeader();
     renderTelemetry();
   }
 
@@ -2782,7 +2835,12 @@
         closeHeroDrawer();
         STATE.shardFilter.subtab = "board";
         setView("shards");
-        openShardPostModal({ wantHeroId: hid });
+        if (!STATE.authUser) {
+          STATE._pendingShardHeroId = hid;
+          openAuthModal();
+        } else {
+          openShardPostModal({ wantHeroId: hid });
+        }
       });
     });
 
@@ -3320,61 +3378,291 @@
     return `${ui("shardRatioPrefix")} ${code}`;
   }
 
+  function getAuthUserDisplay(user) {
+    if (!user) return { name: "", avatar: "", provider: "oauth" };
+    const meta = user.user_metadata || {};
+    const appMeta = user.app_metadata || {};
+    const name =
+      meta.full_name ||
+      meta.name ||
+      (user.email ? user.email.split("@")[0] : "") ||
+      "Onmyoji";
+    const avatar = meta.avatar_url || meta.picture || "";
+    const rawProv = String(appMeta.provider || "").toLowerCase();
+    const provider = rawProv === "facebook" ? "facebook" : rawProv === "google" ? "google" : "oauth";
+    return { name: String(name).slice(0, 60), avatar: String(avatar).slice(0, 450), provider };
+  }
+
+  function renderAuthHeader() {
+    const mount = document.getElementById("authHeaderMount");
+    if (!mount) return;
+    const kickerEl = document.getElementById("authModalKicker");
+    if (kickerEl) kickerEl.textContent = ui("authModalKicker");
+
+    if (!STATE.authUser) {
+      mount.innerHTML = `
+        <button type="button" id="btnTopbarSignIn" class="auth-signin-btn">
+          ${ICONS.userShield}
+          <span class="auth-signin-text">${esc(ui("authSignInBtn"))}</span>
+        </button>`;
+      mount.querySelector("#btnTopbarSignIn")?.addEventListener("click", () => openAuthModal());
+      return;
+    }
+
+    const info = getAuthUserDisplay(STATE.authUser);
+    const initial = (info.name[0] || "O").toUpperCase();
+    mount.innerHTML = `
+      <div class="auth-user-chip">
+        ${
+          info.avatar
+            ? `<img class="auth-user-avatar" src="${esc(info.avatar)}" alt="${esc(info.name)}" referrerpolicy="no-referrer" />`
+            : `<span class="auth-user-fallback">${esc(initial)}</span>`
+        }
+        <span class="auth-user-name">${esc(info.name)}</span>
+        <button type="button" id="btnTopbarSignOut" class="auth-signout-mini">${esc(ui("authSignOutBtn"))}</button>
+      </div>`;
+
+    mount.querySelector("#btnTopbarSignOut")?.addEventListener("click", async () => {
+      if (STATE.sbClient) {
+        try {
+          await STATE.sbClient.auth.signOut();
+        } catch {}
+      }
+      STATE.authUser = null;
+      renderAuthHeader();
+      if (STATE.view === "shards") renderViewport();
+      showToast(ui("toastSignedOut"));
+    });
+  }
+
+  function closeAuthModal() {
+    const ov = document.getElementById("authModalOverlay");
+    if (ov) ov.hidden = true;
+    STATE.authNoticeMsg = "";
+  }
+
+  function openAuthModal() {
+    const ov = document.getElementById("authModalOverlay");
+    const kickerEl = document.getElementById("authModalKicker");
+    const bodyEl = document.getElementById("authModalBody");
+    if (!ov || !bodyEl) return;
+    if (kickerEl) kickerEl.textContent = ui("authModalKicker");
+
+    const paint = () => {
+      bodyEl.innerHTML = `
+        <div class="auth-hero-box">
+          <div class="shard-torii-badge" style="width:58px;height:58px;">
+            <img src="/assets/icons/guild_icon.png" alt="" style="width:40px;height:40px;" />
+          </div>
+          <h2 class="auth-hero-title">${esc(ui("authModalTitle"))}</h2>
+          <p class="auth-hero-desc">${esc(ui("authModalDesc"))}</p>
+        </div>
+
+        ${STATE.authNoticeMsg ? `<div class="auth-provider-notice">${esc(STATE.authNoticeMsg)}</div>` : ""}
+
+        <div class="oauth-btn-stack">
+          <button type="button" class="btn-oauth btn-oauth-google" data-oauth-provider="google">
+            ${ICONS.google}
+            <span>${esc(ui("authGoogleBtn"))}</span>
+          </button>
+          <button type="button" class="btn-oauth btn-oauth-facebook" data-oauth-provider="facebook">
+            ${ICONS.facebook}
+            <span>${esc(ui("authFacebookBtn"))}</span>
+          </button>
+        </div>
+
+        <ul class="auth-benefits-list">
+          <li>${esc(ui("authBenefit1"))}</li>
+          <li>${esc(ui("authBenefit2"))}</li>
+          <li>${esc(ui("authBenefit3"))}</li>
+        </ul>
+      `;
+
+      bodyEl.querySelectorAll("[data-oauth-provider]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const provider = btn.dataset.oauthProvider;
+          await startOAuthLogin(provider, paint);
+        });
+      });
+    };
+
+    paint();
+    ov.hidden = false;
+  }
+
+  async function fetchOAuthExternalSettings() {
+    if (STATE.oauthExternalSettings) return STATE.oauthExternalSettings;
+    try {
+      const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+      });
+      if (r.ok) {
+        const j = await r.json();
+        STATE.oauthExternalSettings = j?.external || null;
+      }
+    } catch {}
+    return STATE.oauthExternalSettings;
+  }
+
+  async function startOAuthLogin(provider, repaintModal) {
+    if (!STATE.sbClient) return;
+    const ext = await fetchOAuthExternalSettings();
+    if (ext && ext[provider] === false) {
+      STATE.authNoticeMsg =
+        provider === "google" ? ui("authProviderPendingGoogle") : ui("authProviderPendingFacebook");
+      if (repaintModal) repaintModal();
+      return;
+    }
+    STATE.authNoticeMsg = "";
+    const redirectTo = `${window.location.origin}/?view=shards`;
+    const { error } = await STATE.sbClient.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo },
+    });
+    if (error) {
+      STATE.authNoticeMsg = error.message || String(error);
+      if (repaintModal) repaintModal();
+    }
+  }
+
+  async function loadCloudShardVault() {
+    if (!STATE.sbClient || !STATE.authUser) return;
+    try {
+      const { data, error } = await STATE.sbClient
+        .from("user_shard_vaults")
+        .select("*")
+        .eq("user_id", STATE.authUser.id)
+        .maybeSingle();
+      if (!error && data) {
+        STATE.shardVault = {
+          ign: data.ign || STATE.shardVault.ign || "",
+          guildName: data.guild_name || "",
+          server: data.server || "global",
+          guildRule: data.guild_rule || "flexible",
+          ratio: data.ratio || "1:1",
+          contactUrl: data.contact_url || "",
+          note: data.note || "",
+          wishes: Array.isArray(data.wishes) && data.wishes.length ? data.wishes : STATE.shardVault.wishes,
+          offers: Array.isArray(data.offers) ? data.offers : STATE.shardVault.offers,
+        };
+        try {
+          localStorage.setItem("onmyoji_shard_vault_v1", JSON.stringify(STATE.shardVault));
+        } catch {}
+      } else if (!error && !data) {
+        // Seed user's existing local vault to cloud on first sign-in
+        const uInfo = getAuthUserDisplay(STATE.authUser);
+        if (!STATE.shardVault.ign && uInfo.name) {
+          STATE.shardVault.ign = uInfo.name;
+        }
+        saveShardVaultLocal();
+      }
+    } catch {}
+  }
+
   function saveShardVaultLocal() {
     try {
       localStorage.setItem("onmyoji_shard_vault_v1", JSON.stringify(STATE.shardVault));
     } catch {}
-  }
-
-  function saveMyShardTokensLocal() {
-    try {
-      localStorage.setItem("onmyoji_shard_tokens_v1", JSON.stringify(STATE.shardTokens));
-      localStorage.setItem("onmyoji_my_shard_posts_v1", JSON.stringify(STATE.myShardPostsCache));
-    } catch {}
-  }
-
-  function getOrMakeEditToken(postId) {
-    if (postId && STATE.shardTokens[postId]) return STATE.shardTokens[postId];
-    const arr = new Uint8Array(12);
-    if (window.crypto && window.crypto.getRandomValues) {
-      window.crypto.getRandomValues(arr);
-    } else {
-      for (let i = 0; i < arr.length; i += 1) arr[i] = Math.floor(Math.random() * 256);
+    if (STATE.sbClient && STATE.authUser) {
+      clearTimeout(STATE._vaultSyncTimer);
+      STATE._vaultSyncTimer = setTimeout(async () => {
+        if (!STATE.sbClient || !STATE.authUser) return;
+        const v = STATE.shardVault;
+        try {
+          await STATE.sbClient.from("user_shard_vaults").upsert(
+            {
+              user_id: STATE.authUser.id,
+              ign: String(v.ign || "").slice(0, 60),
+              guild_name: String(v.guildName || "").slice(0, 60),
+              server: ["global", "asia", "cn", "jp", "twhk"].includes(v.server) ? v.server : "global",
+              guild_rule: ["can_move", "stay_here", "flexible", "friend_3"].includes(v.guildRule) ? v.guildRule : "flexible",
+              ratio: ["1:1", "1:2", "2:1", "flex"].includes(v.ratio) ? v.ratio : "1:1",
+              contact_url: String(v.contactUrl || "").slice(0, 200),
+              note: String(v.note || "").slice(0, 200),
+              wishes: Array.isArray(v.wishes) ? v.wishes.slice(0, 4) : [],
+              offers: Array.isArray(v.offers) ? v.offers.slice(0, 30) : [],
+            },
+            { onConflict: "user_id" }
+          );
+        } catch {}
+      }, 450);
     }
-    return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
   }
 
-  async function fetchShardListings(forceSyncOwn = false) {
+  function mapDbRowToListing(row) {
+    return {
+      id: row.id,
+      userId: row.user_id,
+      authorName: row.author_name || "",
+      authorAvatar: row.author_avatar || "",
+      authProvider: row.auth_provider || "oauth",
+      wantHeroId: Number(row.want_hero_id) || 0,
+      curCount: Number(row.cur_count) || 0,
+      maxCount: Number(row.max_count) || 50,
+      bowlOpened: Boolean(row.bowl_opened),
+      haveShards: Array.isArray(row.have_shards) ? row.have_shards : [],
+      server: row.server || "global",
+      guildRule: row.guild_rule || "flexible",
+      ratio: row.ratio || "1:1",
+      ign: row.ign || "",
+      guildName: row.guild_name || "",
+      contactUrl: row.contact_url || "",
+      note: row.note || "",
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  async function initSupabaseAuth() {
+    if (!window.supabase || !window.supabase.createClient) return;
+    STATE.sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    });
+
     try {
-      if (forceSyncOwn && STATE.myShardPostsCache.length) {
-        const syncPayload = STATE.myShardPostsCache
-          .filter((p) => p && p.id && STATE.shardTokens[p.id])
-          .map((p) => ({ ...p, editToken: STATE.shardTokens[p.id] }));
-        if (syncPayload.length) {
-          const sr = await fetch("/api/shards", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "sync_own", items: syncPayload }),
-          });
-          if (sr.ok) {
-            const sj = await sr.json();
-            if (sj && Array.isArray(sj.listings)) {
-              STATE.shardListings = sj.listings;
-              STATE.shardLoadedOnce = true;
-              return;
-            }
-          }
+      const { data } = await STATE.sbClient.auth.getSession();
+      if (data?.session?.user) {
+        STATE.authUser = data.session.user;
+        await loadCloudShardVault();
+      }
+    } catch {}
+
+    STATE.sbClient.auth.onAuthStateChange(async (_event, session) => {
+      const prevId = STATE.authUser?.id || null;
+      const nextId = session?.user?.id || null;
+      STATE.authUser = session?.user || null;
+      if (nextId && nextId !== prevId) {
+        closeAuthModal();
+        await loadCloudShardVault();
+        if (STATE._pendingShardHeroId) {
+          const hid = STATE._pendingShardHeroId;
+          STATE._pendingShardHeroId = null;
+          openShardPostModal({ wantHeroId: hid });
         }
       }
-      const r = await fetch(`/api/shards?t=${Date.now()}`, { cache: "no-store" });
-      if (r.ok) {
-        const j = await r.json();
-        if (j && Array.isArray(j.listings)) {
-          STATE.shardListings = j.listings;
+      renderAuthHeader();
+      if (STATE.view === "shards") renderViewport();
+    });
+  }
+
+  async function fetchShardListings() {
+    if (STATE.sbClient) {
+      try {
+        const { data, error } = await STATE.sbClient
+          .from("shard_listings")
+          .select("*")
+          .order("updated_at", { ascending: false })
+          .limit(200);
+        if (!error && Array.isArray(data)) {
+          STATE.shardListings = data.map(mapDbRowToListing);
+          STATE.shardLoadedOnce = true;
+          return;
         }
-      }
-    } catch {
-      /* fallback to local cached posts if offline */
+      } catch {}
     }
     STATE.shardLoadedOnce = true;
   }
@@ -3402,6 +3690,10 @@
   }
 
   function openShardPostModal(seed = null) {
+    if (!STATE.authUser) {
+      openAuthModal();
+      return;
+    }
     const ov = document.getElementById("shardModalOverlay");
     const titleEl = document.getElementById("shardModalTitle");
     const bodyEl = document.getElementById("shardModalBody");
@@ -3726,8 +4018,11 @@
   }
 
   async function publishShardListing(draft) {
-    const editToken = getOrMakeEditToken(draft.id);
-    // Also keep user's profile synced into shardVault for convenience
+    if (!STATE.sbClient || !STATE.authUser) {
+      openAuthModal();
+      return;
+    }
+
     STATE.shardVault.ign = draft.ign.trim();
     STATE.shardVault.guildName = (draft.guildName || "").trim();
     STATE.shardVault.server = draft.server;
@@ -3737,31 +4032,55 @@
     STATE.shardVault.note = (draft.note || "").trim();
     saveShardVaultLocal();
 
+    const uInfo = getAuthUserDisplay(STATE.authUser);
+    const maxCount = Math.min(80, Math.max(1, Number(draft.maxCount) || 50));
+    const curCount = Math.min(maxCount, Math.max(0, Number(draft.curCount) || 0));
+    const rowPayload = {
+      user_id: STATE.authUser.id,
+      author_name: uInfo.name,
+      author_avatar: uInfo.avatar,
+      auth_provider: uInfo.provider,
+      want_hero_id: Number(draft.wantHeroId),
+      cur_count: curCount,
+      max_count: maxCount,
+      bowl_opened: Boolean(draft.bowlOpened),
+      have_shards: (draft.haveShards || []).slice(0, 24).map((o) => ({
+        heroid: Number(o.heroid),
+        count: Math.min(999, Math.max(1, Number(o.count) || 1)),
+      })),
+      server: ["global", "asia", "cn", "jp", "twhk"].includes(draft.server) ? draft.server : "global",
+      guild_rule: ["can_move", "stay_here", "flexible", "friend_3"].includes(draft.guildRule) ? draft.guildRule : "flexible",
+      ratio: ["1:1", "1:2", "2:1", "flex"].includes(draft.ratio) ? draft.ratio : "1:1",
+      ign: draft.ign.trim().slice(0, 60),
+      guild_name: (draft.guildName || "").trim().slice(0, 60),
+      contact_url: (draft.contactUrl || "").trim().slice(0, 200),
+      note: (draft.note || "").trim().slice(0, 200),
+    };
+
     try {
-      const r = await fetch("/api/shards", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "create", editToken, post: draft }),
-      });
-      const j = await r.json();
-      if (j && j.ok) {
-        const savedItem = j.item || (Array.isArray(j.listings) ? j.listings[0] : null);
-        if (savedItem && savedItem.id) {
-          STATE.shardTokens[savedItem.id] = editToken;
-          const cIdx = STATE.myShardPostsCache.findIndex((p) => p.id === savedItem.id);
-          if (cIdx >= 0) STATE.myShardPostsCache[cIdx] = savedItem;
-          else STATE.myShardPostsCache.unshift(savedItem);
-          saveMyShardTokensLocal();
-        }
-        STATE.shardListings = j.listings || STATE.shardListings;
-        STATE.shardLoadedOnce = true;
-        STATE.shardFilter.subtab = "board";
-        renderViewport();
-        showToast(ui("toastShardSaved"));
+      let errObj = null;
+      if (draft.id) {
+        const { error } = await STATE.sbClient
+          .from("shard_listings")
+          .update(rowPayload)
+          .eq("id", draft.id)
+          .eq("user_id", STATE.authUser.id);
+        errObj = error;
+      } else {
+        const { error } = await STATE.sbClient.from("shard_listings").insert(rowPayload);
+        errObj = error;
       }
-    } catch {
-      /* ignore network failure */
-    }
+      if (errObj) {
+        if (String(errObj.message || "").includes("Maximum 6")) {
+          showToast(ui("toastQuotaReached"));
+        }
+        return;
+      }
+      await fetchShardListings();
+      STATE.shardFilter.subtab = "board";
+      renderViewport();
+      showToast(ui("toastShardSaved"));
+    } catch {}
   }
 
   async function exportShardPosterPng() {
@@ -4151,7 +4470,7 @@
             .map((item) => {
               const wantHero = findHeroById(item.wantHeroId);
               if (!wantHero) return "";
-              const isMine = Boolean(STATE.shardTokens[item.id]);
+              const isMine = Boolean(STATE.authUser && item.userId === STATE.authUser.id);
               const match = evaluateListingMatch(item);
               const pct = Math.min(100, Math.round(((Number(item.curCount) || 0) / Math.max(1, Number(item.maxCount) || 50)) * 100));
               const remain = Math.max(0, (Number(item.maxCount) || 50) - (Number(item.curCount) || 0));
@@ -4194,7 +4513,19 @@
                 <article class="wish-scroll-card ${match.is2Way && !isMine ? "is-match-2way" : ""} ${isMine ? "is-mine" : ""}">
                   <div class="wish-card-head">
                     <div class="wish-player-meta">
+                      ${
+                        item.authorAvatar
+                          ? `<img class="wish-author-avatar" src="${esc(item.authorAvatar)}" alt="" referrerpolicy="no-referrer" />`
+                          : ""
+                      }
                       <span class="wish-player-ign">${esc(item.ign)}</span>
+                      ${
+                        item.authProvider === "facebook"
+                          ? `<span class="verified-oauth-pill">${esc(ui("authVerifiedFacebook"))}</span>`
+                          : item.authProvider === "google"
+                          ? `<span class="verified-oauth-pill">${esc(ui("authVerifiedGoogle"))}</span>`
+                          : ""
+                      }
                       ${item.guildName ? `<span class="wish-guild-label">• ${esc(item.guildName)}</span>` : ""}
                       <span class="tag tag-gold">${esc(getShardServerLabel(item.server))}</span>
                       <span class="tag">${esc(getShardGuildRuleLabel(item.guildRule))}</span>
@@ -4390,24 +4721,23 @@
 
       container.querySelectorAll("[data-shard-delta]").forEach((btn) => {
         btn.addEventListener("click", async () => {
+          if (!STATE.sbClient || !STATE.authUser) return;
           const pid = btn.dataset.shardId;
           const delta = Number(btn.dataset.shardDelta) || 0;
-          const editToken = STATE.shardTokens[pid];
-          if (!editToken) return;
+          const curItem = STATE.shardListings.find((x) => x.id === pid);
+          if (!curItem || curItem.userId !== STATE.authUser.id) return;
+          const nextCur = Math.min(curItem.maxCount, Math.max(0, (Number(curItem.curCount) || 0) + delta));
           try {
-            const r = await fetch("/api/shards", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "progress", id: pid, editToken, delta }),
-            });
-            const j = await r.json();
-            if (j && j.ok) {
-              STATE.shardListings = j.listings || STATE.shardListings;
-              if (j.item) {
-                const cIdx = STATE.myShardPostsCache.findIndex((p) => p.id === pid);
-                if (cIdx >= 0) STATE.myShardPostsCache[cIdx] = j.item;
-                saveMyShardTokensLocal();
-              }
+            const { error } = await STATE.sbClient
+              .from("shard_listings")
+              .update({
+                cur_count: nextCur,
+                bowl_opened: nextCur > 0 ? true : curItem.bowlOpened,
+              })
+              .eq("id", pid)
+              .eq("user_id", STATE.authUser.id);
+            if (!error) {
+              await fetchShardListings();
               renderShardsView(container);
             }
           } catch {}
@@ -4423,21 +4753,16 @@
 
       container.querySelectorAll("[data-del-shard]").forEach((btn) => {
         btn.addEventListener("click", async () => {
+          if (!STATE.sbClient || !STATE.authUser) return;
           const pid = btn.dataset.delShard;
-          const editToken = STATE.shardTokens[pid];
-          if (!editToken) return;
           try {
-            const r = await fetch("/api/shards", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "delete", id: pid, editToken }),
-            });
-            const j = await r.json();
-            if (j && j.ok) {
-              STATE.shardListings = j.listings || [];
-              STATE.myShardPostsCache = STATE.myShardPostsCache.filter((p) => p.id !== pid);
-              delete STATE.shardTokens[pid];
-              saveMyShardTokensLocal();
+            const { error } = await STATE.sbClient
+              .from("shard_listings")
+              .delete()
+              .eq("id", pid)
+              .eq("user_id", STATE.authUser.id);
+            if (!error) {
+              await fetchShardListings();
               renderShardsView(container);
               showToast(ui("toastShardDeleted"));
             }
@@ -4463,6 +4788,17 @@
 
       container.innerHTML = `
         ${bannerHtml}
+        <div class="cloud-sync-strip ${STATE.authUser ? "is-synced" : ""}" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="live-dot" style="background:${STATE.authUser ? "#4ade80" : "var(--accent-gold)"};"></span>
+            <span>${esc(STATE.authUser ? ui("authCloudSyncedText") : ui("authCloudGuestText"))}</span>
+          </div>
+          ${
+            STATE.authUser
+              ? ""
+              : `<button type="button" id="btnVaultSignInSync" class="btn btn-xs btn-primary">${esc(ui("authSyncLoginBtn"))}</button>`
+          }
+        </div>
         <div class="vault-workspace-grid">
           <div class="vault-panel-card">
             <div>
@@ -4862,14 +5198,19 @@
 
         container.querySelector("#btnPublishVaultToBoard")?.addEventListener("click", async () => {
           readProfile();
+          if (!STATE.authUser) {
+            openAuthModal();
+            return;
+          }
           if (!v.ign.trim()) {
             showToast(ui("toastShardIgnReq"));
             container.querySelector("#vIgn")?.focus();
             return;
           }
+          const myExisting = STATE.shardListings.find((x) => x.userId === STATE.authUser.id);
           const firstWish = (v.wishes && v.wishes[0]) || { heroid: 596, curCount: 0, maxCount: 50, bowlOpened: false };
           await publishShardListing({
-            id: STATE.myShardPostsCache[0]?.id || "",
+            id: myExisting?.id || "",
             wantHeroId: firstWish.heroid,
             curCount: firstWish.curCount,
             maxCount: firstWish.maxCount,
@@ -4884,6 +5225,8 @@
             note: v.note,
           });
         });
+
+        container.querySelector("#btnVaultSignInSync")?.addEventListener("click", () => openAuthModal());
       };
 
       bindVaultInputs();
@@ -4996,6 +5339,7 @@
         closeHeroDrawer();
         closeWelcomeModal();
         closeShardModal();
+        closeAuthModal();
       }
     });
   }
@@ -5091,6 +5435,11 @@
       if (e.target.id === "shardModalOverlay") closeShardModal();
     });
 
+    document.getElementById("btnCloseAuthModal")?.addEventListener("click", closeAuthModal);
+    document.getElementById("authModalOverlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "authModalOverlay") closeAuthModal();
+    });
+
     document.getElementById("btnOpenWelcome")?.addEventListener("click", openWelcomeModal);
     document.getElementById("btnCloseWelcome")?.addEventListener("click", closeWelcomeModal);
     document.getElementById("btnConfirmWelcome")?.addEventListener("click", closeWelcomeModal);
@@ -5157,6 +5506,7 @@
 
     setupGlobalSearch();
 
+    await initSupabaseAuth();
     STATE.hub = await fetchHubPayload(false);
     try {
       const sp = new URLSearchParams(window.location.search);

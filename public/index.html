@@ -88,6 +88,8 @@
             <button type="button" class="lang-btn" data-lang="zh"><span class="lang-full">简体中文</span><span class="lang-short">中文</span></button>
           </div>
 
+          <div id="authHeaderMount" class="auth-header-mount"></div>
+
           <button id="btnOpenWelcome" class="icon-btn notice-bell-btn" type="button" aria-label="Thông báo">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -185,9 +187,25 @@
     </div>
   </div>
 
+  <!-- Real Google & Facebook OAuth Sign-In Modal -->
+  <div id="authModalOverlay" class="drawer-overlay" hidden>
+    <div id="authModalCard" class="auth-modal-card" role="dialog" aria-modal="true">
+      <div class="drawer-topbar">
+        <span id="authModalKicker" class="drawer-kicker">Xác Thực Tài Khoản Âm Dương Sư</span>
+        <button id="btnCloseAuthModal" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="authModalBody" class="auth-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Notification Toast -->
   <div id="toast" class="toast" hidden></div>
 
+  <script src="/vendor/supabase-2.121.0.min.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
