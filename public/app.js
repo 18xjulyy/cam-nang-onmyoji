@@ -366,6 +366,7 @@
       toastTradeInsufficient: "Số mảnh còn trống trong kho không đủ để chốt yêu cầu này!",
       shardAllWishesFullTag: "✓ Đã lấp đủ mảnh cầu",
       toastWishAlreadyFull: "Mục tiêu cầu Thức Thần này đã được lấp đủ mảnh!",
+      toastTradeActionError: "Không thể xử lý yêu cầu lúc này, vui lòng tải lại trang và thử lại!",
       notifNewTradeToast: "Có yêu cầu đổi mảnh mới gửi tới bài cầu nguyện của bạn!",
       notifAcceptedToast: "Yêu cầu đổi mảnh của bạn vừa được chủ bài chấp nhận!",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
@@ -713,6 +714,7 @@
       toastTradeInsufficient: "Not enough remaining available shards in stock for this request!",
       shardAllWishesFullTag: "✓ All Wishes Filled",
       toastWishAlreadyFull: "This Shikigami wish target is already completely filled!",
+      toastTradeActionError: "Could not process this trade request right now, please refresh and try again!",
       notifNewTradeToast: "New shard trade request arrived on your listing!",
       notifAcceptedToast: "Your shard trade request was accepted!",
       toastCopied: "Copied to clipboard!",
@@ -1060,6 +1062,7 @@
       toastTradeInsufficient: "当前剩余可用碎片不足，无法重复锁定该请求！",
       shardAllWishesFullTag: "✓ 祈愿碎片已集满",
       toastWishAlreadyFull: "该式神祈愿目标碎片已集满，无需继续补片！",
+      toastTradeActionError: "暂时无法处理该换片请求，请刷新页面后重试！",
       notifNewTradeToast: "您收到一条新的式神碎片交换申请！",
       notifAcceptedToast: "帖主已同意您的碎片交换申请！",
       toastCopied: "已复制到剪贴板！",
@@ -5156,7 +5159,7 @@
           contact_url: String(v.contactUrl || "").slice(0, 200),
           note: String(v.note || "").slice(0, 200),
           wishes: Array.isArray(v.wishes) ? v.wishes.slice(0, 4) : [],
-          offers: Array.isArray(v.offers) ? v.offers.slice(0, 30) : [],
+          offers: Array.isArray(v.offers) ? v.offers.slice(0, 60) : [],
         },
         { onConflict: "user_id" }
       );
@@ -5186,6 +5189,7 @@
   }
 
   async function loadCloudShardVault() {
+    clearTimeout(STATE._vaultSyncTimer);
     if (!STATE.sbClient || !STATE.authUser) {
       STATE.shardVault = createEmptyShardVault();
       return;
@@ -5244,7 +5248,7 @@
               contact_url: String(v.contactUrl || "").slice(0, 200),
               note: String(v.note || "").slice(0, 200),
               wishes: Array.isArray(v.wishes) ? v.wishes.slice(0, 4) : [],
-              offers: Array.isArray(v.offers) ? v.offers.slice(0, 30) : [],
+              offers: Array.isArray(v.offers) ? v.offers.slice(0, 60) : [],
             },
             { onConflict: "user_id" }
           );
@@ -5371,6 +5375,11 @@
     const unreadOwnerIds = STATE.tradeRequests.filter((r) => r.owner_id === uid && r.owner_unread).map((r) => r.id);
     const unreadReqIds = STATE.tradeRequests.filter((r) => r.requester_id === uid && r.requester_unread).map((r) => r.id);
     if (!unreadOwnerIds.length && !unreadReqIds.length) return;
+    STATE.tradeRequests.forEach((r) => {
+      if (r.owner_id === uid) r.owner_unread = false;
+      if (r.requester_id === uid) r.requester_unread = false;
+    });
+    renderAuthHeader();
     try {
       if (unreadOwnerIds.length) {
         await STATE.sbClient.from("shard_trade_requests").update({ owner_unread: false }).in("id", unreadOwnerIds);
@@ -5378,8 +5387,6 @@
       if (unreadReqIds.length) {
         await STATE.sbClient.from("shard_trade_requests").update({ requester_unread: false }).in("id", unreadReqIds);
       }
-      await fetchTradeRequests();
-      if (STATE.view === "shards" && STATE.shardFilter.subtab === "inbox") renderViewport();
     } catch {}
   }
 
@@ -5400,10 +5407,22 @@
         if (!STATE.authUser) return;
         const uid = STATE.authUser.id;
         const nr = payload.new || {};
+        const or = payload.old || {};
         if (payload.eventType === "INSERT" && nr.owner_id === uid) {
           fireBrowserTradeNotification(ui("notifNewTradeToast"));
         } else if (payload.eventType === "UPDATE" && nr.requester_id === uid && nr.status === "accepted" && nr.requester_unread) {
           fireBrowserTradeNotification(ui("notifAcceptedToast"));
+        }
+        if (STATE._tradeDecisionBusy) return;
+        if (
+          payload.eventType === "UPDATE" &&
+          or.status &&
+          nr.status === or.status &&
+          Number(nr.shard_qty) === Number(or.shard_qty)
+        ) {
+          // Unread-flag-only update: update badge without detaching active Inbox buttons mid-click
+          await fetchTradeRequests();
+          return;
         }
         await Promise.all([loadCloudShardVault(), fetchTradeRequests(), fetchShardListings()]);
         if (STATE.view === "shards") renderViewport();
@@ -7214,8 +7233,12 @@
 
         container.querySelectorAll("[data-trade-decide]").forEach((btn) => {
           btn.addEventListener("click", async () => {
+            if (STATE._tradeDecisionBusy) return;
             const rid = btn.dataset.tradeId;
             const dec = btn.dataset.tradeDecide;
+            if (!rid || !dec) return;
+            STATE._tradeDecisionBusy = true;
+            btn.disabled = true;
             try {
               const { error } = await STATE.sbClient.rpc("owner_respond_trade_request", {
                 p_request_id: rid,
@@ -7231,7 +7254,10 @@
                   showToast(ui("toastSameHeroSwap"));
                 } else if (em.includes("INSUFFICIENT_SHARDS")) {
                   showToast(ui("toastTradeInsufficient"));
+                } else {
+                  showToast(ui("toastTradeActionError"));
                 }
+                btn.disabled = false;
                 return;
               }
               await Promise.all([loadCloudShardVault(), fetchTradeRequests(), fetchShardListings()]);
@@ -7239,7 +7265,12 @@
               if (dec === "accept") showToast(ui("toastTradeAccepted"));
               else if (dec === "decline") showToast(ui("toastTradeDeclined"));
               else if (dec === "restore") showToast(ui("toastTradeRestored"));
-            } catch {}
+            } catch {
+              btn.disabled = false;
+              showToast(ui("toastTradeActionError"));
+            } finally {
+              STATE._tradeDecisionBusy = false;
+            }
           });
         });
 
