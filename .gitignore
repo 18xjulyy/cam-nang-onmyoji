@@ -8,3 +8,4 @@ Thumbs.db
 node_modules/
 data/hub_database.json
 data/img_cache/
+data/shard_listings.json

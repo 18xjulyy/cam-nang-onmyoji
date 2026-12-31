@@ -16,6 +16,8 @@
     pvp: `<img class="nav-game-icon" src="/assets/icons/pvp_icon.png" alt="" />`,
     builder: `<img class="nav-game-icon" src="/assets/icons/onmyouji_arts.png" alt="" />`,
     cg: `<img class="nav-game-icon" src="/assets/icons/talisman_missions.png" alt="" />`,
+    shards: `<img class="nav-game-icon" src="/assets/icons/guild_icon.png" alt="" />`,
+    shardCrystal: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 9.5 12 22l7.5-12.5L12 2zm0 3.4l4.3 4.3-4.3 7.3-4.3-7.3L12 5.4z"/></svg>`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>`,
     speed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7Z"/></svg>`,
@@ -55,11 +57,13 @@
       navPvp: "Đấu Kỹ & Cờ Tự Động",
       navBuilder: "Xếp Đội & Trục Tốc",
       navCg: "Phim CG & Cốt Truyện",
+      navShards: "Cầu & Đổi Mảnh",
       mobOverview: "Tổng Quan",
       mobEncounter: "Phùng Ma",
       mobShikigami: "Thức Thần",
       mobSouls: "Ngự Hồn",
       mobPvp: "Đấu Kỹ",
+      mobShards: "Đổi Mảnh",
       localClock: "Giờ Việt Nam",
       serverClock: "Giờ Máy Chủ",
       modeEncounter: "Phùng Ma",
@@ -185,6 +189,81 @@
       cgFeaturedHeroesLabel: "Thức Thần Xuất Hiện",
       cgDirectMp4Btn: "Mở video HD gốc",
       cgWatchFromDossier: "Xem Phim CG Có Vietsub",
+      shardBannerKicker: "ÂM DƯƠNG LIÊU • KHẾ ƯỚC THỨC THẦN",
+      shardBannerTitle: "Sàn Cầu Nguyện & Trao Đổi Mảnh Thức Thần",
+      shardBannerDesc: "Mô phỏng bảng Cầu Nguyện trong game: đăng mảnh đang cầu kèm tiến độ (12/50, 0/60), tự động ghép cặp hai chiều với kho mảnh cá nhân và xuất ảnh Bảng Đổi Mảnh HD để đăng hội nhóm.",
+      shardTabBoard: "Sàn Cầu Nguyện Cộng Đồng",
+      shardTabVault: "Kho Mảnh Cá Nhân & Tạo Ảnh HD",
+      shardPostBtn: "+ Đăng Cầu & Đổi Mảnh",
+      shardEditModalTitle: "Đăng Cầu Nguyện & Trao Đổi Mảnh Thức Thần",
+      shardAutoMatchBtn: "Ghép Cặp Khớp Kho Mảnh",
+      shardMatch2Way: "⇄ KHỚP ĐỔI 2 CHIỀU",
+      shardMatchHave: "★ CÓ MẢNH BẠN CẦN",
+      shardMatchWant: "◆ CẦN MẢNH BẠN DƯ",
+      shardMineTag: "Bài của bạn",
+      shardWishingLabel: "ĐANG CẦU NGUYỆN",
+      shardOfferingLabel: "KHO MẢNH MANG ĐỔI",
+      shardNoOffersHint: "Thương lượng mảnh theo yêu cầu",
+      shardBowlOpen: "Đã mở bát",
+      shardBowlClosed: "Chưa mở bát (Cần mồi)",
+      shardRemainPrefix: "Còn thiếu",
+      shardPieceUnit: "mảnh",
+      shardCompleteTag: "Đã đủ mảnh!",
+      shardServerAll: "Tất cả máy chủ",
+      shardServerGlobal: "Quốc Tế (Global)",
+      shardServerAsia: "Châu Á / VN",
+      shardServerCn: "Trung Quốc (CN)",
+      shardServerJp: "Nhật Bản (JP)",
+      shardServerTwhk: "Đài - Hồng (TW/HK)",
+      shardGuildAll: "Mọi quy tắc Hội",
+      shardGuildMove: "Mình sang Hội bạn",
+      shardGuildStay: "Bạn sang Hội mình",
+      shardGuildFlex: "Thương lượng Hội",
+      shardGuildFriend3: "Bạn thân 3 hoa (Không đổi Hội)",
+      shardRatioPrefix: "Tỷ lệ",
+      shardRatioFlex: "Thỏa thuận",
+      shardSearchPlaceholder: "Tìm theo tên thức thần cần cầu, mảnh mang đổi hoặc tên người chơi...",
+      shardContactBtn: "Liên Hệ Đổi Mảnh",
+      shardCopyIgnBtn: "Chép Tên / ID",
+      shardShareBtn: "Chia sẻ thẻ",
+      shardEditBtn: "Sửa bài",
+      shardDeleteBtn: "Đã đủ / Xóa",
+      shardPlusOneBtn: "+1 Mảnh hôm nay",
+      shardEmptyBoardTitle: "Chưa có bài cầu nguyện nào khớp bộ lọc hiện tại",
+      shardEmptyBoardDesc: "Hãy bấm «+ Đăng Cầu & Đổi Mảnh» để mở thẻ cầu nguyện đầu tiên giống trong Âm Dương Liêu, hoặc thiết lập Kho Mảnh Cá Nhân để xuất ảnh đăng hội nhóm!",
+      shardVaultProfileTitle: "Thông Tin Âm Dương Sư & Quy Tắc Giao Dịch",
+      shardIgnLabel: "Tên Ingame & ID (*)",
+      shardIgnPlaceholder: "VD: 18xjuly #204918",
+      shardGuildNameLabel: "Tên Âm Dương Liêu (Hội)",
+      shardGuildNamePlaceholder: "VD: Bách Quỷ Dạ Hành",
+      shardServerLabel: "Máy chủ",
+      shardGuildRuleLabel: "Quy tắc di chuyển Hội",
+      shardRatioLabel: "Tỷ lệ trao đổi",
+      shardContactLabel: "Link Facebook / Zalo / Discord liên hệ",
+      shardContactPlaceholder: "https://www.facebook.com/...",
+      shardNoteLabel: "Ghi chú thêm (giờ online, mảnh ưu tiên...)",
+      shardNotePlaceholder: "VD: Online 20h mỗi tối, xin mảnh đều đặn không trễ ngày...",
+      shardVaultWishesTitle: "Mục Tiêu Đang Cầu Nguyện (Tối Đa 4 Thức Thần)",
+      shardAddWishBtn: "+ Thêm mục tiêu cầu",
+      shardVaultOffersTitle: "Kho Mảnh Dư Mang Đổi (Bấm Avatar Để Thêm)",
+      shardOffersSelectedLabel: "Mảnh đã chọn mang đổi (nhập số lượng mảnh đang có):",
+      shardPreviewKicker: "XEM TRƯỚC BẢNG ĐỔI MẢNH CHUẨN TRONG GAME",
+      shardPreviewTitle: "Bảng Cầu Nguyện & Đổi Mảnh Thức Thần",
+      shardExportPngBtn: "Tải Ảnh Bảng Đổi Mảnh HD (.PNG)",
+      shardCopyPostBtn: "Sao chép bài đăng Facebook",
+      shardPublishVaultBtn: "Đăng thẳng lên Sàn Cầu Nguyện Web",
+      shardLoadFromVaultBtn: "Nạp nhanh từ Kho Mảnh Cá Nhân",
+      shardSubmitPostBtn: "Đăng Lên Sàn Cầu Nguyện",
+      shardSelectWantLabel: "Chọn Thức Thần Cần Cầu Nguyện (*)",
+      shardCurMaxLabel: "Tiến độ mảnh hiện tại / Tổng mảnh cần ghép",
+      shardBowlToggleLabel: "Trạng thái mở bát (mảnh mồi)",
+      shardWishFromDossierBtn: "Cầu & Đổi Mảnh Thức Thần Này",
+      toastShardSaved: "Đã đăng thẻ Cầu & Đổi Mảnh thành công!",
+      toastShardDeleted: "Đã xóa bài cầu mảnh.",
+      toastShardIgnReq: "Vui lòng nhập Tên Ingame / ID của bạn!",
+      toastPosterReady: "Đã xuất ảnh Bảng Đổi Mảnh HD (.PNG)!",
+      shardPosterHeader: "BẢNG CẦU NGUYỆN & TRAO ĐỔI MẢNH THỨC THẦN",
+      shardPosterFooter: "Tạo tự động tại Cẩm Nang Onmyoji",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
       toastSynced: "Đã đồng bộ dữ liệu mới nhất!",
       toastLoadedBuilder: "Đã nạp đội hình vào bàn mô phỏng!",
@@ -227,11 +306,13 @@
       navPvp: "PvP & Auto-Chess",
       navBuilder: "Team & Speed Builder",
       navCg: "Story CG Cinematics",
+      navShards: "Shard Exchange",
       mobOverview: "Overview",
       mobEncounter: "Bosses",
       mobShikigami: "Shikigami",
       mobSouls: "Souls",
       mobPvp: "PvP",
+      mobShards: "Shards",
       localClock: "Vietnam Time",
       serverClock: "Server Time",
       modeEncounter: "Encounter",
@@ -357,6 +438,81 @@
       cgFeaturedHeroesLabel: "Featured Shikigami",
       cgDirectMp4Btn: "Open Direct HD Video",
       cgWatchFromDossier: "Watch Subtitled Story CG",
+      shardBannerKicker: "ONMYOJI GUILD • CONTRACT SHARD WISH",
+      shardBannerTitle: "Guild Wish & Shikigami Shard Exchange",
+      shardBannerDesc: "In-game Guild Wish experience: post wanted shards with live progress bars (12/50, 0/60), auto-match 2-way trades against your shard vault, and export HD trade posters for community groups.",
+      shardTabBoard: "Community Wish Board",
+      shardTabVault: "My Shard Vault & HD Trade Poster",
+      shardPostBtn: "+ Post Shard Wish",
+      shardEditModalTitle: "Post Shikigami Shard Wish & Trade Offer",
+      shardAutoMatchBtn: "Auto-Match My Vault",
+      shardMatch2Way: "⇄ 2-WAY DIRECT MATCH",
+      shardMatchHave: "★ HAS SHARD YOU WANT",
+      shardMatchWant: "◆ WANTS YOUR SHARD",
+      shardMineTag: "Your Listing",
+      shardWishingLabel: "WISHING FOR",
+      shardOfferingLabel: "OFFERING SHARDS",
+      shardNoOffersHint: "Open to flexible shard offers",
+      shardBowlOpen: "Bowl Opened",
+      shardBowlClosed: "Need Starter Shard",
+      shardRemainPrefix: "Need",
+      shardPieceUnit: "more",
+      shardCompleteTag: "Completed!",
+      shardServerAll: "All Servers",
+      shardServerGlobal: "Global",
+      shardServerAsia: "Asia",
+      shardServerCn: "China (CN)",
+      shardServerJp: "Japan (JP)",
+      shardServerTwhk: "TW / HK",
+      shardGuildAll: "All Guild Rules",
+      shardGuildMove: "Can Join Your Guild",
+      shardGuildStay: "Please Join My Guild",
+      shardGuildFlex: "Guild Negotiable",
+      shardGuildFriend3: "Tier-3 Bond Friend (No Guild Move)",
+      shardRatioPrefix: "Ratio",
+      shardRatioFlex: "Negotiable",
+      shardSearchPlaceholder: "Filter by wanted shard, offered shard, or player IGN...",
+      shardContactBtn: "Contact to Trade",
+      shardCopyIgnBtn: "Copy IGN / ID",
+      shardShareBtn: "Share Card",
+      shardEditBtn: "Edit",
+      shardDeleteBtn: "Done / Delete",
+      shardPlusOneBtn: "+1 Daily Shard",
+      shardEmptyBoardTitle: "No active shard wishes match your current filter",
+      shardEmptyBoardDesc: "Click «+ Post Shard Wish» to publish an in-game style wish card, or open My Shard Vault to export an HD trade image for Facebook & Discord groups!",
+      shardVaultProfileTitle: "Onmyoji Profile & Trading Preferences",
+      shardIgnLabel: "In-Game Name & ID (*)",
+      shardIgnPlaceholder: "e.g. 18xjuly #204918",
+      shardGuildNameLabel: "Guild Name",
+      shardGuildNamePlaceholder: "e.g. Night Parade",
+      shardServerLabel: "Server",
+      shardGuildRuleLabel: "Guild Movement Rule",
+      shardRatioLabel: "Trade Ratio",
+      shardContactLabel: "Facebook / Discord Contact Link",
+      shardContactPlaceholder: "https://www.facebook.com/...",
+      shardNoteLabel: "Trade Note (daily wish time, priority...)",
+      shardNotePlaceholder: "e.g. Daily wish right after reset, never miss a day...",
+      shardVaultWishesTitle: "Wanted Shards (Up to 4 Targets)",
+      shardAddWishBtn: "+ Add Wish Target",
+      shardVaultOffersTitle: "Excess Shards for Trade (Click Portrait to Add)",
+      shardOffersSelectedLabel: "Selected Shards to Offer (set available quantity):",
+      shardPreviewKicker: "IN-GAME STYLE SHARD BOARD PREVIEW",
+      shardPreviewTitle: "Shikigami Shard Wish & Trade Sheet",
+      shardExportPngBtn: "Download HD Trade Poster (.PNG)",
+      shardCopyPostBtn: "Copy Group Post Text",
+      shardPublishVaultBtn: "Publish Directly to Wish Board",
+      shardLoadFromVaultBtn: "Quick-Fill from My Shard Vault",
+      shardSubmitPostBtn: "Publish to Wish Board",
+      shardSelectWantLabel: "Select Wanted Shikigami (*)",
+      shardCurMaxLabel: "Current Shards / Required Total",
+      shardBowlToggleLabel: "Starter Shard (Bowl) Status",
+      shardWishFromDossierBtn: "Wish & Trade Shards for This Shikigami",
+      toastShardSaved: "Shard wish published to the board!",
+      toastShardDeleted: "Shard listing removed.",
+      toastShardIgnReq: "Please enter your In-Game Name / ID!",
+      toastPosterReady: "HD Shard Trade Poster (.PNG) downloaded!",
+      shardPosterHeader: "SHIKIGAMI SHARD WISH & EXCHANGE SHEET",
+      shardPosterFooter: "Generated via Onmyoji Handbook",
       toastCopied: "Copied to clipboard!",
       toastSynced: "Database synchronized!",
       toastLoadedBuilder: "Preset loaded into Team Builder!",
@@ -399,11 +555,13 @@
       navPvp: "斗技与百鬼弈",
       navBuilder: "阵容与配速模拟",
       navCg: "剧情CG剧场",
+      navShards: "祈愿与换片",
       mobOverview: "总览",
       mobEncounter: "逢魔",
       mobShikigami: "式神",
       mobSouls: "御魂",
       mobPvp: "斗技",
+      mobShards: "换片",
       localClock: "越南时间",
       serverClock: "服务器时间",
       modeEncounter: "逢魔之时",
@@ -529,6 +687,81 @@
       cgFeaturedHeroesLabel: "登场相关式神",
       cgDirectMp4Btn: "打开原画视频",
       cgWatchFromDossier: "观看带字幕剧情CG",
+      shardBannerKicker: "阴阳寮 · 契约书碎片祈愿",
+      shardBannerTitle: "式神碎片祈愿与交换大厅",
+      shardBannerDesc: "还原游戏内阴阳寮祈愿体验：发布碎片祈愿进度（12/50、0/60），与个人碎片库自动双向匹配，一键导出高清换片海报分享至社群。",
+      shardTabBoard: "全服祈愿换片大厅",
+      shardTabVault: "我的碎片库与换片长图",
+      shardPostBtn: "+ 发布祈愿换片",
+      shardEditModalTitle: "发布式神契约书碎片祈愿与交换",
+      shardAutoMatchBtn: "智能匹配我的碎片库",
+      shardMatch2Way: "⇄ 双向完美匹配",
+      shardMatchHave: "★ 拥有你祈愿的碎片",
+      shardMatchWant: "◆ 需求你多余的碎片",
+      shardMineTag: "我的发布",
+      shardWishingLabel: "当前祈愿目标",
+      shardOfferingLabel: "可交换碎片库存",
+      shardNoOffersHint: "具体碎片可私聊商议",
+      shardBowlOpen: "已开碗",
+      shardBowlClosed: "未开碗（需碗）",
+      shardRemainPrefix: "还差",
+      shardPieceUnit: "片",
+      shardCompleteTag: "已集齐！",
+      shardServerAll: "全部服务器",
+      shardServerGlobal: "国际服 (Global)",
+      shardServerAsia: "亚服 (Asia)",
+      shardServerCn: "国服 (CN)",
+      shardServerJp: "日服 (JP)",
+      shardServerTwhk: "台港澳服",
+      shardGuildAll: "全部跨寮规则",
+      shardGuildMove: "我可跨寮（上门）",
+      shardGuildStay: "需来我寮",
+      shardGuildFlex: "跨寮可商议",
+      shardGuildFriend3: "三花好友（不换寮）",
+      shardRatioPrefix: "比例",
+      shardRatioFlex: "比例可议",
+      shardSearchPlaceholder: "按祈愿式神、可换碎片或阴阳师昵称搜索...",
+      shardContactBtn: "联系换片",
+      shardCopyIgnBtn: "复制昵称 / ID",
+      shardShareBtn: "分享卡片",
+      shardEditBtn: "编辑",
+      shardDeleteBtn: "已齐 / 删除",
+      shardPlusOneBtn: "+1 今日已祈愿",
+      shardEmptyBoardTitle: "当前筛选条件下暂无祈愿换片帖",
+      shardEmptyBoardDesc: "点击右上角「+ 发布祈愿换片」发布第一张阴阳寮祈愿卡，或前往「我的碎片库」生成高清换片海报！",
+      shardVaultProfileTitle: "阴阳师名片与换片规则",
+      shardIgnLabel: "游戏昵称与数字ID (*)",
+      shardIgnPlaceholder: "例如：18xjuly #204918",
+      shardGuildNameLabel: "所属阴阳寮名称",
+      shardGuildNamePlaceholder: "例如：百鬼夜行",
+      shardServerLabel: "所在服务器",
+      shardGuildRuleLabel: "跨寮规则",
+      shardRatioLabel: "交换比例",
+      shardContactLabel: "社交联系链接（Facebook / 微信 / Discord）",
+      shardContactPlaceholder: "https://www.facebook.com/...",
+      shardNoteLabel: "换片备注（每日祈愿时间、优先碎片等）",
+      shardNotePlaceholder: "例如：每晚固定准时给片，绝不漏天...",
+      shardVaultWishesTitle: "正在祈愿的式神（最多 4 位）",
+      shardAddWishBtn: "+ 添加祈愿式神",
+      shardVaultOffersTitle: "多余可换碎片库（点击式神头像添加）",
+      shardOffersSelectedLabel: "已选可换碎片（填写当前拥有片数）：",
+      shardPreviewKicker: "游戏内祈愿风格实时预览",
+      shardPreviewTitle: "式神契约书碎片祈愿交换单",
+      shardExportPngBtn: "下载高清换片海报 (.PNG)",
+      shardCopyPostBtn: "复制社群换片文案",
+      shardPublishVaultBtn: "一键同步发布至祈愿大厅",
+      shardLoadFromVaultBtn: "从我的碎片库快速填入",
+      shardSubmitPostBtn: "发布至祈愿大厅",
+      shardSelectWantLabel: "选择祈愿目标式神 (*)",
+      shardCurMaxLabel: "当前已有片数 / 召唤所需总片数",
+      shardBowlToggleLabel: "开碗状态（是否有碗）",
+      shardWishFromDossierBtn: "祈愿与交换该式神碎片",
+      toastShardSaved: "已成功发布祈愿换片卡！",
+      toastShardDeleted: "已移除该条祈愿帖。",
+      toastShardIgnReq: "请先填写您的游戏昵称与ID！",
+      toastPosterReady: "已导出高清换片海报 (.PNG)！",
+      shardPosterHeader: "阴阳师式神契约书碎片祈愿与交换单",
+      shardPosterFooter: "由阴阳师指南自动生成",
       toastCopied: "已复制到剪贴板！",
       toastSynced: "最新数据同步完成！",
       toastLoadedBuilder: "已导入阵容配速模拟器！",
@@ -569,6 +802,56 @@
     cgFilter: { cat: "all", q: "", activeId: "cg_01" },
     cgSubEnabled: localStorage.getItem("onmyoji_cg_sub") !== "0",
     _activeVttUrl: null,
+    shardFilter: {
+      subtab: "board",
+      rarity: "all",
+      server: "all",
+      guildRule: "all",
+      autoMatch: false,
+      q: "",
+      vaultPickRarity: "SSR",
+      vaultPickQ: "",
+      wishPickHeroId: 596,
+      focusPostId: "",
+    },
+    shardListings: [],
+    shardLoadedOnce: false,
+    shardTokens: (() => {
+      try {
+        return JSON.parse(localStorage.getItem("onmyoji_shard_tokens_v1") || "{}") || {};
+      } catch {
+        return {};
+      }
+    })(),
+    myShardPostsCache: (() => {
+      try {
+        return JSON.parse(localStorage.getItem("onmyoji_my_shard_posts_v1") || "[]") || [];
+      } catch {
+        return [];
+      }
+    })(),
+    shardVault: (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("onmyoji_shard_vault_v1") || "null");
+        if (saved && Array.isArray(saved.wishes) && Array.isArray(saved.offers)) return saved;
+      } catch {}
+      return {
+        ign: "",
+        guildName: "",
+        server: "global",
+        guildRule: "flexible",
+        ratio: "1:1",
+        contactUrl: "",
+        note: "",
+        wishes: [{ heroid: 596, curCount: 12, maxCount: 50, bowlOpened: true }],
+        offers: [
+          { heroid: 591, count: 24 },
+          { heroid: 554, count: 18 },
+          { heroid: 557, count: 30 },
+          { heroid: 389, count: 15 },
+        ],
+      };
+    })(),
     builderSlots: [
       { heroid: 596, soulId: 300019, spd: 192 },
       { heroid: 554, soulId: 300079, spd: 182 },
@@ -769,6 +1052,7 @@
       { id: "souls", label: ui("navSouls"), icon: ICONS.souls },
       { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp },
       { id: "builder", label: ui("navBuilder"), icon: ICONS.builder },
+      { id: "shards", label: ui("navShards"), icon: ICONS.shards },
       { id: "cg", label: ui("navCg"), icon: ICONS.cg },
     ];
 
@@ -796,7 +1080,7 @@
         { id: "overview", label: ui("mobOverview"), icon: ICONS.overview },
         { id: "encounter", label: ui("mobEncounter"), icon: ICONS.encounter },
         { id: "shikigami", label: ui("mobShikigami"), icon: ICONS.shikigami },
-        { id: "souls", label: ui("mobSouls"), icon: ICONS.souls },
+        { id: "shards", label: ui("mobShards"), icon: ICONS.shards },
         { id: "pvp", label: ui("mobPvp"), icon: ICONS.pvp },
       ];
       mobNavEl.innerHTML = mobDefs
@@ -2311,6 +2595,19 @@
         </div>`
         : "";
 
+    const heroShardJumpHtml = ["UR", "SP", "SSR", "SR"].includes(hero.rarity)
+      ? `
+        <div>
+          <button type="button" class="btn btn-primary" style="width:100%;justify-content:space-between;height:36px;padding:0 12px;" data-jump-shard-hero="${hero.heroid}">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              ${ICONS.shardCrystal}
+              <span>${esc(ui("shardWishFromDossierBtn"))}</span>
+            </span>
+            ${ICONS.arrowRight}
+          </button>
+        </div>`
+      : "";
+
     const heroCgHtml =
       hero.cg_videos && hero.cg_videos.length
         ? `
@@ -2427,6 +2724,7 @@
 
             ${demonBondHtml}
             ${partnersHtml}
+            ${heroShardJumpHtml}
             ${heroCgHtml}
             ${encTeamsHtml}
             ${pvpTeamsHtml}
@@ -2475,6 +2773,16 @@
         STATE.pvpFilter.subtab = btn.dataset.jumpPvp || "duel";
         closeHeroDrawer();
         setView("pvp");
+      });
+    });
+
+    body.querySelectorAll("[data-jump-shard-hero]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hid = Number(btn.dataset.jumpShardHero);
+        closeHeroDrawer();
+        STATE.shardFilter.subtab = "board";
+        setView("shards");
+        openShardPostModal({ wantHeroId: hid });
       });
     });
 
@@ -2975,6 +3283,1624 @@
     bindCommonCardActions(container);
   }
 
+  /* ========================================================================
+     View 8: In-Game Guild Wish & Shikigami Shard Exchange (Cầu & Đổi Mảnh)
+     ======================================================================== */
+
+  function getDefaultMaxShards(hero) {
+    if (!hero) return 50;
+    if (hero.rarity === "SP" || hero.rarity === "UR") return 60;
+    if (hero.rarity === "SR") return 40;
+    return 50;
+  }
+
+  function getShardServerLabel(code) {
+    const map = {
+      global: ui("shardServerGlobal"),
+      asia: ui("shardServerAsia"),
+      cn: ui("shardServerCn"),
+      jp: ui("shardServerJp"),
+      twhk: ui("shardServerTwhk"),
+    };
+    return map[code] || ui("shardServerGlobal");
+  }
+
+  function getShardGuildRuleLabel(code) {
+    const map = {
+      can_move: ui("shardGuildMove"),
+      stay_here: ui("shardGuildStay"),
+      flexible: ui("shardGuildFlex"),
+      friend_3: ui("shardGuildFriend3"),
+    };
+    return map[code] || ui("shardGuildFlex");
+  }
+
+  function getShardRatioLabel(code) {
+    if (!code || code === "flex") return ui("shardRatioFlex");
+    return `${ui("shardRatioPrefix")} ${code}`;
+  }
+
+  function saveShardVaultLocal() {
+    try {
+      localStorage.setItem("onmyoji_shard_vault_v1", JSON.stringify(STATE.shardVault));
+    } catch {}
+  }
+
+  function saveMyShardTokensLocal() {
+    try {
+      localStorage.setItem("onmyoji_shard_tokens_v1", JSON.stringify(STATE.shardTokens));
+      localStorage.setItem("onmyoji_my_shard_posts_v1", JSON.stringify(STATE.myShardPostsCache));
+    } catch {}
+  }
+
+  function getOrMakeEditToken(postId) {
+    if (postId && STATE.shardTokens[postId]) return STATE.shardTokens[postId];
+    const arr = new Uint8Array(12);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(arr);
+    } else {
+      for (let i = 0; i < arr.length; i += 1) arr[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function fetchShardListings(forceSyncOwn = false) {
+    try {
+      if (forceSyncOwn && STATE.myShardPostsCache.length) {
+        const syncPayload = STATE.myShardPostsCache
+          .filter((p) => p && p.id && STATE.shardTokens[p.id])
+          .map((p) => ({ ...p, editToken: STATE.shardTokens[p.id] }));
+        if (syncPayload.length) {
+          const sr = await fetch("/api/shards", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "sync_own", items: syncPayload }),
+          });
+          if (sr.ok) {
+            const sj = await sr.json();
+            if (sj && Array.isArray(sj.listings)) {
+              STATE.shardListings = sj.listings;
+              STATE.shardLoadedOnce = true;
+              return;
+            }
+          }
+        }
+      }
+      const r = await fetch(`/api/shards?t=${Date.now()}`, { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && Array.isArray(j.listings)) {
+          STATE.shardListings = j.listings;
+        }
+      }
+    } catch {
+      /* fallback to local cached posts if offline */
+    }
+    STATE.shardLoadedOnce = true;
+  }
+
+  function evaluateListingMatch(item) {
+    const myWishIds = new Set((STATE.shardVault.wishes || []).map((w) => Number(w.heroid)));
+    const myOfferIds = new Set((STATE.shardVault.offers || []).map((o) => Number(o.heroid)));
+    const theyHaveMyWish = (item.haveShards || []).some((o) => myWishIds.has(Number(o.heroid)));
+    const theyWantMyOffer = myOfferIds.has(Number(item.wantHeroId));
+    return {
+      is2Way: theyHaveMyWish && theyWantMyOffer,
+      theyHaveMyWish,
+      theyWantMyOffer,
+    };
+  }
+
+  function getTradableHeroes() {
+    if (!STATE.hub || !Array.isArray(STATE.hub.shikigami)) return [];
+    return STATE.hub.shikigami.filter((h) => ["UR", "SP", "SSR", "SR"].includes(h.rarity));
+  }
+
+  function closeShardModal() {
+    const ov = document.getElementById("shardModalOverlay");
+    if (ov) ov.hidden = true;
+  }
+
+  function openShardPostModal(seed = null) {
+    const ov = document.getElementById("shardModalOverlay");
+    const titleEl = document.getElementById("shardModalTitle");
+    const bodyEl = document.getElementById("shardModalBody");
+    if (!ov || !bodyEl || !STATE.hub) return;
+    if (titleEl) titleEl.textContent = ui("shardEditModalTitle");
+
+    const heroes = getTradableHeroes();
+    const isEditingExisting = Boolean(seed && seed.id);
+    const defaultHero =
+      findHeroById(seed?.wantHeroId) ||
+      findHeroById(STATE.shardVault.wishes?.[0]?.heroid) ||
+      heroes[0];
+
+    const draft = {
+      id: seed?.id || "",
+      wantHeroId: defaultHero ? Number(defaultHero.heroid) : 596,
+      curCount: seed?.curCount ?? 10,
+      maxCount: seed?.maxCount ?? getDefaultMaxShards(defaultHero),
+      bowlOpened: seed?.bowlOpened ?? true,
+      haveShards: Array.isArray(seed?.haveShards)
+        ? seed.haveShards.map((x) => ({ heroid: Number(x.heroid), count: Number(x.count) || 10 }))
+        : (STATE.shardVault.offers || []).map((x) => ({ heroid: Number(x.heroid), count: Number(x.count) || 10 })),
+      server: seed?.server || STATE.shardVault.server || "global",
+      guildRule: seed?.guildRule || STATE.shardVault.guildRule || "flexible",
+      ratio: seed?.ratio || STATE.shardVault.ratio || "1:1",
+      ign: seed?.ign || STATE.shardVault.ign || "",
+      guildName: seed?.guildName || STATE.shardVault.guildName || "",
+      contactUrl: seed?.contactUrl || STATE.shardVault.contactUrl || "",
+      note: seed?.note || STATE.shardVault.note || "",
+      pickRarity: "all",
+      pickQ: "",
+    };
+
+    const renderModalForm = () => {
+      const wantHero = findHeroById(draft.wantHeroId) || heroes[0];
+      const pct = Math.min(100, Math.round((draft.curCount / Math.max(1, draft.maxCount)) * 100));
+      const rPipClass = wantHero?.is_collab ? "r-COLLAB" : `r-${wantHero?.rarity || "SSR"}`;
+      const rPipText = wantHero?.is_collab ? ui("collabTag") : wantHero?.rarity || "SSR";
+
+      const pickPool = heroes.filter((h) => {
+        if (draft.pickRarity === "COLLAB" && !h.is_collab) return false;
+        if (draft.pickRarity !== "all" && draft.pickRarity !== "COLLAB" && h.rarity !== draft.pickRarity) return false;
+        if (draft.pickQ && !t(h.name).toLowerCase().includes(draft.pickQ.toLowerCase())) return false;
+        return true;
+      });
+
+      bodyEl.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;color:var(--text-secondary);">${esc(ui("shardBannerDesc"))}</span>
+          <button type="button" id="btnModalFillVault" class="btn btn-xs">
+            <span>${esc(ui("shardLoadFromVaultBtn"))}</span>
+          </button>
+        </div>
+
+        <div class="wish-target-box">
+          <div class="shard-medallion-wrap">
+            <div class="shard-medallion-ring">
+              <img src="${esc(wantHero?.avatar_url || "")}" alt="${esc(t(wantHero?.name))}" />
+            </div>
+            <span class="shard-rarity-pip ${esc(rPipClass)}">${esc(rPipText)}</span>
+            <span class="shard-crystal-notch">${ICONS.shardCrystal}</span>
+          </div>
+          <div class="wish-target-info">
+            <div class="vault-form-grid">
+              <div class="vault-field">
+                <label>${esc(ui("shardSelectWantLabel"))}</label>
+                <select id="modalWantSelect" class="vault-input">
+                  ${heroes
+                    .map(
+                      (h) =>
+                        `<option value="${h.heroid}" ${Number(h.heroid) === Number(draft.wantHeroId) ? "selected" : ""}>[${esc(
+                          h.is_collab ? `${h.rarity} • ${ui("collabTag")}` : h.rarity
+                        )}] ${esc(t(h.name))}</option>`
+                    )
+                    .join("")}
+                </select>
+              </div>
+              <div class="vault-field">
+                <label>${esc(ui("shardCurMaxLabel"))}</label>
+                <div class="vault-num-pair">
+                  <input type="number" id="modalCurCount" class="vault-mini-num" min="0" max="80" value="${draft.curCount}" />
+                  <span>/</span>
+                  <input type="number" id="modalMaxCount" class="vault-mini-num" min="1" max="80" value="${draft.maxCount}" />
+                  <button type="button" id="modalBowlToggle" class="bowl-pill ${draft.bowlOpened ? "is-open" : "is-closed"}" style="cursor:pointer;margin-left:6px;">
+                    ${esc(draft.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="shard-progress-track" style="margin-top:4px;">
+              <div class="shard-progress-fill" style="width:${pct}%;"></div>
+              <div class="shard-progress-label">${draft.curCount} / ${draft.maxCount}</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-kicker" style="margin-bottom:7px;">${esc(ui("shardVaultOffersTitle"))}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div class="pill-group">
+              ${["all", "UR", "SP", "SSR", "COLLAB", "SR"]
+                .map(
+                  (rk) =>
+                    `<button type="button" class="filter-pill ${draft.pickRarity === rk ? "active" : ""}" data-modal-rk="${rk}">${esc(
+                      rk === "all" ? ui("filterAll") : rk === "COLLAB" ? ui("collabTag") : rk
+                    )}</button>`
+                )
+                .join("")}
+            </div>
+            <input type="search" id="modalOfferSearch" class="inline-search" style="min-width:200px;height:29px;" value="${esc(
+              draft.pickQ
+            )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
+          </div>
+          <div class="vault-picker-grid">
+            ${pickPool
+              .slice(0, 90)
+              .map((h) => {
+                const sel = draft.haveShards.some((o) => Number(o.heroid) === Number(h.heroid));
+                return `
+                  <button type="button" class="vault-pick-tile ${sel ? "is-selected" : ""}" data-modal-add-offer="${h.heroid}">
+                    <img src="${esc(h.avatar_url)}" alt="${esc(t(h.name))}" loading="lazy" />
+                    <span>${esc(t(h.name))}</span>
+                  </button>`;
+              })
+              .join("")}
+          </div>
+          ${
+            draft.haveShards.length
+              ? `
+            <div style="margin-top:9px;">
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:6px;">${esc(ui("shardOffersSelectedLabel"))}</div>
+              <div class="vault-owned-chips">
+                ${draft.haveShards
+                  .map((o) => {
+                    const oh = findHeroById(o.heroid);
+                    if (!oh) return "";
+                    return `
+                      <div class="vault-owned-chip">
+                        <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
+                        <span style="font-size:12px;font-weight:600;">${esc(t(oh.name))}</span>
+                        <input type="number" min="1" max="999" value="${o.count}" data-modal-offer-qty="${o.heroid}" />
+                        <button type="button" class="vault-remove-x" data-modal-rm-offer="${o.heroid}">×</button>
+                      </div>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+              : ""
+          }
+        </div>
+
+        <div class="vault-form-grid">
+          <div class="vault-field">
+            <label>${esc(ui("shardIgnLabel"))}</label>
+            <input type="text" id="modalIgn" class="vault-input" value="${esc(draft.ign)}" placeholder="${esc(ui("shardIgnPlaceholder"))}" />
+          </div>
+          <div class="vault-field">
+            <label>${esc(ui("shardGuildNameLabel"))}</label>
+            <input type="text" id="modalGuildName" class="vault-input" value="${esc(draft.guildName)}" placeholder="${esc(ui("shardGuildNamePlaceholder"))}" />
+          </div>
+          <div class="vault-field">
+            <label>${esc(ui("shardServerLabel"))}</label>
+            <select id="modalServer" class="vault-input">
+              ${["global", "asia", "cn", "jp", "twhk"]
+                .map((sv) => `<option value="${sv}" ${draft.server === sv ? "selected" : ""}>${esc(getShardServerLabel(sv))}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="vault-field">
+            <label>${esc(ui("shardGuildRuleLabel"))}</label>
+            <select id="modalGuildRule" class="vault-input">
+              ${["can_move", "stay_here", "flexible", "friend_3"]
+                .map((gr) => `<option value="${gr}" ${draft.guildRule === gr ? "selected" : ""}>${esc(getShardGuildRuleLabel(gr))}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="vault-field">
+            <label>${esc(ui("shardRatioLabel"))}</label>
+            <select id="modalRatio" class="vault-input">
+              ${["1:1", "1:2", "2:1", "flex"]
+                .map((rt) => `<option value="${rt}" ${draft.ratio === rt ? "selected" : ""}>${esc(getShardRatioLabel(rt))}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="vault-field">
+            <label>${esc(ui("shardContactLabel"))}</label>
+            <input type="text" id="modalContact" class="vault-input" value="${esc(draft.contactUrl)}" placeholder="${esc(ui("shardContactPlaceholder"))}" />
+          </div>
+          <div class="vault-field is-full">
+            <label>${esc(ui("shardNoteLabel"))}</label>
+            <input type="text" id="modalNote" class="vault-input" value="${esc(draft.note)}" placeholder="${esc(ui("shardNotePlaceholder"))}" />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:4px;">
+          <button type="button" id="btnCancelShardPost" class="btn">${esc(ui("ariaClose"))}</button>
+          <button type="button" id="btnSubmitShardPost" class="btn btn-primary">${esc(ui("shardSubmitPostBtn"))}</button>
+        </div>
+      `;
+
+      const syncTextDraft = () => {
+        draft.ign = bodyEl.querySelector("#modalIgn")?.value || "";
+        draft.guildName = bodyEl.querySelector("#modalGuildName")?.value || "";
+        draft.server = bodyEl.querySelector("#modalServer")?.value || "global";
+        draft.guildRule = bodyEl.querySelector("#modalGuildRule")?.value || "flexible";
+        draft.ratio = bodyEl.querySelector("#modalRatio")?.value || "1:1";
+        draft.contactUrl = bodyEl.querySelector("#modalContact")?.value || "";
+        draft.note = bodyEl.querySelector("#modalNote")?.value || "";
+      };
+
+      bodyEl.querySelector("#btnModalFillVault")?.addEventListener("click", () => {
+        const v = STATE.shardVault;
+        if (v.wishes && v.wishes[0]) {
+          draft.wantHeroId = Number(v.wishes[0].heroid);
+          draft.curCount = Number(v.wishes[0].curCount) || 0;
+          draft.maxCount = Number(v.wishes[0].maxCount) || 50;
+          draft.bowlOpened = Boolean(v.wishes[0].bowlOpened);
+        }
+        draft.haveShards = (v.offers || []).map((o) => ({ heroid: Number(o.heroid), count: Number(o.count) || 10 }));
+        draft.ign = v.ign || draft.ign;
+        draft.guildName = v.guildName || draft.guildName;
+        draft.server = v.server || draft.server;
+        draft.guildRule = v.guildRule || draft.guildRule;
+        draft.ratio = v.ratio || draft.ratio;
+        draft.contactUrl = v.contactUrl || draft.contactUrl;
+        draft.note = v.note || draft.note;
+        renderModalForm();
+      });
+
+      bodyEl.querySelector("#modalWantSelect")?.addEventListener("change", (e) => {
+        syncTextDraft();
+        draft.wantHeroId = Number(e.target.value);
+        const nh = findHeroById(draft.wantHeroId);
+        if (!isEditingExisting) draft.maxCount = getDefaultMaxShards(nh);
+        draft.curCount = Math.min(draft.curCount, draft.maxCount);
+        renderModalForm();
+      });
+
+      bodyEl.querySelector("#modalCurCount")?.addEventListener("change", (e) => {
+        syncTextDraft();
+        draft.curCount = Math.max(0, Math.min(80, Number(e.target.value) || 0));
+        if (draft.curCount > 0) draft.bowlOpened = true;
+        renderModalForm();
+      });
+
+      bodyEl.querySelector("#modalMaxCount")?.addEventListener("change", (e) => {
+        syncTextDraft();
+        draft.maxCount = Math.max(1, Math.min(80, Number(e.target.value) || 50));
+        draft.curCount = Math.min(draft.curCount, draft.maxCount);
+        renderModalForm();
+      });
+
+      bodyEl.querySelector("#modalBowlToggle")?.addEventListener("click", () => {
+        syncTextDraft();
+        draft.bowlOpened = !draft.bowlOpened;
+        renderModalForm();
+      });
+
+      bodyEl.querySelectorAll("[data-modal-rk]").forEach((b) => {
+        b.addEventListener("click", () => {
+          syncTextDraft();
+          draft.pickRarity = b.dataset.modalRk;
+          renderModalForm();
+        });
+      });
+
+      bodyEl.querySelector("#modalOfferSearch")?.addEventListener("input", (e) => {
+        syncTextDraft();
+        draft.pickQ = e.target.value;
+        renderModalForm();
+        const inp = bodyEl.querySelector("#modalOfferSearch");
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      });
+
+      bodyEl.querySelectorAll("[data-modal-add-offer]").forEach((b) => {
+        b.addEventListener("click", () => {
+          syncTextDraft();
+          const hid = Number(b.dataset.modalAddOffer);
+          const idx = draft.haveShards.findIndex((o) => Number(o.heroid) === hid);
+          if (idx >= 0) draft.haveShards.splice(idx, 1);
+          else draft.haveShards.push({ heroid: hid, count: 10 });
+          renderModalForm();
+        });
+      });
+
+      bodyEl.querySelectorAll("[data-modal-offer-qty]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const hid = Number(inp.dataset.modalOfferQty);
+          const found = draft.haveShards.find((o) => Number(o.heroid) === hid);
+          if (found) found.count = Math.max(1, Math.min(999, Number(inp.value) || 1));
+        });
+      });
+
+      bodyEl.querySelectorAll("[data-modal-rm-offer]").forEach((b) => {
+        b.addEventListener("click", () => {
+          syncTextDraft();
+          const hid = Number(b.dataset.modalRmOffer);
+          draft.haveShards = draft.haveShards.filter((o) => Number(o.heroid) !== hid);
+          renderModalForm();
+        });
+      });
+
+      bodyEl.querySelector("#btnCancelShardPost")?.addEventListener("click", closeShardModal);
+
+      bodyEl.querySelector("#btnSubmitShardPost")?.addEventListener("click", async () => {
+        syncTextDraft();
+        if (!draft.ign.trim()) {
+          showToast(ui("toastShardIgnReq"));
+          bodyEl.querySelector("#modalIgn")?.focus();
+          return;
+        }
+        await publishShardListing(draft);
+        closeShardModal();
+      });
+    };
+
+    renderModalForm();
+    ov.hidden = false;
+  }
+
+  async function publishShardListing(draft) {
+    const editToken = getOrMakeEditToken(draft.id);
+    // Also keep user's profile synced into shardVault for convenience
+    STATE.shardVault.ign = draft.ign.trim();
+    STATE.shardVault.guildName = (draft.guildName || "").trim();
+    STATE.shardVault.server = draft.server;
+    STATE.shardVault.guildRule = draft.guildRule;
+    STATE.shardVault.ratio = draft.ratio;
+    STATE.shardVault.contactUrl = (draft.contactUrl || "").trim();
+    STATE.shardVault.note = (draft.note || "").trim();
+    saveShardVaultLocal();
+
+    try {
+      const r = await fetch("/api/shards", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "create", editToken, post: draft }),
+      });
+      const j = await r.json();
+      if (j && j.ok) {
+        const savedItem = j.item || (Array.isArray(j.listings) ? j.listings[0] : null);
+        if (savedItem && savedItem.id) {
+          STATE.shardTokens[savedItem.id] = editToken;
+          const cIdx = STATE.myShardPostsCache.findIndex((p) => p.id === savedItem.id);
+          if (cIdx >= 0) STATE.myShardPostsCache[cIdx] = savedItem;
+          else STATE.myShardPostsCache.unshift(savedItem);
+          saveMyShardTokensLocal();
+        }
+        STATE.shardListings = j.listings || STATE.shardListings;
+        STATE.shardLoadedOnce = true;
+        STATE.shardFilter.subtab = "board";
+        renderViewport();
+        showToast(ui("toastShardSaved"));
+      }
+    } catch {
+      /* ignore network failure */
+    }
+  }
+
+  async function exportShardPosterPng() {
+    const v = STATE.shardVault;
+    const wishes = (v.wishes || []).filter((w) => findHeroById(w.heroid));
+    const offers = (v.offers || []).filter((o) => findHeroById(o.heroid));
+
+    const loadImg = (src) =>
+      new Promise((resolve) => {
+        const im = new Image();
+        im.crossOrigin = "anonymous";
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+
+    const uniqueUrls = new Set();
+    wishes.forEach((w) => {
+      const h = findHeroById(w.heroid);
+      if (h?.avatar_url) uniqueUrls.add(h.avatar_url);
+    });
+    offers.forEach((o) => {
+      const h = findHeroById(o.heroid);
+      if (h?.avatar_url) uniqueUrls.add(h.avatar_url);
+    });
+    uniqueUrls.add("/assets/icons/guild_icon.png");
+
+    const imgMap = {};
+    await Promise.all(
+      Array.from(uniqueUrls).map(async (u) => {
+        imgMap[u] = await loadImg(u);
+      })
+    );
+
+    const W = 1160;
+    const wishRows = Math.max(1, Math.ceil(wishes.length / 2));
+    const offerCols = 4;
+    const offerRows = Math.max(1, Math.ceil(Math.max(1, offers.length) / offerCols));
+    const H = 195 + wishRows * 108 + 70 + offerRows * 68 + (v.note ? 58 : 0) + 64;
+
+    const dpr = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const rRect = (x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+
+    // Dark Heian Lacquer Background
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#100e0b");
+    bgGrad.addColorStop(0.5, "#191510");
+    bgGrad.addColorStop(1, "#0e0c0a");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double Gold Border
+    rRect(14, 14, W - 28, H - 28, 16);
+    ctx.strokeStyle = "rgba(208, 165, 88, 0.72)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    rRect(21, 21, W - 42, H - 42, 12);
+    ctx.strokeStyle = "rgba(208, 165, 88, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Header Section
+    const torii = imgMap["/assets/icons/guild_icon.png"];
+    if (torii) ctx.drawImage(torii, 42, 38, 52, 52);
+
+    ctx.fillStyle = "#f4d58d";
+    ctx.font = "700 22px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+    ctx.fillText(ui("shardPosterHeader"), 108, 62);
+
+    const ignDisplay = v.ign?.trim() || "Onmyoji";
+    const metaLine = [
+      ignDisplay,
+      v.guildName ? `[${v.guildName.trim()}]` : "",
+      getShardServerLabel(v.server),
+      getShardGuildRuleLabel(v.guildRule),
+      getShardRatioLabel(v.ratio),
+    ]
+      .filter(Boolean)
+      .join("  •  ");
+    ctx.fillStyle = "#d4c7b0";
+    ctx.font = "600 14.5px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+    ctx.fillText(metaLine, 108, 87);
+
+    ctx.strokeStyle = "rgba(208, 165, 88, 0.28)";
+    ctx.beginPath();
+    ctx.moveTo(42, 110);
+    ctx.lineTo(W - 42, 110);
+    ctx.stroke();
+
+    // Section 1: Wishing For
+    let curY = 138;
+    ctx.fillStyle = "#e8be6b";
+    ctx.font = "700 13.5px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+    ctx.fillText(`◆ ${ui("shardWishingLabel")}`, 42, curY);
+    curY += 16;
+
+    const cardW = (W - 84 - 18) / 2;
+    wishes.forEach((w, idx) => {
+      const hero = findHeroById(w.heroid);
+      if (!hero) return;
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const cx = 42 + col * (cardW + 18);
+      const cy = curY + row * 106;
+
+      rRect(cx, cy, cardW, 94, 12);
+      ctx.fillStyle = "rgba(33, 28, 21, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(216, 170, 88, 0.55)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Circular Avatar
+      const av = imgMap[hero.avatar_url];
+      const ax = cx + 45;
+      const ay = cy + 47;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ax, ay, 30, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      if (av) ctx.drawImage(av, ax - 30, ay - 30, 60, 60);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(ax, ay, 31, 0, Math.PI * 2);
+      ctx.strokeStyle = "#e8be6b";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Name + Bowl badge
+      ctx.fillStyle = "#fff8eb";
+      ctx.font = "700 16px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+      const hName = `[${hero.is_collab ? ui("collabTag") : hero.rarity}] ${t(hero.name)}`;
+      ctx.fillText(hName.slice(0, 32), cx + 90, cy + 32);
+
+      const bowlTxt = w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed");
+      ctx.fillStyle = w.bowlOpened ? "#4ade80" : "#f87171";
+      ctx.font = "700 12px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+      ctx.fillText(bowlTxt, cx + 90, cy + 50);
+
+      // Golden Progress Bar
+      const bx = cx + 90;
+      const by = cy + 60;
+      const bw = cardW - 108;
+      const bh = 20;
+      rRect(bx, by, bw, bh, 10);
+      ctx.fillStyle = "#110e0a";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(215, 168, 85, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const fillPct = Math.min(1, Math.max(0, (Number(w.curCount) || 0) / Math.max(1, Number(w.maxCount) || 50)));
+      if (fillPct > 0) {
+        rRect(bx, by, Math.max(14, bw * fillPct), bh, 10);
+        const pGrad = ctx.createLinearGradient(bx, by, bx + bw, by);
+        pGrad.addColorStop(0, "#915f17");
+        pGrad.addColorStop(0.65, "#cf983d");
+        pGrad.addColorStop(1, "#f4d78a");
+        ctx.fillStyle = pGrad;
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#fff9ed";
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      const fracTxt = `${w.curCount} / ${w.maxCount}`;
+      const tw = ctx.measureText(fracTxt).width;
+      ctx.fillText(fracTxt, bx + (bw - tw) / 2, by + 14.5);
+    });
+
+    curY += wishRows * 106 + 26;
+
+    // Section 2: Offering Shards
+    ctx.fillStyle = "#e8be6b";
+    ctx.font = "700 13.5px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+    ctx.fillText(`◆ ${ui("shardOfferingLabel")}`, 42, curY);
+    curY += 16;
+
+    const tileW = (W - 84 - (offerCols - 1) * 12) / offerCols;
+    offers.forEach((o, idx) => {
+      const hero = findHeroById(o.heroid);
+      if (!hero) return;
+      const col = idx % offerCols;
+      const row = Math.floor(idx / offerCols);
+      const tx = 42 + col * (tileW + 12);
+      const ty = curY + row * 66;
+
+      rRect(tx, ty, tileW, 56, 10);
+      ctx.fillStyle = "rgba(28, 24, 19, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(200, 157, 84, 0.34)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const av = imgMap[hero.avatar_url];
+      const ax = tx + 28;
+      const ay = ty + 28;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ax, ay, 20, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      if (av) ctx.drawImage(av, ax - 20, ay - 20, 40, 40);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(ax, ay, 20.5, 0, Math.PI * 2);
+      ctx.strokeStyle = "#d6a756";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f5efe2";
+      ctx.font = "600 13px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+      ctx.fillText(t(hero.name).slice(0, 15), tx + 56, ty + 33);
+
+      const qtyStr = `×${o.count}`;
+      ctx.font = "700 13px 'JetBrains Mono', monospace";
+      const qw = ctx.measureText(qtyStr).width + 14;
+      rRect(tx + tileW - qw - 9, ty + 16, qw, 24, 6);
+      ctx.fillStyle = "rgba(215, 168, 85, 0.18)";
+      ctx.fill();
+      ctx.fillStyle = "#f5d386";
+      ctx.fillText(qtyStr, tx + tileW - qw - 2, ty + 32.5);
+    });
+
+    curY += offerRows * 66 + 14;
+
+    if (v.note) {
+      rRect(42, curY, W - 84, 40, 8);
+      ctx.fillStyle = "rgba(215, 168, 85, 0.09)";
+      ctx.fill();
+      ctx.fillStyle = "#e3d6be";
+      ctx.font = "500 13px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+      ctx.fillText(v.note.slice(0, 110), 56, curY + 25);
+      curY += 54;
+    }
+
+    // Footer
+    ctx.fillStyle = "rgba(212, 199, 176, 0.65)";
+    ctx.font = "500 12px 'Be Vietnam Pro', 'Noto Sans SC', sans-serif";
+    ctx.fillText(ui("shardPosterFooter"), 42, H - 30);
+    if (v.contactUrl) {
+      const cw = ctx.measureText(v.contactUrl).width;
+      ctx.fillText(v.contactUrl, W - 42 - cw, H - 30);
+    }
+
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u;
+      a.download = `bang-doi-manh-onmyoji-${Date.now().toString(36)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 2000);
+      showToast(ui("toastPosterReady"));
+    }, "image/png");
+  }
+
+  function buildFacebookShardPostText() {
+    const v = STATE.shardVault;
+    const wishesLines = (v.wishes || [])
+      .map((w) => {
+        const h = findHeroById(w.heroid);
+        if (!h) return "";
+        return `• [${h.is_collab ? ui("collabTag") : h.rarity}] ${t(h.name)}: ${w.curCount}/${w.maxCount} (${
+          w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed")
+        })`;
+      })
+      .filter(Boolean)
+      .join("\n");
+
+    const offersLines = (v.offers || [])
+      .map((o) => {
+        const h = findHeroById(o.heroid);
+        return h ? `${t(h.name)} ×${o.count}` : "";
+      })
+      .filter(Boolean)
+      .join(" | ");
+
+    return [
+      `【${ui("shardPosterHeader")}】`,
+      `• ${v.ign || "Onmyoji"} ${v.guildName ? `(${v.guildName})` : ""} — ${getShardServerLabel(v.server)}`,
+      `• ${getShardGuildRuleLabel(v.guildRule)} • ${getShardRatioLabel(v.ratio)}`,
+      "",
+      `◆ ${ui("shardWishingLabel")}:`,
+      wishesLines || "—",
+      "",
+      `◆ ${ui("shardOfferingLabel")}:`,
+      offersLines || ui("shardNoOffersHint"),
+      v.note ? `\n• ${v.note}` : "",
+      v.contactUrl ? `• ${v.contactUrl}` : "",
+    ]
+      .filter((line) => line !== null)
+      .join("\n")
+      .trim();
+  }
+
+  function renderShardsView(container) {
+    const sf = STATE.shardFilter;
+    const heroes = getTradableHeroes();
+
+    if (!STATE.shardLoadedOnce) {
+      fetchShardListings(true).then(() => {
+        if (STATE.view === "shards") renderShardsView(container);
+      });
+    }
+
+    const bannerHtml = `
+      <section class="shard-hero-banner">
+        <div class="shard-banner-left">
+          <div class="shard-torii-badge">
+            <img src="/assets/icons/guild_icon.png" alt="" />
+          </div>
+          <div class="shard-banner-copy">
+            <span class="section-kicker">${esc(ui("shardBannerKicker"))}</span>
+            <h2 class="shard-banner-title">${esc(ui("shardBannerTitle"))}</h2>
+            <p class="shard-banner-desc">${esc(ui("shardBannerDesc"))}</p>
+          </div>
+        </div>
+        <div class="shard-banner-actions">
+          <button type="button" id="btnOpenPostShardModal" class="btn btn-primary">
+            <span>${esc(ui("shardPostBtn"))}</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="shard-subtabs-bar">
+        <div class="pill-group">
+          <button type="button" class="filter-pill ${sf.subtab === "board" ? "active" : ""}" data-shard-tab="board">
+            ${esc(ui("shardTabBoard"))}
+          </button>
+          <button type="button" class="filter-pill ${sf.subtab === "vault" ? "active" : ""}" data-shard-tab="vault">
+            ${esc(ui("shardTabVault"))}
+          </button>
+        </div>
+      </div>
+    `;
+
+    if (sf.subtab === "board") {
+      const myWishSet = new Set((STATE.shardVault.wishes || []).map((w) => Number(w.heroid)));
+      const q = sf.q.trim().toLowerCase();
+
+      const filtered = (STATE.shardListings || []).filter((item) => {
+        if (sf.focusPostId && item.id === sf.focusPostId) return true;
+        const wantHero = findHeroById(item.wantHeroId);
+        if (!wantHero) return false;
+        if (sf.rarity === "COLLAB" && !wantHero.is_collab) return false;
+        if (sf.rarity !== "all" && sf.rarity !== "COLLAB" && wantHero.rarity !== sf.rarity) return false;
+        if (sf.server !== "all" && item.server !== sf.server) return false;
+        if (sf.guildRule !== "all" && item.guildRule !== sf.guildRule) return false;
+        if (sf.autoMatch) {
+          const m = evaluateListingMatch(item);
+          if (!m.theyHaveMyWish && !m.theyWantMyOffer) return false;
+        }
+        if (q) {
+          const inWant = t(wantHero.name).toLowerCase().includes(q);
+          const inIgn = (item.ign || "").toLowerCase().includes(q) || (item.guildName || "").toLowerCase().includes(q);
+          const inOffers = (item.haveShards || []).some((o) => {
+            const oh = findHeroById(o.heroid);
+            return oh && t(oh.name).toLowerCase().includes(q);
+          });
+          if (!inWant && !inIgn && !inOffers) return false;
+        }
+        return true;
+      });
+
+      const cardsHtml = filtered.length
+        ? filtered
+            .map((item) => {
+              const wantHero = findHeroById(item.wantHeroId);
+              if (!wantHero) return "";
+              const isMine = Boolean(STATE.shardTokens[item.id]);
+              const match = evaluateListingMatch(item);
+              const pct = Math.min(100, Math.round(((Number(item.curCount) || 0) / Math.max(1, Number(item.maxCount) || 50)) * 100));
+              const remain = Math.max(0, (Number(item.maxCount) || 50) - (Number(item.curCount) || 0));
+              const rPipClass = wantHero.is_collab ? "r-COLLAB" : `r-${wantHero.rarity}`;
+              const rPipText = wantHero.is_collab ? ui("collabTag") : wantHero.rarity;
+
+              let matchBadgeHtml = "";
+              if (!isMine) {
+                if (match.is2Way) {
+                  matchBadgeHtml = `<span class="wish-match-badge m-2way">${esc(ui("shardMatch2Way"))}</span>`;
+                } else if (match.theyHaveMyWish) {
+                  matchBadgeHtml = `<span class="wish-match-badge m-have">${esc(ui("shardMatchHave"))}</span>`;
+                } else if (match.theyWantMyOffer) {
+                  matchBadgeHtml = `<span class="wish-match-badge m-want">${esc(ui("shardMatchWant"))}</span>`;
+                }
+              }
+
+              const offersHtml =
+                item.haveShards && item.haveShards.length
+                  ? `<div class="wish-offers-grid">
+                      ${item.haveShards
+                        .map((o) => {
+                          const oh = findHeroById(o.heroid);
+                          if (!oh) return "";
+                          const hitMine = !isMine && myWishSet.has(Number(o.heroid));
+                          return `
+                            <button type="button" class="offer-shard-chip ${hitMine ? "is-wanted-by-me" : ""}" data-open-heroid="${oh.heroid}">
+                              <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
+                              <span class="offer-shard-name">${esc(t(oh.name))}</span>
+                              <span class="offer-shard-qty">×${Number(o.count) || 1}</span>
+                            </button>`;
+                        })
+                        .join("")}
+                    </div>`
+                  : `<span style="font-size:12.3px;color:var(--text-muted);font-style:italic;">${esc(ui("shardNoOffersHint"))}</span>`;
+
+              const hasHttpContact = /^https?:\/\//i.test(item.contactUrl || "");
+
+              return `
+                <article class="wish-scroll-card ${match.is2Way && !isMine ? "is-match-2way" : ""} ${isMine ? "is-mine" : ""}">
+                  <div class="wish-card-head">
+                    <div class="wish-player-meta">
+                      <span class="wish-player-ign">${esc(item.ign)}</span>
+                      ${item.guildName ? `<span class="wish-guild-label">• ${esc(item.guildName)}</span>` : ""}
+                      <span class="tag tag-gold">${esc(getShardServerLabel(item.server))}</span>
+                      <span class="tag">${esc(getShardGuildRuleLabel(item.guildRule))}</span>
+                      <span class="tag mono">${esc(getShardRatioLabel(item.ratio))}</span>
+                      ${isMine ? `<span class="tag tag-jade">${esc(ui("shardMineTag"))}</span>` : ""}
+                    </div>
+                    <div>${matchBadgeHtml}</div>
+                  </div>
+
+                  <div class="wish-exchange-grid">
+                    <div class="wish-target-box">
+                      <div class="shard-medallion-wrap" data-open-heroid="${wantHero.heroid}">
+                        <div class="shard-medallion-ring">
+                          <img src="${esc(wantHero.avatar_url)}" alt="${esc(t(wantHero.name))}" />
+                        </div>
+                        <span class="shard-rarity-pip ${esc(rPipClass)}">${esc(rPipText)}</span>
+                        <span class="shard-crystal-notch">${ICONS.shardCrystal}</span>
+                      </div>
+                      <div class="wish-target-info">
+                        <div class="wish-target-top">
+                          <span class="wish-target-name" data-open-heroid="${wantHero.heroid}">${esc(t(wantHero.name))}</span>
+                          <span class="bowl-pill ${item.bowlOpened ? "is-open" : "is-closed"}">
+                            ${esc(item.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
+                          </span>
+                        </div>
+                        <div class="shard-progress-row">
+                          ${
+                            isMine
+                              ? `<button type="button" class="shard-step-btn" data-shard-delta="-1" data-shard-id="${esc(item.id)}">−</button>`
+                              : ""
+                          }
+                          <div class="shard-progress-track">
+                            <div class="shard-progress-fill" style="width:${pct}%;"></div>
+                            <div class="shard-progress-label">${item.curCount} / ${item.maxCount}</div>
+                          </div>
+                          ${
+                            isMine
+                              ? `<button type="button" class="shard-step-btn" data-shard-delta="1" data-shard-id="${esc(item.id)}">+</button>`
+                              : ""
+                          }
+                        </div>
+                        <span class="wish-remain-hint">
+                          ${
+                            remain > 0
+                              ? `${esc(ui("shardRemainPrefix"))} ${remain} ${esc(ui("shardPieceUnit"))}`
+                              : esc(ui("shardCompleteTag"))
+                          }
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="wish-swap-seal">⇄</div>
+
+                    <div class="wish-offers-box">
+                      <span class="section-kicker" style="font-size:10.5px;">${esc(ui("shardOfferingLabel"))}</span>
+                      ${offersHtml}
+                    </div>
+                  </div>
+
+                  ${item.note ? `<div class="wish-card-note">${esc(item.note)}</div>` : ""}
+
+                  <div class="wish-card-foot">
+                    <div class="wish-foot-actions">
+                      ${
+                        hasHttpContact
+                          ? `<a class="btn btn-xs btn-primary" href="${esc(item.contactUrl)}" target="_blank" rel="noopener noreferrer">
+                               ${ICONS.external}
+                               <span>${esc(ui("shardContactBtn"))}</span>
+                             </a>`
+                          : item.contactUrl
+                          ? `<button type="button" class="btn btn-xs btn-primary" data-copy="${esc(item.contactUrl)}">
+                               ${ICONS.copy}
+                               <span>${esc(ui("shardContactBtn"))}</span>
+                             </button>`
+                          : ""
+                      }
+                      <button type="button" class="btn btn-xs" data-copy="${esc(item.ign)}">
+                        ${ICONS.copy}
+                        <span>${esc(ui("shardCopyIgnBtn"))}</span>
+                      </button>
+                      <button type="button" class="btn btn-xs" data-share-shard="${esc(item.id)}">
+                        <span>${esc(ui("shardShareBtn"))}</span>
+                      </button>
+                    </div>
+                    ${
+                      isMine
+                        ? `<div class="wish-foot-actions">
+                             <button type="button" class="btn btn-xs btn-primary" data-shard-delta="1" data-shard-id="${esc(item.id)}">
+                               <span>${esc(ui("shardPlusOneBtn"))}</span>
+                             </button>
+                             <button type="button" class="btn btn-xs" data-edit-shard="${esc(item.id)}">
+                               <span>${esc(ui("shardEditBtn"))}</span>
+                             </button>
+                             <button type="button" class="btn btn-xs" data-del-shard="${esc(item.id)}">
+                               <span>${esc(ui("shardDeleteBtn"))}</span>
+                             </button>
+                           </div>`
+                        : ""
+                    }
+                  </div>
+                </article>`;
+            })
+            .join("")
+        : `
+          <div class="coming-soon-hero" style="padding:32px 24px;">
+            <div class="shard-torii-badge" style="width:62px;height:62px;">
+              <img src="/assets/icons/guild_icon.png" alt="" style="width:44px;height:44px;" />
+            </div>
+            <h3 style="margin:0;font-size:17px;">${esc(ui("shardEmptyBoardTitle"))}</h3>
+            <p style="margin:0;max-width:560px;font-size:13px;color:var(--text-secondary);line-height:1.6;">
+              ${esc(ui("shardEmptyBoardDesc"))}
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+              <button type="button" id="btnEmptyPostShard" class="btn btn-primary">${esc(ui("shardPostBtn"))}</button>
+              <button type="button" class="btn" data-shard-tab="vault">${esc(ui("shardTabVault"))}</button>
+            </div>
+          </div>`;
+
+      container.innerHTML = `
+        ${bannerHtml}
+        <div class="filter-toolbar">
+          <div class="shard-filter-row">
+            <div class="pill-group">
+              ${["all", "UR", "SP", "SSR", "COLLAB", "SR"]
+                .map(
+                  (rk) =>
+                    `<button type="button" class="filter-pill ${sf.rarity === rk ? "active" : ""}" data-shard-rk="${rk}">${esc(
+                      rk === "all" ? ui("filterAll") : rk === "COLLAB" ? ui("collabTag") : rk
+                    )}</button>`
+                )
+                .join("")}
+            </div>
+            <select id="shardServerFilter" class="shard-select">
+              <option value="all" ${sf.server === "all" ? "selected" : ""}>${esc(ui("shardServerAll"))}</option>
+              ${["global", "asia", "cn", "jp", "twhk"]
+                .map((sv) => `<option value="${sv}" ${sf.server === sv ? "selected" : ""}>${esc(getShardServerLabel(sv))}</option>`)
+                .join("")}
+            </select>
+            <select id="shardGuildFilter" class="shard-select">
+              <option value="all" ${sf.guildRule === "all" ? "selected" : ""}>${esc(ui("shardGuildAll"))}</option>
+              ${["can_move", "stay_here", "flexible", "friend_3"]
+                .map((gr) => `<option value="${gr}" ${sf.guildRule === gr ? "selected" : ""}>${esc(getShardGuildRuleLabel(gr))}</option>`)
+                .join("")}
+            </select>
+            <button type="button" id="btnShardAutoMatch" class="match-toggle-pill ${sf.autoMatch ? "active" : ""}">
+              <span>⇄ ${esc(ui("shardAutoMatchBtn"))}</span>
+            </button>
+            <input type="search" id="shardBoardSearch" class="inline-search" style="flex:1;min-width:220px;" value="${esc(
+              sf.q
+            )}" placeholder="${esc(ui("shardSearchPlaceholder"))}" />
+          </div>
+        </div>
+
+        <div class="wish-cards-list">${cardsHtml}</div>
+      `;
+
+      container.querySelectorAll("[data-shard-rk]").forEach((b) => {
+        b.addEventListener("click", () => {
+          sf.rarity = b.dataset.shardRk;
+          sf.focusPostId = "";
+          renderShardsView(container);
+        });
+      });
+
+      container.querySelector("#shardServerFilter")?.addEventListener("change", (e) => {
+        sf.server = e.target.value;
+        sf.focusPostId = "";
+        renderShardsView(container);
+      });
+
+      container.querySelector("#shardGuildFilter")?.addEventListener("change", (e) => {
+        sf.guildRule = e.target.value;
+        sf.focusPostId = "";
+        renderShardsView(container);
+      });
+
+      container.querySelector("#btnShardAutoMatch")?.addEventListener("click", () => {
+        sf.autoMatch = !sf.autoMatch;
+        sf.focusPostId = "";
+        renderShardsView(container);
+      });
+
+      container.querySelector("#shardBoardSearch")?.addEventListener("input", (e) => {
+        sf.q = e.target.value;
+        sf.focusPostId = "";
+        renderShardsView(container);
+        const inp = container.querySelector("#shardBoardSearch");
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      });
+
+      container.querySelectorAll("[data-shard-delta]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pid = btn.dataset.shardId;
+          const delta = Number(btn.dataset.shardDelta) || 0;
+          const editToken = STATE.shardTokens[pid];
+          if (!editToken) return;
+          try {
+            const r = await fetch("/api/shards", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "progress", id: pid, editToken, delta }),
+            });
+            const j = await r.json();
+            if (j && j.ok) {
+              STATE.shardListings = j.listings || STATE.shardListings;
+              if (j.item) {
+                const cIdx = STATE.myShardPostsCache.findIndex((p) => p.id === pid);
+                if (cIdx >= 0) STATE.myShardPostsCache[cIdx] = j.item;
+                saveMyShardTokensLocal();
+              }
+              renderShardsView(container);
+            }
+          } catch {}
+        });
+      });
+
+      container.querySelectorAll("[data-edit-shard]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = STATE.shardListings.find((x) => x.id === btn.dataset.editShard);
+          if (item) openShardPostModal(item);
+        });
+      });
+
+      container.querySelectorAll("[data-del-shard]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pid = btn.dataset.delShard;
+          const editToken = STATE.shardTokens[pid];
+          if (!editToken) return;
+          try {
+            const r = await fetch("/api/shards", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "delete", id: pid, editToken }),
+            });
+            const j = await r.json();
+            if (j && j.ok) {
+              STATE.shardListings = j.listings || [];
+              STATE.myShardPostsCache = STATE.myShardPostsCache.filter((p) => p.id !== pid);
+              delete STATE.shardTokens[pid];
+              saveMyShardTokensLocal();
+              renderShardsView(container);
+              showToast(ui("toastShardDeleted"));
+            }
+          } catch {}
+        });
+      });
+
+      container.querySelectorAll("[data-share-shard]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const shareUrl = `${window.location.origin}/?view=shards&post=${encodeURIComponent(btn.dataset.shareShard)}`;
+          copyText(shareUrl);
+        });
+      });
+    } else {
+      // Sub-Tab 2: Personal Shard Vault & Live In-Game Poster Builder
+      const v = STATE.shardVault;
+      const pickPool = heroes.filter((h) => {
+        if (sf.vaultPickRarity === "COLLAB" && !h.is_collab) return false;
+        if (sf.vaultPickRarity !== "all" && sf.vaultPickRarity !== "COLLAB" && h.rarity !== sf.vaultPickRarity) return false;
+        if (sf.vaultPickQ && !t(h.name).toLowerCase().includes(sf.vaultPickQ.toLowerCase())) return false;
+        return true;
+      });
+
+      container.innerHTML = `
+        ${bannerHtml}
+        <div class="vault-workspace-grid">
+          <div class="vault-panel-card">
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("shardVaultProfileTitle"))}</div>
+              <div class="vault-form-grid">
+                <div class="vault-field">
+                  <label>${esc(ui("shardIgnLabel"))}</label>
+                  <input type="text" id="vIgn" class="vault-input" value="${esc(v.ign)}" placeholder="${esc(ui("shardIgnPlaceholder"))}" />
+                </div>
+                <div class="vault-field">
+                  <label>${esc(ui("shardGuildNameLabel"))}</label>
+                  <input type="text" id="vGuild" class="vault-input" value="${esc(v.guildName)}" placeholder="${esc(
+        ui("shardGuildNamePlaceholder")
+      )}" />
+                </div>
+                <div class="vault-field">
+                  <label>${esc(ui("shardServerLabel"))}</label>
+                  <select id="vServer" class="vault-input">
+                    ${["global", "asia", "cn", "jp", "twhk"]
+                      .map((sv) => `<option value="${sv}" ${v.server === sv ? "selected" : ""}>${esc(getShardServerLabel(sv))}</option>`)
+                      .join("")}
+                  </select>
+                </div>
+                <div class="vault-field">
+                  <label>${esc(ui("shardGuildRuleLabel"))}</label>
+                  <select id="vGuildRule" class="vault-input">
+                    ${["can_move", "stay_here", "flexible", "friend_3"]
+                      .map((gr) => `<option value="${gr}" ${v.guildRule === gr ? "selected" : ""}>${esc(getShardGuildRuleLabel(gr))}</option>`)
+                      .join("")}
+                  </select>
+                </div>
+                <div class="vault-field">
+                  <label>${esc(ui("shardRatioLabel"))}</label>
+                  <select id="vRatio" class="vault-input">
+                    ${["1:1", "1:2", "2:1", "flex"]
+                      .map((rt) => `<option value="${rt}" ${v.ratio === rt ? "selected" : ""}>${esc(getShardRatioLabel(rt))}</option>`)
+                      .join("")}
+                  </select>
+                </div>
+                <div class="vault-field">
+                  <label>${esc(ui("shardContactLabel"))}</label>
+                  <input type="text" id="vContact" class="vault-input" value="${esc(v.contactUrl)}" placeholder="${esc(
+        ui("shardContactPlaceholder")
+      )}" />
+                </div>
+                <div class="vault-field is-full">
+                  <label>${esc(ui("shardNoteLabel"))}</label>
+                  <input type="text" id="vNote" class="vault-input" value="${esc(v.note)}" placeholder="${esc(ui("shardNotePlaceholder"))}" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("shardVaultWishesTitle"))}</div>
+              <div style="display:flex;gap:8px;margin-bottom:9px;flex-wrap:wrap;">
+                <select id="vWishHeroPicker" class="vault-input" style="flex:1;min-width:190px;">
+                  ${heroes
+                    .map(
+                      (h) =>
+                        `<option value="${h.heroid}" ${Number(h.heroid) === Number(sf.wishPickHeroId) ? "selected" : ""}>[${esc(
+                          h.is_collab ? `${h.rarity} • ${ui("collabTag")}` : h.rarity
+                        )}] ${esc(t(h.name))}</option>`
+                    )
+                    .join("")}
+                </select>
+                <button type="button" id="btnVaultAddWish" class="btn btn-xs btn-primary" ${(v.wishes || []).length >= 4 ? "disabled" : ""}>
+                  <span>${esc(ui("shardAddWishBtn"))}</span>
+                </button>
+              </div>
+              <div class="vault-wish-rows">
+                ${(v.wishes || [])
+                  .map((w, idx) => {
+                    const wh = findHeroById(w.heroid);
+                    if (!wh) return "";
+                    return `
+                      <div class="vault-wish-item">
+                        <div class="vault-wish-left">
+                          <img src="${esc(wh.avatar_url)}" alt="${esc(t(wh.name))}" />
+                          <div>
+                            <div style="font-size:13px;font-weight:700;">${esc(t(wh.name))}</div>
+                            <button type="button" class="bowl-pill ${w.bowlOpened ? "is-open" : "is-closed"}" style="cursor:pointer;margin-top:3px;" data-vwish-bowl="${idx}">
+                              ${esc(w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
+                            </button>
+                          </div>
+                        </div>
+                        <div class="vault-num-pair">
+                          <input type="number" class="vault-mini-num" min="0" max="80" value="${w.curCount}" data-vwish-cur="${idx}" />
+                          <span>/</span>
+                          <input type="number" class="vault-mini-num" min="1" max="80" value="${w.maxCount}" data-vwish-max="${idx}" />
+                          <button type="button" class="vault-remove-x" data-vwish-rm="${idx}">×</button>
+                        </div>
+                      </div>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("shardVaultOffersTitle"))}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div class="pill-group">
+                  ${["all", "UR", "SP", "SSR", "COLLAB", "SR"]
+                    .map(
+                      (rk) =>
+                        `<button type="button" class="filter-pill ${sf.vaultPickRarity === rk ? "active" : ""}" data-vpick-rk="${rk}">${esc(
+                          rk === "all" ? ui("filterAll") : rk === "COLLAB" ? ui("collabTag") : rk
+                        )}</button>`
+                    )
+                    .join("")}
+                </div>
+                <input type="search" id="vOfferSearch" class="inline-search" style="min-width:180px;height:29px;" value="${esc(
+                  sf.vaultPickQ
+                )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
+              </div>
+              <div class="vault-picker-grid">
+                ${pickPool
+                  .slice(0, 96)
+                  .map((h) => {
+                    const sel = (v.offers || []).some((o) => Number(o.heroid) === Number(h.heroid));
+                    return `
+                      <button type="button" class="vault-pick-tile ${sel ? "is-selected" : ""}" data-voffer-toggle="${h.heroid}">
+                        <img src="${esc(h.avatar_url)}" alt="${esc(t(h.name))}" loading="lazy" />
+                        <span>${esc(t(h.name))}</span>
+                      </button>`;
+                  })
+                  .join("")}
+              </div>
+              ${
+                (v.offers || []).length
+                  ? `
+                <div style="margin-top:10px;">
+                  <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:6px;">${esc(ui("shardOffersSelectedLabel"))}</div>
+                  <div class="vault-owned-chips">
+                    ${v.offers
+                      .map((o, idx) => {
+                        const oh = findHeroById(o.heroid);
+                        if (!oh) return "";
+                        return `
+                          <div class="vault-owned-chip">
+                            <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
+                            <span style="font-size:12px;font-weight:600;">${esc(t(oh.name))}</span>
+                            <input type="number" min="1" max="999" value="${o.count}" data-voffer-qty="${idx}" />
+                            <button type="button" class="vault-remove-x" data-voffer-rm="${idx}">×</button>
+                          </div>`;
+                      })
+                      .join("")}
+                  </div>
+                </div>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <div class="vault-panel-card">
+            <div class="section-kicker">${esc(ui("shardPreviewKicker"))}</div>
+            <div class="poster-preview-scroll">
+              <div class="poster-preview-head">
+                <div>
+                  <div class="poster-preview-title">${esc(ui("shardPreviewTitle"))}</div>
+                  <div class="poster-preview-sub">
+                    ${esc(v.ign || "Onmyoji")} ${v.guildName ? `• [${esc(v.guildName)}]` : ""} • ${esc(getShardServerLabel(v.server))}
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="tag tag-gold">${esc(getShardGuildRuleLabel(v.guildRule))}</span>
+                  <span class="tag mono">${esc(getShardRatioLabel(v.ratio))}</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="section-kicker" style="color:#e8be6b;margin-bottom:8px;">◆ ${esc(ui("shardWishingLabel"))}</div>
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                  ${(v.wishes || [])
+                    .map((w) => {
+                      const wh = findHeroById(w.heroid);
+                      if (!wh) return "";
+                      const pct = Math.min(100, Math.round(((Number(w.curCount) || 0) / Math.max(1, Number(w.maxCount) || 50)) * 100));
+                      const rPipClass = wh.is_collab ? "r-COLLAB" : `r-${wh.rarity}`;
+                      const rPipText = wh.is_collab ? ui("collabTag") : wh.rarity;
+                      return `
+                        <div class="wish-target-box" style="background:rgba(28,23,17,0.85);border-color:rgba(216,170,88,0.5);">
+                          <div class="shard-medallion-wrap" data-open-heroid="${wh.heroid}">
+                            <div class="shard-medallion-ring">
+                              <img src="${esc(wh.avatar_url)}" alt="${esc(t(wh.name))}" />
+                            </div>
+                            <span class="shard-rarity-pip ${esc(rPipClass)}">${esc(rPipText)}</span>
+                            <span class="shard-crystal-notch">${ICONS.shardCrystal}</span>
+                          </div>
+                          <div class="wish-target-info">
+                            <div class="wish-target-top">
+                              <span style="font-size:14px;font-weight:700;color:#fff8eb;">${esc(t(wh.name))}</span>
+                              <span class="bowl-pill ${w.bowlOpened ? "is-open" : "is-closed"}">
+                                ${esc(w.bowlOpened ? ui("shardBowlOpen") : ui("shardBowlClosed"))}
+                              </span>
+                            </div>
+                            <div class="shard-progress-track">
+                              <div class="shard-progress-fill" style="width:${pct}%;"></div>
+                              <div class="shard-progress-label">${w.curCount} / ${w.maxCount}</div>
+                            </div>
+                          </div>
+                        </div>`;
+                    })
+                    .join("")}
+                </div>
+              </div>
+
+              <div>
+                <div class="section-kicker" style="color:#e8be6b;margin-bottom:8px;">◆ ${esc(ui("shardOfferingLabel"))}</div>
+                <div class="wish-offers-grid">
+                  ${(v.offers || [])
+                    .map((o) => {
+                      const oh = findHeroById(o.heroid);
+                      if (!oh) return "";
+                      return `
+                        <div class="offer-shard-chip" style="background:rgba(28,24,19,0.92);border-color:rgba(200,157,84,0.38);" data-open-heroid="${oh.heroid}">
+                          <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
+                          <span class="offer-shard-name" style="color:#f5efe2;">${esc(t(oh.name))}</span>
+                          <span class="offer-shard-qty">×${o.count}</span>
+                        </div>`;
+                    })
+                    .join("")}
+                </div>
+              </div>
+
+              ${v.note ? `<div class="wish-card-note" style="background:rgba(215,168,85,0.1);color:#e6dac4;">${esc(v.note)}</div>` : ""}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <button type="button" id="btnExportShardPng" class="btn btn-primary" style="justify-content:center;height:38px;">
+                <span>${esc(ui("shardExportPngBtn"))}</span>
+              </button>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
+                <button type="button" id="btnCopyShardFbText" class="btn" style="justify-content:center;">
+                  ${ICONS.copy}
+                  <span>${esc(ui("shardCopyPostBtn"))}</span>
+                </button>
+                <button type="button" id="btnPublishVaultToBoard" class="btn" style="justify-content:center;">
+                  <span>${esc(ui("shardPublishVaultBtn"))}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const bindVaultInputs = () => {
+        const readProfile = () => {
+          v.ign = container.querySelector("#vIgn")?.value || "";
+          v.guildName = container.querySelector("#vGuild")?.value || "";
+          v.server = container.querySelector("#vServer")?.value || "global";
+          v.guildRule = container.querySelector("#vGuildRule")?.value || "flexible";
+          v.ratio = container.querySelector("#vRatio")?.value || "1:1";
+          v.contactUrl = container.querySelector("#vContact")?.value || "";
+          v.note = container.querySelector("#vNote")?.value || "";
+          saveShardVaultLocal();
+        };
+
+        ["#vIgn", "#vGuild", "#vContact", "#vNote"].forEach((sel) => {
+          container.querySelector(sel)?.addEventListener("change", () => {
+            readProfile();
+            renderShardsView(container);
+          });
+        });
+
+        ["#vServer", "#vGuildRule", "#vRatio"].forEach((sel) => {
+          container.querySelector(sel)?.addEventListener("change", () => {
+            readProfile();
+            renderShardsView(container);
+          });
+        });
+
+        container.querySelector("#vWishHeroPicker")?.addEventListener("change", (e) => {
+          sf.wishPickHeroId = Number(e.target.value);
+        });
+
+        container.querySelector("#btnVaultAddWish")?.addEventListener("click", () => {
+          readProfile();
+          const hid = Number(container.querySelector("#vWishHeroPicker")?.value || sf.wishPickHeroId);
+          if (!hid || (v.wishes || []).length >= 4) return;
+          if (!v.wishes.some((w) => Number(w.heroid) === hid)) {
+            const h = findHeroById(hid);
+            v.wishes.push({ heroid: hid, curCount: 0, maxCount: getDefaultMaxShards(h), bowlOpened: false });
+            saveShardVaultLocal();
+            renderShardsView(container);
+          }
+        });
+
+        container.querySelectorAll("[data-vwish-bowl]").forEach((b) => {
+          b.addEventListener("click", () => {
+            readProfile();
+            const idx = Number(b.dataset.vwishBowl);
+            if (v.wishes[idx]) {
+              v.wishes[idx].bowlOpened = !v.wishes[idx].bowlOpened;
+              saveShardVaultLocal();
+              renderShardsView(container);
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-vwish-cur]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            readProfile();
+            const idx = Number(inp.dataset.vwishCur);
+            if (v.wishes[idx]) {
+              v.wishes[idx].curCount = Math.max(0, Math.min(80, Number(inp.value) || 0));
+              if (v.wishes[idx].curCount > 0) v.wishes[idx].bowlOpened = true;
+              saveShardVaultLocal();
+              renderShardsView(container);
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-vwish-max]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            readProfile();
+            const idx = Number(inp.dataset.vwishMax);
+            if (v.wishes[idx]) {
+              v.wishes[idx].maxCount = Math.max(1, Math.min(80, Number(inp.value) || 50));
+              saveShardVaultLocal();
+              renderShardsView(container);
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-vwish-rm]").forEach((b) => {
+          b.addEventListener("click", () => {
+            readProfile();
+            const idx = Number(b.dataset.vwishRm);
+            v.wishes.splice(idx, 1);
+            saveShardVaultLocal();
+            renderShardsView(container);
+          });
+        });
+
+        container.querySelectorAll("[data-vpick-rk]").forEach((b) => {
+          b.addEventListener("click", () => {
+            readProfile();
+            sf.vaultPickRarity = b.dataset.vpickRk;
+            renderShardsView(container);
+          });
+        });
+
+        container.querySelector("#vOfferSearch")?.addEventListener("input", (e) => {
+          readProfile();
+          sf.vaultPickQ = e.target.value;
+          renderShardsView(container);
+          const inp = container.querySelector("#vOfferSearch");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        });
+
+        container.querySelectorAll("[data-voffer-toggle]").forEach((b) => {
+          b.addEventListener("click", () => {
+            readProfile();
+            const hid = Number(b.dataset.vofferToggle);
+            const idx = v.offers.findIndex((o) => Number(o.heroid) === hid);
+            if (idx >= 0) v.offers.splice(idx, 1);
+            else v.offers.push({ heroid: hid, count: 10 });
+            saveShardVaultLocal();
+            renderShardsView(container);
+          });
+        });
+
+        container.querySelectorAll("[data-voffer-qty]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            readProfile();
+            const idx = Number(inp.dataset.vofferQty);
+            if (v.offers[idx]) {
+              v.offers[idx].count = Math.max(1, Math.min(999, Number(inp.value) || 1));
+              saveShardVaultLocal();
+              renderShardsView(container);
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-voffer-rm]").forEach((b) => {
+          b.addEventListener("click", () => {
+            readProfile();
+            const idx = Number(b.dataset.vofferRm);
+            v.offers.splice(idx, 1);
+            saveShardVaultLocal();
+            renderShardsView(container);
+          });
+        });
+
+        container.querySelector("#btnExportShardPng")?.addEventListener("click", () => {
+          readProfile();
+          exportShardPosterPng();
+        });
+
+        container.querySelector("#btnCopyShardFbText")?.addEventListener("click", () => {
+          readProfile();
+          copyText(buildFacebookShardPostText());
+        });
+
+        container.querySelector("#btnPublishVaultToBoard")?.addEventListener("click", async () => {
+          readProfile();
+          if (!v.ign.trim()) {
+            showToast(ui("toastShardIgnReq"));
+            container.querySelector("#vIgn")?.focus();
+            return;
+          }
+          const firstWish = (v.wishes && v.wishes[0]) || { heroid: 596, curCount: 0, maxCount: 50, bowlOpened: false };
+          await publishShardListing({
+            id: STATE.myShardPostsCache[0]?.id || "",
+            wantHeroId: firstWish.heroid,
+            curCount: firstWish.curCount,
+            maxCount: firstWish.maxCount,
+            bowlOpened: firstWish.bowlOpened,
+            haveShards: v.offers,
+            server: v.server,
+            guildRule: v.guildRule,
+            ratio: v.ratio,
+            ign: v.ign,
+            guildName: v.guildName,
+            contactUrl: v.contactUrl,
+            note: v.note,
+          });
+        });
+      };
+
+      bindVaultInputs();
+    }
+
+    container.querySelectorAll("[data-shard-tab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        sf.subtab = b.dataset.shardTab;
+        renderShardsView(container);
+      });
+    });
+
+    container.querySelector("#btnOpenPostShardModal")?.addEventListener("click", () => openShardPostModal());
+    container.querySelector("#btnEmptyPostShard")?.addEventListener("click", () => openShardPostModal());
+    bindCommonCardActions(container);
+  }
+
   function renderViewport() {
     const vp = document.getElementById("mainViewport");
     if (!vp || !STATE.hub) return;
@@ -2985,6 +4911,7 @@
     else if (STATE.view === "souls") renderSouls(vp);
     else if (STATE.view === "pvp") renderPvp(vp);
     else if (STATE.view === "builder") renderBuilder(vp);
+    else if (STATE.view === "shards") renderShardsView(vp);
     else if (STATE.view === "cg") renderCgGallery(vp);
   }
 
@@ -3068,6 +4995,7 @@
         dd.hidden = true;
         closeHeroDrawer();
         closeWelcomeModal();
+        closeShardModal();
       }
     });
   }
@@ -3158,6 +5086,11 @@
       if (e.target.id === "heroDrawerOverlay") closeHeroDrawer();
     });
 
+    document.getElementById("btnCloseShardModal")?.addEventListener("click", closeShardModal);
+    document.getElementById("shardModalOverlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "shardModalOverlay") closeShardModal();
+    });
+
     document.getElementById("btnOpenWelcome")?.addEventListener("click", openWelcomeModal);
     document.getElementById("btnCloseWelcome")?.addEventListener("click", closeWelcomeModal);
     document.getElementById("btnConfirmWelcome")?.addEventListener("click", closeWelcomeModal);
@@ -3225,6 +5158,16 @@
     setupGlobalSearch();
 
     STATE.hub = await fetchHubPayload(false);
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qView = sp.get("view");
+      if (qView && ["overview", "encounter", "uber", "shikigami", "souls", "pvp", "builder", "shards", "cg"].includes(qView)) {
+        STATE.view = qView;
+      }
+      if (sp.get("post")) {
+        STATE.shardFilter.focusPostId = sp.get("post");
+      }
+    } catch {}
     renderChrome();
     renderViewport();
     renderTelemetry();

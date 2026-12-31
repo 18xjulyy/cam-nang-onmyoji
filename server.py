@@ -1,9 +1,12 @@
 import datetime
+import hashlib
 import json
 import mimetypes
 import os
+import secrets
 import sys
 import threading
+import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
@@ -136,6 +139,19 @@ class HubRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/clock":
             return self._send_json(compute_live_clock_status())
 
+        if path == "/api/shards":
+            shards_fp = os.path.join(DATA_DIR, "shard_listings.json")
+            with _CACHE_LOCK:
+                rows = []
+                if os.path.isfile(shards_fp):
+                    try:
+                        with open(shards_fp, encoding="utf-8") as sf:
+                            rows = json.load(sf)
+                    except Exception:
+                        rows = []
+            pub_rows = [{k: v for k, v in r.items() if k != "editTokenHash"} for r in rows if isinstance(r, dict)]
+            return self._send_json({"ok": True, "listings": pub_rows})
+
         if path.startswith("/api/hero/"):
             hid_str = path.rsplit("/", 1)[-1].strip()
             if not hid_str.isdigit():
@@ -264,6 +280,137 @@ class HubRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/api/shards":
+            try:
+                clen = int(self.headers.get("Content-Length", "0") or 0)
+                raw_body = self.rfile.read(clen).decode("utf-8") if clen > 0 else "{}"
+                body = json.loads(raw_body)
+            except Exception as exc:
+                return self._send_json({"ok": False, "error": str(exc)}, status=400)
+
+            action = str(body.get("action") or "create")
+            shards_fp = os.path.join(DATA_DIR, "shard_listings.json")
+
+            def _sha(s: str) -> str:
+                return hashlib.sha256(str(s or "").encode("utf-8")).hexdigest()
+
+            def _clean_post(raw_p: dict, tok_hash: str, force_id: str = "") -> dict | None:
+                want_hid = int(raw_p.get("wantHeroId") or 0)
+                if want_hid <= 0:
+                    return None
+                max_c = min(80, max(1, int(raw_p.get("maxCount") or 50)))
+                cur_c = min(max_c, max(0, int(raw_p.get("curCount") or 0)))
+                bowl = bool(raw_p.get("bowlOpened"))
+                offers = []
+                seen = set()
+                for o in raw_p.get("haveShards") or []:
+                    if not isinstance(o, dict):
+                        continue
+                    ohid = int(o.get("heroid") or 0)
+                    ocnt = min(999, max(1, int(o.get("count") or 1)))
+                    if ohid > 0 and ohid not in seen and len(offers) < 24:
+                        seen.add(ohid)
+                        offers.append({"heroid": ohid, "count": ocnt})
+                ign = str(raw_p.get("ign") or "").strip()[:60]
+                if not ign:
+                    return None
+                srv = raw_p.get("server") if raw_p.get("server") in ("global", "asia", "cn", "jp", "twhk") else "global"
+                grule = (
+                    raw_p.get("guildRule")
+                    if raw_p.get("guildRule") in ("can_move", "stay_here", "flexible", "friend_3")
+                    else "flexible"
+                )
+                rat = raw_p.get("ratio") if raw_p.get("ratio") in ("1:1", "1:2", "2:1", "flex") else "1:1"
+                now_ms = int(time.time() * 1000)
+                pid = force_id or str(raw_p.get("id") or "").strip()[:40] or f"sh_{now_ms:x}_{secrets.token_hex(3)}"
+                return {
+                    "id": pid,
+                    "wantHeroId": want_hid,
+                    "curCount": cur_c,
+                    "maxCount": max_c,
+                    "bowlOpened": bowl,
+                    "haveShards": offers,
+                    "server": srv,
+                    "guildRule": grule,
+                    "ratio": rat,
+                    "ign": ign,
+                    "guildName": str(raw_p.get("guildName") or "").strip()[:60],
+                    "contactUrl": str(raw_p.get("contactUrl") or "").strip()[:180],
+                    "note": str(raw_p.get("note") or "").strip()[:180],
+                    "createdAt": int(raw_p.get("createdAt") or now_ms),
+                    "updatedAt": now_ms,
+                    "editTokenHash": tok_hash,
+                }
+
+            acted_item = None
+            with _CACHE_LOCK:
+                rows = []
+                if os.path.isfile(shards_fp):
+                    try:
+                        with open(shards_fp, encoding="utf-8") as sf:
+                            rows = json.load(sf)
+                    except Exception:
+                        rows = []
+
+                if action == "create":
+                    tok = str(body.get("editToken") or "").strip()[:80]
+                    if len(tok) < 8:
+                        return self._send_json({"ok": False, "error": "Invalid token"}, status=400)
+                    th = _sha(tok)
+                    item = _clean_post(body.get("post") or {}, th)
+                    if not item:
+                        return self._send_json({"ok": False, "error": "Invalid payload"}, status=400)
+                    idx = next((i for i, x in enumerate(rows) if x.get("id") == item["id"]), -1)
+                    if idx >= 0:
+                        if rows[idx].get("editTokenHash") == th:
+                            item["createdAt"] = rows[idx].get("createdAt", item["createdAt"])
+                            rows[idx] = item
+                        else:
+                            item["id"] = f"sh_{int(time.time()*1000):x}_{secrets.token_hex(3)}"
+                            rows.insert(0, item)
+                    else:
+                        rows.insert(0, item)
+                    acted_item = {k: v for k, v in item.items() if k != "editTokenHash"}
+                elif action == "progress":
+                    pid = str(body.get("id") or "").strip()
+                    th = _sha(str(body.get("editToken") or "").strip())
+                    idx = next((i for i, x in enumerate(rows) if x.get("id") == pid), -1)
+                    if idx < 0 or rows[idx].get("editTokenHash") != th:
+                        return self._send_json({"ok": False, "error": "Forbidden"}, status=403)
+                    delta = int(body.get("delta") or 0)
+                    rows[idx]["curCount"] = min(rows[idx]["maxCount"], max(0, int(rows[idx].get("curCount") or 0) + delta))
+                    if rows[idx]["curCount"] > 0:
+                        rows[idx]["bowlOpened"] = True
+                    rows[idx]["updatedAt"] = int(time.time() * 1000)
+                    acted_item = {k: v for k, v in rows[idx].items() if k != "editTokenHash"}
+                elif action == "delete":
+                    pid = str(body.get("id") or "").strip()
+                    th = _sha(str(body.get("editToken") or "").strip())
+                    idx = next((i for i, x in enumerate(rows) if x.get("id") == pid), -1)
+                    if idx < 0 or rows[idx].get("editTokenHash") != th:
+                        return self._send_json({"ok": False, "error": "Forbidden"}, status=403)
+                    rows.pop(idx)
+                elif action == "sync_own":
+                    for raw_e in (body.get("items") or [])[:10]:
+                        if not isinstance(raw_e, dict):
+                            continue
+                        tok = str(raw_e.get("editToken") or "").strip()
+                        if len(tok) < 8:
+                            continue
+                        if not any(x.get("id") == raw_e.get("id") for x in rows):
+                            restored = _clean_post(raw_e, _sha(tok), str(raw_e.get("id") or "").strip()[:40])
+                            if restored:
+                                rows.append(restored)
+                else:
+                    return self._send_json({"ok": False, "error": "Unknown action"}, status=400)
+
+                rows = sorted(rows, key=lambda r: int(r.get("updatedAt") or 0), reverse=True)[:200]
+                with open(shards_fp, "w", encoding="utf-8") as sf:
+                    json.dump(rows, sf, ensure_ascii=False, indent=2)
+
+            pub_rows = [{k: v for k, v in r.items() if k != "editTokenHash"} for r in rows]
+            return self._send_json({"ok": True, "item": acted_item, "listings": pub_rows})
+
         if parsed.path == "/api/sync":
             try:
                 _, build_i18n_database = _get_builders()
