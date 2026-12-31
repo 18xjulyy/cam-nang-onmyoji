@@ -2818,8 +2818,10 @@
       let activeIdx = -1;
       for (let i = 0; i < subs.length; i += 1) {
         const st = Number(subs[i].start) || 0;
-        const en = Number(subs[i].end) || st + 1.5;
-        if (tNow >= st - 0.08 && tNow <= en + 0.2) {
+        const rawEn = Number(subs[i].end) || st + 1.8;
+        const nextSt = i + 1 < subs.length ? Number(subs[i + 1].start) || Infinity : Infinity;
+        const effectiveEnd = Math.min(rawEn + 0.35, nextSt - 0.06);
+        if (tNow >= st - 0.12 && tNow <= Math.max(rawEn, effectiveEnd)) {
           activeIdx = i;
           break;
         }
