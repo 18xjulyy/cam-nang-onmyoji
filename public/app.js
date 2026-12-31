@@ -192,6 +192,11 @@
       cgDownloadSrtBtn: "Tải .SRT",
       cgFeaturedHeroesLabel: "Thức Thần Xuất Hiện",
       cgDirectMp4Btn: "Mở video HD gốc",
+      cgWatchYoutubeBtn: "Xem trên YouTube",
+      cgPlaylistBtn: "Danh sách phát YouTube",
+      cgSourceYoutubeBtn: "Nguồn phát: YouTube Vietsub 1080p",
+      cgSourceDirectBtn: "Nguồn phát: Máy chủ gốc",
+      cgYoutubeBadge: "YouTube Vietsub",
       cgWatchFromDossier: "Xem Phim CG Có Vietsub",
       shardBannerKicker: "ÂM DƯƠNG LIÊU • KHẾ ƯỚC THỨC THẦN",
       shardBannerTitle: "Sàn Cầu Nguyện & Trao Đổi Mảnh Thức Thần",
@@ -460,6 +465,11 @@
       cgDownloadSrtBtn: "Save .SRT",
       cgFeaturedHeroesLabel: "Featured Shikigami",
       cgDirectMp4Btn: "Open Direct HD Video",
+      cgWatchYoutubeBtn: "Watch on YouTube",
+      cgPlaylistBtn: "YouTube Playlist",
+      cgSourceYoutubeBtn: "Source: YouTube 1080p",
+      cgSourceDirectBtn: "Source: Original CDN",
+      cgYoutubeBadge: "YouTube HD",
       cgWatchFromDossier: "Watch Subtitled Story CG",
       shardBannerKicker: "ONMYOJI GUILD • CONTRACT SHARD WISH",
       shardBannerTitle: "Guild Wish & Shikigami Shard Exchange",
@@ -728,6 +738,11 @@
       cgDownloadSrtBtn: "下载 .SRT",
       cgFeaturedHeroesLabel: "登场相关式神",
       cgDirectMp4Btn: "打开原画视频",
+      cgWatchYoutubeBtn: "在 YouTube 观看",
+      cgPlaylistBtn: "YouTube 播放列表",
+      cgSourceYoutubeBtn: "播放源：YouTube 高清",
+      cgSourceDirectBtn: "播放源：官方原画源",
+      cgYoutubeBadge: "YouTube",
       cgWatchFromDossier: "观看带字幕剧情CG",
       shardBannerKicker: "阴阳寮 · 契约书碎片祈愿",
       shardBannerTitle: "式神碎片祈愿与交换大厅",
@@ -861,6 +876,7 @@
     activeDrawerHeroId: null,
     dossierAwakeMode: "post",
     cgFilter: { cat: "all", q: "", activeId: "cg_01" },
+    cgPlayerSource: "youtube",
     cgSubEnabled: localStorage.getItem("onmyoji_cg_sub") !== "0",
     _activeVttUrl: null,
     shardFilter: {
@@ -3075,39 +3091,75 @@
       </div>`
         : "";
 
+    const hasYoutube = Boolean(activeCg.youtube_id);
+    const useYoutubeEmbed = hasYoutube && STATE.cgPlayerSource !== "direct";
+    const ytWatchUrl = activeCg.youtube_url || (hasYoutube ? `https://www.youtube.com/watch?v=${activeCg.youtube_id}` : "");
+    const ytEmbedUrl = hasYoutube
+      ? `https://www.youtube.com/embed/${encodeURIComponent(activeCg.youtube_id)}?rel=0&modestbranding=1&playsinline=1`
+      : "";
+
     container.innerHTML = `
       <section class="cg-theater-card">
         <div class="cg-left-col">
           <div id="cgStageWrap" class="cg-video-stage">
             ${
-              subs.length
-                ? `<div id="cgSubTopBadge" class="cg-sub-badge-top" ${STATE.cgSubEnabled ? "" : "hidden"}>
-                     <span class="live-dot"></span>
-                     <span>${esc(ui("cgSubLiveBadge"))}</span>
-                   </div>`
-                : ""
+              useYoutubeEmbed
+                ? `<iframe
+                     id="cgYoutubeFrame"
+                     class="cg-youtube-iframe"
+                     src="${esc(ytEmbedUrl)}"
+                     title="${esc(t(activeCg.title))}"
+                     loading="eager"
+                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                     referrerpolicy="strict-origin-when-cross-origin"
+                     allowfullscreen
+                   ></iframe>`
+                : `${
+                    subs.length
+                      ? `<div id="cgSubTopBadge" class="cg-sub-badge-top" ${STATE.cgSubEnabled ? "" : "hidden"}>
+                           <span class="live-dot"></span>
+                           <span>${esc(ui("cgSubLiveBadge"))}</span>
+                         </div>`
+                      : ""
+                  }
+                  <video
+                    id="cgActivePlayer"
+                    class="cg-native-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="${esc(activeCg.cover_url)}"
+                    src="${esc(activeCg.mp4_url)}"
+                  >${
+                    vttBlobUrl
+                      ? `<track kind="subtitles" srclang="${esc(STATE.lang)}" label="${esc(
+                          ui("cgSubLiveBadge")
+                        )}" src="${esc(vttBlobUrl)}" ${STATE.cgSubEnabled ? "default" : ""} />`
+                      : ""
+                  }</video>
+                  <div id="cgLiveSubOverlay" class="cg-live-sub-overlay" aria-live="polite"></div>`
             }
-            <video
-              id="cgActivePlayer"
-              class="cg-native-video"
-              controls
-              playsinline
-              preload="metadata"
-              poster="${esc(activeCg.cover_url)}"
-              src="${esc(activeCg.mp4_url)}"
-            >${
-              vttBlobUrl
-                ? `<track kind="subtitles" srclang="${esc(STATE.lang)}" label="${esc(
-                    ui("cgSubLiveBadge")
-                  )}" src="${esc(vttBlobUrl)}" ${STATE.cgSubEnabled ? "default" : ""} />`
-                : ""
-            }</video>
-            <div id="cgLiveSubOverlay" class="cg-live-sub-overlay" aria-live="polite"></div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               ${
-                subs.length
+                hasYoutube
+                  ? `<button type="button" id="btnToggleCgSource" class="btn btn-xs ${useYoutubeEmbed ? "btn-primary" : ""}">
+                       ${ICONS.video}
+                       <span>${esc(useYoutubeEmbed ? ui("cgSourceYoutubeBtn") : ui("cgSourceDirectBtn"))}</span>
+                     </button>
+                     <a class="btn btn-xs btn-primary" href="${esc(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+                       ${ICONS.external}
+                       <span>${esc(ui("cgWatchYoutubeBtn"))}</span>
+                     </a>`
+                  : ""
+              }
+              <a class="btn btn-xs" href="https://www.youtube.com/playlist?list=PLcFrV6Z9-ydU" target="_blank" rel="noopener noreferrer">
+                ${ICONS.external}
+                <span>${esc(ui("cgPlaylistBtn"))}</span>
+              </a>
+              ${
+                !useYoutubeEmbed && subs.length
                   ? `<button type="button" id="btnToggleCgSub" class="btn btn-xs ${
                       STATE.cgSubEnabled ? "btn-primary" : ""
                     }">
@@ -3228,14 +3280,24 @@
 
     subLineBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!videoEl) return;
         const targetSec = Math.max(0, (Number(btn.dataset.subStart) || 0) + 0.03);
+        const ytFrame = container.querySelector("#cgYoutubeFrame");
+        if (ytFrame && activeCg.youtube_id) {
+          ytFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(activeCg.youtube_id)}?rel=0&modestbranding=1&playsinline=1&autoplay=1&start=${Math.floor(targetSec)}`;
+          return;
+        }
+        if (!videoEl) return;
         try {
           videoEl.currentTime = targetSec;
         } catch {}
         syncCgSubtitleAtTime(targetSec);
         videoEl.play().catch(() => {});
       });
+    });
+
+    container.querySelector("#btnToggleCgSource")?.addEventListener("click", () => {
+      STATE.cgPlayerSource = STATE.cgPlayerSource === "direct" ? "youtube" : "direct";
+      renderCgGallery(container);
     });
 
     container.querySelector("#btnToggleCgSub")?.addEventListener("click", (e) => {
@@ -3299,6 +3361,7 @@
             <article class="cg-card ${item.id === STATE.cgFilter.activeId ? "active" : ""}" data-select-cg="${esc(item.id)}">
               <div class="cg-thumb-wrap">
                 <img src="${esc(item.cover_url)}" alt="${esc(t(item.title))}" loading="lazy" referrerpolicy="no-referrer" />
+                ${item.youtube_id ? `<span class="cg-yt-badge">${esc(ui("cgYoutubeBadge"))}</span>` : ""}
                 <span class="cg-play-pill">${ICONS.video}</span>
               </div>
               <div class="cg-card-body">

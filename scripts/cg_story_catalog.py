@@ -1293,10 +1293,13 @@ def build_cg_archive_i18n(all_heroes_list: list[dict]) -> list[dict]:
     web_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sub_path = os.path.join(web_root, "data", "cg_subtitles_i18n.json")
     subs_map = json.load(open(sub_path, encoding="utf-8")) if os.path.isfile(sub_path) else {}
+    yt_links_path = os.path.join(web_root, "data", "cg_youtube_links.json")
+    yt_links_map = json.load(open(yt_links_path, encoding="utf-8")) if os.path.isfile(yt_links_path) else {}
 
     for cg_id, cat, dt, mp4, r_cov, h_cns, title_i18n, syn_i18n, dlg_i18n in OFFICIAL_CG_ARCHIVE_RAW:
         ext = ".png" if r_cov.lower().endswith(".png") else ".jpg"
         local_cover = f"/cdn-img/cg_covers/{cg_id}{ext}"
+        yt_info = yt_links_map.get(cg_id) or {}
 
         feat_heroes = []
         for cn in h_cns:
@@ -1328,6 +1331,8 @@ def build_cg_archive_i18n(all_heroes_list: list[dict]) -> list[dict]:
                 "category_label": CG_CAT_LABELS_I18N[cat],
                 "date": dt,
                 "mp4_url": mp4,
+                "youtube_id": yt_info.get("youtube_id", ""),
+                "youtube_url": yt_info.get("youtube_url", ""),
                 "cover_url": local_cover,
                 "remote_cover": r_cov,
                 "title": title_i18n,
