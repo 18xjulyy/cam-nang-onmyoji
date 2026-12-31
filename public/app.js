@@ -29,6 +29,7 @@
     facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>`,
     google: `<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.8 12.23c0-.72-.06-1.4-.19-2.05H12v3.88h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.47Z"/><path fill="#34A853" d="M12 22.2c2.76 0 5.07-.91 6.76-2.48l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.72-4.21H2.87v2.64A10.2 10.2 0 0 0 12 22.2Z"/><path fill="#FBBC05" d="M6.28 13.93a6.12 6.12 0 0 1 0-3.86V7.43H2.87a10.2 10.2 0 0 0 0 9.14l3.41-2.64Z"/><path fill="#EA4335" d="M12 5.86c1.5 0 2.84.52 3.9 1.53l2.93-2.93C17.06 2.81 14.75 1.8 12 1.8A10.2 10.2 0 0 0 2.87 7.43l3.41 2.64C7.09 7.66 9.34 5.86 12 5.86Z"/></svg>`,
     userShield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16c.9-1.5 2.1-2.2 3.5-2.2s2.6.7 3.5 2.2"/></svg>`,
+    tradeBell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>`,
   };
 
   const ADMIN_FB_URL = "https://www.facebook.com/share/19NyKgmiDV/";
@@ -288,10 +289,47 @@
       authCloudSyncedText: "Đã đồng bộ Kho Mảnh đám mây theo tài khoản của bạn",
       authCloudGuestText: "Đang lưu tạm trên thiết bị này — Đăng nhập để đồng bộ Điện thoại & PC",
       authSyncLoginBtn: "Đăng nhập đồng bộ",
-      authVerifiedGoogle: "✓ Google",
-      authVerifiedFacebook: "✓ Facebook",
       toastSignedOut: "Đã đăng xuất tài khoản.",
       toastQuotaReached: "Mỗi tài khoản chỉ đăng tối đa 6 thẻ cầu mảnh cùng lúc!",
+      shardTabInbox: "Yêu Cầu Giao Dịch",
+      tradeTopbarBtn: "Giao dịch",
+      shardStockLeftPrefix: "Còn",
+      shardStockLockedPrefix: "Đã chốt",
+      shardStockPendingPrefix: "đặt",
+      shardStockSoldOut: "Đã chốt hết",
+      tradeSendBtn: "⇄ Gửi Yêu Cầu Trade",
+      tradeModalTitle: "Gửi Yêu Cầu Đổi Mảnh Trực Tiếp",
+      tradeYouGiveLabel: "Mảnh bạn giao cho chủ bài",
+      tradeSelectTakeLabel: "Chọn mảnh bạn muốn nhận từ kho chủ bài (*)",
+      tradeFlexibleOption: "Thương lượng mảnh bất kỳ",
+      tradeQtyLabel: "Số lượng mảnh muốn đổi",
+      tradeMsgLabel: "Lời nhắn gửi chủ bài",
+      tradeMsgPlaceholder: "VD: Mình có đủ mảnh mồi và qua Hội bạn ngay tối nay được nhé...",
+      tradeSubmitBtn: "Gửi Yêu Cầu & Báo Cho Chủ Bài",
+      tradeInboxIncomingTitle: "Yêu Cầu Đổi Mảnh Gửi Tới Bạn",
+      tradeInboxOutgoingTitle: "Yêu Cầu Bạn Đã Gửi Đi",
+      tradeInboxEmptyIn: "Chưa có yêu cầu đổi mảnh nào gửi tới bài của bạn.",
+      tradeInboxEmptyOut: "Bạn chưa gửi yêu cầu đổi mảnh nào.",
+      tradeGiveVerb: "Giao bạn:",
+      tradeTakeVerb: "Nhận về:",
+      tradeYouGiveOutVerb: "Bạn giao:",
+      tradeStatusPending: "⏳ Chờ phản hồi",
+      tradeStatusAccepted: "✓ Đã chốt giao dịch",
+      tradeStatusDeclined: "Đã từ chối",
+      tradeStatusCancelled: "Đã hủy kèo",
+      tradeAcceptBtn: "✓ Chấp nhận & Khóa mảnh",
+      tradeDeclineBtn: "Từ chối",
+      tradeRestoreBtn: "Hủy kèo & Cộng lại kho",
+      tradeCancelReqBtn: "Thu hồi yêu cầu",
+      tradeEnablePushBtn: "Bật thông báo đẩy trên trình duyệt",
+      tradePushEnabledTag: "● Đang bật thông báo thời gian thực",
+      toastTradeReqSent: "Đã gửi yêu cầu đổi mảnh! Chủ bài sẽ nhận được thông báo ngay.",
+      toastTradeAccepted: "Đã chấp nhận & tự động trừ số mảnh đã chốt khỏi kho!",
+      toastTradeDeclined: "Đã từ chối yêu cầu giao dịch.",
+      toastTradeRestored: "Đã hủy kèo và hoàn lại số mảnh vào kho trống!",
+      toastTradeInsufficient: "Số mảnh còn trống trong kho không đủ để chốt yêu cầu này!",
+      notifNewTradeToast: "Có yêu cầu đổi mảnh mới gửi tới bài cầu nguyện của bạn!",
+      notifAcceptedToast: "Yêu cầu đổi mảnh của bạn vừa được chủ bài chấp nhận!",
       toastCopied: "Đã sao chép vào bộ nhớ tạm!",
       toastSynced: "Đã đồng bộ dữ liệu mới nhất!",
       toastLoadedBuilder: "Đã nạp đội hình vào bàn mô phỏng!",
@@ -561,10 +599,47 @@
       authCloudSyncedText: "Cloud-synced Shard Vault linked to your account",
       authCloudGuestText: "Saved locally on this device — Sign in to sync across Mobile & PC",
       authSyncLoginBtn: "Sign in to sync",
-      authVerifiedGoogle: "✓ Google",
-      authVerifiedFacebook: "✓ Facebook",
       toastSignedOut: "Signed out successfully.",
       toastQuotaReached: "Maximum 6 active shard wish cards allowed per account!",
+      shardTabInbox: "Trade Requests",
+      tradeTopbarBtn: "Trades",
+      shardStockLeftPrefix: "Left",
+      shardStockLockedPrefix: "Locked",
+      shardStockPendingPrefix: "req",
+      shardStockSoldOut: "All Taken",
+      tradeSendBtn: "⇄ Request Trade",
+      tradeModalTitle: "Send Direct Shard Trade Request",
+      tradeYouGiveLabel: "Shard you will give the owner",
+      tradeSelectTakeLabel: "Select available shard you want to receive (*)",
+      tradeFlexibleOption: "Negotiate flexible shard",
+      tradeQtyLabel: "Number of shards to trade",
+      tradeMsgLabel: "Message to listing owner",
+      tradeMsgPlaceholder: "e.g. Starter shard ready, can join your guild tonight after reset...",
+      tradeSubmitBtn: "Send Request & Notify Owner",
+      tradeInboxIncomingTitle: "Incoming Trade Requests to You",
+      tradeInboxOutgoingTitle: "Trade Requests You Sent",
+      tradeInboxEmptyIn: "No incoming trade requests on your listings yet.",
+      tradeInboxEmptyOut: "You have not sent any trade requests yet.",
+      tradeGiveVerb: "Gives you:",
+      tradeTakeVerb: "Wants:",
+      tradeYouGiveOutVerb: "You give:",
+      tradeStatusPending: "⏳ Pending",
+      tradeStatusAccepted: "✓ Accepted & Reserved",
+      tradeStatusDeclined: "Declined",
+      tradeStatusCancelled: "Cancelled",
+      tradeAcceptBtn: "✓ Accept & Reserve Shards",
+      tradeDeclineBtn: "Decline",
+      tradeRestoreBtn: "Cancel Deal & Restore Stock",
+      tradeCancelReqBtn: "Withdraw Request",
+      tradeEnablePushBtn: "Enable Browser Push Alerts",
+      tradePushEnabledTag: "● Real-time alerts active",
+      toastTradeReqSent: "Trade request sent! The owner is notified in real time.",
+      toastTradeAccepted: "Trade accepted & shards reserved from your available stock!",
+      toastTradeDeclined: "Trade request declined.",
+      toastTradeRestored: "Deal cancelled and shards restored to available stock!",
+      toastTradeInsufficient: "Not enough remaining available shards in stock for this request!",
+      notifNewTradeToast: "New shard trade request arrived on your listing!",
+      notifAcceptedToast: "Your shard trade request was accepted!",
       toastCopied: "Copied to clipboard!",
       toastSynced: "Database synchronized!",
       toastLoadedBuilder: "Preset loaded into Team Builder!",
@@ -834,10 +909,47 @@
       authCloudSyncedText: "已开启云端实时同步（绑定当前登录账号）",
       authCloudGuestText: "当前仅保存在本机浏览器 — 登录后可跨手机与电脑同步",
       authSyncLoginBtn: "登录同步",
-      authVerifiedGoogle: "✓ Google",
-      authVerifiedFacebook: "✓ Facebook",
       toastSignedOut: "已安全退出登录。",
       toastQuotaReached: "每个账号最多同时发布 6 张祈愿换片卡！",
+      shardTabInbox: "换片请求通知",
+      tradeTopbarBtn: "换片请求",
+      shardStockLeftPrefix: "余",
+      shardStockLockedPrefix: "已定",
+      shardStockPendingPrefix: "求换",
+      shardStockSoldOut: "已换完",
+      tradeSendBtn: "⇄ 发起换片请求",
+      tradeModalTitle: "发起式神碎片交换请求",
+      tradeYouGiveLabel: "您可提供给帖主的碎片",
+      tradeSelectTakeLabel: "选择您想换取的可用碎片 (*)",
+      tradeFlexibleOption: "私聊商议碎片",
+      tradeQtyLabel: "申请交换片数",
+      tradeMsgLabel: "给帖主的留言",
+      tradeMsgPlaceholder: "例如：已开碗，今晚即可跨寮准时互换...",
+      tradeSubmitBtn: "发送请求并即时通知帖主",
+      tradeInboxIncomingTitle: "收到的换片申请",
+      tradeInboxOutgoingTitle: "我发出的换片申请",
+      tradeInboxEmptyIn: "目前暂无收到新的换片申请。",
+      tradeInboxEmptyOut: "您尚未发出任何换片申请。",
+      tradeGiveVerb: "向您提供：",
+      tradeTakeVerb: "请求换取：",
+      tradeYouGiveOutVerb: "您提供：",
+      tradeStatusPending: "⏳ 等待回复",
+      tradeStatusAccepted: "✓ 已确认锁定碎片",
+      tradeStatusDeclined: "已婉拒",
+      tradeStatusCancelled: "已取消",
+      tradeAcceptBtn: "✓ 同意并扣减锁定库存",
+      tradeDeclineBtn: "婉拒",
+      tradeRestoreBtn: "取消交易并退回库存",
+      tradeCancelReqBtn: "撤回申请",
+      tradeEnablePushBtn: "开启浏览器桌面弹窗提醒",
+      tradePushEnabledTag: "● 实时换片消息提醒已开启",
+      toastTradeReqSent: "换片请求已发送，系统将实时提醒帖主！",
+      toastTradeAccepted: "已同意换片并自动锁定扣减对应碎片库存！",
+      toastTradeDeclined: "已婉拒该换片请求。",
+      toastTradeRestored: "已取消交易并将碎片退回可用库存！",
+      toastTradeInsufficient: "当前剩余可用碎片不足，无法重复锁定该请求！",
+      notifNewTradeToast: "您收到一条新的式神碎片交换申请！",
+      notifAcceptedToast: "帖主已同意您的碎片交换申请！",
       toastCopied: "已复制到剪贴板！",
       toastSynced: "最新数据同步完成！",
       toastLoadedBuilder: "已导入阵容配速模拟器！",
@@ -893,7 +1005,9 @@
     },
     shardListings: [],
     shardLoadedOnce: false,
+    tradeRequests: [],
     sbClient: null,
+    _rtChannel: null,
     authUser: null,
     oauthExternalSettings: null,
     authNoticeMsg: "",
@@ -3474,16 +3588,30 @@
 
     const info = getAuthUserDisplay(STATE.authUser);
     const initial = (info.name[0] || "O").toUpperCase();
+    const unreadCnt = getUnreadTradeCount();
     mount.innerHTML = `
-      <div class="auth-user-chip">
-        ${
-          info.avatar
-            ? `<img class="auth-user-avatar" src="${esc(info.avatar)}" alt="${esc(info.name)}" referrerpolicy="no-referrer" />`
-            : `<span class="auth-user-fallback">${esc(initial)}</span>`
-        }
-        <span class="auth-user-name">${esc(info.name)}</span>
-        <button type="button" id="btnTopbarSignOut" class="auth-signout-mini">${esc(ui("authSignOutBtn"))}</button>
+      <div style="display:inline-flex;align-items:center;gap:6px;">
+        <button type="button" id="btnTopbarTradeInbox" class="trade-inbox-topbtn ${unreadCnt > 0 ? "has-unread" : ""}">
+          ${ICONS.tradeBell}
+          <span class="auth-signin-text">${esc(ui("tradeTopbarBtn"))}</span>
+          ${unreadCnt > 0 ? `<span class="trade-unread-badge">${unreadCnt}</span>` : ""}
+        </button>
+        <div class="auth-user-chip">
+          ${
+            info.avatar
+              ? `<img class="auth-user-avatar" src="${esc(info.avatar)}" alt="${esc(info.name)}" referrerpolicy="no-referrer" />`
+              : `<span class="auth-user-fallback">${esc(initial)}</span>`
+          }
+          <span class="auth-user-name">${esc(info.name)}</span>
+          <button type="button" id="btnTopbarSignOut" class="auth-signout-mini">${esc(ui("authSignOutBtn"))}</button>
+        </div>
       </div>`;
+
+    mount.querySelector("#btnTopbarTradeInbox")?.addEventListener("click", () => {
+      STATE.shardFilter.subtab = "inbox";
+      setView("shards");
+      markVisibleTradeRequestsRead();
+    });
 
     mount.querySelector("#btnTopbarSignOut")?.addEventListener("click", async () => {
       if (STATE.sbClient) {
@@ -3492,6 +3620,7 @@
         } catch {}
       }
       STATE.authUser = null;
+      STATE.tradeRequests = [];
       renderAuthHeader();
       if (STATE.view === "shards") renderViewport();
       showToast(ui("toastSignedOut"));
@@ -3664,6 +3793,7 @@
       maxCount: Number(row.max_count) || 50,
       bowlOpened: Boolean(row.bowl_opened),
       haveShards: Array.isArray(row.have_shards) ? row.have_shards : [],
+      pendingMap: row.pending_map && typeof row.pending_map === "object" ? row.pending_map : {},
       server: row.server || "global",
       guildRule: row.guild_rule || "flexible",
       ratio: row.ratio || "1:1",
@@ -3674,6 +3804,119 @@
       createdAt: row.created_at,
       updatedAt: row.updated_at,
     };
+  }
+
+  function playTradeChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.37);
+    } catch {}
+  }
+
+  function fireBrowserTradeNotification(bodyText) {
+    playTradeChime();
+    showToast(bodyText);
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        const n = new Notification(ui("brandTitle"), {
+          body: bodyText,
+          icon: "/assets/icons/app-logo.png",
+        });
+        n.onclick = () => {
+          window.focus();
+          STATE.shardFilter.subtab = "inbox";
+          setView("shards");
+        };
+      }
+    } catch {}
+  }
+
+  function getUnreadTradeCount() {
+    if (!STATE.authUser) return 0;
+    const uid = STATE.authUser.id;
+    return (STATE.tradeRequests || []).filter(
+      (r) => (r.owner_id === uid && r.owner_unread) || (r.requester_id === uid && r.requester_unread)
+    ).length;
+  }
+
+  async function fetchTradeRequests() {
+    if (!STATE.sbClient || !STATE.authUser) {
+      STATE.tradeRequests = [];
+      return;
+    }
+    try {
+      const uid = STATE.authUser.id;
+      const { data, error } = await STATE.sbClient
+        .from("shard_trade_requests")
+        .select("*")
+        .or(`owner_id.eq.${uid},requester_id.eq.${uid}`)
+        .order("updated_at", { ascending: false })
+        .limit(100);
+      if (!error && Array.isArray(data)) {
+        STATE.tradeRequests = data;
+        renderAuthHeader();
+      }
+    } catch {}
+  }
+
+  async function markVisibleTradeRequestsRead() {
+    if (!STATE.sbClient || !STATE.authUser) return;
+    const uid = STATE.authUser.id;
+    const unreadOwnerIds = STATE.tradeRequests.filter((r) => r.owner_id === uid && r.owner_unread).map((r) => r.id);
+    const unreadReqIds = STATE.tradeRequests.filter((r) => r.requester_id === uid && r.requester_unread).map((r) => r.id);
+    if (!unreadOwnerIds.length && !unreadReqIds.length) return;
+    try {
+      if (unreadOwnerIds.length) {
+        await STATE.sbClient.from("shard_trade_requests").update({ owner_unread: false }).in("id", unreadOwnerIds);
+      }
+      if (unreadReqIds.length) {
+        await STATE.sbClient.from("shard_trade_requests").update({ requester_unread: false }).in("id", unreadReqIds);
+      }
+      await fetchTradeRequests();
+      if (STATE.view === "shards" && STATE.shardFilter.subtab === "inbox") renderViewport();
+    } catch {}
+  }
+
+  function setupSupabaseRealtime() {
+    if (!STATE.sbClient) return;
+    if (STATE._rtChannel) {
+      try {
+        STATE.sbClient.removeChannel(STATE._rtChannel);
+      } catch {}
+    }
+    const ch = STATE.sbClient
+      .channel("onmyoji_shards_realtime")
+      .on("postgres_changes", { event: "*", schema: "public", table: "shard_listings" }, async () => {
+        await fetchShardListings();
+        if (STATE.view === "shards" && STATE.shardFilter.subtab === "board") renderViewport();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "shard_trade_requests" }, async (payload) => {
+        if (!STATE.authUser) return;
+        const uid = STATE.authUser.id;
+        const nr = payload.new || {};
+        if (payload.eventType === "INSERT" && nr.owner_id === uid) {
+          fireBrowserTradeNotification(ui("notifNewTradeToast"));
+        } else if (payload.eventType === "UPDATE" && nr.requester_id === uid && nr.status === "accepted" && nr.requester_unread) {
+          fireBrowserTradeNotification(ui("notifAcceptedToast"));
+        }
+        await fetchTradeRequests();
+        await fetchShardListings();
+        if (STATE.view === "shards") renderViewport();
+      })
+      .subscribe();
+    STATE._rtChannel = ch;
   }
 
   async function initSupabaseAuth() {
@@ -3690,9 +3933,11 @@
       const { data } = await STATE.sbClient.auth.getSession();
       if (data?.session?.user) {
         STATE.authUser = data.session.user;
-        await loadCloudShardVault();
+        await Promise.all([loadCloudShardVault(), fetchTradeRequests()]);
       }
     } catch {}
+
+    setupSupabaseRealtime();
 
     STATE.sbClient.auth.onAuthStateChange(async (_event, session) => {
       const prevId = STATE.authUser?.id || null;
@@ -3700,16 +3945,26 @@
       STATE.authUser = session?.user || null;
       if (nextId && nextId !== prevId) {
         closeAuthModal();
-        await loadCloudShardVault();
+        await Promise.all([loadCloudShardVault(), fetchTradeRequests()]);
+        setupSupabaseRealtime();
         if (STATE._pendingShardHeroId) {
           const hid = STATE._pendingShardHeroId;
           STATE._pendingShardHeroId = null;
           openShardPostModal({ wantHeroId: hid });
         }
+      } else if (!nextId) {
+        STATE.tradeRequests = [];
       }
       renderAuthHeader();
       if (STATE.view === "shards") renderViewport();
     });
+
+    // Periodic background check fallback so notifications work even across strict networks
+    setInterval(() => {
+      if (STATE.authUser && document.visibilityState === "visible") {
+        fetchTradeRequests();
+      }
+    }, 28000);
   }
 
   async function fetchShardListings() {
@@ -4098,6 +4353,13 @@
     const uInfo = getAuthUserDisplay(STATE.authUser);
     const maxCount = Math.min(80, Math.max(1, Number(draft.maxCount) || 50));
     const curCount = Math.min(maxCount, Math.max(0, Number(draft.curCount) || 0));
+    const prevListing = draft.id ? STATE.shardListings.find((x) => x.id === draft.id) : null;
+    const prevResMap = {};
+    if (prevListing && Array.isArray(prevListing.haveShards)) {
+      prevListing.haveShards.forEach((po) => {
+        prevResMap[Number(po.heroid)] = Number(po.reserved) || 0;
+      });
+    }
     const rowPayload = {
       user_id: STATE.authUser.id,
       author_name: uInfo.name,
@@ -4109,7 +4371,8 @@
       bowl_opened: Boolean(draft.bowlOpened),
       have_shards: (draft.haveShards || []).slice(0, 24).map((o) => ({
         heroid: Number(o.heroid),
-        count: Math.min(999, Math.max(1, Number(o.count) || 1)),
+        count: Math.min(999, Math.max(0, Number(o.count) ?? 1)),
+        reserved: prevResMap[Number(o.heroid)] || Number(o.reserved) || 0,
       })),
       server: ["global", "asia", "cn", "jp", "twhk"].includes(draft.server) ? draft.server : "global",
       guild_rule: ["can_move", "stay_here", "flexible", "friend_3"].includes(draft.guildRule) ? draft.guildRule : "flexible",
@@ -4459,12 +4722,199 @@
       .trim();
   }
 
+  function closeTradeReqModal() {
+    const ov = document.getElementById("tradeReqModalOverlay");
+    if (ov) ov.hidden = true;
+  }
+
+  function openTradeRequestModal(listing, preselectedOfferHid = 0) {
+    if (!STATE.authUser) {
+      openAuthModal();
+      return;
+    }
+    if (!listing || listing.userId === STATE.authUser.id) return;
+    const ov = document.getElementById("tradeReqModalOverlay");
+    const kickerEl = document.getElementById("tradeReqModalKicker");
+    const bodyEl = document.getElementById("tradeReqModalBody");
+    if (!ov || !bodyEl) return;
+    if (kickerEl) kickerEl.textContent = ui("tradeModalTitle");
+
+    const wantHero = findHeroById(listing.wantHeroId);
+    const listingRemain = Math.max(1, (Number(listing.maxCount) || 50) - (Number(listing.curCount) || 0));
+    const offers = Array.isArray(listing.haveShards) ? listing.haveShards : [];
+    const firstAvail = offers.find((o) => Number(o.count) > 0);
+    const initHid =
+      preselectedOfferHid && offers.some((o) => Number(o.heroid) === Number(preselectedOfferHid) && Number(o.count) > 0)
+        ? Number(preselectedOfferHid)
+        : firstAvail
+        ? Number(firstAvail.heroid)
+        : 0;
+
+    const form = {
+      offerHeroId: initHid,
+      qty: Math.min(10, listingRemain),
+      ign: STATE.shardVault.ign || getAuthUserDisplay(STATE.authUser).name || "",
+      contact: STATE.shardVault.contactUrl || "",
+      msg: "",
+    };
+
+    const getMaxAllowedQty = () => {
+      if (!form.offerHeroId) return listingRemain;
+      const found = offers.find((o) => Number(o.heroid) === Number(form.offerHeroId));
+      const avail = found ? Math.max(0, Number(found.count) || 0) : 0;
+      return Math.max(1, Math.min(avail || 1, listingRemain));
+    };
+    form.qty = Math.min(form.qty, getMaxAllowedQty());
+
+    const paintModal = () => {
+      const maxAllowed = getMaxAllowedQty();
+      if (form.qty > maxAllowed) form.qty = maxAllowed;
+
+      bodyEl.innerHTML = `
+        <div class="wish-target-box" style="padding:10px 12px;">
+          <img src="${esc(wantHero?.avatar_url || "")}" alt="" style="width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border-accent);" />
+          <div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("tradeYouGiveLabel"))}</div>
+            <div style="font-size:14px;font-weight:700;">${esc(t(wantHero?.name))} (${esc(listing.ign)})</div>
+          </div>
+        </div>
+
+        <div class="vault-field">
+          <label>${esc(ui("tradeSelectTakeLabel"))}</label>
+          <div style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;">
+            ${
+              offers.length
+                ? offers
+                    .map((o) => {
+                      const oh = findHeroById(o.heroid);
+                      if (!oh) return "";
+                      const avail = Math.max(0, Number(o.count) || 0);
+                      const resv = Math.max(0, Number(o.reserved) || 0);
+                      const pInfo = listing.pendingMap?.[String(o.heroid)];
+                      const soldOut = avail <= 0;
+                      const isSel = Number(form.offerHeroId) === Number(o.heroid) && !soldOut;
+                      return `
+                        <div class="trade-pick-option ${isSel ? "active" : ""} ${soldOut ? "disabled" : ""}" data-pick-trade-hid="${
+                        soldOut ? "" : o.heroid
+                      }">
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <img src="${esc(oh.avatar_url)}" alt="" style="width:30px;height:30px;border-radius:50%;" />
+                            <span style="font-size:13px;font-weight:600;">${esc(t(oh.name))}</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:5px;">
+                            ${
+                              soldOut
+                                ? `<span class="offer-shard-sold">${esc(ui("shardStockSoldOut"))}</span>`
+                                : `<span class="offer-shard-qty">${esc(ui("shardStockLeftPrefix"))} ${avail}</span>`
+                            }
+                            ${resv > 0 ? `<span class="offer-shard-reserved">${esc(ui("shardStockLockedPrefix"))} ${resv}</span>` : ""}
+                            ${
+                              pInfo && pInfo.reqs > 0 && !soldOut
+                                ? `<span class="offer-shard-pending">⏳ ${pInfo.reqs} (${pInfo.qty})</span>`
+                                : ""
+                            }
+                          </div>
+                        </div>`;
+                    })
+                    .join("")
+                : `<div class="trade-pick-option active" data-pick-trade-hid="0"><span>${esc(ui("tradeFlexibleOption"))}</span></div>`
+            }
+          </div>
+        </div>
+
+        <div class="vault-form-grid">
+          <div class="vault-field">
+            <label>${esc(ui("tradeQtyLabel"))} (1 – ${maxAllowed})</label>
+            <input type="number" id="trQtyInput" class="vault-input mono" min="1" max="${maxAllowed}" value="${form.qty}" />
+          </div>
+          <div class="vault-field">
+            <label>${esc(ui("shardIgnLabel"))}</label>
+            <input type="text" id="trIgnInput" class="vault-input" value="${esc(form.ign)}" placeholder="${esc(ui("shardIgnPlaceholder"))}" />
+          </div>
+          <div class="vault-field is-full">
+            <label>${esc(ui("shardContactLabel"))}</label>
+            <input type="text" id="trContactInput" class="vault-input" value="${esc(form.contact)}" placeholder="${esc(
+        ui("shardContactPlaceholder")
+      )}" />
+          </div>
+          <div class="vault-field is-full">
+            <label>${esc(ui("tradeMsgLabel"))}</label>
+            <input type="text" id="trMsgInput" class="vault-input" value="${esc(form.msg)}" placeholder="${esc(ui("tradeMsgPlaceholder"))}" />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:9px;padding-top:4px;">
+          <button type="button" id="btnCancelTradeReq" class="btn">${esc(ui("ariaClose"))}</button>
+          <button type="button" id="btnConfirmTradeReq" class="btn btn-primary" ${
+            offers.length && !form.offerHeroId ? "disabled" : ""
+          }>${esc(ui("tradeSubmitBtn"))}</button>
+        </div>
+      `;
+
+      const syncFields = () => {
+        form.qty = Math.max(1, Math.min(maxAllowed, Number(bodyEl.querySelector("#trQtyInput")?.value) || 1));
+        form.ign = bodyEl.querySelector("#trIgnInput")?.value || "";
+        form.contact = bodyEl.querySelector("#trContactInput")?.value || "";
+        form.msg = bodyEl.querySelector("#trMsgInput")?.value || "";
+      };
+
+      bodyEl.querySelectorAll("[data-pick-trade-hid]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const val = el.dataset.pickTradeHid;
+          if (val === "") return;
+          syncFields();
+          form.offerHeroId = Number(val);
+          paintModal();
+        });
+      });
+
+      bodyEl.querySelector("#btnCancelTradeReq")?.addEventListener("click", closeTradeReqModal);
+
+      bodyEl.querySelector("#btnConfirmTradeReq")?.addEventListener("click", async () => {
+        syncFields();
+        if (!form.ign.trim()) {
+          showToast(ui("toastShardIgnReq"));
+          bodyEl.querySelector("#trIgnInput")?.focus();
+          return;
+        }
+        try {
+          if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+          }
+        } catch {}
+        try {
+          const { error } = await STATE.sbClient.from("shard_trade_requests").insert({
+            listing_id: listing.id,
+            owner_id: listing.userId,
+            requester_id: STATE.authUser.id,
+            want_hero_id: Number(listing.wantHeroId),
+            offer_hero_id: Number(form.offerHeroId) || 0,
+            shard_qty: form.qty,
+            requester_ign: form.ign.trim().slice(0, 60),
+            requester_contact: form.contact.trim().slice(0, 200),
+            message: form.msg.trim().slice(0, 200),
+          });
+          if (!error) {
+            closeTradeReqModal();
+            await Promise.all([fetchTradeRequests(), fetchShardListings()]);
+            if (STATE.view === "shards") renderViewport();
+            showToast(ui("toastTradeReqSent"));
+          }
+        } catch {}
+      });
+    };
+
+    paintModal();
+    ov.hidden = false;
+  }
+
   function renderShardsView(container) {
     const sf = STATE.shardFilter;
     const heroes = getTradableHeroes();
+    const unreadCnt = getUnreadTradeCount();
 
     if (!STATE.shardLoadedOnce) {
-      fetchShardListings(true).then(() => {
+      fetchShardListings().then(() => {
         if (STATE.view === "shards") renderShardsView(container);
       });
     }
@@ -4492,6 +4942,10 @@
         <div class="pill-group">
           <button type="button" class="filter-pill ${sf.subtab === "board" ? "active" : ""}" data-shard-tab="board">
             ${esc(ui("shardTabBoard"))}
+          </button>
+          <button type="button" class="filter-pill ${sf.subtab === "inbox" ? "active" : ""}" data-shard-tab="inbox" style="display:inline-flex;align-items:center;gap:6px;">
+            <span>${esc(ui("shardTabInbox"))}</span>
+            ${unreadCnt > 0 ? `<span class="trade-unread-badge">${unreadCnt}</span>` : ""}
           </button>
           <button type="button" class="filter-pill ${sf.subtab === "vault" ? "active" : ""}" data-shard-tab="vault">
             ${esc(ui("shardTabVault"))}
@@ -4558,12 +5012,34 @@
                         .map((o) => {
                           const oh = findHeroById(o.heroid);
                           if (!oh) return "";
-                          const hitMine = !isMine && myWishSet.has(Number(o.heroid));
+                          const avail = Math.max(0, Number(o.count) ?? 0);
+                          const resv = Math.max(0, Number(o.reserved) || 0);
+                          const pInfo = item.pendingMap ? item.pendingMap[String(o.heroid)] : null;
+                          const soldOut = avail <= 0;
+                          const hitMine = !isMine && !soldOut && myWishSet.has(Number(o.heroid));
                           return `
-                            <button type="button" class="offer-shard-chip ${hitMine ? "is-wanted-by-me" : ""}" data-open-heroid="${oh.heroid}">
+                            <button type="button" class="offer-shard-chip ${hitMine ? "is-wanted-by-me" : ""} ${
+                            soldOut ? "is-sold-out" : ""
+                          }" ${
+                            !isMine && !soldOut
+                              ? `data-quick-trade-listing="${esc(item.id)}" data-quick-trade-hid="${oh.heroid}"`
+                              : `data-open-heroid="${oh.heroid}"`
+                          }>
                               <img src="${esc(oh.avatar_url)}" alt="${esc(t(oh.name))}" />
                               <span class="offer-shard-name">${esc(t(oh.name))}</span>
-                              <span class="offer-shard-qty">×${Number(o.count) || 1}</span>
+                              ${
+                                soldOut
+                                  ? `<span class="offer-shard-sold">${esc(ui("shardStockSoldOut"))}</span>`
+                                  : `<span class="offer-shard-qty">${esc(ui("shardStockLeftPrefix"))} ${avail}</span>`
+                              }
+                              ${resv > 0 ? `<span class="offer-shard-reserved">${esc(ui("shardStockLockedPrefix"))} ${resv}</span>` : ""}
+                              ${
+                                pInfo && pInfo.reqs > 0 && !soldOut
+                                  ? `<span class="offer-shard-pending">⏳ ${pInfo.reqs} ${esc(ui("shardStockPendingPrefix"))} (${
+                                      pInfo.qty
+                                    })</span>`
+                                  : ""
+                              }
                             </button>`;
                         })
                         .join("")}
@@ -4571,6 +5047,8 @@
                   : `<span style="font-size:12.3px;color:var(--text-muted);font-style:italic;">${esc(ui("shardNoOffersHint"))}</span>`;
 
               const hasHttpContact = /^https?:\/\//i.test(item.contactUrl || "");
+              const hasAnyAvailShard =
+                !item.haveShards || !item.haveShards.length || item.haveShards.some((o) => Number(o.count) > 0);
 
               return `
                 <article class="wish-scroll-card ${match.is2Way && !isMine ? "is-match-2way" : ""} ${isMine ? "is-mine" : ""}">
@@ -4582,13 +5060,6 @@
                           : ""
                       }
                       <span class="wish-player-ign">${esc(item.ign)}</span>
-                      ${
-                        item.authProvider === "facebook"
-                          ? `<span class="verified-oauth-pill">${esc(ui("authVerifiedFacebook"))}</span>`
-                          : item.authProvider === "google"
-                          ? `<span class="verified-oauth-pill">${esc(ui("authVerifiedGoogle"))}</span>`
-                          : ""
-                      }
                       ${item.guildName ? `<span class="wish-guild-label">• ${esc(item.guildName)}</span>` : ""}
                       <span class="tag tag-gold">${esc(getShardServerLabel(item.server))}</span>
                       <span class="tag">${esc(getShardGuildRuleLabel(item.guildRule))}</span>
@@ -4653,13 +5124,20 @@
                   <div class="wish-card-foot">
                     <div class="wish-foot-actions">
                       ${
+                        !isMine && remain > 0 && hasAnyAvailShard
+                          ? `<button type="button" class="btn btn-xs btn-primary" data-req-trade="${esc(item.id)}">
+                               <span>${esc(ui("tradeSendBtn"))}</span>
+                             </button>`
+                          : ""
+                      }
+                      ${
                         hasHttpContact
-                          ? `<a class="btn btn-xs btn-primary" href="${esc(item.contactUrl)}" target="_blank" rel="noopener noreferrer">
+                          ? `<a class="btn btn-xs ${isMine ? "btn-primary" : ""}" href="${esc(item.contactUrl)}" target="_blank" rel="noopener noreferrer">
                                ${ICONS.external}
                                <span>${esc(ui("shardContactBtn"))}</span>
                              </a>`
                           : item.contactUrl
-                          ? `<button type="button" class="btn btn-xs btn-primary" data-copy="${esc(item.contactUrl)}">
+                          ? `<button type="button" class="btn btn-xs ${isMine ? "btn-primary" : ""}" data-copy="${esc(item.contactUrl)}">
                                ${ICONS.copy}
                                <span>${esc(ui("shardContactBtn"))}</span>
                              </button>`
@@ -4839,6 +5317,204 @@
           copyText(shareUrl);
         });
       });
+
+      container.querySelectorAll("[data-req-trade]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = STATE.shardListings.find((x) => x.id === btn.dataset.reqTrade);
+          if (item) openTradeRequestModal(item, 0);
+        });
+      });
+
+      container.querySelectorAll("[data-quick-trade-listing]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = STATE.shardListings.find((x) => x.id === btn.dataset.quickTradeListing);
+          const hid = Number(btn.dataset.quickTradeHid) || 0;
+          if (item) openTradeRequestModal(item, hid);
+        });
+      });
+    } else if (sf.subtab === "inbox") {
+      // Sub-Tab: Real-Time Trade Requests & Notifications Inbox
+      if (!STATE.authUser) {
+        container.innerHTML = `
+          ${bannerHtml}
+          <div class="coming-soon-hero" style="padding:32px 24px;">
+            <div class="shard-torii-badge" style="width:58px;height:58px;">
+              <img src="/assets/icons/guild_icon.png" alt="" style="width:40px;height:40px;" />
+            </div>
+            <h3 style="margin:0;font-size:17px;">${esc(ui("authModalTitle"))}</h3>
+            <p style="margin:0;max-width:520px;font-size:13px;color:var(--text-secondary);line-height:1.6;">${esc(ui("authModalDesc"))}</p>
+            <button type="button" id="btnInboxSignIn" class="btn btn-primary" style="margin-top:6px;">${esc(ui("authSignInBtn"))}</button>
+          </div>`;
+        container.querySelector("#btnInboxSignIn")?.addEventListener("click", () => openAuthModal());
+      } else {
+        const uid = STATE.authUser.id;
+        const incoming = (STATE.tradeRequests || []).filter((r) => r.owner_id === uid);
+        const outgoing = (STATE.tradeRequests || []).filter((r) => r.requester_id === uid);
+        const pushGranted = "Notification" in window && Notification.permission === "granted";
+        const canAskPush = "Notification" in window && Notification.permission === "default";
+
+        const statusLabel = (st) => {
+          if (st === "accepted") return ui("tradeStatusAccepted");
+          if (st === "declined") return ui("tradeStatusDeclined");
+          if (st === "cancelled") return ui("tradeStatusCancelled");
+          return ui("tradeStatusPending");
+        };
+
+        const renderReqCard = (r, isIncoming) => {
+          const giveH = findHeroById(r.want_hero_id);
+          const takeH = r.offer_hero_id ? findHeroById(r.offer_hero_id) : null;
+          const hasHttp = /^https?:\/\//i.test(r.requester_contact || "");
+          const isUnread = isIncoming ? r.owner_unread : r.requester_unread;
+
+          return `
+            <div class="trade-req-card ${isUnread ? "is-unread" : ""}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:13.5px;font-weight:700;">${esc(r.requester_ign)}</span>
+                <span class="trade-status-pill st-${esc(r.status)}">${esc(statusLabel(r.status))}</span>
+              </div>
+
+              <div class="trade-req-pair">
+                <span style="font-size:11.5px;color:var(--text-secondary);">${esc(
+                  isIncoming ? ui("tradeGiveVerb") : ui("tradeYouGiveOutVerb")
+                )}</span>
+                ${
+                  giveH
+                    ? `<span class="trade-req-unit"><img src="${esc(giveH.avatar_url)}" alt="" /><span>${esc(t(giveH.name))} ×${
+                        r.shard_qty
+                      }</span></span>`
+                    : ""
+                }
+                <span style="color:var(--accent-gold);font-weight:700;">⇄</span>
+                <span style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("tradeTakeVerb"))}</span>
+                ${
+                  takeH
+                    ? `<span class="trade-req-unit"><img src="${esc(takeH.avatar_url)}" alt="" /><span>${esc(t(takeH.name))} ×${
+                        r.shard_qty
+                      }</span></span>`
+                    : `<span style="font-size:12px;font-weight:600;">${esc(ui("tradeFlexibleOption"))} ×${r.shard_qty}</span>`
+                }
+              </div>
+
+              ${r.message ? `<div class="wish-card-note" style="padding:6px 10px;">${esc(r.message)}</div>` : ""}
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${
+                    hasHttp
+                      ? `<a class="btn btn-xs" href="${esc(r.requester_contact)}" target="_blank" rel="noopener noreferrer">${
+                          ICONS.external
+                        }<span>${esc(ui("shardContactBtn"))}</span></a>`
+                      : r.requester_contact
+                      ? `<button type="button" class="btn btn-xs" data-copy="${esc(r.requester_contact)}">${ICONS.copy}<span>${esc(
+                          ui("shardContactBtn")
+                        )}</span></button>`
+                      : ""
+                  }
+                  <button type="button" class="btn btn-xs" data-copy="${esc(r.requester_ign)}">${ICONS.copy}<span>${esc(
+            ui("shardCopyIgnBtn")
+          )}</span></button>
+                </div>
+
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${
+                    isIncoming && r.status === "pending"
+                      ? `<button type="button" class="btn btn-xs btn-primary" data-trade-decide="accept" data-trade-id="${esc(r.id)}">${esc(
+                          ui("tradeAcceptBtn")
+                        )}</button>
+                         <button type="button" class="btn btn-xs" data-trade-decide="decline" data-trade-id="${esc(r.id)}">${esc(
+                          ui("tradeDeclineBtn")
+                        )}</button>`
+                      : isIncoming && r.status === "accepted"
+                      ? `<button type="button" class="btn btn-xs" data-trade-decide="restore" data-trade-id="${esc(r.id)}">${esc(
+                          ui("tradeRestoreBtn")
+                        )}</button>`
+                      : !isIncoming && r.status === "pending"
+                      ? `<button type="button" class="btn btn-xs" data-trade-cancel-own="${esc(r.id)}">${esc(ui("tradeCancelReqBtn"))}</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>`;
+        };
+
+        container.innerHTML = `
+          ${bannerHtml}
+          <div class="cloud-sync-strip is-synced" style="margin-bottom:14px;">
+            <span>${esc(ui("tradePushEnabledTag"))}</span>
+            ${
+              canAskPush && !pushGranted
+                ? `<button type="button" id="btnEnableBrowserPush" class="btn btn-xs btn-primary">${esc(ui("tradeEnablePushBtn"))}</button>`
+                : ""
+            }
+          </div>
+          <div class="trade-inbox-grid">
+            <section class="vault-panel-card">
+              <div class="section-kicker">${esc(ui("tradeInboxIncomingTitle"))}</div>
+              <div class="trade-req-list">
+                ${
+                  incoming.length
+                    ? incoming.map((r) => renderReqCard(r, true)).join("")
+                    : `<div style="font-size:12.6px;color:var(--text-muted);padding:12px 4px;">${esc(ui("tradeInboxEmptyIn"))}</div>`
+                }
+              </div>
+            </section>
+            <section class="vault-panel-card">
+              <div class="section-kicker">${esc(ui("tradeInboxOutgoingTitle"))}</div>
+              <div class="trade-req-list">
+                ${
+                  outgoing.length
+                    ? outgoing.map((r) => renderReqCard(r, false)).join("")
+                    : `<div style="font-size:12.6px;color:var(--text-muted);padding:12px 4px;">${esc(ui("tradeInboxEmptyOut"))}</div>`
+                }
+              </div>
+            </section>
+          </div>
+        `;
+
+        markVisibleTradeRequestsRead();
+
+        container.querySelector("#btnEnableBrowserPush")?.addEventListener("click", async () => {
+          try {
+            await Notification.requestPermission();
+            renderShardsView(container);
+          } catch {}
+        });
+
+        container.querySelectorAll("[data-trade-decide]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const rid = btn.dataset.tradeId;
+            const dec = btn.dataset.tradeDecide;
+            try {
+              const { error } = await STATE.sbClient.rpc("owner_respond_trade_request", {
+                p_request_id: rid,
+                p_decision: dec,
+              });
+              if (error) {
+                if (String(error.message || "").includes("INSUFFICIENT_SHARDS")) {
+                  showToast(ui("toastTradeInsufficient"));
+                }
+                return;
+              }
+              await Promise.all([fetchTradeRequests(), fetchShardListings()]);
+              renderShardsView(container);
+              if (dec === "accept") showToast(ui("toastTradeAccepted"));
+              else if (dec === "decline") showToast(ui("toastTradeDeclined"));
+              else if (dec === "restore") showToast(ui("toastTradeRestored"));
+            } catch {}
+          });
+        });
+
+        container.querySelectorAll("[data-trade-cancel-own]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const rid = btn.dataset.tradeCancelOwn;
+            try {
+              await STATE.sbClient.from("shard_trade_requests").delete().eq("id", rid).eq("requester_id", uid);
+              await Promise.all([fetchTradeRequests(), fetchShardListings()]);
+              renderShardsView(container);
+            } catch {}
+          });
+        });
+      }
     } else {
       // Sub-Tab 2: Personal Shard Vault & Live In-Game Poster Builder
       const v = STATE.shardVault;
@@ -5403,6 +6079,7 @@
         closeWelcomeModal();
         closeShardModal();
         closeAuthModal();
+        closeTradeReqModal();
       }
     });
   }
@@ -5501,6 +6178,11 @@
     document.getElementById("btnCloseAuthModal")?.addEventListener("click", closeAuthModal);
     document.getElementById("authModalOverlay")?.addEventListener("click", (e) => {
       if (e.target.id === "authModalOverlay") closeAuthModal();
+    });
+
+    document.getElementById("btnCloseTradeReqModal")?.addEventListener("click", closeTradeReqModal);
+    document.getElementById("tradeReqModalOverlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "tradeReqModalOverlay") closeTradeReqModal();
     });
 
     document.getElementById("btnOpenWelcome")?.addEventListener("click", openWelcomeModal);

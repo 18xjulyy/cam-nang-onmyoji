@@ -187,6 +187,21 @@
     </div>
   </div>
 
+  <!-- Send Trade Request Modal -->
+  <div id="tradeReqModalOverlay" class="drawer-overlay" hidden>
+    <div id="tradeReqModalCard" class="auth-modal-card" style="width:min(540px,100%);" role="dialog" aria-modal="true">
+      <div class="drawer-topbar">
+        <span id="tradeReqModalKicker" class="drawer-kicker">Gửi Yêu Cầu Đổi Mảnh Thức Thần</span>
+        <button id="btnCloseTradeReqModal" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="tradeReqModalBody" class="auth-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Real Google & Facebook OAuth Sign-In Modal -->
   <div id="authModalOverlay" class="drawer-overlay" hidden>
     <div id="authModalCard" class="auth-modal-card" role="dialog" aria-modal="true">
