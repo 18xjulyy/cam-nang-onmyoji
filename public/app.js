@@ -85,7 +85,7 @@
       scheduleTitle: "Khung Giờ Chiến Đấu Hàng Ngày",
       metaShowcaseKicker: "THỨC THẦN CHỦ LỰC",
       metaShowcaseTitle: "Đội Ngũ Thức Thần Trọng Tâm 2026",
-      viewAllShikigami: "Xem toàn bộ {n} thức thần",
+      viewAllShikigami: "Xem toàn bộ thức thần",
       collabTag: "Collab",
       todayTag: "Hôm nay",
       thisWeekTag: "Tuần này",
@@ -204,7 +204,7 @@
       scheduleTitle: "Daily Combat Windows",
       metaShowcaseKicker: "META VANGUARD",
       metaShowcaseTitle: "2026 Tier-0 Featured Shikigami",
-      viewAllShikigami: "Browse all {n} Shikigami",
+      viewAllShikigami: "Browse all Shikigami",
       collabTag: "Collab",
       todayTag: "Today",
       thisWeekTag: "This Week",
@@ -323,7 +323,7 @@
       scheduleTitle: "每日玩法开放时段",
       metaShowcaseKicker: "版本核心式神",
       metaShowcaseTitle: "2026 版本主流核心式神",
-      viewAllShikigami: "查看全部 {n} 位式神",
+      viewAllShikigami: "查看全部式神",
       collabTag: "联动",
       todayTag: "今日",
       thisWeekTag: "本周词缀",
@@ -441,6 +441,10 @@
     return tierStr;
   }
 
+  function cleanTeamTitle(field) {
+    return t(field).replace(/\s*[\(（]BV1[0-9A-Za-z]+[\)）]\s*$/i, "").trim();
+  }
+
   function cleanScheduleText(obj) {
     const raw = t(obj);
     if (STATE.lang === "zh") {
@@ -554,7 +558,8 @@
 
     document.getElementById("brandTitle").textContent = ui("brandTitle");
     document.getElementById("brandSubtitle").textContent = ui("brandSubtitle");
-    document.getElementById("navGroupMain").textContent = ui("navGroup");
+    const navGrpEl = document.getElementById("navGroupMain");
+    if (navGrpEl) navGrpEl.textContent = ui("navGroup");
     document.getElementById("lblLocalClock").textContent = ui("localClock");
     document.getElementById("lblServerClock").textContent = ui("serverClock");
     document.getElementById("globalSearchInput").placeholder = ui("searchPlaceholder");
@@ -571,15 +576,14 @@
       btn.classList.toggle("active", btn.dataset.lang === STATE.lang);
     });
 
-    const counts = STATE.hub ? STATE.hub.counts : { shikigami: 222, souls: 78, draft: 70 };
     const navDefs = [
-      { id: "overview", label: ui("navOverview"), icon: ICONS.overview, count: "" },
-      { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter, count: "7" },
-      { id: "uber", label: ui("navUber"), icon: ICONS.uber, count: ui("uberNavBadge"), isSoon: true },
-      { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami, count: String(counts.shikigami) },
-      { id: "souls", label: ui("navSouls"), icon: ICONS.souls, count: String(counts.souls) },
-      { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp, count: String(counts.draft) },
-      { id: "builder", label: ui("navBuilder"), icon: ICONS.builder, count: "6" },
+      { id: "overview", label: ui("navOverview"), icon: ICONS.overview },
+      { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter },
+      { id: "uber", label: ui("navUber"), icon: ICONS.uber, badge: ui("uberNavBadge") },
+      { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami },
+      { id: "souls", label: ui("navSouls"), icon: ICONS.souls },
+      { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp },
+      { id: "builder", label: ui("navBuilder"), icon: ICONS.builder },
     ];
 
     const currentDef = navDefs.find((n) => n.id === STATE.view) || navDefs[0];
@@ -591,7 +595,7 @@
         (n) => `
         <button type="button" class="nav-item ${STATE.view === n.id ? "active" : ""}" data-nav="${n.id}">
           <span class="nav-item-left">${n.icon}<span>${esc(n.label)}</span></span>
-          ${n.count ? `<span class="${n.isSoon ? "nav-soon-badge" : "nav-count"}">${esc(n.count)}</span>` : ""}
+          ${n.badge ? `<span class="nav-soon-badge">${esc(n.badge)}</span>` : ""}
         </button>`
       )
       .join("");
@@ -711,7 +715,7 @@
               <h2 class="spotlight-title">${esc(t(todayBoss.name))}</h2>
             </div>
           </div>
-          <p class="spotlight-mech">${esc(buff ? t(buff.mechanic) : team ? t(team.title) : "")}</p>
+          <p class="spotlight-mech">${esc(buff ? t(buff.mechanic) : team ? cleanTeamTitle(team.title) : "")}</p>
           <div class="spotlight-actions">
             <button type="button" class="btn btn-primary" id="btnJumpTodayBoss">
               <span>${esc(ui("openFormationBtn"))}</span>
@@ -732,7 +736,7 @@
 
         <div class="spotlight-preview">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:12px;font-weight:700;color:var(--accent-gold);">${esc(team ? t(team.title) : "")}</span>
+            <span style="font-size:12px;font-weight:700;color:var(--accent-gold);">${esc(team ? cleanTeamTitle(team.title) : "")}</span>
           </div>
           <div class="spotlight-roster" style="--slot-count: ${team ? team.members.length : 5};">${rosterHtml}</div>
           ${
@@ -768,7 +772,7 @@
           <h2 class="section-title">${esc(ui("metaShowcaseTitle"))}</h2>
         </div>
         <button type="button" class="btn" id="btnBrowseAllHeroes">
-          <span>${esc(ui("viewAllShikigami").replace("{n}", String(hub.counts.shikigami)))}</span>
+          <span>${esc(ui("viewAllShikigami"))}</span>
           ${ICONS.arrowRight}
         </button>
       </div>
@@ -961,9 +965,8 @@
                 <span class="tag tag-gold">${esc(t(boss.day_full))}</span>
                 ${buff ? `<span class="tag tag-vermilion">${esc(t(buff.name))}</span>` : ""}
                 <span class="tag tag-jade">${esc(t(team.score_badge))}</span>
-                <span class="tag mono">${esc(team.bvid)}</span>
               </div>
-              <h2 class="formation-title">${esc(t(team.title))}</h2>
+              <h2 class="formation-title">${esc(cleanTeamTitle(team.title))}</h2>
             </div>
             <div class="formation-actions">
               <button type="button" class="btn" id="btnLoadTeamToBuilder">${ICONS.builder}<span>${esc(ui("loadBuilderBtn"))}</span></button>
@@ -1273,9 +1276,9 @@
   function renderSouls(container) {
     const sf = STATE.soulFilter;
     const subtabs = [
-      { id: "souls", label: `${ui("tabSouls")} (${STATE.hub.souls.length})` },
-      { id: "bondlings", label: `${ui("tabBondlings")} (${STATE.hub.bondlings.length})` },
-      { id: "champions", label: `${ui("tabChampions")} (${STATE.hub.champions.length})` },
+      { id: "souls", label: ui("tabSouls") },
+      { id: "bondlings", label: ui("tabBondlings") },
+      { id: "champions", label: ui("tabChampions") },
     ];
 
     let bodyHtml = "";
@@ -1431,8 +1434,8 @@
     const pf = STATE.pvpFilter;
     const subtabs = [
       { id: "duel", label: ui("pvpTabDuel") },
-      { id: "draft", label: `${ui("pvpTabDraft")} (${STATE.hub.draft_duel.length})` },
-      { id: "demon", label: `${ui("pvpTabDemon")} (${STATE.hub.demon_duel.length})` },
+      { id: "draft", label: ui("pvpTabDraft") },
+      { id: "demon", label: ui("pvpTabDemon") },
     ];
 
     let contentHtml = "";
@@ -1514,7 +1517,6 @@
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span class="rarity-pill rarity-${esc(d.rarity)}">${esc(d.rarity)}</span>
                     <span class="tag ${d.is_trap ? "tag-vermilion" : "tag-gold"}">${esc(formatTierLabel(d.tier))}</span>
-                    <span class="tag mono">${esc(ui("scoreLabel"))}: ${d.base_score}</span>
                   </div>
                   <div class="soul-card-title">${esc(t(d.name))}</div>
                   ${d.best_souls ? `<div style="font-size:11.8px;color:var(--accent-gold);">${esc(t(d.best_souls))}</div>` : ""}
