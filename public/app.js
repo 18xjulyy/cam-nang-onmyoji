@@ -272,6 +272,8 @@
       shardAddWishBtn: "+ Thêm mục tiêu cầu",
       shardVaultOffersTitle: "Kho Mảnh Dư Mang Đổi (Bấm Avatar Để Thêm)",
       shardOffersSelectedLabel: "Mảnh đã chọn mang đổi (nhập số lượng mảnh đang có):",
+      shardOffersEmptyHint: "Kho mảnh mang đổi đang trống — hãy bấm vào avatar thức thần ở trên để tự tạo kho riêng cho tài khoản của bạn.",
+      shardClearOffersBtn: "Xóa hết kho mảnh",
       shardPreviewKicker: "XEM TRƯỚC BẢNG ĐỔI MẢNH CHUẨN TRONG GAME",
       shardPreviewTitle: "Bảng Cầu Nguyện & Đổi Mảnh Thức Thần",
       shardExportPngBtn: "Tải Ảnh Bảng Đổi Mảnh HD (.PNG)",
@@ -595,6 +597,8 @@
       shardAddWishBtn: "+ Add Wish Target",
       shardVaultOffersTitle: "Excess Shards for Trade (Click Portrait to Add)",
       shardOffersSelectedLabel: "Selected Shards to Offer (set available quantity):",
+      shardOffersEmptyHint: "Your offered shard vault is empty — click any Shikigami portrait above to build your personal trade inventory.",
+      shardClearOffersBtn: "Clear All Shards",
       shardPreviewKicker: "IN-GAME STYLE SHARD BOARD PREVIEW",
       shardPreviewTitle: "Shikigami Shard Wish & Trade Sheet",
       shardExportPngBtn: "Download HD Trade Poster (.PNG)",
@@ -918,6 +922,8 @@
       shardAddWishBtn: "+ 添加祈愿式神",
       shardVaultOffersTitle: "多余可换碎片库（点击式神头像添加）",
       shardOffersSelectedLabel: "已选可换碎片（填写当前拥有片数）：",
+      shardOffersEmptyHint: "当前可换碎片库为空 — 请点击上方式神头像创建属于您账号的专属碎片库。",
+      shardClearOffersBtn: "清空已选碎片",
       shardPreviewKicker: "游戏内祈愿风格实时预览",
       shardPreviewTitle: "式神契约书碎片祈愿交换单",
       shardExportPngBtn: "下载高清换片海报 (.PNG)",
@@ -1012,6 +1018,63 @@
   const ROLE_KEYS = ["all", "dps", "orb", "sustain", "cc_speed"];
   const SOUL_CATS = ["all", "boss", "atk", "crit", "hp", "def", "hit", "res"];
 
+  function createEmptyShardVault() {
+    return {
+      ign: "",
+      guildName: "",
+      server: "global",
+      guildRule: "flexible",
+      ratio: "1:1",
+      contactUrl: "",
+      note: "",
+      wishes: [],
+      offers: [],
+    };
+  }
+
+  function isLegacyDemoOffer(o) {
+    const hid = Number(o?.heroid);
+    const cnt = Number(o?.count);
+    return (
+      (hid === 591 && cnt === 24) ||
+      (hid === 554 && cnt === 18) ||
+      (hid === 557 && cnt === 30) ||
+      (hid === 389 && cnt === 15)
+    );
+  }
+
+  function sanitizePersonalVault(raw) {
+    const base = createEmptyShardVault();
+    if (!raw || typeof raw !== "object") return base;
+    const rawOffers = Array.isArray(raw.offers) ? raw.offers : [];
+    const allFourLegacy =
+      rawOffers.length >= 4 &&
+      [591, 554, 557, 389].every((id) => rawOffers.some((x) => Number(x?.heroid) === id && isLegacyDemoOffer(x)));
+    const cleanOffers = allFourLegacy ? rawOffers.filter((x) => !isLegacyDemoOffer(x)) : rawOffers;
+
+    const rawWishes = Array.isArray(raw.wishes) ? raw.wishes : [];
+    const isSingleLegacyWish =
+      rawWishes.length === 1 && Number(rawWishes[0]?.heroid) === 596 && Number(rawWishes[0]?.curCount) === 12;
+    const cleanWishes = isSingleLegacyWish ? [] : rawWishes;
+
+    return {
+      ign: String(raw.ign || ""),
+      guildName: String(raw.guildName || ""),
+      server: raw.server || "global",
+      guildRule: raw.guildRule || "flexible",
+      ratio: raw.ratio || "1:1",
+      contactUrl: String(raw.contactUrl || ""),
+      note: String(raw.note || ""),
+      wishes: cleanWishes,
+      offers: cleanOffers,
+    };
+  }
+
+  try {
+    // Purge legacy shared key that used to pre-seed demo shards across accounts
+    localStorage.removeItem("onmyoji_shard_vault_v1");
+  } catch {}
+
   const STATE = {
     hub: null,
     lang: localStorage.getItem("onmyoji_lang") || "vi",
@@ -1053,28 +1116,7 @@
     oauthExternalSettings: null,
     authNoticeMsg: "",
     _vaultSyncTimer: null,
-    shardVault: (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem("onmyoji_shard_vault_v1") || "null");
-        if (saved && Array.isArray(saved.wishes) && Array.isArray(saved.offers)) return saved;
-      } catch {}
-      return {
-        ign: "",
-        guildName: "",
-        server: "global",
-        guildRule: "flexible",
-        ratio: "1:1",
-        contactUrl: "",
-        note: "",
-        wishes: [{ heroid: 596, curCount: 12, maxCount: 50, bowlOpened: true }],
-        offers: [
-          { heroid: 591, count: 24 },
-          { heroid: 554, count: 18 },
-          { heroid: 557, count: 30 },
-          { heroid: 389, count: 15 },
-        ],
-      };
-    })(),
+    shardVault: createEmptyShardVault(),
     builderSlots: [
       { heroid: 596, soulId: 300019, spd: 192 },
       { heroid: 554, soulId: 300079, spd: 182 },
@@ -5019,35 +5061,42 @@
     }
   }
 
+  function getVaultLocalStorageKey() {
+    return STATE.authUser?.id ? `onmyoji_shard_vault_u_${STATE.authUser.id}` : "onmyoji_shard_vault_guest_v2";
+  }
+
   async function loadCloudShardVault() {
-    if (!STATE.sbClient || !STATE.authUser) return;
+    if (!STATE.sbClient || !STATE.authUser) {
+      STATE.shardVault = createEmptyShardVault();
+      return;
+    }
+    const uid = STATE.authUser.id;
+    // Always start with an isolated empty vault before hydrating this specific account
+    STATE.shardVault = createEmptyShardVault();
     try {
       const { data, error } = await STATE.sbClient
         .from("user_shard_vaults")
         .select("*")
-        .eq("user_id", STATE.authUser.id)
+        .eq("user_id", uid)
         .maybeSingle();
       if (!error && data) {
-        STATE.shardVault = {
-          ign: data.ign || STATE.shardVault.ign || "",
+        STATE.shardVault = sanitizePersonalVault({
+          ign: data.ign || "",
           guildName: data.guild_name || "",
           server: data.server || "global",
           guildRule: data.guild_rule || "flexible",
           ratio: data.ratio || "1:1",
           contactUrl: data.contact_url || "",
           note: data.note || "",
-          wishes: Array.isArray(data.wishes) && data.wishes.length ? data.wishes : STATE.shardVault.wishes,
-          offers: Array.isArray(data.offers) ? data.offers : STATE.shardVault.offers,
-        };
+          wishes: Array.isArray(data.wishes) ? data.wishes : [],
+          offers: Array.isArray(data.offers) ? data.offers : [],
+        });
         try {
-          localStorage.setItem("onmyoji_shard_vault_v1", JSON.stringify(STATE.shardVault));
+          localStorage.setItem(getVaultLocalStorageKey(), JSON.stringify(STATE.shardVault));
         } catch {}
       } else if (!error && !data) {
-        // Seed user's existing local vault to cloud on first sign-in
-        const uInfo = getAuthUserDisplay(STATE.authUser);
-        if (!STATE.shardVault.ign && uInfo.name) {
-          STATE.shardVault.ign = uInfo.name;
-        }
+        // Brand-new account starts with its own completely empty vault (no pre-filled shards!)
+        STATE.shardVault = createEmptyShardVault();
         saveShardVaultLocal();
       }
     } catch {}
@@ -5055,17 +5104,18 @@
 
   function saveShardVaultLocal() {
     try {
-      localStorage.setItem("onmyoji_shard_vault_v1", JSON.stringify(STATE.shardVault));
+      localStorage.setItem(getVaultLocalStorageKey(), JSON.stringify(STATE.shardVault));
     } catch {}
     if (STATE.sbClient && STATE.authUser) {
+      const targetUid = STATE.authUser.id;
       clearTimeout(STATE._vaultSyncTimer);
       STATE._vaultSyncTimer = setTimeout(async () => {
-        if (!STATE.sbClient || !STATE.authUser) return;
+        if (!STATE.sbClient || !STATE.authUser || STATE.authUser.id !== targetUid) return;
         const v = STATE.shardVault;
         try {
           await STATE.sbClient.from("user_shard_vaults").upsert(
             {
-              user_id: STATE.authUser.id,
+              user_id: targetUid,
               ign: String(v.ign || "").slice(0, 60),
               guild_name: String(v.guildName || "").slice(0, 60),
               server: ["global", "asia", "cn", "jp", "twhk"].includes(v.server) ? v.server : "global",
@@ -5079,7 +5129,7 @@
             { onConflict: "user_id" }
           );
         } catch {}
-      }, 450);
+      }, 350);
     }
   }
 
@@ -5277,7 +5327,9 @@
           openShardPostModal({ wantHeroId: hid });
         }
       } else if (!nextId) {
+        clearTimeout(STATE._vaultSyncTimer);
         STATE.tradeRequests = [];
+        STATE.shardVault = createEmptyShardVault();
       }
       renderAuthHeader();
       if (STATE.view === "shards") renderViewport();
@@ -5508,7 +5560,10 @@
             draft.haveShards.length
               ? `
             <div style="margin-top:9px;">
-              <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:6px;">${esc(ui("shardOffersSelectedLabel"))}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <span style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("shardOffersSelectedLabel"))}</span>
+                <button type="button" id="btnModalClearOffers" class="btn btn-xs">${esc(ui("shardClearOffersBtn"))}</button>
+              </div>
               <div class="vault-owned-chips">
                 ${draft.haveShards
                   .map((o) => {
@@ -5525,7 +5580,9 @@
                   .join("")}
               </div>
             </div>`
-              : ""
+              : `<div style="margin-top:8px;font-size:12px;color:var(--text-muted);font-style:italic;">${esc(
+                  ui("shardOffersEmptyHint")
+                )}</div>`
           }
         </div>
 
@@ -5716,6 +5773,12 @@
         });
       });
 
+      bodyEl.querySelector("#btnModalClearOffers")?.addEventListener("click", () => {
+        syncTextDraft();
+        draft.haveShards = [];
+        renderModalForm();
+      });
+
       bodyEl.querySelectorAll("[data-modal-rm-offer]").forEach((b) => {
         b.addEventListener("click", () => {
           syncTextDraft();
@@ -5761,6 +5824,10 @@
     STATE.shardVault.contactUrl = (draft.contactUrl || "").trim();
     STATE.shardVault.note = (draft.note || "").trim();
     STATE.shardVault.wishes = cleanWishes.map((w) => ({ ...w }));
+    STATE.shardVault.offers = (draft.haveShards || []).map((o) => ({
+      heroid: Number(o.heroid),
+      count: Math.max(0, Number(o.count) ?? 1),
+    }));
     saveShardVaultLocal();
 
     const uInfo = getAuthUserDisplay(STATE.authUser);
@@ -7204,7 +7271,10 @@
                 (v.offers || []).length
                   ? `
                 <div style="margin-top:10px;">
-                  <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:6px;">${esc(ui("shardOffersSelectedLabel"))}</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <span style="font-size:11.5px;color:var(--text-secondary);">${esc(ui("shardOffersSelectedLabel"))}</span>
+                    <button type="button" id="btnVaultClearOffers" class="btn btn-xs">${esc(ui("shardClearOffersBtn"))}</button>
+                  </div>
                   <div class="vault-owned-chips">
                     ${v.offers
                       .map((o, idx) => {
@@ -7221,7 +7291,9 @@
                       .join("")}
                   </div>
                 </div>`
-                  : ""
+                  : `<div style="margin-top:9px;font-size:12px;color:var(--text-muted);font-style:italic;">${esc(
+                      ui("shardOffersEmptyHint")
+                    )}</div>`
               }
             </div>
           </div>
@@ -7453,6 +7525,13 @@
               renderShardsView(container);
             }
           });
+        });
+
+        container.querySelector("#btnVaultClearOffers")?.addEventListener("click", () => {
+          readProfile();
+          v.offers = [];
+          saveShardVaultLocal();
+          renderShardsView(container);
         });
 
         container.querySelectorAll("[data-voffer-rm]").forEach((b) => {
