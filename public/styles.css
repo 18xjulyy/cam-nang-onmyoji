@@ -4644,6 +4644,31 @@ img {
   cursor: not-allowed;
 }
 
+.trade-missing-wanted-alert {
+  margin-top: 8px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(223, 84, 64, 0.12);
+  border: 1px solid rgba(223, 84, 64, 0.45);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12.2px;
+  line-height: 1.5;
+}
+
+.btn.is-lacking-shard {
+  border-color: rgba(223, 84, 64, 0.38);
+  color: var(--text-secondary);
+  background: rgba(223, 84, 64, 0.08);
+}
+
+.btn.is-lacking-shard:hover {
+  border-color: rgba(223, 84, 64, 0.62);
+  color: var(--text-primary);
+}
+
 .vault-gate-callout {
   background: linear-gradient(135deg, rgba(212, 175, 114, 0.16), rgba(223, 84, 64, 0.1));
   border: 1.5px solid var(--accent-gold);

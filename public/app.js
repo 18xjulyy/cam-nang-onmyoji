@@ -296,7 +296,13 @@
       vaultGateCancelBtn: "Để sau",
       tradeYourVaultHas: "★ Kho bạn có",
       tradeYourVaultZero: "Kho bạn: 0",
-      tradeOrProposeVaultLabel: "Hoặc đề xuất mảnh khác đang có trong Kho Mảnh của bạn:",
+      tradeNoMatchingShardBtn: "Thiếu mảnh chủ bài cầu",
+      tradeMissingWantedBanner: "Bạn hiện không có mảnh nào mà chủ bài đang cầu trong Kho Mảnh Cá Nhân (Kho bạn: 0) nên không thể gửi yêu cầu đổi. Nếu bạn đang có mảnh này trong game, hãy cập nhật vào Kho Mảnh trước.",
+      tradeUpdateVaultBtn: "+ Cập nhật Kho Mảnh Cá Nhân",
+      tradeSameHeroBlocked: "Trùng mảnh giao",
+      toastRequesterMissingShard: "Bạn không có đủ số lượng mảnh chủ bài đang cầu trong Kho Mảnh Cá Nhân!",
+      toastOwnerAcceptRequesterEmpty: "Người gửi hiện không có đủ mảnh này trong Kho Mảnh Cá Nhân để chốt kèo!",
+      toastSameHeroSwap: "Không thể đổi hai mảnh cùng một Thức Thần cho nhau!",
       tradeVaultAttachedNote: "✓ Tự động đính kèm hồ sơ Kho Mảnh của bạn để chủ bài đối chiếu",
       tradeReqVaultSnapshotTitle: "KHO MẢNH HIỆN CÓ CỦA NGƯỜI GỬI",
       toastPosterReady: "Đã xuất ảnh Bảng Đổi Mảnh HD (.PNG)!",
@@ -633,7 +639,13 @@
       vaultGateCancelBtn: "Dismiss",
       tradeYourVaultHas: "★ Your vault:",
       tradeYourVaultZero: "Your vault: 0",
-      tradeOrProposeVaultLabel: "Or propose another shard from your Personal Shard Vault:",
+      tradeNoMatchingShardBtn: "Missing Wanted Shard",
+      tradeMissingWantedBanner: "You do not have any of the shards the owner is wishing for in your Personal Shard Vault (Your vault: 0), so you cannot send a trade request. If you own this shard in-game, add it to your Vault first.",
+      tradeUpdateVaultBtn: "+ Update My Shard Vault",
+      tradeSameHeroBlocked: "Same shard",
+      toastRequesterMissingShard: "You do not have enough of the owner's requested shard in your Personal Shard Vault!",
+      toastOwnerAcceptRequesterEmpty: "The requester does not currently have enough of this shard in their Personal Shard Vault!",
+      toastSameHeroSwap: "Cannot trade the exact same Shikigami shard for itself!",
       tradeVaultAttachedNote: "✓ Your Personal Shard Vault inventory will be attached for the owner to verify",
       tradeReqVaultSnapshotTitle: "REQUESTER'S AVAILABLE SHARD VAULT",
       toastPosterReady: "HD Shard Trade Poster (.PNG) downloaded!",
@@ -970,7 +982,13 @@
       vaultGateCancelBtn: "稍后再说",
       tradeYourVaultHas: "★ 您的库存：",
       tradeYourVaultZero: "您的库存：0",
-      tradeOrProposeVaultLabel: "或从您的个人碎片库中提议其他碎片：",
+      tradeNoMatchingShardBtn: "缺少帖主祈愿碎片",
+      tradeMissingWantedBanner: "您的个人碎片库中暂无帖主祈愿的目标碎片（您的库存：0），因此无法发起换片请求。若您游戏内拥有该碎片，请先前往个人碎片库添加。",
+      tradeUpdateVaultBtn: "+ 前往更新我的碎片库",
+      tradeSameHeroBlocked: "同式神不可互换",
+      toastRequesterMissingShard: "您的个人碎片库中缺少帖主祈愿的目标碎片或数量不足！",
+      toastOwnerAcceptRequesterEmpty: "申请人个人碎片库中该目标碎片数量不足，无法确认交易！",
+      toastSameHeroSwap: "不能用同一种式神碎片进行互换！",
       tradeVaultAttachedNote: "✓ 将自动附带您的可换碎片库清单供帖主核对",
       tradeReqVaultSnapshotTitle: "申请人当前可换碎片库",
       toastPosterReady: "已导出高清换片海报 (.PNG)！",
@@ -5141,13 +5159,13 @@
     } catch {}
   }
 
-  function redirectToVaultSetupForAction(resumePayload) {
+  function redirectToVaultSetupForAction(resumePayload, customToast = "") {
     setPendingTradeResume(resumePayload);
     STATE.view = "shards";
     STATE.shardFilter.subtab = "vault";
     renderChrome();
     renderViewport();
-    showToast(ui("toastNeedVaultBeforeTrade"));
+    showToast(customToast || ui("toastNeedVaultBeforeTrade"));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -5375,8 +5393,7 @@
         } else if (payload.eventType === "UPDATE" && nr.requester_id === uid && nr.status === "accepted" && nr.requester_unread) {
           fireBrowserTradeNotification(ui("notifAcceptedToast"));
         }
-        await fetchTradeRequests();
-        await fetchShardListings();
+        await Promise.all([loadCloudShardVault(), fetchTradeRequests(), fetchShardListings()]);
         if (STATE.view === "shards") renderViewport();
       })
       .subscribe();
@@ -5482,13 +5499,23 @@
   }
 
   function evaluateListingMatch(item) {
-    const myWishIds = new Set((STATE.shardVault.wishes || []).map((w) => Number(w.heroid)));
-    const myOfferIds = new Set((STATE.shardVault.offers || []).map((o) => Number(o.heroid)));
+    const myWishIds = new Set(
+      (STATE.shardVault.wishes || [])
+        .filter((w) => Number(w.heroid) > 0 && (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0)
+        .map((w) => Number(w.heroid))
+    );
+    const myOfferIds = new Set(
+      (STATE.shardVault.offers || [])
+        .filter((o) => Number(o.heroid) > 0 && Number(o.count) > 0)
+        .map((o) => Number(o.heroid))
+    );
     const theyHaveMyWish = (item.haveShards || []).some((o) => Number(o.count) > 0 && myWishIds.has(Number(o.heroid)));
     const itemWishes = Array.isArray(item.wantWishes) && item.wantWishes.length
       ? item.wantWishes
-      : [{ heroid: item.wantHeroId }];
-    const theyWantMyOffer = itemWishes.some((w) => myOfferIds.has(Number(w.heroid)));
+      : [{ heroid: item.wantHeroId, curCount: item.curCount, maxCount: item.maxCount }];
+    const theyWantMyOffer = itemWishes.some(
+      (w) => myOfferIds.has(Number(w.heroid)) && (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0
+    );
     return {
       is2Way: theyHaveMyWish && theyWantMyOffer,
       theyHaveMyWish,
@@ -6389,27 +6416,31 @@
       Array.isArray(listing.wantWishes) && listing.wantWishes.length
         ? listing.wantWishes
         : [{ heroid: listing.wantHeroId, curCount: listing.curCount, maxCount: listing.maxCount }];
-    const matchedVaultWish = listingWishes.find(
-      (w) => myOfferMap.get(Number(w.heroid)) > 0 && (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0
-    );
-    const firstIncompleteWish =
-      matchedVaultWish ||
-      listingWishes.find((w) => (Number(w.maxCount) || 50) - (Number(w.curCount) || 0) > 0) ||
-      listingWishes[0];
-    const listingWishIdSet = new Set(listingWishes.map((w) => Number(w.heroid)));
-    const extraVaultProposals = myVaultOffers.filter((o) => !listingWishIdSet.has(Number(o.heroid)));
+    const eligibleGiveWishes = listingWishes.filter((w) => {
+      const hid = Number(w.heroid);
+      const myCnt = myOfferMap.get(hid) || 0;
+      const remain = (Number(w.maxCount) || 50) - (Number(w.curCount) || 0);
+      return myCnt > 0 && remain > 0;
+    });
 
     const offers = Array.isArray(listing.haveShards) ? listing.haveShards : [];
-    const firstAvail = offers.find((o) => Number(o.count) > 0);
-    const initHid =
-      preselectedOfferHid && offers.some((o) => Number(o.heroid) === Number(preselectedOfferHid) && Number(o.count) > 0)
-        ? Number(preselectedOfferHid)
-        : firstAvail
-        ? Number(firstAvail.heroid)
-        : 0;
+    const pickValidOfferHid = (giveHid, preferredHid = 0) => {
+      if (
+        preferredHid &&
+        Number(preferredHid) !== Number(giveHid) &&
+        offers.some((o) => Number(o.heroid) === Number(preferredHid) && Number(o.count) > 0)
+      ) {
+        return Number(preferredHid);
+      }
+      const availOther = offers.find((o) => Number(o.count) > 0 && Number(o.heroid) !== Number(giveHid));
+      return availOther ? Number(availOther.heroid) : 0;
+    };
+
+    const initGiveHid = eligibleGiveWishes.length ? Number(eligibleGiveWishes[0].heroid) : 0;
+    const initHid = pickValidOfferHid(initGiveHid, preselectedOfferHid);
 
     const form = {
-      giveHeroId: Number(firstIncompleteWish.heroid),
+      giveHeroId: initGiveHid,
       offerHeroId: initHid,
       qty: 10,
       ign: STATE.shardVault.ign || getAuthUserDisplay(STATE.authUser).name || "",
@@ -6421,20 +6452,41 @@
       listingWishes.find((w) => Number(w.heroid) === Number(form.giveHeroId)) || null;
 
     const getMaxAllowedQty = () => {
-      const gw = getSelectedGiveWish();
-      const wishRemain = gw ? Math.max(1, (Number(gw.maxCount) || 50) - (Number(gw.curCount) || 0)) : 50;
+      if (!form.giveHeroId) return 0;
       const myOwnedOfGive = myOfferMap.get(Number(form.giveHeroId)) || 0;
-      const giveCap = myOwnedOfGive > 0 ? Math.min(wishRemain, myOwnedOfGive) : wishRemain;
-      if (!form.offerHeroId) return giveCap;
+      if (myOwnedOfGive <= 0) return 0;
+      const gw = getSelectedGiveWish();
+      const wishRemain = gw ? Math.max(0, (Number(gw.maxCount) || 50) - (Number(gw.curCount) || 0)) : 0;
+      if (wishRemain <= 0) return 0;
+      const giveCap = Math.min(wishRemain, myOwnedOfGive);
+      if (!offers.length) return giveCap;
+      if (!form.offerHeroId || Number(form.offerHeroId) === Number(form.giveHeroId)) return 0;
       const found = offers.find((o) => Number(o.heroid) === Number(form.offerHeroId));
       const avail = found ? Math.max(0, Number(found.count) || 0) : 0;
-      return Math.max(1, Math.min(avail || 1, giveCap));
+      if (avail <= 0) return 0;
+      return Math.min(avail, giveCap);
     };
-    form.qty = Math.min(form.qty, getMaxAllowedQty());
+    const initMax = getMaxAllowedQty();
+    form.qty = initMax > 0 ? Math.min(form.qty, initMax) : 0;
 
     const paintModal = () => {
+      if (form.giveHeroId && Number(form.offerHeroId) === Number(form.giveHeroId)) {
+        form.offerHeroId = pickValidOfferHid(form.giveHeroId, 0);
+      }
       const maxAllowed = getMaxAllowedQty();
-      if (form.qty > maxAllowed) form.qty = maxAllowed;
+      if (maxAllowed <= 0) {
+        form.qty = 0;
+      } else {
+        if (form.qty <= 0) form.qty = Math.min(10, maxAllowed);
+        if (form.qty > maxAllowed) form.qty = maxAllowed;
+      }
+      const hasMatchingShard = eligibleGiveWishes.length > 0 && form.giveHeroId > 0;
+      const canSubmitTrade =
+        hasMatchingShard &&
+        maxAllowed >= 1 &&
+        form.qty >= 1 &&
+        form.qty <= maxAllowed &&
+        (!offers.length || (form.offerHeroId > 0 && Number(form.offerHeroId) !== Number(form.giveHeroId)));
 
       bodyEl.innerHTML = `
         <div class="vault-field">
@@ -6444,15 +6496,19 @@
               .map((w) => {
                 const wh = findHeroById(w.heroid);
                 if (!wh) return "";
-                const isSel = Number(form.giveHeroId) === Number(w.heroid);
                 const myCnt = myOfferMap.get(Number(w.heroid)) || 0;
+                const wishRemain = Math.max(0, (Number(w.maxCount) || 50) - (Number(w.curCount) || 0));
+                const canGive = myCnt > 0 && wishRemain > 0;
+                const isSel = canGive && Number(form.giveHeroId) === Number(w.heroid);
                 return `
-                  <div class="trade-pick-option ${isSel ? "active" : ""}" data-pick-give-hid="${w.heroid}">
+                  <div class="trade-pick-option ${isSel ? "active" : ""} ${!canGive ? "disabled" : ""}" data-pick-give-hid="${
+                  canGive ? w.heroid : ""
+                }">
                     <div style="display:flex;align-items:center;gap:8px;min-width:0;">
                       <img src="${esc(wh.avatar_url)}" alt="" style="width:30px;height:30px;border-radius:50%;flex-shrink:0;" />
                       <div style="min-width:0;">
                         <div style="font-size:13px;font-weight:700;">${esc(t(wh.name))}</div>
-                        <div style="font-size:11px;color:${myCnt > 0 ? "#4ade80" : "var(--text-muted)"};font-weight:600;">
+                        <div style="font-size:11px;color:${myCnt > 0 ? "#4ade80" : "#f87171"};font-weight:600;">
                           ${myCnt > 0 ? `${esc(ui("tradeYourVaultHas"))} ${myCnt} ${esc(ui("shardPieceUnit"))}` : esc(ui("tradeYourVaultZero"))}
                         </div>
                       </div>
@@ -6463,28 +6519,17 @@
               .join("")}
           </div>
           ${
-            extraVaultProposals.length
-              ? `<div style="margin-top:7px;">
-                  <div style="font-size:11.2px;color:var(--text-secondary);margin-bottom:5px;">${esc(ui("tradeOrProposeVaultLabel"))}</div>
-                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    ${extraVaultProposals
-                      .map((vo) => {
-                        const vh = findHeroById(vo.heroid);
-                        if (!vh) return "";
-                        const isSel = Number(form.giveHeroId) === Number(vo.heroid);
-                        return `
-                          <button type="button" class="offer-shard-chip ${isSel ? "is-search-hit" : ""}" data-pick-give-hid="${vo.heroid}">
-                            <img src="${esc(vh.avatar_url)}" alt="" style="width:24px;height:24px;" />
-                            <span style="font-size:11.8px;font-weight:600;">${esc(t(vh.name))}</span>
-                            <span class="offer-shard-qty">×${vo.count}</span>
-                          </button>`;
-                      })
-                      .join("")}
+            !hasMatchingShard
+              ? `<div class="trade-missing-wanted-alert">
+                  <div>${esc(ui("tradeMissingWantedBanner"))}</div>
+                  <div>
+                    <button type="button" id="btnJumpUpdateVaultFromModal" class="btn btn-xs btn-primary">${esc(
+                      ui("tradeUpdateVaultBtn")
+                    )}</button>
                   </div>
                 </div>`
-              : ""
+              : `<div class="vault-attached-proof">${esc(ui("tradeVaultAttachedNote"))} (${myVaultOffers.length})</div>`
           }
-          <div class="vault-attached-proof">${esc(ui("tradeVaultAttachedNote"))} (${myVaultOffers.length})</div>
         </div>
 
         <div class="vault-field">
@@ -6500,10 +6545,12 @@
                       const resv = Math.max(0, Number(o.reserved) || 0);
                       const pInfo = listing.pendingMap?.[String(o.heroid)];
                       const soldOut = avail <= 0;
-                      const isSel = Number(form.offerHeroId) === Number(o.heroid) && !soldOut;
+                      const isSameHero = form.giveHeroId > 0 && Number(o.heroid) === Number(form.giveHeroId);
+                      const blocked = soldOut || isSameHero || !hasMatchingShard;
+                      const isSel = !blocked && Number(form.offerHeroId) === Number(o.heroid);
                       return `
-                        <div class="trade-pick-option ${isSel ? "active" : ""} ${soldOut ? "disabled" : ""}" data-pick-trade-hid="${
-                        soldOut ? "" : o.heroid
+                        <div class="trade-pick-option ${isSel ? "active" : ""} ${blocked ? "disabled" : ""}" data-pick-trade-hid="${
+                        blocked ? "" : o.heroid
                       }">
                           <div style="display:flex;align-items:center;gap:8px;">
                             <img src="${esc(oh.avatar_url)}" alt="" style="width:30px;height:30px;border-radius:50%;" />
@@ -6511,7 +6558,9 @@
                           </div>
                           <div style="display:flex;align-items:center;gap:5px;">
                             ${
-                              soldOut
+                              isSameHero
+                                ? `<span class="offer-shard-sold">${esc(ui("tradeSameHeroBlocked"))}</span>`
+                                : soldOut
                                 ? `<span class="offer-shard-sold">${esc(ui("shardStockSoldOut"))}</span>`
                                 : `<span class="offer-shard-qty">${esc(ui("shardStockLeftPrefix"))} ${avail}</span>`
                             }
@@ -6525,51 +6574,80 @@
                         </div>`;
                     })
                     .join("")
-                : `<div class="trade-pick-option active" data-pick-trade-hid="0"><span>${esc(ui("tradeFlexibleOption"))}</span></div>`
+                : `<div class="trade-pick-option ${hasMatchingShard ? "active" : "disabled"}" data-pick-trade-hid="${
+                    hasMatchingShard ? "0" : ""
+                  }"><span>${esc(ui("tradeFlexibleOption"))}</span></div>`
             }
           </div>
         </div>
 
         <div class="vault-form-grid">
           <div class="vault-field">
-            <label>${esc(ui("tradeQtyLabel"))} (1 – ${maxAllowed})</label>
-            <input type="number" id="trQtyInput" class="vault-input mono" min="1" max="${maxAllowed}" value="${form.qty}" />
+            <label>${esc(ui("tradeQtyLabel"))} ${maxAllowed > 0 ? `(1 – ${maxAllowed})` : "(0)"}</label>
+            <input type="number" id="trQtyInput" class="vault-input mono" min="${maxAllowed > 0 ? 1 : 0}" max="${maxAllowed}" value="${
+        form.qty
+      }" ${!canSubmitTrade ? "disabled" : ""} />
           </div>
           <div class="vault-field">
             <label>${esc(ui("shardIgnLabel"))}</label>
-            <input type="text" id="trIgnInput" class="vault-input" value="${esc(form.ign)}" placeholder="${esc(ui("shardIgnPlaceholder"))}" />
+            <input type="text" id="trIgnInput" class="vault-input" value="${esc(form.ign)}" placeholder="${esc(ui("shardIgnPlaceholder"))}" ${
+        !canSubmitTrade ? "disabled" : ""
+      } />
           </div>
           <div class="vault-field is-full">
             <label>${esc(ui("shardContactLabel"))}</label>
             <input type="text" id="trContactInput" class="vault-input" value="${esc(form.contact)}" placeholder="${esc(
         ui("shardContactPlaceholder")
-      )}" />
+      )}" ${!canSubmitTrade ? "disabled" : ""} />
           </div>
           <div class="vault-field is-full">
             <label>${esc(ui("tradeMsgLabel"))}</label>
-            <input type="text" id="trMsgInput" class="vault-input" value="${esc(form.msg)}" placeholder="${esc(ui("tradeMsgPlaceholder"))}" />
+            <input type="text" id="trMsgInput" class="vault-input" value="${esc(form.msg)}" placeholder="${esc(ui("tradeMsgPlaceholder"))}" ${
+        !canSubmitTrade ? "disabled" : ""
+      } />
           </div>
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:9px;padding-top:4px;">
           <button type="button" id="btnCancelTradeReq" class="btn">${esc(ui("ariaClose"))}</button>
-          <button type="button" id="btnConfirmTradeReq" class="btn btn-primary" ${
-            offers.length && !form.offerHeroId ? "disabled" : ""
-          }>${esc(ui("tradeSubmitBtn"))}</button>
+          <button type="button" id="btnConfirmTradeReq" class="btn btn-primary" ${!canSubmitTrade ? "disabled" : ""}>${esc(
+        ui("tradeSubmitBtn")
+      )}</button>
         </div>
       `;
 
       const syncFields = () => {
-        form.qty = Math.max(1, Math.min(maxAllowed, Number(bodyEl.querySelector("#trQtyInput")?.value) || 1));
+        if (maxAllowed > 0) {
+          form.qty = Math.max(1, Math.min(maxAllowed, Number(bodyEl.querySelector("#trQtyInput")?.value) || 1));
+        } else {
+          form.qty = 0;
+        }
         form.ign = bodyEl.querySelector("#trIgnInput")?.value || "";
         form.contact = bodyEl.querySelector("#trContactInput")?.value || "";
         form.msg = bodyEl.querySelector("#trMsgInput")?.value || "";
       };
 
+      bodyEl.querySelector("#btnJumpUpdateVaultFromModal")?.addEventListener("click", () => {
+        closeTradeReqModal();
+        redirectToVaultSetupForAction(
+          {
+            type: "trade",
+            listingId: listing.id,
+            offerHid: preselectedOfferHid || form.offerHeroId || 0,
+          },
+          ui("toastRequesterMissingShard")
+        );
+      });
+
       bodyEl.querySelectorAll("[data-pick-give-hid]").forEach((el) => {
         el.addEventListener("click", () => {
+          const val = el.dataset.pickGiveHid;
+          if (!val) return;
           syncFields();
-          form.giveHeroId = Number(el.dataset.pickGiveHid);
+          form.giveHeroId = Number(val);
+          if (Number(form.offerHeroId) === Number(form.giveHeroId)) {
+            form.offerHeroId = pickValidOfferHid(form.giveHeroId, 0);
+          }
           paintModal();
         });
       });
@@ -6588,6 +6666,15 @@
 
       bodyEl.querySelector("#btnConfirmTradeReq")?.addEventListener("click", async () => {
         syncFields();
+        const ownedCnt = myOfferMap.get(Number(form.giveHeroId)) || 0;
+        if (!canSubmitTrade || !form.giveHeroId || ownedCnt < form.qty || form.qty < 1) {
+          showToast(ui("toastRequesterMissingShard"));
+          return;
+        }
+        if (form.offerHeroId > 0 && Number(form.offerHeroId) === Number(form.giveHeroId)) {
+          showToast(ui("toastSameHeroSwap"));
+          return;
+        }
         if (!form.ign.trim()) {
           showToast(ui("toastShardIgnReq"));
           bodyEl.querySelector("#trIgnInput")?.focus();
@@ -6603,7 +6690,7 @@
             listing_id: listing.id,
             owner_id: listing.userId,
             requester_id: STATE.authUser.id,
-            want_hero_id: Number(form.giveHeroId) || Number(listing.wantHeroId),
+            want_hero_id: Number(form.giveHeroId),
             offer_hero_id: Number(form.offerHeroId) || 0,
             shard_qty: form.qty,
             requester_ign: form.ign.trim().slice(0, 60),
@@ -6614,12 +6701,24 @@
               count: Number(o.count) || 1,
             })),
           });
-          if (!error) {
-            closeTradeReqModal();
-            await Promise.all([fetchTradeRequests(), fetchShardListings()]);
-            if (STATE.view === "shards") renderViewport();
-            showToast(ui("toastTradeReqSent"));
+          if (error) {
+            const em = String(error.message || "");
+            if (em.includes("REQUESTER_INSUFFICIENT_SHARD") || em.includes("INVALID_WANTED_SHARD")) {
+              showToast(ui("toastRequesterMissingShard"));
+              await loadCloudShardVault();
+              paintModal();
+            } else if (em.includes("SAME_SHIKIGAMI_SWAP")) {
+              showToast(ui("toastSameHeroSwap"));
+            } else if (em.includes("INSUFFICIENT_SHARDS")) {
+              showToast(ui("toastTradeInsufficient"));
+              await fetchShardListings();
+            }
+            return;
           }
+          closeTradeReqModal();
+          await Promise.all([fetchTradeRequests(), fetchShardListings()]);
+          if (STATE.view === "shards") renderViewport();
+          showToast(ui("toastTradeReqSent"));
         } catch {}
       });
     };
@@ -6873,9 +6972,13 @@
                     <div class="wish-foot-actions">
                       ${
                         !isMine && totalRemain > 0 && hasAnyAvailShard
-                          ? `<button type="button" class="btn btn-xs btn-primary" data-req-trade="${esc(item.id)}">
-                               <span>${esc(ui("tradeSendBtn"))}</span>
-                             </button>`
+                          ? STATE.authUser && hasValidPersonalShardVault() && !match.theyWantMyOffer
+                            ? `<button type="button" class="btn btn-xs is-lacking-shard" data-req-trade="${esc(item.id)}">
+                                 <span>${esc(ui("tradeNoMatchingShardBtn"))}</span>
+                               </button>`
+                            : `<button type="button" class="btn btn-xs btn-primary" data-req-trade="${esc(item.id)}">
+                                 <span>${esc(ui("tradeSendBtn"))}</span>
+                               </button>`
                           : ""
                       }
                       ${
@@ -7284,12 +7387,17 @@
                 p_decision: dec,
               });
               if (error) {
-                if (String(error.message || "").includes("INSUFFICIENT_SHARDS")) {
+                const em = String(error.message || "");
+                if (em.includes("REQUESTER_INSUFFICIENT_SHARD")) {
+                  showToast(ui("toastOwnerAcceptRequesterEmpty"));
+                } else if (em.includes("SAME_SHIKIGAMI_SWAP")) {
+                  showToast(ui("toastSameHeroSwap"));
+                } else if (em.includes("INSUFFICIENT_SHARDS")) {
                   showToast(ui("toastTradeInsufficient"));
                 }
                 return;
               }
-              await Promise.all([fetchTradeRequests(), fetchShardListings()]);
+              await Promise.all([loadCloudShardVault(), fetchTradeRequests(), fetchShardListings()]);
               renderShardsView(container);
               if (dec === "accept") showToast(ui("toastTradeAccepted"));
               else if (dec === "decline") showToast(ui("toastTradeDeclined"));
