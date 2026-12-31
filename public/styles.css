@@ -3703,6 +3703,160 @@ img {
   color: #0f7a4f;
 }
 
+/* Secret Zone Speedrun (Yoto Hime — Global Server Ready) */
+.secret-hero-banner {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.secret-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.secret-boss-portrait {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.secret-hero-title {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.secret-hero-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.secret-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.secret-mode-card {
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.secret-mode-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-1px);
+}
+
+.secret-mode-card.active {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.secret-mode-title {
+  font-size: 13.8px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.secret-mode-sub {
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.secret-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.secret-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.secret-stage-pill:hover {
+  border-color: var(--border-accent);
+}
+
+.secret-stage-pill.active {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.secret-stage-time {
+  font-size: 11.3px;
+  padding: 1.5px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .secret-stage-time {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.secret-stage-pill.active .secret-stage-time {
+  color: var(--accent-gold);
+}
+
+.secret-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.6px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 920px) {
+  .secret-mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .secret-hero-left {
+    align-items: flex-start;
+  }
+  .secret-boss-portrait {
+    width: 52px;
+    height: 52px;
+  }
+}
+
 /* Authentic In-Game Golden Shard Progress Bar (18 / 50) */
 .shard-progress-row {
   display: flex;

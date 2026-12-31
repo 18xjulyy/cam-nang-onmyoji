@@ -10,6 +10,7 @@
   const ICONS = {
     overview: `<img class="nav-game-icon" src="/assets/icons/collection_icon.png" alt="" />`,
     encounter: `<img class="nav-game-icon" src="/assets/icons/boss_icon.png" alt="" />`,
+    secretzone: `<img class="nav-game-icon" src="/assets/icons/secret_zone_icon.png" alt="" />`,
     uber: `<img class="nav-game-icon" src="/assets/icons/event_icon.png" alt="" />`,
     shikigami: `<img class="nav-game-icon" src="/assets/icons/units.png" alt="" />`,
     souls: `<img class="nav-game-icon" src="/assets/icons/souls_icon.png" alt="" />`,
@@ -44,6 +45,7 @@
       navGroup: "DANH MỤC",
       navOverview: "Tổng Quan",
       navEncounter: "Phùng Ma 7 Ngày",
+      navSecretZone: "Đua Tốc Bí Mật",
       navUber: "Siêu Quỷ Vương",
       uberNavBadge: "Sắp mở",
       uberKicker: "SỰ KIỆN TRỌNG ĐIỂM • SẮP RA MẮT",
@@ -88,6 +90,15 @@
       kindHero: "Thức Thần",
       kindSoul: "Ngự Hồn",
       kindBoss: "Boss Phùng Ma",
+      kindSecret: "Đua Tốc Bí Mật",
+      secretGlobalBadge: "100% Chuẩn Bản Global",
+      secretBannerKicker: "PHÓ BẢN BÍ MẬT • ĐUA TỐC BẢNG XẾP HẠNG TUẦN",
+      secretBannerTitle: "Yêu Đao Chi Bí Tịch — Giáo Án Đua Tốc Tầng 1 – 10 (Bản Global)",
+      secretBannerDesc: "Tổng hợp các biến thể đua tốc Yêu Đao Cơ mới nhất đã lọc bỏ hoàn toàn thức thần độc quyền máy chủ Trung để 100% sử dụng được trên bản Quốc Tế (Global): khắc chế phản sát thương 30% & Kính Cơ, kèm mốc chỉ số và nạp 1 chạm vào bàn Xếp Đội.",
+      secretModeKicker: "CHỌN PHƯƠNG ÁN ĐUA TỐC THEO KHO NGỰ HỒN",
+      secretStageKicker: "CHỌN CỤM TẦNG (TẦNG 1 – TẦNG 10)",
+      secretRulesTitle: "3 Mẹo Cắt Giây & Chống Tự Phản Chết Trên Máy Chủ Global",
+      secretCopySummaryBtn: "Sao chép tóm tắt đội hình",
       drawerHeader: "Hồ Sơ Thức Thần & Kỹ Năng",
       todaySpotlightKicker: "TIÊU ĐIỂM PHÙNG MA HÔM NAY",
       openFormationBtn: "Mở Sơ Đồ Đội Hình",
@@ -357,6 +368,7 @@
       navGroup: "DIRECTORY",
       navOverview: "Overview",
       navEncounter: "7-Day Encounter",
+      navSecretZone: "Secret Zone Speed",
       navUber: "Uber Boss",
       uberNavBadge: "Coming Soon",
       uberKicker: "MAJOR SEASONAL EVENT • COMING SOON",
@@ -401,6 +413,15 @@
       kindHero: "Shikigami",
       kindSoul: "Soul Set",
       kindBoss: "Encounter Boss",
+      kindSecret: "Secret Zone Speed",
+      secretGlobalBadge: "100% Global Server Ready",
+      secretBannerKicker: "SECRET ZONE • WEEKLY TIME-ATTACK LADDER",
+      secretBannerTitle: "Yoto's Blade Secret — Floors 1–10 Speedrun Guide (Global)",
+      secretBannerDesc: "Latest Yoto Hime Secret Zone speedrun presets filtered 100% for Shikigami & Champions available on the Global server: engineered against 30% damage reflection & Mirror Lady, with exact stat benchmarks and 1-click Team Builder import.",
+      secretModeKicker: "SELECT SPEEDRUN TIER BY SOUL QUALITY",
+      secretStageKicker: "SELECT FLOOR BRACKET (FLOORS 1 – 10)",
+      secretRulesTitle: "3 Core Anti-Reflect & Time-Saving Rules on Global Server",
+      secretCopySummaryBtn: "Copy Lineup Summary",
       drawerHeader: "Shikigami Dossier & Official Skills",
       todaySpotlightKicker: "TODAY'S ACTIVE ENCOUNTER SPOTLIGHT",
       openFormationBtn: "Open Formation Board",
@@ -670,6 +691,7 @@
       navGroup: "导航目录",
       navOverview: "战术总览",
       navEncounter: "逢魔七日首领",
+      navSecretZone: "秘闻竞速",
       navUber: "超鬼王征伐",
       uberNavBadge: "即将上线",
       uberKicker: "大型限时活动 · 即将上线",
@@ -714,6 +736,15 @@
       kindHero: "式神",
       kindSoul: "御魂",
       kindBoss: "逢魔首领",
+      kindSecret: "秘闻竞速",
+      secretGlobalBadge: "100% 国际服可用",
+      secretBannerKicker: "秘闻副本 · 每周竞速冲榜攻略",
+      secretBannerTitle: "妖刀之秘籍 — 1～10层秘闻竞速攻略（国际服通用）",
+      secretBannerDesc: "汇总最新妖刀姬秘闻竞速阵容，已完全剔除国服独占联动式神，100%适配国际服已实装式神与英杰：针对30%伤害反弹与镜姬调轴，附精确面板指标与一键导入配速器。",
+      secretModeKicker: "按御魂练度选择竞速方案",
+      secretStageKicker: "选择层数区间（第 1 层 ～ 第 10 层）",
+      secretRulesTitle: "国际服妖刀竞速三大防反伤与省秒要点",
+      secretCopySummaryBtn: "复制阵容配置摘要",
       drawerHeader: "式神档案与官方技能详情",
       todaySpotlightKicker: "今日逢魔首领焦点",
       openFormationBtn: "打开阵容配置面板",
@@ -991,6 +1022,7 @@
     view: "overview",
     selectedBossKey: null,
     selectedBuffKeyByBoss: {},
+    secretZoneState: { modeKey: "auto_top100", stageKeyByMode: {} },
     heroFilter: { q: "", rarity: "all", role: "all", metaOnly: false },
     soulFilter: { subtab: "souls", cat: "all", q: "" },
     pvpFilter: { subtab: "duel", tier: "all", q: "" },
@@ -1255,6 +1287,7 @@
     const navDefs = [
       { id: "overview", label: ui("navOverview"), icon: ICONS.overview },
       { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter },
+      { id: "secretzone", label: ui("navSecretZone"), icon: ICONS.secretzone },
       { id: "uber", label: ui("navUber"), icon: ICONS.uber, badge: ui("uberNavBadge") },
       { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami },
       { id: "souls", label: ui("navSouls"), icon: ICONS.souls },
@@ -1846,6 +1879,1116 @@
   }
 
   /* ========================================================================
+     View 2B: Secret Zone Speedrun (Yoto Hime — 100% Global Server Ready)
+     ======================================================================== */
+
+  const SECRET_ZONE_CHAMPIONS = {
+    yorimitsu: {
+      key: "yorimitsu",
+      avatar_url: "/assets/champions/ingame_skills/O5a.jpg",
+      name: { vi: "Nguyên Lại Quang", en: "Minamoto no Yorimitsu", zh: "源赖光" },
+      role_tag: { vi: "Anh Kiệt • Tốc 142", en: "Champion • SPD 142", zh: "英杰 · 142速" },
+      equipped_skills: [
+        {
+          icon_url: "/assets/champions/ingame_skills/O5skill1.png",
+          name: { vi: "Thiên Kiếm", en: "Heavenly Blade", zh: "天剑" },
+          kind: { vi: "Đánh thường", en: "Basic", zh: "普攻" },
+        },
+        {
+          icon_url: "/assets/champions/ingame_skills/O5skill5.png",
+          name: { vi: "Huyết Chi Khế", en: "Blood Pact", zh: "血之契" },
+          kind: { vi: "Chủ động • Cấp 5", en: "Active • Lv.5", zh: "主动 · Lv.5" },
+        },
+        {
+          icon_url: "/assets/champions/ingame_skills/O5skill4.png",
+          name: { vi: "Quỷ Thần Chi Sách", en: "Weaponized Demon", zh: "鬼神之策" },
+          kind: { vi: "Chủ động • Cấp 5", en: "Active • Lv.5", zh: "主动 · Lv.5" },
+        },
+        {
+          icon_url: "/assets/champions/ingame_skills/O5skill8.png",
+          name: { vi: "Vô Úy", en: "Fearless", zh: "无畏" },
+          kind: { vi: "+ST Chí Mạng Chủ Lực", en: "+Carry CRIT DMG", zh: "强化主力暴伤" },
+        },
+      ],
+      unequip_skill: null,
+    },
+    seimei: {
+      key: "seimei",
+      avatar_url: "/assets/champions/ingame_skills/O1a.jpg",
+      name: { vi: "An Bội Tình Minh", en: "Abe no Seimei", zh: "安倍晴明" },
+      role_tag: { vi: "Âm Dương Sư • Tốc 128", en: "Onmyoji • SPD 128", zh: "阴阳师 · 128速" },
+      equipped_skills: [
+        {
+          icon_url: "/assets/champions/ingame_skills/O1skill8.png",
+          name: { vi: "Ngôn Linh • Tinh", en: "Spell: Star", zh: "言灵·星" },
+          kind: { vi: "+30% Sát Thương", en: "+30% Team DMG", zh: "全体30%增伤" },
+        },
+        {
+          icon_url: "/assets/champions/ingame_skills/O1skill5.png",
+          name: { vi: "Ngôn Linh • Thủ", en: "Spell: Protect", zh: "言灵·守" },
+          kind: { vi: "Khiên Chống Phản Đòn", en: "Anti-Reflect Shield", zh: "护盾防反伤" },
+        },
+        {
+          icon_url: "/assets/champions/ingame_skills/O1skill7.png",
+          name: { vi: "Lôi Đế Chiêu Lai", en: "Divine Lightning", zh: "雷帝召来" },
+          kind: { vi: "Nội tại", en: "Passive", zh: "被动" },
+        },
+      ],
+      unequip_skill: null,
+    },
+  };
+
+  const SECRET_ZONE_BONDLINGS = {
+    soul_edge: {
+      icon_url: "/local-assets/bondling_icons/soul_edge.png",
+      name: { vi: "Khế Linh Thế Hồn", en: "Soul Edge Bondling", zh: "薙魂契灵" },
+      imprint_note: {
+        vi: "Đỡ đòn & chia sẻ sát thương phản kích lẻ ở Tầng 6–10, giảm tối đa nguy cơ chủ lực tự sát bởi Kính Cơ",
+        en: "Intercepts stray counter-hits & mitigates Mirror Lady reflection spikes on Floors 6–10",
+        zh: "分担6～10层单体反击与镜姬伤害，防止高面板主C被反死",
+      },
+    },
+    tomb_guard: {
+      icon_url: "/local-assets/bondling_icons/tomb_guard.png",
+      name: { vi: "Khế Linh Trấn Mộ Thú", en: "Tomb Guard Bondling", zh: "镇墓兽契灵" },
+      imprint_note: {
+        vi: "Tăng mạnh ST Chí Mạng khi máu chủ lực tụt bởi phản sát thương 30%, tối ưu nhịp dứt điểm P3 Tầng 9–10",
+        en: "Amplifies CRIT DMG as carry HP drops from 30% reflection, securing P3 one-shot kills on Floors 9–10",
+        zh: "配合30%反伤压血触发高额暴伤加成，稳固9～10层P3斩杀线",
+      },
+    },
+  };
+
+  const SECRET_ZONE_YOTO = {
+    boss_avatar: "/cdn-img/shishen/269.png",
+    rules: [
+      {
+        vi: "Tháo sạch ngự hồn thừa ở Tầng 1 – 6: Các phôi hoặc hỗ trợ không cần kích bộ 4 (như Bạng Tinh ở tầng thấp) nên để trống ngự hồn để cắt 0.3s – 0.6s hiển thị biểu tượng đầu mỗi tầng.",
+        en: "Strip unused Souls on Floors 1–6: Leave fodder & passive supports completely unequipped on early floors to shave 0.3s–0.6s of start-of-battle Soul icon animations per stage.",
+        zh: "1～6层卸下多余御魂：低层不需要触发四件套的狗粮与光环辅助直接空御魂上阵，每层可节省0.3～0.6秒开局御魂图标动画。",
+      },
+      {
+        vi: "Ngưỡng máu an toàn chống phản đòn 30% & Kính Cơ: Chủ lực Thiên Chiếu ở Tầng 8 – 10 cần đạt tối thiểu HP ≥ 14.500 kèm SP Tửu Thôn đứng sân + Khế Linh Thế Hồn (hoặc Bức Dực hút máu / khiên Họa Tân Thần).",
+        en: "Safe HP threshold vs. 30% Reflection & Mirror Lady: Keep Amaterasu at ≥ 14,500 HP on Floors 8–10 alongside Demoniac Shuten Doji's mitigation passive + Soul Edge Bondling (or Nightwing / Magatsuhi shield).",
+        zh: "应对30%反伤与镜姬安全血线：8～10层主C天照生命需 ≥ 14500，配合鬼王酒吞童子减伤被动与薙魂契灵（或蝠翼吸血 / 祸津神护盾）防自残。",
+      },
+      {
+        vi: "Luật xếp hạng đồng giây trên máy chủ Global: Khi hai người chơi bằng tổng số giây vượt 10 tầng, người hoàn thành sớm hơn trong tuần sẽ xếp hạng cao hơn — nên chạy lấy mốc ngay đầu tuần mở Đua Tốc.",
+        en: "Global tie-breaker rule: Identical total clear times (in whole seconds) are ranked strictly by earliest completion timestamp—submit your run right after weekly Secret Zone reset.",
+        zh: "国际服同秒数排名机制：1～10层总耗时秒数相同时，按完成先后顺序排定名次，建议在每周竞速开启首日尽早冲榜占坑。",
+      },
+    ],
+    modes: [
+      {
+        mode_key: "auto_top100",
+        badge: { vi: "~1p20s – 1p35s • Top 100", en: "~1m20s – 1m35s • Top 100", zh: "~1分20秒 – 1分35秒 · 稳前百" },
+        title: {
+          vi: "Phương Án 1: Treo Máy Top 100 Nhàn Nhất (2 Preset)",
+          en: "Tier 1: Effortless Auto Top-100 (2 Presets Only)",
+          zh: "方案一：前百省心全自动挂机流（仅需两套预设）",
+        },
+        subtitle: {
+          vi: "Phù hợp nhất cho bản Global: không cần cày xác suất Minh Đăng, chỉ đổi đúng 1 lần ở Tầng 7",
+          en: "Recommended for Global ladder: zero Aoandon RNG fishing, swap preset once at Floor 7",
+          zh: "国际服最推荐方案：无需凹明灯概率，1～6层与7～10层各一套全自动通关",
+        },
+        stages: [
+          {
+            stage_key: "auto_f1_6",
+            floor_badge: { vi: "Tầng 1 – 6", en: "Floors 1 – 6", zh: "第 1 ～ 6 层" },
+            time_badge: { vi: "7s – 9s / tầng", en: "7s – 9s / floor", zh: "7秒 – 9秒 / 层" },
+            mechanic_note: {
+              vi: "Tầng 1 – 6 quái máu rất thấp: lược bỏ bớt tướng buff sát thương để tránh sát thương dội quá lớn làm nổ Kính Cơ tự sát, đồng thời tháo trống ngự hồn phôi để cắt giây hoạt ảnh.",
+              en: "Floors 1–6 enemies have low HP: drop excess damage buffers so overkill damage doesn't trigger lethal Mirror Lady reflection, and leave fodder unequipped to skip start animations.",
+              zh: "1～6层怪物血量极低：减少增伤辅助避免伤害溢出被镜姬弹死，狗粮与鬼吞空御魂进场省去开局图标耗时。",
+            },
+            team: {
+              score_badge: { vi: "Tự động • 7–9s/tầng", en: "Full Auto • 7–9s/floor", zh: "全自动 · 7–9秒/层" },
+              title: {
+                vi: "[TẦNG 1 – 6] Thiên Chiếu Tốc > 195 + SP Tửu Thôn Giảm Phản Đòn + 2 Phôi Trống Ngự",
+                en: "[FLOORS 1 – 6] Amaterasu > 195 SPD + Demoniac Shuten Anti-Reflect + 2 Unequipped Fodder",
+                zh: "【1～6层】195+速天照单核速推 + 鬼吞防反伤 + 双白板省动画",
+              },
+              speed_axis: {
+                vi: "Thiên Chiếu (>195, Công cao nhất) > Nguyên Lại Quang (142) > Quỷ Vương Tửu Thôn (<130) > Tọa Phu Đồng Tử (<125) > 2 Phôi Không Ngự (<120)",
+                en: "Amaterasu (>195, Highest ATK) > Yorimitsu (142) > Demoniac Shuten (<130) > Zashiki (<125) > 2 Unequipped Fodder (<120)",
+                zh: "天照 (>195速，全队最高攻) > 源赖光 (142) > 鬼王酒吞童子 (<130) > 座敷童子 (<125) > 双白板狗粮 (<120)",
+              },
+              champion_setup: SECRET_ZONE_CHAMPIONS.yorimitsu,
+              bondling_setup: SECRET_ZONE_BONDLINGS.soul_edge,
+              battle_steps: {
+                vi: [
+                  "Tầng 1 – 6 bật Tự Động hoàn toàn: Thiên Chiếu ra chiêu 1 lượt dọn sạch cả 3 hồi P1 – P2 – P3.",
+                  "Nếu dùng Ngọc Tảo Tiền thay Thiên Chiếu ở Tầng 1 – 6: giữ tốc > 195, mang Phá Thế + Hoang Khô Lâu, sát thương gọn và không sợ tràn phản đòn.",
+                  "Tuyệt đối tháo trắng ngự hồn của SP Tửu Thôn và 2 phôi đứng kèm để tiết kiệm ~2.5 giây tổng thời gian qua 6 tầng đầu.",
+                ],
+                en: [
+                  "Run Floors 1–6 on Full Auto: Amaterasu wipes Waves 1–3 in a single cast each.",
+                  "Tamamonomae (> 195 SPD, Shadow + Odokuro) can substitute for Amaterasu on Floors 1–6 with crisp animation speed.",
+                  "Keep Demoniac Shuten and both fodder slots completely unequipped (0 Souls) to save ~2.5s across the first 6 floors.",
+                ],
+                zh: [
+                  "1～6层全程挂自动：天照单人出手即可一轮秒杀P1至P3三波怪物。",
+                  "1～6层也可用玉藻前替代天照（>195速，破势+荒骷髅），动画干净利落不易溢出反死。",
+                  "鬼王酒吞童子与两名狗粮务必卸空全部御魂，前6层累计可省下约2.5秒开场结算时间。",
+                ],
+              },
+              members: [
+                {
+                  slot_num: 1,
+                  is_green_mark: true,
+                  cn_key: "天照",
+                  name: { vi: "Thiên Chiếu", en: "Amaterasu", zh: "天照" },
+                  four_icons: ["/local-assets/soul_icons/shadow.png", "/cdn-img/suit/300004.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Phá Thế / Bức Dực + Hoang Khô Lâu", en: "Shadow / Nightwing + Odokuro", zh: "破势 / 蝠翼 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc > 195, Công cao nhất đội (có thể thay bằng Ngọc Tảo Tiền)",
+                    en: "100% CRIT, SPD > 195, Highest ATK on team (Tamamonomae also works)",
+                    zh: "满暴，速度 > 195，全队攻击最高（可替换为玉藻前）",
+                  },
+                },
+                {
+                  slot_num: 2,
+                  cn_key: "鬼王酒吞童子",
+                  name: { vi: "Quỷ Vương Tửu Thôn Đồng Tử", en: "Demoniac Shuten Doji", zh: "鬼王酒吞童子" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "不带御魂（省动画）" },
+                  stats: { vi: "Tốc gốc / Không cần ngự", en: "Base SPD / Unequipped", zh: "原速 / 空御魂" },
+                  skill_lock: { vi: "Đứng sân lấy nội tại", en: "Passive Mitigation Only", zh: "站场提供减伤被动" },
+                  note: {
+                    vi: "Tốc < 130, nội tại giảm sát thương giúp chủ lực không bị Kính Cơ phản chết",
+                    en: "SPD < 130, passive damage reduction prevents Mirror Lady self-KO",
+                    zh: "速度 < 130，被动减伤防止主C被低层镜姬弹死",
+                  },
+                },
+                {
+                  slot_num: 3,
+                  cn_key: "座敷童子",
+                  name: { vi: "Tọa Phu Đồng Tử", en: "Zashiki", zh: "座敷童子" },
+                  four_icons: ["/local-assets/soul_icons/azure_basan.png"],
+                  two_icons: [],
+                  souls: { vi: "Hỏa Linh", en: "Azure Basan", zh: "火灵" },
+                  stats: { vi: "Tùy ý (Không đeo tốc)", en: "Any (Base SPD)", zh: "任意（沉底原速）" },
+                  skill_lock: { vi: "Nội tại cấp Quỷ Hỏa", en: "Passive Orbs", zh: "被动供火" },
+                  note: {
+                    vi: "Tốc < 125, cấp đủ Quỷ Hỏa cho cả 3 hồi mà không cần tới lượt",
+                    en: "SPD < 125, supplies starting Orbs for all 3 waves without acting",
+                    zh: "速度 < 125，开局满火直秒三波无需出手",
+                  },
+                },
+                {
+                  slot_num: 4,
+                  cn_key: "山兔",
+                  name: { vi: "Sơn Thố (Phôi trống ngự)", en: "Yamausagi (Empty Slot)", zh: "山兔（空御魂狗粮）" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Khóa Đánh thường", en: "Lock Basic Attack", zh: "锁普攻" },
+                  note: {
+                    vi: "Tốc < 120, phôi R/N bất kỳ tháo sạch ngự cắt hoạt ảnh đầu trận",
+                    en: "SPD < 120, any R/N fodder with 0 Souls to eliminate start lag",
+                    zh: "速度 < 120，任意白板式神不穿御魂节省开场时间",
+                  },
+                },
+                {
+                  slot_num: 5,
+                  cn_key: "三尾狐",
+                  name: { vi: "Tam Vĩ Hồ (Phôi trống ngự)", en: "Mio (Empty Slot)", zh: "三尾狐（空御魂狗粮）" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Khóa Đánh thường", en: "Lock Basic Attack", zh: "锁普攻" },
+                  note: {
+                    vi: "Tốc < 120, không kẹp thừa tướng buff ở Tầng 1–4 để tránh phản đòn",
+                    en: "SPD < 120, avoids excess ATK buffs on Floors 1–4",
+                    zh: "速度 < 120，前4层少带增伤防止伤害过高自残",
+                  },
+                },
+              ],
+            },
+          },
+          {
+            stage_key: "auto_f7_10",
+            floor_badge: { vi: "Tầng 7 – 10 (Trọng tâm)", en: "Floors 7 – 10 (Core)", zh: "第 7 ～ 10 层（核心）" },
+            time_badge: { vi: "11s – 14s / tầng", en: "11s – 14s / floor", zh: "11秒 – 14秒 / 层" },
+            mechanic_note: {
+              vi: "Tầng 7 – 10 máu quái dày kèm phản sát thương 30%: Thiên Chiếu (> 235 Tốc, Công cao nhất) quét diện rộng + kéo chủ lực thứ 2 (SP Tam Vĩ Hồ / SP Linh Ngạn Cơ / A Tu La) dứt điểm tự động không cần bấm tay.",
+              en: "Floors 7–10 feature high HP & 30% reflection: Amaterasu (> 235 SPD, Highest ATK) blasts the wave and triggers your finisher (Trueself Mio / Ignis Suzuhikohime / Asura) on Full Auto.",
+              zh: "7～10层怪物血厚且带30%反伤：235+速最高攻天照先手群攻并复制拉起二号输出（本真三尾狐 / 天火命铃彦姬 / 阿修罗）全自动补刀清场。",
+            },
+            team: {
+              score_badge: { vi: "Chuẩn Global • Top 100", en: "Global Meta • Top 100", zh: "国际服主流 · 稳进前百" },
+              title: {
+                vi: "[TẦNG 7 – 10] Thiên Chiếu 235+ Tốc + Bản Chân Tam Vĩ Hồ + SP Huy + Bất Kiến Nhạc + SP Tửu",
+                en: "[FLOORS 7 – 10] Amaterasu 235+ SPD + Trueself Mio + Inaba Kaguya + Fukengaku + Demoniac Shuten",
+                zh: "【7～10层】235+速天照 + 本真三尾狐 + 因幡 + 不见岳 + 鬼吞全自动速刷",
+              },
+              speed_axis: {
+                vi: "Thiên Chiếu (>235, Công cao nhất) > Bản Chân Tam Vĩ Hồ (180-205) > Nguyên Lại Quang (142) > Nhân Phiên Huy Dạ Cơ (<135) > Bất Kiến Nhạc (<130) > Quỷ Vương Tửu Thôn (<128)",
+                en: "Amaterasu (>235, Highest ATK) > Trueself Mio (180-205) > Yorimitsu (142) > Inaba Kaguya (<135) > Fukengaku (<130) > Demoniac Shuten (<128)",
+                zh: "天照 (>235速，全队最高攻) > 本真三尾狐 (180-205) > 源赖光 (142) > 因幡辉夜姬 (<135) > 不见岳 (<130) > 鬼王酒吞童子 (<128)",
+              },
+              champion_setup: SECRET_ZONE_CHAMPIONS.yorimitsu,
+              bondling_setup: SECRET_ZONE_BONDLINGS.soul_edge,
+              battle_steps: {
+                vi: [
+                  "Bật Tự Động từ Tầng 7 đến hết Tầng 10: Thiên Chiếu đánh diện rộng ➔ nội tại Thần Quang tự động nhại sát thương và kết hợp Bản Chân Tam Vĩ Hồ cào bồi dứt điểm Yêu Đao Cơ.",
+                  "Nếu Tầng 9 – 10 Thiên Chiếu bị phản máu gắt: đổi Hải Nguyệt Hỏa Ngọc sang Bức Dực + Hoang Khô Lâu (hút máu trực tiếp mỗi nhịp nổ) hoặc thay Bất Kiến Nhạc bằng Họa Tân Thần (Bạng Tinh).",
+                  "Có thể thay Bản Chân Tam Vĩ Hồ bằng Thiên Hỏa Mệnh Linh Ngạn Cơ, A Tu La hoặc Thần Đọa Bát Kỳ Đại Xà (Tâm Nhãn + Hoang Khô Lâu) giữ nguyên trục tốc.",
+                ],
+                en: [
+                  "Full Auto from Floor 7 through Floor 10: Amaterasu opens with AoE burst while Trueself Mio cleanly finishes surviving elites and Yoto Hime.",
+                  "If reflection damage on Floors 9–10 feels risky: switch Amaterasu to Nightwing + Odokuro (lifesteal offsets reflection) or swap Fukengaku for Magatsuhi (Sea Sprite shield).",
+                  "Trueself Mio can be freely replaced by Ignis Suzuhikohime, Asura, or Fallen God Orochi (Watcher + Odokuro) at the same 180–205 SPD slot.",
+                ],
+                zh: [
+                  "7～10层全程全自动：天照先手大招压血线，本真三尾狐紧随补刀收割残血小怪与妖刀姬。",
+                  "若9～10层天照被镜姬反伤暴毙：可将天照御魂换为蝠翼+荒骷髅吸血续航，或将不见岳替换为蚌精祸津神套盾。",
+                  "二号位本真三尾狐可平替为天火命铃彦姬、阿修罗或神堕八岐大蛇（心眼+荒骷髅，180～205速）。",
+                ],
+              },
+              members: [
+                {
+                  slot_num: 1,
+                  is_green_mark: true,
+                  cn_key: "天照",
+                  name: { vi: "Thiên Chiếu", en: "Amaterasu", zh: "天照" },
+                  four_icons: ["/local-assets/soul_icons/sea_moon.png", "/local-assets/soul_icons/possessor.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Hải Nguyệt / Ẩn Niệm + Hoang Khô Lâu", en: "Sea Moon / Possessor + Odokuro", zh: "海月火玉 / 隐念 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc > 235, Công cao nhất đội, Công×STCM ≥ 15.200, HP ≥ 14.500",
+                    en: "100% CRIT, SPD > 235, Highest ATK, ATK×CDMG ≥ 15,200, HP ≥ 14,500",
+                    zh: "满暴，速度 > 235，全队最高攻，面板 ≥ 1.52W，生命 ≥ 14500",
+                  },
+                },
+                {
+                  slot_num: 2,
+                  cn_key: "本真三尾狐",
+                  name: { vi: "Bản Chân Tam Vĩ Hồ", en: "Trueself Mio", zh: "本真三尾狐" },
+                  four_icons: ["/local-assets/soul_icons/watcher.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Tâm Nhãn + Hoang Khô Lâu", en: "Watcher + Odokuro", zh: "心眼 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động thu hoạch", en: "Auto Finisher", zh: "自动收尾补刀" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc 180-205, Công thấp hơn Thiên Chiếu (thay được bằng A Tu La / SP Linh Ngạn Cơ)",
+                    en: "100% CRIT, SPD 180-205, ATK lower than Amaterasu (Asura / SP Suzuhikohime alt)",
+                    zh: "满暴，速度 180-205，攻击低于天照（可换阿修罗 / 天火命铃彦姬）",
+                  },
+                },
+                {
+                  slot_num: 3,
+                  cn_key: "因幡辉夜姬",
+                  name: { vi: "Nhân Phiên Huy Dạ Cơ", en: "Inaba Kaguya", zh: "因幡辉夜姬" },
+                  four_icons: ["/local-assets/soul_icons/azure_basan.png"],
+                  two_icons: [],
+                  souls: { vi: "Hỏa Linh", en: "Azure Basan", zh: "火灵" },
+                  stats: { vi: "Công / Công / ST Chí Mạng", en: "ATK / ATK / CRIT DMG", zh: "攻 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Khóa Kỹ năng 2", en: "Lock Skill 2", zh: "锁二技能" },
+                  note: {
+                    vi: "Tốc < 135, dồn tối đa ST Chí Mạng (> 280%) cấp Nguyệt Hỏa & buff sát thương",
+                    en: "SPD < 135, stack max CRIT DMG (> 280%) for team CRIT DMG share",
+                    zh: "速度 < 135，极限堆暴伤（>280%）提供愿力与暴伤加成",
+                  },
+                },
+                {
+                  slot_num: 4,
+                  cn_key: "不见岳",
+                  name: { vi: "Bất Kiến Nhạc", en: "Fukengaku", zh: "不见岳" },
+                  four_icons: ["BROKEN", "/local-assets/soul_icons/sea_sprite.png"],
+                  two_icons: [],
+                  souls: { vi: "Tản kiện / Bạng Tinh", en: "Broken Set / Sea Sprite", zh: "散件 / 蚌精" },
+                  stats: { vi: "Thủ% / Thủ% / Thủ%", en: "DEF% / DEF% / DEF%", zh: "防 / 防 / 防" },
+                  skill_lock: { vi: "Khóa Kỹ năng 3", en: "Lock Skill 3", zh: "锁三技能" },
+                  note: {
+                    vi: "Tốc < 130, tối đa Phòng Thủ (nếu sợ phản đòn có thể thay bằng Họa Tân Thần Bạng Tinh)",
+                    en: "SPD < 130, max DEF stack (swap to Sea Sprite Magatsuhi for extra anti-reflect shield)",
+                    zh: "速度 < 130，极限堆防御（怕反伤可换蚌精祸津神护盾保命）",
+                  },
+                },
+                {
+                  slot_num: 5,
+                  cn_key: "鬼王酒吞童子",
+                  name: { vi: "Quỷ Vương Tửu Thôn Đồng Tử", en: "Demoniac Shuten Doji", zh: "鬼王酒吞童子" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tản kiện", en: "Broken Set", zh: "散件" },
+                  stats: { vi: "Máu% / Công% / Máu%", en: "HP% / ATK% / HP%", zh: "生 / 攻 / 生" },
+                  skill_lock: { vi: "Đứng sân lấy nội tại", en: "Passive Only", zh: "站场提供被动" },
+                  note: {
+                    vi: "Tốc < 128, giảm sát thương phản kích & tăng sát thương theo % máu mất",
+                    en: "SPD < 128, mitigates reflected damage & boosts ally damage as HP drops",
+                    zh: "速度 < 128，被动减免反伤并根据损血比例提升全队伤害",
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        mode_key: "safe_pull",
+        badge: { vi: "~1p35s – 1p50s • Dễ Build Ngự", en: "~1m35s – 1m50s • Easy Souls", zh: "~1分35秒 – 1分50秒 · 低配稳过" },
+        title: {
+          vi: "Phương Án 2: Kéo Tốc & Khiên Chống Phản Đòn (Không Cần Tốc 235)",
+          en: "Tier 2: Puller + Anti-Reflect Shield (No 235 SPD Carry Needed)",
+          zh: "方案二：拉条护盾稳健流（无需235速输出御魂）",
+        },
+        subtitle: {
+          vi: "Dành cho kho ngự chưa ép được Thiên Chiếu tốc > 235: mặc Công/Công/STCM cực dễ đủ đam, khiên Họa Tân Thần miễn nhiễm Kính Cơ",
+          en: "Ideal if you lack 235+ SPD DPS sets: run ATK%/ATK%/CDMG carries behind a > 240 SPD puller + thick Magatsuhi shield",
+          zh: "适合凑不出235速输出套的玩家：一速拉条带攻攻爆双输出，配合蚌精祸津神厚盾无视镜姬反伤",
+        },
+        stages: [
+          {
+            stage_key: "pull_f7_10",
+            floor_badge: { vi: "Tầng 7 – 10 (An toàn 100%)", en: "Floors 7 – 10 (Zero-Fail)", zh: "第 7 ～ 10 层（零翻车）" },
+            time_badge: { vi: "13s – 16s / tầng", en: "13s – 16s / floor", zh: "13秒 – 16秒 / 层" },
+            mechanic_note: {
+              vi: "Tầng 1 – 6 vẫn dùng đội hình dọn nhanh ở Phương Án 1. Từ Tầng 7 – 10 dùng Không Tướng Diện Linh Khí (hoặc Sơn Thố) tốc > 240 kéo cặp Thiên Chiếu + A Tu La mặc Công/Công/STCM dứt điểm dưới lớp khiên dày của Họa Tân Thần.",
+              en: "Use Tier 1's fast setup for Floors 1–6, then switch on Floors 7–10 to Void Menreiki (or Yamausagi) > 240 SPD pulling ATK/ATK/CDMG Amaterasu + Asura under Magatsuhi's shield.",
+              zh: "1～6层沿用方案一速刷；7～10层由240+速空相面灵气（或山兔）拉起攻攻爆天照+阿修罗，祸津神开局厚盾彻底吸收30%反伤。",
+            },
+            team: {
+              score_badge: { vi: "Không lật • Dễ ghép ngự", en: "Zero-Wipe • Accessible Souls", zh: "零翻车 · 面板亲民" },
+              title: {
+                vi: "[TẦNG 7 – 10] SP Diện Linh Khí Kéo Tốc + Thiên Chiếu + A Tu La + Khiên Họa Tân Thần",
+                en: "[FLOORS 7 – 10] Void Menreiki Pull + Amaterasu + Asura + Magatsuhi Shield",
+                zh: "【7～10层】SP面灵气拉条 + 攻攻爆天照/阿修罗 + 祸津神护盾防反死",
+              },
+              speed_axis: {
+                vi: "Không Tướng Diện Linh Khí (>240) > Thiên Chiếu (168-174, Công cao nhất) > A Tu La (163-167) > Họa Tân Thần (<135) > Nhân Phiên Huy Dạ Cơ (<130) > Tình Minh (128)",
+                en: "Void Menreiki (>240) > Amaterasu (168-174, Highest ATK) > Asura (163-167) > Magatsuhi (<135) > Inaba Kaguya (<130) > Seimei (128)",
+                zh: "空相面灵气 (>240速) > 天照 (168-174，最高攻) > 阿修罗 (163-167) > 祸津神 (<135) > 因幡辉夜姬 (<130) > 晴明 (128)",
+              },
+              champion_setup: SECRET_ZONE_CHAMPIONS.seimei,
+              bondling_setup: SECRET_ZONE_BONDLINGS.tomb_guard,
+              battle_steps: {
+                vi: [
+                  "Không Tướng Diện Linh Khí (hoặc Sơn Thố R tốc > 240) kéo 25%–30% thanh hành động đầu mỗi hồi, đưa Thiên Chiếu & A Tu La vượt hoàn toàn tốc quái Tầng 9 – 10.",
+                  "Họa Tân Thần mang Bạng Tinh (100% Chí Mạng) tạo hai tầng lá chắn cực dày ngay đầu hồi, nuốt sạch toàn bộ sát thương phản từ Kính Cơ.",
+                  "Chỉ tốn thêm ~1.5s hoạt ảnh kéo tốc mỗi tầng nhưng vẫn dễ dàng lọt Top 100 bảng xếp hạng tuần trên máy chủ Global.",
+                ],
+                en: [
+                  "Void Menreiki (or R Yamausagi > 240 SPD) pulls the move bar at the start of every wave so ATK-boot carries outspeed Floor 9–10 monsters.",
+                  "Sea Sprite Magatsuhi (100% CRIT) layers massive opening shields that completely absorb Mirror Lady & 30% reflection damage.",
+                  "Costs only ~1.5s extra pull animation per floor while comfortably securing Top-100 weekly rewards on Global.",
+                ],
+                zh: [
+                  "空相面灵气（或240+速山兔）每波开局拉条，让穿攻击鞋的天照与阿修罗稳超9～10层高速小怪。",
+                  "满暴蚌精祸津神开场提供双重厚盾，完全吃下镜姬与30%反伤，无需担心高爆伤自残。",
+                  "每层仅多约1.5秒拉条动画，在国际服依然可轻松稳拿每周竞速前百勾玉奖励。",
+                ],
+              },
+              members: [
+                {
+                  slot_num: 1,
+                  cn_key: "空相面灵气",
+                  name: { vi: "Không Tướng Diện Linh Khí", en: "Void Menreiki", zh: "空相面灵气" },
+                  four_icons: ["/local-assets/soul_icons/azure_basan.png"],
+                  two_icons: [],
+                  souls: { vi: "Hỏa Linh", en: "Azure Basan", zh: "火灵" },
+                  stats: { vi: "Tốc / Máu% / Máu%", en: "SPD / HP% / HP%", zh: "速 / 生 / 生" },
+                  skill_lock: { vi: "Tự động kéo tốc", en: "Auto Pull (Skill 3)", zh: "自动三技能拉条" },
+                  note: {
+                    vi: "Tốc > 240 (có thể thay bằng Sơn Thố hoặc Mộng Tầm Sơn Thố tốc > 240)",
+                    en: "SPD > 240 (R Yamausagi or Dreaming Yamausagi > 240 SPD works too)",
+                    zh: "速度 > 240（可用山兔或梦寻山兔 > 240速平替）",
+                  },
+                },
+                {
+                  slot_num: 2,
+                  is_green_mark: true,
+                  cn_key: "天照",
+                  name: { vi: "Thiên Chiếu", en: "Amaterasu", zh: "天照" },
+                  four_icons: ["/local-assets/soul_icons/sea_moon.png", "/local-assets/soul_icons/kyokotsu.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Hải Nguyệt / Cuồng Cốt + Hoang Khô Lâu", en: "Sea Moon / Kyokotsu + Odokuro", zh: "海月火玉 / 狂骨 + 荒骷髅" },
+                  stats: { vi: "Công% / Công% / ST Chí Mạng", en: "ATK% / ATK% / CRIT DMG", zh: "攻 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc 168-174 ( > 0.7 × tốc kéo), Công cao nhất toàn đội",
+                    en: "100% CRIT, SPD 168-174 (> 0.7 × puller SPD), Highest ATK on team",
+                    zh: "满暴，速度 168-174（大于一速的0.7倍），全队攻击最高",
+                  },
+                },
+                {
+                  slot_num: 3,
+                  cn_key: "阿修罗",
+                  name: { vi: "A Tu La", en: "Asura", zh: "阿修罗" },
+                  four_icons: ["/local-assets/soul_icons/watcher.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Tâm Nhãn + Hoang Khô Lâu", en: "Watcher + Odokuro", zh: "心眼 + 荒骷髅" },
+                  stats: { vi: "Công% / Công% / ST Chí Mạng", en: "ATK% / ATK% / CRIT DMG", zh: "攻 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc 163-167, Công thấp hơn Thiên Chiếu (thay được bằng SP Đại Xà)",
+                    en: "100% CRIT, SPD 163-167, ATK below Amaterasu (Fallen God Orochi alt)",
+                    zh: "满暴，速度 163-167，攻击略低于天照（可换神堕八岐大蛇）",
+                  },
+                },
+                {
+                  slot_num: 4,
+                  cn_key: "祸津神",
+                  name: { vi: "Họa Tân Thần", en: "Magatsuhi", zh: "祸津神" },
+                  four_icons: ["/local-assets/soul_icons/sea_sprite.png"],
+                  two_icons: [],
+                  souls: { vi: "Bạng Tinh", en: "Sea Sprite", zh: "蚌精" },
+                  stats: { vi: "Máu% / Máu% / ST Chí Mạng", en: "HP% / HP% / CRIT DMG", zh: "生 / 生 / 暴伤" },
+                  skill_lock: { vi: "Đứng sân bọc khiên", en: "Opening Shield + Boost", zh: "开局厚盾 + 增伤" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc < 135, hấp thụ hoàn toàn phản sát thương Kính Cơ Tầng 9-10",
+                    en: "100% CRIT, SPD < 135, absorbs 100% of Floor 9-10 Mirror Lady reflection",
+                    zh: "满暴，速度 < 135，开局护盾完美吃满9～10层全部反伤",
+                  },
+                },
+                {
+                  slot_num: 5,
+                  cn_key: "因幡辉夜姬",
+                  name: { vi: "Nhân Phiên Huy Dạ Cơ", en: "Inaba Kaguya", zh: "因幡辉夜姬" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tản kiện", en: "Broken Set", zh: "散件" },
+                  stats: { vi: "Công / Công / ST Chí Mạng", en: "ATK / ATK / CRIT DMG", zh: "攻 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Khóa Kỹ năng 2", en: "Lock Skill 2", zh: "锁二技能" },
+                  note: {
+                    vi: "Tốc < 130, dồn tối đa ST Chí Mạng cấp lửa & khuếch đại sát thương",
+                    en: "SPD < 130, stack max CRIT DMG for team buff & Orbs",
+                    zh: "速度 < 130，散件极限爆伤提供全队暴伤增益",
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        mode_key: "extreme_top10",
+        badge: { vi: "~1p14s – 1p20s • Đua Top 1–10", en: "~1m14s – 1m20s • Top 1–10", zh: "~1分14秒 – 1分20秒 · 冲前十" },
+        title: {
+          vi: "Phương Án 3: Đua Top 1 – Top 10 Cực Hạn (3 Cụm Tầng)",
+          en: "Tier 3: Top 1–10 Extreme Leaderboard Push (3 Floor Brackets)",
+          zh: "方案三：前十极限冲榜流（三段分层压秒）",
+        },
+        subtitle: {
+          vi: "Tối ưu từng giây hoạt ảnh với Tỳ Mộc 1 chiêu (Tầng 1–5), Minh Đăng (Tầng 6–8) và Thiên Chiếu + SP Đại Xà (Tầng 9–10)",
+          en: "Frame-optimized brackets: 1-punch Ibaraki (F1–5), Aoandon Free-Orb burst (F6–8), and Amaterasu + SP Orochi (F9–10)",
+          zh: "极致压榨动画帧数：1～5层茨木一拳、6～8层明灯玉茨、9～10层天照神蛇双核斩杀",
+        },
+        stages: [
+          {
+            stage_key: "ex_f1_5",
+            floor_badge: { vi: "Tầng 1 – 5", en: "Floors 1 – 5", zh: "第 1 ～ 5 层" },
+            time_badge: { vi: "7s – 8s / tầng", en: "7s – 8s / floor", zh: "7秒 – 8秒 / 层" },
+            mechanic_note: {
+              vi: "Hoạt ảnh bóp tay của Tỳ Mộc Đồng Tử nhanh hơn mọi thức thần diện rộng hiện tại: Tầng 1 – 3 có thể đánh thường / 1 chiêu, Tầng 4 – 5 dùng Kỹ năng 3 kết liễu tức thì với 8 Quỷ Hỏa Cuồng Cốt.",
+              en: "Ibaraki Doji's single-grasp animation is faster than modern AoE cutscenes: clear Floors 1–3 with Basic/Skill 3 and Floors 4–5 with full 8-Orb Kyokotsu burst.",
+              zh: "茨木童子单段抓握动画快于所有现代大招特写：1～3层普攻或一拳秒杀，4～5层满8火狂骨一拳清场。",
+            },
+            team: {
+              score_badge: { vi: "Kỷ lục • 7s/tầng", en: "Record • 7s/floor", zh: "极限 · 7秒/层" },
+              title: {
+                vi: "[TẦNG 1 – 5] Tỳ Mộc Đồng Tử Cuồng Cốt 8 Lửa + SP Tửu Thôn + Tọa Phu + 2 Phôi Trống",
+                en: "[FLOORS 1 – 5] 8-Orb Kyokotsu Ibaraki Doji + Demoniac Shuten + Zashiki + 2 Empty Slots",
+                zh: "【1～5层】满火狂荒茨木一拳流 + 鬼吞防反 + 座敷 + 双白板",
+              },
+              speed_axis: {
+                vi: "Tỳ Mộc Đồng Tử (>185, Tầng 1-4 >175) > Nguyên Lại Quang (142) > Quỷ Vương Tửu Thôn (<130) > Tọa Phu Đồng Tử (<125) > 2 Phôi Không Ngự (<120)",
+                en: "Ibaraki Doji (>185, F1-4 >175) > Yorimitsu (142) > Demoniac Shuten (<130) > Zashiki (<125) > 2 Empty Fodder (<120)",
+                zh: "茨木童子 (>185速，1-4层>175) > 源赖光 (142) > 鬼王酒吞童子 (<130) > 座敷童子 (<125) > 双白板 (<120)",
+              },
+              champion_setup: SECRET_ZONE_CHAMPIONS.yorimitsu,
+              bondling_setup: SECRET_ZONE_BONDLINGS.soul_edge,
+              battle_steps: {
+                vi: [
+                  "Tầng 1 – 3: Nếu chỉ số cao có thể khóa Đánh thường P1 – P2 và bật Kỹ năng 3 ở P3 (hoặc để Tự động Kỹ năng 3 cả 3 hồi ~7.5s).",
+                  "Tầng 4: Tốc Tỳ Mộc > 175, chỉ số Công×STCM ≥ 19.000; Tầng 5: Tốc Tỳ Mộc > 185, chỉ số Công×STCM ≥ 20.200.",
+                  "Bắt buộc tháo sạch ngự hồn của SP Tửu Thôn và 2 phôi để không phát sinh khung hình kích ngự.",
+                ],
+                en: [
+                  "Floors 1–3: Basic attack P1–P2 into Skill 3 on P3 for sub-7s clears, or leave Skill 3 on Auto (~7.5s).",
+                  "Floor 4 benchmark: SPD > 175, ATK×CDMG ≥ 19,000; Floor 5 benchmark: SPD > 185, ATK×CDMG ≥ 20,200.",
+                  "Keep Demoniac Shuten and both fodder units at 0 equipped Souls.",
+                ],
+                zh: [
+                  "1～3层：追求极限可P1-P2普攻、P3开大（约7秒），或全程自动三技能（约7.5秒）。",
+                  "4层面板参考：>175速，狂荒面板 ≥ 1.90W；5层面板参考：>185速，狂荒面板 ≥ 2.02W。",
+                  "鬼吞与两名狗粮保持零御魂白板上阵。",
+                ],
+              },
+              members: [
+                {
+                  slot_num: 1,
+                  is_green_mark: true,
+                  cn_key: "茨木童子",
+                  name: { vi: "Tỳ Mộc Đồng Tử", en: "Ibaraki Doji", zh: "茨木童子" },
+                  four_icons: ["/local-assets/soul_icons/kyokotsu.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Cuồng Cốt + Hoang Khô Lâu", en: "Kyokotsu + Odokuro", zh: "狂骨 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc > 185 (Tầng 1-4 > 175), Công×STCM ≥ 19.500-20.200",
+                    en: "100% CRIT, SPD > 185 (F1-4 > 175), ATK×CDMG ≥ 19,500-20,200",
+                    zh: "满暴，速度 > 185（1-4层>175），面板 1.95W-2.02W+",
+                  },
+                },
+                {
+                  slot_num: 2,
+                  cn_key: "鬼王酒吞童子",
+                  name: { vi: "Quỷ Vương Tửu Thôn Đồng Tử", en: "Demoniac Shuten Doji", zh: "鬼王酒吞童子" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Nội tại giảm phản đòn", en: "Passive Anti-Reflect", zh: "站场减伤被动" },
+                  note: {
+                    vi: "Tốc < 130, bảo vệ Tỳ Mộc khỏi tự sát khi lan sát thương tràn",
+                    en: "SPD < 130, prevents Ibaraki splash damage from self-KOing on reflection",
+                    zh: "速度 < 130，防止茨木溢出伤害触发反伤自毙",
+                  },
+                },
+                {
+                  slot_num: 3,
+                  cn_key: "座敷童子",
+                  name: { vi: "Tọa Phu Đồng Tử", en: "Zashiki", zh: "座敷童子" },
+                  four_icons: ["/local-assets/soul_icons/azure_basan.png"],
+                  two_icons: [],
+                  souls: { vi: "Hỏa Linh", en: "Azure Basan", zh: "火灵" },
+                  stats: { vi: "Tốc đáy", en: "Base SPD", zh: "沉底原速" },
+                  skill_lock: { vi: "Nội tại cấp 8 Quỷ Hỏa", en: "Passive 8 Orbs", zh: "开局满8火" },
+                  note: {
+                    vi: "Tốc < 125, giữ đầy 8 Quỷ Hỏa kích tối đa hệ số Cuồng Cốt",
+                    en: "SPD < 125, guarantees full 8 Orbs for max Kyokotsu multiplier",
+                    zh: "速度 < 125，确保开局8火吃满狂骨增伤",
+                  },
+                },
+                {
+                  slot_num: 4,
+                  cn_key: "山兔",
+                  name: { vi: "Sơn Thố (Phôi trống ngự)", en: "Yamausagi (Empty Slot)", zh: "山兔（空御魂）" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Đứng sân", en: "Idle Fodder", zh: "白板站场" },
+                  note: { vi: "Tốc < 120, tháo sạch ngự", en: "SPD < 120, 0 Souls", zh: "速度 < 120，零御魂" },
+                },
+                {
+                  slot_num: 5,
+                  cn_key: "三尾狐",
+                  name: { vi: "Tam Vĩ Hồ (Phôi trống ngự)", en: "Mio (Empty Slot)", zh: "三尾狐（空御魂）" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Đứng sân", en: "Idle Fodder", zh: "白板站场" },
+                  note: { vi: "Tốc < 120, tháo sạch ngự", en: "SPD < 120, 0 Souls", zh: "速度 < 120，零御魂" },
+                },
+              ],
+            },
+          },
+          {
+            stage_key: "ex_f6_8",
+            floor_badge: { vi: "Tầng 6 – 8", en: "Floors 6 – 8", zh: "第 6 ～ 8 层" },
+            time_badge: { vi: "8s – 10s / tầng", en: "8s – 10s / floor", zh: "8秒 – 10秒 / 层" },
+            mechanic_note: {
+              vi: "Kẹp Thanh Hành Đăng lấy nội tại Minh Đăng (miễn tốn Quỷ Hỏa + tăng sát thương theo số lửa đang có) giúp Ngọc Tảo Tiền + Tỳ Mộc giữ nguyên 8 lửa Cuồng Cốt xuyên suốt P1 – P3.",
+              en: "Aoandon's Bright Lantern passive procs free-Orb casts + bonus damage per Orb, letting Tamamonomae + Ibaraki maintain full 8-Orb Kyokotsu scaling across Waves 1–3.",
+              zh: "利用青行灯“明灯”被动免火并按鬼火数增伤，使玉藻前与茨木在P1～P3全程保持高火狂骨爆发。",
+            },
+            team: {
+              score_badge: { vi: "Đua Top • 8–10s/tầng", en: "Speed Push • 8–10s/floor", zh: "冲榜 · 8–10秒/层" },
+              title: {
+                vi: "[TẦNG 6 – 8] Ngọc Tảo Tiền + Tỳ Mộc Đồng Tử + Thanh Hành Đăng Minh Đăng + SP Tửu",
+                en: "[FLOORS 6 – 8] Tamamonomae + Ibaraki Doji + Aoandon Lantern + Demoniac Shuten",
+                zh: "【6～8层】狂荒玉藻前 + 茨木童子 + 火灵青行灯凹明灯速秒",
+              },
+              speed_axis: {
+                vi: "Ngọc Tảo Tiền (>218, Tầng 6 >195) > Tỳ Mộc Đồng Tử (206-215) > Nguyên Lại Quang (142) > Thanh Hành Đăng (<130) > Quỷ Vương Tửu Thôn (<128) > Tọa Phu Đồng Tử (<125)",
+                en: "Tamamonomae (>218, F6 >195) > Ibaraki Doji (206-215) > Yorimitsu (142) > Aoandon (<130) > Demoniac Shuten (<128) > Zashiki (<125)",
+                zh: "玉藻前 (>218速，6层>195) > 茨木童子 (206-215) > 源赖光 (142) > 青行灯 (<130) > 鬼王酒吞 (<128) > 座敷 (<125)",
+              },
+              champion_setup: SECRET_ZONE_CHAMPIONS.yorimitsu,
+              bondling_setup: SECRET_ZONE_BONDLINGS.soul_edge,
+              battle_steps: {
+                vi: [
+                  "Tầng 6: Một mình Ngọc Tảo Tiền (> 195 Tốc, Công×STCM ≥ 16.800) đủ dọn cả 3 hồi khi nổ Minh Đăng ở P3 (có thể thay Tỳ Mộc bằng phôi không ngự ở Tầng 6).",
+                  "Tầng 7 – 8: Ngọc Tảo Tiền mở màn đè máu diện rộng, Tỳ Mộc Đồng Tử đi ngay sau bóp dứt điểm mục tiêu còn trụ lại.",
+                  "Nếu đua kỷ lục từng giây ở Tầng 7 – 8: đánh lại vài lượt tới khi nổ Minh Đăng liên tiếp sẽ chạm mốc 8s – 9s/tầng.",
+                ],
+                en: [
+                  "Floor 6: Tamamonomae alone (> 195 SPD, ATK×CDMG ≥ 16,800) one-shots all 3 waves when Bright Lantern triggers (swap Ibaraki for an empty fodder on F6).",
+                  "Floors 7–8: Tamamonomae softens the wave with Skill 3 and Ibaraki immediately grasps the surviving target.",
+                  "For Top-10 times, retry Floors 7–8 a few times for back-to-back Bright Lantern procs to hit 8s–9s clears.",
+                ],
+                zh: [
+                  "6层：单玉藻前（>195速，面板≥1.68W）出明灯即可一波推平P1-P3（6层可将茨木换为白板狗粮）。",
+                  "7～8层：玉藻前先手压血，茨木紧跟抓死残血主怪触发溢出清场。",
+                  "冲击前十可重复刷几次凹连续明灯，单层可压进8～9秒。",
+                ],
+              },
+              members: [
+                {
+                  slot_num: 1,
+                  cn_key: "玉藻前",
+                  name: { vi: "Ngọc Tảo Tiền", en: "Tamamonomae", zh: "玉藻前" },
+                  four_icons: ["/local-assets/soul_icons/kyokotsu.png", "/local-assets/soul_icons/shadow.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Cuồng Cốt / Phá Thế + Hoang Khô Lâu", en: "Kyokotsu / Shadow + Odokuro", zh: "狂骨 / 破势 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc > 218 (Tầng 6 > 195), Công×STCM ≥ 16.800-18.000",
+                    en: "100% CRIT, SPD > 218 (F6 > 195), ATK×CDMG ≥ 16,800-18,000",
+                    zh: "满暴，速度 > 218（6层>195），面板 1.68W-1.80W+",
+                  },
+                },
+                {
+                  slot_num: 2,
+                  is_green_mark: true,
+                  cn_key: "茨木童子",
+                  name: { vi: "Tỳ Mộc Đồng Tử", en: "Ibaraki Doji", zh: "茨木童子" },
+                  four_icons: ["/local-assets/soul_icons/kyokotsu.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Cuồng Cốt + Hoang Khô Lâu", en: "Kyokotsu + Odokuro", zh: "狂骨 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động bồi sát thương", en: "Auto Finisher (Skill 3)", zh: "自动三技能收尾" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc 206-215, Công×STCM ≥ 18.000 (Tầng 6 thay bằng phôi không ngự)",
+                    en: "100% CRIT, SPD 206-215, ATK×CDMG ≥ 18,000 (replace with empty slot on F6)",
+                    zh: "满暴，速度 206-215，面板 ≥ 1.80W（6层可换白板狗粮）",
+                  },
+                },
+                {
+                  slot_num: 3,
+                  cn_key: "青行灯",
+                  name: { vi: "Thanh Hành Đăng", en: "Aoandon", zh: "青行灯" },
+                  four_icons: ["/local-assets/soul_icons/azure_basan.png"],
+                  two_icons: [],
+                  souls: { vi: "Hỏa Linh", en: "Azure Basan", zh: "火灵" },
+                  stats: { vi: "Tốc đáy / Không cần chỉ số", en: "Base SPD / Any", zh: "沉底原速" },
+                  skill_lock: { vi: "Nội tại Minh Đăng", en: "Bright Lantern Passive", zh: "被动明灯免火增伤" },
+                  note: {
+                    vi: "Tốc < 130, kích Minh Đăng miễn tốn lửa và cộng thẳng % sát thương",
+                    en: "SPD < 130, Bright Lantern grants 0-Orb casts + damage bonus",
+                    zh: "速度 < 130，触发明灯免鬼火消耗并大幅增伤",
+                  },
+                },
+                {
+                  slot_num: 4,
+                  cn_key: "鬼王酒吞童子",
+                  name: { vi: "Quỷ Vương Tửu Thôn Đồng Tử", en: "Demoniac Shuten Doji", zh: "鬼王酒吞童子" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Nội tại giảm phản đòn", en: "Passive Mitigation", zh: "站场减伤被动" },
+                  note: { vi: "Tốc < 128, chống phản sát thương Kính Cơ Tầng 7-8", en: "SPD < 128, prevents F7-8 reflect KO", zh: "速度 < 128，防7～8层反伤翻车" },
+                },
+                {
+                  slot_num: 5,
+                  cn_key: "座敷童子",
+                  name: { vi: "Tọa Phu Đồng Tử", en: "Zashiki", zh: "座敷童子" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tháo trống ngự hồn", en: "No Souls Equipped", zh: "空御魂" },
+                  stats: { vi: "Không đeo ngự", en: "Unequipped", zh: "白板" },
+                  skill_lock: { vi: "Nội tại cấp Quỷ Hỏa", en: "Passive Orbs", zh: "开局供火被动" },
+                  note: { vi: "Tốc < 125, tháo ngự vì Thanh Hành Đăng đã mang Hỏa Linh", en: "SPD < 125, unequipped since Aoandon holds Azure Basan", zh: "速度 < 125，青行灯已带火灵故空御魂省时间" },
+                },
+              ],
+            },
+          },
+          {
+            stage_key: "ex_f9_10",
+            floor_badge: { vi: "Tầng 9 – 10 (Quyết định Top)", en: "Floors 9 – 10 (Decider)", zh: "第 9 ～ 10 层（决胜层）" },
+            time_badge: { vi: "11s – 12s / tầng", en: "11s – 12s / floor", zh: "11秒 – 12秒 / 层" },
+            mechanic_note: {
+              vi: "Đỉnh cao tốc độ trên bản Global ở Tầng 9 – 10: Thiên Chiếu #1 (> 236 Tốc, Công cao nhất) kéo & nhại sát thương cùng Thần Đọa Bát Kỳ Đại Xà (hoặc Thiên Chiếu thứ 2 tốc > 172 nếu có 2 con) quét bay P3 chỉ trong 11 – 12 giây.",
+              en: "Peak Global speedrun finisher for Floors 9–10: Amaterasu (> 236 SPD, Highest ATK) pairs with Fallen God Orochi (or a 2nd Amaterasu > 172 SPD if built) to clear all 3 waves in 11–12 seconds.",
+              zh: "国际服9～10层极限冲榜双核：236+速最高攻天照配合神堕八岐大蛇（若有二号天照 >172速更佳），11～12秒极限通关。",
+            },
+            team: {
+              score_badge: { vi: "Top 1–10 • 11–12s/tầng", en: "Top 1–10 • 11–12s/floor", zh: "前十冲榜 · 11–12秒/层" },
+              title: {
+                vi: "[TẦNG 9 – 10] Thiên Chiếu 236+ Tốc + SP Đại Xà (Hoặc Thiên Chiếu #2) + SP Huy + Bất Kiến Nhạc + SP Tửu",
+                en: "[FLOORS 9 – 10] Amaterasu 236+ SPD + Fallen God Orochi (or 2nd Amaterasu) + Inaba + Fukengaku + SP Shuten",
+                zh: "【9～10层】236+速天照 + 神堕八岐大蛇（或二号天照）+ 因岳吞极速冲榜",
+              },
+              speed_axis: {
+                vi: "Thiên Chiếu (>236, Công cao nhất) > Thần Đọa Bát Kỳ Đại Xà (172-195) > Nguyên Lại Quang (142) > Nhân Phiên Huy Dạ Cơ (<135) > Bất Kiến Nhạc (<130) > Quỷ Vương Tửu Thôn (<128)",
+                en: "Amaterasu (>236, Highest ATK) > Fallen God Orochi (172-195) > Yorimitsu (142) > Inaba Kaguya (<135) > Fukengaku (<130) > Demoniac Shuten (<128)",
+                zh: "天照 (>236速，全队最高攻) > 神堕八岐大蛇 (172-195) > 源赖光 (142) > 因幡辉夜姬 (<135) > 不见岳 (<130) > 鬼王酒吞 (<128)",
+              },
+              champion_setup: SECRET_ZONE_CHAMPIONS.yorimitsu,
+              bondling_setup: SECRET_ZONE_BONDLINGS.tomb_guard,
+              battle_steps: {
+                vi: [
+                  "Thiên Chiếu (> 236 Tốc, Công cao nhất) ra chiêu đầu hồi ➔ Thần Đọa Bát Kỳ Đại Xà (Tâm Nhãn + Hoang Khô Lâu) chém tiếp kích nổ thêm 1 đòn Thần Quang của Thiên Chiếu dọn sạch P3.",
+                  "Thần Đọa Bát Kỳ Đại Xà có cơ chế hóa kiếm miễn tử khi nhận sát thương chí mạng nên cực kỳ lì đòn trước phản sát thương 30% của Tầng 10.",
+                  "Nếu tài khoản của bạn nuôi 2 Thiên Chiếu: thay vị trí SP Đại Xà bằng Thiên Chiếu #2 (Tâm Nhãn + Hoang Khô Lâu, Tốc > 170, Công thấp hơn Thiên Chiếu #1) sẽ nhanh thêm ~0.8s/tầng.",
+                ],
+                en: [
+                  "Amaterasu (> 236 SPD, Highest ATK) opens each wave, followed by Fallen God Orochi (Watcher + Odokuro) whose burst also triggers Amaterasu's synchronized blast.",
+                  "Fallen God Orochi's undying sword-form safeguard makes him naturally resilient against Floor 10's 30% damage reflection.",
+                  "If you own Duplicate Amaterasu: slot 2nd Amaterasu (Watcher + Odokuro, SPD > 170, ATK slightly below #1) in place of SP Orochi to shave ~0.8s more per floor.",
+                ],
+                zh: [
+                  "一号天照（>236速，最高攻）开局压血，神堕八岐大蛇（心眼+荒骷髅）紧随收割并再次触发天照神光追击。",
+                  "神堕八岐大蛇自带免死容错机制，在10层高额反伤环境下极其稳定不易暴毙。",
+                  "若账号练有双天照：将SP大蛇替换为二号心荒天照（>170速，攻击略低于一号天照），每层还可再快约0.8秒。",
+                ],
+              },
+              members: [
+                {
+                  slot_num: 1,
+                  is_green_mark: true,
+                  cn_key: "天照",
+                  name: { vi: "Thiên Chiếu", en: "Amaterasu", zh: "天照" },
+                  four_icons: ["/local-assets/soul_icons/sea_moon.png", "/local-assets/soul_icons/tomb_guard.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Hải Nguyệt / Trấn Mộ Thú + Hoang Khô Lâu", en: "Sea Moon / Tomb Guard + Odokuro", zh: "海月火玉 / 镇墓兽 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc > 236, Công cao nhất đội, Công×STCM ≥ 15.800, HP ≥ 14.500",
+                    en: "100% CRIT, SPD > 236, Highest ATK, ATK×CDMG ≥ 15,800, HP ≥ 14,500",
+                    zh: "满暴，速度 > 236，全队最高攻，面板 ≥ 1.58W，生命 ≥ 14500",
+                  },
+                },
+                {
+                  slot_num: 2,
+                  cn_key: "神堕八岐大蛇",
+                  name: { vi: "Thần Đọa Bát Kỳ Đại Xà", en: "Fallen God Orochi", zh: "神堕八岐大蛇" },
+                  four_icons: ["/local-assets/soul_icons/watcher.png"],
+                  two_icons: ["/local-assets/soul_icons/odokuro.png"],
+                  souls: { vi: "Tâm Nhãn + Hoang Khô Lâu", en: "Watcher + Odokuro", zh: "心眼 + 荒骷髅" },
+                  stats: { vi: "Tốc / Công% / ST Chí Mạng", en: "SPD / ATK% / CRIT DMG", zh: "速 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Tự động (Kỹ năng 3)", en: "Auto (Skill 3)", zh: "自动妖术（三技能）" },
+                  note: {
+                    vi: "100% Chí Mạng, Tốc 172-195, Công thấp hơn Thiên Chiếu (thay được bằng Thiên Chiếu #2)",
+                    en: "100% CRIT, SPD 172-195, ATK below Amaterasu (2nd Amaterasu > 170 SPD alt)",
+                    zh: "满暴，速度 172-195，攻击低于天照（有双天照可换二号天照）",
+                  },
+                },
+                {
+                  slot_num: 3,
+                  cn_key: "因幡辉夜姬",
+                  name: { vi: "Nhân Phiên Huy Dạ Cơ", en: "Inaba Kaguya", zh: "因幡辉夜姬" },
+                  four_icons: ["/local-assets/soul_icons/azure_basan.png"],
+                  two_icons: [],
+                  souls: { vi: "Hỏa Linh", en: "Azure Basan", zh: "火灵" },
+                  stats: { vi: "Công / Công / ST Chí Mạng", en: "ATK / ATK / CRIT DMG", zh: "攻 / 攻 / 暴伤" },
+                  skill_lock: { vi: "Khóa Kỹ năng 2", en: "Lock Skill 2", zh: "锁二技能" },
+                  note: { vi: "Tốc < 135, tối đa ST Chí Mạng (> 290%)", en: "SPD < 135, max CRIT DMG (> 290%)", zh: "速度 < 135，极限堆暴伤（>290%）" },
+                },
+                {
+                  slot_num: 4,
+                  cn_key: "不见岳",
+                  name: { vi: "Bất Kiến Nhạc", en: "Fukengaku", zh: "不见岳" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tản kiện", en: "Broken Set", zh: "散件" },
+                  stats: { vi: "Thủ% / Thủ% / Thủ%", en: "DEF% / DEF% / DEF%", zh: "防 / 防 / 防" },
+                  skill_lock: { vi: "Khóa Kỹ năng 3", en: "Lock Skill 3", zh: "锁三技能" },
+                  note: { vi: "Tốc < 130, tối đa Phòng Thủ", en: "SPD < 130, max DEF stack", zh: "速度 < 130，极限堆防御" },
+                },
+                {
+                  slot_num: 5,
+                  cn_key: "鬼王酒吞童子",
+                  name: { vi: "Quỷ Vương Tửu Thôn Đồng Tử", en: "Demoniac Shuten Doji", zh: "鬼王酒吞童子" },
+                  four_icons: ["BROKEN"],
+                  two_icons: [],
+                  souls: { vi: "Tản kiện", en: "Broken Set", zh: "散件" },
+                  stats: { vi: "Máu% / Công% / Máu%", en: "HP% / ATK% / HP%", zh: "生 / 攻 / 生" },
+                  skill_lock: { vi: "Nội tại giảm phản đòn", en: "Passive Anti-Reflect", zh: "站场减伤增伤被动" },
+                  note: { vi: "Tốc < 128, giảm phản sát thương & kích sát thương máu mất", en: "SPD < 128, cuts reflect damage & boosts low-HP burst", zh: "速度 < 128，减免反伤并随损血增伤" },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  function buildSecretZoneSummaryText(mode, stage) {
+    const team = stage.team;
+    const lines = [
+      `【${ui("secretBannerTitle")}】`,
+      `• ${t(mode.title)} — ${t(stage.floor_badge)} (${t(stage.time_badge)})`,
+      `• ${t(team.speed_axis)}`,
+      "",
+      ...team.members.map((m) => `#${m.slot_num} ${t(m.name)} — ${t(m.souls)} (${t(m.stats)}) | ${t(m.note)}`),
+    ];
+    return lines.join("\n");
+  }
+
+  function renderSecretZone(container) {
+    const szState = STATE.secretZoneState;
+    const modes = SECRET_ZONE_YOTO.modes;
+    const activeMode = modes.find((m) => m.mode_key === szState.modeKey) || modes[0];
+    const wantedStageKey = szState.stageKeyByMode[activeMode.mode_key] || activeMode.stages[0].stage_key;
+    const activeStage = activeMode.stages.find((s) => s.stage_key === wantedStageKey) || activeMode.stages[0];
+    const team = activeStage.team;
+
+    const modeTabsHtml = modes
+      .map((m) => {
+        const isAct = m.mode_key === activeMode.mode_key;
+        return `
+        <button type="button" class="secret-mode-card ${isAct ? "active" : ""}" data-sz-mode="${esc(m.mode_key)}">
+          <div class="secret-mode-top">
+            <span class="tag ${isAct ? "tag-gold" : ""}">${esc(t(m.badge))}</span>
+          </div>
+          <div class="secret-mode-title">${esc(t(m.title))}</div>
+          <div class="secret-mode-sub">${esc(t(m.subtitle))}</div>
+        </button>`;
+      })
+      .join("");
+
+    const stageTabsHtml = activeMode.stages
+      .map((st) => {
+        const isAct = st.stage_key === activeStage.stage_key;
+        return `
+        <button type="button" class="secret-stage-pill ${isAct ? "active" : ""}" data-sz-stage="${esc(st.stage_key)}">
+          <span class="secret-stage-floor">${esc(t(st.floor_badge))}</span>
+          <span class="secret-stage-time mono">${esc(t(st.time_badge))}</span>
+        </button>`;
+      })
+      .join("");
+
+    const slotsHtml = team.members
+      .map((m) => {
+        const hero = findHeroByCn(m.cn_key);
+        const avatarSrc = hero ? hero.avatar_url : "";
+        return `
+        <article class="slot-column ${m.is_green_mark ? "is-green-mark" : ""}">
+          <div class="slot-top-bar">
+            <span class="slot-index">#${m.slot_num}</span>
+            ${m.is_green_mark ? `<span class="tag tag-jade">${esc(ui("greenMark"))}</span>` : ""}
+          </div>
+          <div class="slot-hero-box" data-open-cn="${esc(m.cn_key)}" title="${esc(ui("clickHeroHint"))}">
+            <img class="slot-hero-avatar" src="${esc(avatarSrc)}" alt="${esc(t(m.name))}" loading="lazy" />
+            <div class="slot-hero-name">${esc(t(m.name))}</div>
+          </div>
+          <div class="slot-soul-dock">
+            ${renderSoulMedallionsHtml(m.four_icons, m.two_icons)}
+            <div class="slot-soul-label">${esc(t(m.souls))}</div>
+          </div>
+          <div class="slot-stats-pill">${esc(t(m.stats))}</div>
+          <div class="slot-meta-notes">
+            <div class="slot-lock-line">${esc(t(m.skill_lock))}</div>
+            <div>${esc(t(m.note))}</div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    const speedParts = [];
+    {
+      const rawSpd = t(team.speed_axis);
+      let cur = "";
+      let depth = 0;
+      for (let i = 0; i < rawSpd.length; i++) {
+        const ch0 = rawSpd[i];
+        if (ch0 === "(" || ch0 === "（") depth++;
+        else if ((ch0 === ")" || ch0 === "）") && depth > 0) depth--;
+        if (ch0 === ">" && depth === 0) {
+          if (cur.trim()) speedParts.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch0;
+        }
+      }
+      if (cur.trim()) speedParts.push(cur.trim());
+    }
+    const speedChainHtml = speedParts
+      .map(
+        (seg, i) =>
+          `<span class="speed-chain-pill">${esc(seg)}</span>${
+            i < speedParts.length - 1 ? `<span class="speed-chain-sep">&gt;</span>` : ""
+          }`
+      )
+      .join("");
+
+    const ch = team.champion_setup;
+    const bd = team.bondling_setup;
+    const champSkillsHtml = ch
+      ? (ch.equipped_skills || [])
+          .map(
+            (sk) => `
+            <div class="champ-skill-chip">
+              <div class="champ-skill-icon-wrap">
+                <img class="champ-skill-icon" src="${esc(sk.icon_url)}" alt="${esc(t(sk.name))}" loading="lazy" />
+              </div>
+              <div class="champ-skill-copy">
+                <span class="champ-skill-name">${esc(t(sk.name))}</span>
+                <span class="champ-skill-kind">${esc(t(sk.kind))}</span>
+              </div>
+            </div>`
+          )
+          .join("")
+      : "";
+
+    const stepsArr = (team.battle_steps && team.battle_steps[STATE.lang]) || [];
+    const rulesHtml = SECRET_ZONE_YOTO.rules
+      .map(
+        (r, i) => `
+        <div class="secret-rule-item">
+          <span class="phase-num">${i + 1}</span>
+          <div>${esc(t(r))}</div>
+        </div>`
+      )
+      .join("");
+
+    container.innerHTML = `
+      <section class="secret-hero-banner">
+        <div class="secret-hero-left">
+          <img class="secret-boss-portrait" src="${esc(SECRET_ZONE_YOTO.boss_avatar)}" alt="Yoto Hime" />
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
+              <span class="section-kicker" style="margin:0;">${esc(ui("secretBannerKicker"))}</span>
+              <span class="tag tag-jade">${esc(ui("secretGlobalBadge"))}</span>
+            </div>
+            <h2 class="secret-hero-title">${esc(ui("secretBannerTitle"))}</h2>
+            <p class="secret-hero-desc">${esc(ui("secretBannerDesc"))}</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("secretModeKicker"))}</div>
+        <div class="secret-mode-grid">${modeTabsHtml}</div>
+      </section>
+
+      <section class="buff-stepper-panel" style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("secretStageKicker"))}</div>
+        <div class="secret-stage-row">${stageTabsHtml}</div>
+        <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
+      </section>
+
+      <section class="formation-card">
+        <div class="formation-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span class="tag tag-gold">${esc(t(activeStage.floor_badge))}</span>
+              <span class="tag tag-vermilion mono">${esc(t(activeStage.time_badge))}</span>
+              <span class="tag tag-jade">${esc(t(team.score_badge))}</span>
+            </div>
+            <h2 class="formation-title">${esc(t(team.title))}</h2>
+          </div>
+          <div class="formation-actions">
+            <button type="button" class="btn" id="btnSecretLoadBuilder">${ICONS.builder}<span>${esc(ui("loadBuilderBtn"))}</span></button>
+            <button type="button" class="btn btn-primary" id="btnSecretCopySummary">${ICONS.copy}<span>${esc(ui("secretCopySummaryBtn"))}</span></button>
+          </div>
+        </div>
+
+        <div class="formation-slots-scroll">
+          <div class="formation-slots-grid" style="--slot-count: ${team.members.length};">${slotsHtml}</div>
+        </div>
+
+        <div class="tactical-spec-grid">
+          <div class="tactical-left-stack">
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.speed}<span>${esc(ui("speedAxisOnlyTitle"))}</span></div>
+              <div class="speed-chain-wrap">${speedChainHtml}</div>
+            </div>
+
+            ${
+              ch
+                ? `
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.shikigami}<span>${esc(ui("championSkillsTitle"))}</span></div>
+              <div class="champ-header-row">
+                <img class="champ-portrait" src="${esc(ch.avatar_url)}" alt="${esc(t(ch.name))}" loading="lazy" />
+                <div>
+                  <div class="champ-name">${esc(t(ch.name))}</div>
+                  <span class="tag tag-gold" style="margin-top:4px;">${esc(t(ch.role_tag))}</span>
+                </div>
+              </div>
+              <div class="champ-skills-grid">${champSkillsHtml}</div>
+            </div>`
+                : ""
+            }
+
+            ${
+              bd
+                ? `
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.souls}<span>${esc(ui("bondlingCardTitle"))}</span></div>
+              <div class="bondling-row">
+                <img src="${esc(bd.icon_url)}" alt="${esc(t(bd.name))}" loading="lazy" />
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">${esc(t(bd.name))}</div>
+                  <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${esc(t(bd.imprint_note))}</div>
+                </div>
+              </div>
+            </div>`
+                : ""
+            }
+          </div>
+
+          <div class="tactical-left-stack">
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.steps}<span>${esc(ui("phaseStepsTitle"))}</span></div>
+              <div class="phase-timeline">
+                ${stepsArr
+                  .map(
+                    (st, idx) => `
+                  <div class="phase-step">
+                    <span class="phase-num">${idx + 1}</span>
+                    <div>${esc(st)}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.speed}<span>${esc(ui("secretRulesTitle"))}</span></div>
+              <div class="phase-timeline">${rulesHtml}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    container.querySelectorAll("[data-sz-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.secretZoneState.modeKey = btn.dataset.szMode;
+        renderSecretZone(container);
+      });
+    });
+
+    container.querySelectorAll("[data-sz-stage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.secretZoneState.stageKeyByMode[activeMode.mode_key] = btn.dataset.szStage;
+        renderSecretZone(container);
+      });
+    });
+
+    container.querySelector("#btnSecretLoadBuilder")?.addEventListener("click", () => {
+      loadEncounterTeamIntoBuilder(team);
+    });
+
+    container.querySelector("#btnSecretCopySummary")?.addEventListener("click", () => {
+      copyText(buildSecretZoneSummaryText(activeMode, activeStage));
+    });
+
+    bindCommonCardActions(container);
+  }
+
+  /* ========================================================================
      View 3: Shikigami & Official Skills Codex (222 Shikigami)
      ======================================================================== */
 
@@ -2373,6 +3516,15 @@
           team: b.normal_teams[0],
         });
       }
+    });
+    SECRET_ZONE_YOTO.modes.forEach((m) => {
+      m.stages.forEach((st) => {
+        presets.push({
+          id: `sz__${st.stage_key}`,
+          label: `${ui("navSecretZone")}: ${t(st.floor_badge)} — ${t(m.badge)}`,
+          team: st.team,
+        });
+      });
     });
 
     const isSix = STATE.builderSlots.length === 6;
@@ -3623,11 +4775,6 @@
           ${unreadCnt > 0 ? `<span class="trade-unread-badge">${unreadCnt}</span>` : ""}
         </button>
         <div class="auth-user-chip">
-          ${
-            info.avatar
-              ? `<img class="auth-user-avatar" src="${esc(info.avatar)}" alt="${esc(info.name)}" referrerpolicy="no-referrer" />`
-              : `<span class="auth-user-fallback">${esc(initial)}</span>`
-          }
           <span class="auth-user-name">${esc(info.name)}</span>
           <button type="button" id="btnTopbarSignOut" class="auth-signout-mini">${esc(ui("authSignOutBtn"))}</button>
         </div>
@@ -3812,7 +4959,7 @@
       id: row.id,
       userId: row.user_id,
       authorName: row.author_name || "",
-      authorAvatar: row.author_avatar || "",
+      authorAvatar: "",
       authProvider: row.auth_provider || "oauth",
       wantHeroId: Number(row.want_hero_id) || 0,
       curCount: Number(row.cur_count) || 0,
@@ -4381,7 +5528,7 @@
     const rowPayload = {
       user_id: STATE.authUser.id,
       author_name: uInfo.name,
-      author_avatar: uInfo.avatar,
+      author_avatar: "",
       auth_provider: uInfo.provider,
       want_hero_id: Number(draft.wantHeroId),
       cur_count: curCount,
@@ -5099,11 +6246,6 @@
                 <article class="wish-scroll-card ${match.is2Way && !isMine ? "is-match-2way" : ""} ${isMine ? "is-mine" : ""}">
                   <div class="wish-card-head">
                     <div class="wish-player-meta">
-                      ${
-                        item.authorAvatar
-                          ? `<img class="wish-author-avatar" src="${esc(item.authorAvatar)}" alt="" referrerpolicy="no-referrer" />`
-                          : ""
-                      }
                       <span class="wish-player-ign">${esc(item.ign)}</span>
                       ${item.guildName ? `<span class="wish-guild-label">• ${esc(item.guildName)}</span>` : ""}
                       <span class="tag tag-gold">${esc(getShardServerLabel(item.server))}</span>
@@ -6008,6 +7150,7 @@
     if (!vp || !STATE.hub) return;
     if (STATE.view === "overview") renderOverview(vp);
     else if (STATE.view === "encounter") renderEncounter(vp);
+    else if (STATE.view === "secretzone") renderSecretZone(vp);
     else if (STATE.view === "uber") renderUberBoss(vp);
     else if (STATE.view === "shikigami") renderShikigami(vp);
     else if (STATE.view === "souls") renderSouls(vp);
@@ -6030,6 +7173,18 @@
       }
 
       const hits = [];
+      if (
+        ui("secretBannerTitle").toLowerCase().includes(q) ||
+        ui("navSecretZone").toLowerCase().includes(q) ||
+        "yoto pbbm dua toc yeu dao co 妖刀竞速 秘闻".includes(q)
+      ) {
+        hits.push({
+          kind: ui("kindSecret"),
+          name: ui("secretBannerTitle"),
+          img: SECRET_ZONE_YOTO.boss_avatar,
+          act: () => setView("secretzone"),
+        });
+      }
       STATE.hub.encounter_bosses.forEach((b) => {
         if (t(b.name).toLowerCase().includes(q)) {
           hits.push({ kind: ui("kindBoss"), name: t(b.name), img: b.boss_icon_url, act: () => { STATE.selectedBossKey = b.boss_key; setView("encounter"); } });
