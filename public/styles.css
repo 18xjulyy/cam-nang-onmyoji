@@ -3828,6 +3828,12 @@ img {
   background: rgba(39, 174, 122, 0.1);
 }
 
+.offer-shard-chip.is-search-hit {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  box-shadow: 0 0 0 1.5px var(--accent-gold);
+}
+
 .offer-shard-chip img {
   width: 30px;
   height: 30px;

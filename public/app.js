@@ -1161,6 +1161,127 @@
     return STATE.hub.shikigami.find((h) => Number(h.heroid) === Number(hid)) || null;
   }
 
+  const HERO_ORIGIN_ALIASES = {
+    389: "susanoo susano susano-o tu ta chi nam",
+    556: "amaterasu omikami thien chieu",
+    557: "izanami y ta na my",
+    394: "tsukuyomi nguyet doc",
+    609: "sakuya sakuyahime konohanasakuya tieu gia",
+    597: "kuzunoha geye cat diep",
+    600: "ichikami shijiami thi gia my",
+    596: "kannazuki kamunazuki than vo nguyet",
+    591: "yuki gozen yukigozen tuyet ngu tien",
+    592: "taira no masakado masakado binh tuong mon",
+    583: "himiko ti di ho",
+    575: "fengyangjun fengyang fuuoukun phong duong quan",
+    573: "longjue loongjue ryukaku long giac",
+    577: "kijinyang guijinyang quy kim duong",
+    567: "shentu ziye than do tu da",
+    553: "wenren yixuan van nhan duc huyen",
+    603: "bishamonten bishamon ty sa mon thien",
+    608: "iwanagahime iwanaga thach truong co",
+    601: "omoikane tu kim than",
+    613: "keshiming ke shi ming khac the menh",
+    569: "nekogawa miaochuan mieu xuyen",
+    570: "magatsuhi magatsukami hoa tan than",
+    612: "sp magatsuhi dreamweaver magatsuhi lung mong hoa tan than",
+    559: "sp mio sanbi no kitsune tam vi ho",
+    554: "sp enmusubi enmusubi no kami phuong nguyen duyen ket than",
+    347: "enmusubi no kami duyen ket than",
+    372: "sp kaguya kaguyahime inaba huy da co",
+    280: "kaguya kaguyahime huy da co",
+    383: "sp orochi yamata no orochi than doa bat ky dai xa",
+    325: "yamata no orochi bat ky dai xa",
+    341: "sp shuten shutendoji quy vuong tuu thon",
+    219: "shuten shutendoji tuu thon dong tu",
+    322: "sp ibaraki ibarakidoji luyen nguc ty moc",
+    265: "ibaraki ibarakidoji ty moc dong tu",
+    339: "sp tamamo tamamonomae tan thien ngoc tao tien",
+    300: "tamamo tamamonomae ngoc tao tien",
+    593: "ur yoto ur yotohime yoto hime yeu dao co",
+    328: "sp yoto sp yotohime yoto hime xich anh yeu dao co",
+    269: "yotohime yoto hime yeu dao co",
+    611: "ur ootengu ur daitengu daitengu dai thien cau",
+    315: "sp ootengu sp daitengu thieu vu dai thien cau",
+    217: "ootengu daitengu tengu dai thien cau",
+    602: "sp suzuhiko suzuhikohime linh ngan co",
+    376: "suzuhiko suzuhikohime linh ngan co",
+    586: "sp fukengaku van gian bat kien nhac",
+    379: "fukengaku bat kien nhac",
+    562: "sp senhime kinh tich thien co",
+    356: "senhime thien co",
+    568: "sp suzuka suzukagozen linh loc ngu tien",
+    351: "suzuka suzukagozen linh loc ngu tien",
+    584: "sp takiyasha takiyashahime lung da xoa co",
+    338: "takiyasha takiyashahime lung da xoa co",
+    579: "sp kinnara khanna la khan na la",
+    353: "kinnara khan na la",
+    393: "sp ungaikyo van ngoai kinh",
+    344: "ungaikyo van ngoai kinh",
+    396: "sp kidomaru quy dong hoan",
+    345: "kidomaru quy dong hoan",
+    390: "sp susabi than khai hoang",
+    283: "susabi hoang",
+    366: "sp menreiki dien linh khi",
+    311: "menreiki dien linh khi",
+    305: "kusuriuri medicine seller mai duoc lang",
+    314: "sesshoumaru sesshomaru sat sinh hoan",
+    576: "natsume takashi madara nyanko sensei",
+  };
+
+  function foldSearchText(raw) {
+    return String(raw || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/[-_·•/.,()[\]&]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getHeroSearchHaystack(hero) {
+    if (!hero) return "";
+    if (hero._searchHaystack) return hero._searchHaystack;
+    const vi = hero.name?.vi || "";
+    const en = hero.name?.en || "";
+    const zh = hero.name?.zh || "";
+    const fVi = foldSearchText(vi);
+    const fEn = foldSearchText(en);
+    const compactEn = fEn.replace(/\s+/g, "");
+    const compactVi = fVi.replace(/\s+/g, "");
+    const extra = foldSearchText(HERO_ORIGIN_ALIASES[hero.heroid] || "");
+    const rarity = String(hero.rarity || "").toLowerCase();
+    const collab = hero.is_collab ? "collab lien dong 联动" : "";
+    hero._searchHaystack = `${rarity} ${vi.toLowerCase()} ${en.toLowerCase()} ${zh.toLowerCase()} ${fVi} ${fEn} ${compactEn} ${compactVi} ${extra} ${collab}`;
+    return hero._searchHaystack;
+  }
+
+  function matchesHeroQuery(hero, rawQuery) {
+    if (!hero) return false;
+    const qFold = foldSearchText(rawQuery);
+    const qRaw = String(rawQuery || "").trim().toLowerCase();
+    if (!qFold && !qRaw) return true;
+    const hay = getHeroSearchHaystack(hero);
+    if (qRaw && hay.includes(qRaw)) return true;
+    if (!qFold) return false;
+    const tokens = qFold.split(" ").filter(Boolean);
+    return tokens.every((tk) => hay.includes(tk));
+  }
+
+  function matchesI18nQuery(i18nObj, rawQuery, extraRaw = "") {
+    const qFold = foldSearchText(rawQuery);
+    const qRaw = String(rawQuery || "").trim().toLowerCase();
+    if (!qFold && !qRaw) return true;
+    const vi = (i18nObj && i18nObj.vi) || "";
+    const en = (i18nObj && i18nObj.en) || "";
+    const zh = (i18nObj && i18nObj.zh) || "";
+    const hay = `${vi.toLowerCase()} ${en.toLowerCase()} ${zh.toLowerCase()} ${foldSearchText(vi)} ${foldSearchText(en)} ${foldSearchText(extraRaw)} ${String(extraRaw || "").toLowerCase()}`;
+    if (qRaw && hay.includes(qRaw)) return true;
+    if (!qFold) return false;
+    return qFold.split(" ").filter(Boolean).every((tk) => hay.includes(tk));
+  }
+
   function getActiveTeamForBoss(boss) {
     if (!boss) return { buff: null, team: null };
     if (!boss.is_ultra) {
@@ -3056,7 +3177,7 @@
         }
         if (STATE.heroFilter.role !== "all" && h.role !== STATE.heroFilter.role) return false;
         if (STATE.heroFilter.metaOnly && !h.is_meta_2026) return false;
-        if (q && !t(h.name).toLowerCase().includes(q)) return false;
+        if (q && !matchesHeroQuery(h, q)) return false;
         return true;
       });
       const mount = container.querySelector("#heroGridMount");
@@ -3116,7 +3237,7 @@
       const q = sf.q.trim().toLowerCase();
       const filtered = STATE.hub.souls.filter((s) => {
         if (sf.cat !== "all" && s.category !== sf.cat) return false;
-        if (q && !t(s.name).toLowerCase().includes(q) && !t(s.effect_4pc).toLowerCase().includes(q)) return false;
+        if (q && !matchesI18nQuery(s.name, q) && !matchesI18nQuery(s.effect_4pc, q)) return false;
         return true;
       });
       bodyHtml = `
@@ -4639,9 +4760,12 @@
       const filtered = cgs.filter((item) => {
         if (STATE.cgFilter.cat !== "all" && item.category !== STATE.cgFilter.cat) return false;
         if (q) {
-          const matchTitle = t(item.title).toLowerCase().includes(q);
-          const matchSyn = t(item.synopsis).toLowerCase().includes(q);
-          const matchHero = (item.featured_heroes || []).some((fh) => t(fh.name).toLowerCase().includes(q));
+          const matchTitle = matchesI18nQuery(item.title, q);
+          const matchSyn = matchesI18nQuery(item.synopsis, q);
+          const matchHero = (item.featured_heroes || []).some((fh) => {
+            const fullHero = fh.heroid ? findHeroById(fh.heroid) : fh.name?.zh ? findHeroByCn(fh.name.zh) : null;
+            return fullHero ? matchesHeroQuery(fullHero, q) : matchesI18nQuery(fh.name, q);
+          });
           if (!matchTitle && !matchSyn && !matchHero) return false;
         }
         return true;
@@ -5228,9 +5352,10 @@
       const pickPool = heroes.filter((h) => {
         if (draft.pickRarity === "COLLAB" && !h.is_collab) return false;
         if (draft.pickRarity !== "all" && draft.pickRarity !== "COLLAB" && h.rarity !== draft.pickRarity) return false;
-        if (draft.pickQ && !t(h.name).toLowerCase().includes(draft.pickQ.toLowerCase())) return false;
+        if (draft.pickQ && !matchesHeroQuery(h, draft.pickQ)) return false;
         return true;
       });
+      const wantPool = draft.wantQ ? heroes.filter((h) => matchesHeroQuery(h, draft.wantQ) || Number(h.heroid) === Number(draft.wantHeroId)) : heroes;
 
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -5252,16 +5377,21 @@
             <div class="vault-form-grid">
               <div class="vault-field">
                 <label>${esc(ui("shardSelectWantLabel"))}</label>
-                <select id="modalWantSelect" class="vault-input">
-                  ${heroes
-                    .map(
-                      (h) =>
-                        `<option value="${h.heroid}" ${Number(h.heroid) === Number(draft.wantHeroId) ? "selected" : ""}>[${esc(
-                          h.is_collab ? `${h.rarity} • ${ui("collabTag")}` : h.rarity
-                        )}] ${esc(t(h.name))}</option>`
-                    )
-                    .join("")}
-                </select>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input type="search" id="modalWantSearch" class="vault-input" style="flex:0 1 145px;min-width:120px;" value="${esc(
+                    draft.wantQ || ""
+                  )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
+                  <select id="modalWantSelect" class="vault-input" style="flex:1;min-width:170px;">
+                    ${wantPool
+                      .map(
+                        (h) =>
+                          `<option value="${h.heroid}" ${Number(h.heroid) === Number(draft.wantHeroId) ? "selected" : ""}>[${esc(
+                            h.is_collab ? `${h.rarity} • ${ui("collabTag")}` : h.rarity
+                          )}] ${esc(t(h.name))}</option>`
+                      )
+                      .join("")}
+                  </select>
+                </div>
               </div>
               <div class="vault-field">
                 <label>${esc(ui("shardCurMaxLabel"))}</label>
@@ -5411,6 +5541,24 @@
         draft.contactUrl = v.contactUrl || draft.contactUrl;
         draft.note = v.note || draft.note;
         renderModalForm();
+      });
+
+      bodyEl.querySelector("#modalWantSearch")?.addEventListener("input", (e) => {
+        syncTextDraft();
+        draft.wantQ = e.target.value;
+        const firstHit = heroes.find((h) => matchesHeroQuery(h, draft.wantQ));
+        if (draft.wantQ.trim() && firstHit && Number(firstHit.heroid) !== Number(draft.wantHeroId)) {
+          draft.wantHeroId = Number(firstHit.heroid);
+          if (!isEditingExisting) draft.maxCount = getDefaultMaxShards(firstHit);
+          draft.curCount = Math.min(draft.curCount, draft.maxCount);
+        }
+        renderModalForm();
+        const inp = bodyEl.querySelector("#modalWantSearch");
+        if (inp) {
+          inp.focus();
+          const len = inp.value.length;
+          inp.setSelectionRange(len, len);
+        }
       });
 
       bodyEl.querySelector("#modalWantSelect")?.addEventListener("change", (e) => {
@@ -6164,11 +6312,15 @@
           if (!m.theyHaveMyWish && !m.theyWantMyOffer) return false;
         }
         if (q) {
-          const inWant = t(wantHero.name).toLowerCase().includes(q);
-          const inIgn = (item.ign || "").toLowerCase().includes(q) || (item.guildName || "").toLowerCase().includes(q);
+          const inWant = matchesHeroQuery(wantHero, q);
+          const inIgn =
+            foldSearchText(item.ign || "").includes(foldSearchText(q)) ||
+            foldSearchText(item.guildName || "").includes(foldSearchText(q)) ||
+            (item.ign || "").toLowerCase().includes(q) ||
+            (item.guildName || "").toLowerCase().includes(q);
           const inOffers = (item.haveShards || []).some((o) => {
             const oh = findHeroById(o.heroid);
-            return oh && t(oh.name).toLowerCase().includes(q);
+            return oh && matchesHeroQuery(oh, q);
           });
           if (!inWant && !inIgn && !inOffers) return false;
         }
@@ -6210,10 +6362,11 @@
                           const pInfo = item.pendingMap ? item.pendingMap[String(o.heroid)] : null;
                           const soldOut = avail <= 0;
                           const hitMine = !isMine && !soldOut && myWishSet.has(Number(o.heroid));
+                          const hitSearch = Boolean(q && matchesHeroQuery(oh, q));
                           return `
                             <button type="button" class="offer-shard-chip ${hitMine ? "is-wanted-by-me" : ""} ${
-                            soldOut ? "is-sold-out" : ""
-                          }" ${
+                            hitSearch ? "is-search-hit" : ""
+                          } ${soldOut ? "is-sold-out" : ""}" ${
                             !isMine && !soldOut
                               ? `data-quick-trade-listing="${esc(item.id)}" data-quick-trade-hid="${oh.heroid}"`
                               : `data-open-heroid="${oh.heroid}"`
@@ -6700,9 +6853,12 @@
       const pickPool = heroes.filter((h) => {
         if (sf.vaultPickRarity === "COLLAB" && !h.is_collab) return false;
         if (sf.vaultPickRarity !== "all" && sf.vaultPickRarity !== "COLLAB" && h.rarity !== sf.vaultPickRarity) return false;
-        if (sf.vaultPickQ && !t(h.name).toLowerCase().includes(sf.vaultPickQ.toLowerCase())) return false;
+        if (sf.vaultPickQ && !matchesHeroQuery(h, sf.vaultPickQ)) return false;
         return true;
       });
+      const vaultWishPool = sf.wishPickQ
+        ? heroes.filter((h) => matchesHeroQuery(h, sf.wishPickQ) || Number(h.heroid) === Number(sf.wishPickHeroId))
+        : heroes;
 
       container.innerHTML = `
         ${bannerHtml}
@@ -6772,8 +6928,11 @@
             <div>
               <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("shardVaultWishesTitle"))}</div>
               <div style="display:flex;gap:8px;margin-bottom:9px;flex-wrap:wrap;">
-                <select id="vWishHeroPicker" class="vault-input" style="flex:1;min-width:190px;">
-                  ${heroes
+                <input type="search" id="vWishHeroSearch" class="vault-input" style="flex:0 1 140px;min-width:115px;" value="${esc(
+                  sf.wishPickQ || ""
+                )}" placeholder="${esc(ui("heroSearchPlaceholder"))}" />
+                <select id="vWishHeroPicker" class="vault-input" style="flex:1;min-width:170px;">
+                  ${vaultWishPool
                     .map(
                       (h) =>
                         `<option value="${h.heroid}" ${Number(h.heroid) === Number(sf.wishPickHeroId) ? "selected" : ""}>[${esc(
@@ -7043,6 +7202,21 @@
           });
         });
 
+        container.querySelector("#vWishHeroSearch")?.addEventListener("input", (e) => {
+          readProfile();
+          sf.wishPickQ = e.target.value;
+          const firstHit = heroes.find((h) => matchesHeroQuery(h, sf.wishPickQ));
+          if (sf.wishPickQ.trim() && firstHit) {
+            sf.wishPickHeroId = Number(firstHit.heroid);
+          }
+          renderShardsView(container);
+          const inp = container.querySelector("#vWishHeroSearch");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        });
+
         container.querySelector("#vOfferSearch")?.addEventListener("input", (e) => {
           readProfile();
           sf.vaultPickQ = e.target.value;
@@ -7175,9 +7349,11 @@
 
       const hits = [];
       if (
-        ui("secretBannerTitle").toLowerCase().includes(q) ||
-        ui("navSecretZone").toLowerCase().includes(q) ||
-        "yoto pbbm dua toc yeu dao co 妖刀竞速 秘闻".includes(q)
+        matchesI18nQuery(
+          { vi: ui("secretBannerTitle"), en: "Yoto Hime Secret Zone Speedrun", zh: "妖刀之秘籍 秘闻竞速" },
+          q,
+          "pbbm dua toc yeu dao co yotohime time attack"
+        )
       ) {
         hits.push({
           kind: ui("kindSecret"),
@@ -7187,18 +7363,18 @@
         });
       }
       STATE.hub.encounter_bosses.forEach((b) => {
-        if (t(b.name).toLowerCase().includes(q)) {
+        if (matchesI18nQuery(b.name, q)) {
           hits.push({ kind: ui("kindBoss"), name: t(b.name), img: b.boss_icon_url, act: () => { STATE.selectedBossKey = b.boss_key; setView("encounter"); } });
         }
       });
       STATE.hub.shikigami.forEach((h) => {
-        if (hits.length < 14 && t(h.name).toLowerCase().includes(q)) {
+        if (hits.length < 14 && matchesHeroQuery(h, q)) {
           const rTag = h.is_collab ? `${h.rarity} • ${ui("collabTag")}` : h.rarity;
           hits.push({ kind: `${ui("kindHero")} • ${rTag}`, name: t(h.name), img: h.avatar_url, act: () => openHeroDrawer(h.heroid) });
         }
       });
       STATE.hub.souls.forEach((s) => {
-        if (hits.length < 18 && t(s.name).toLowerCase().includes(q)) {
+        if (hits.length < 18 && matchesI18nQuery(s.name, q)) {
           hits.push({
             kind: ui("kindSoul"),
             name: t(s.name),
