@@ -91,6 +91,50 @@ async function main() {
     console.log(`[cg_stories] synced ${cgVideos.length} CG documents (upserted: ${cgRes.upsertedCount}, modified: ${cgRes.modifiedCount})`);
   }
 
+  // 1B. Seed all 12 Weekly Secret Zone Speedrun & Blitz Dungeons into `secret_zones`
+  const szPath = path.join(ROOT, "public", "data", "secret_zones_i18n.json");
+  if (fs.existsSync(szPath)) {
+    const szPayload = JSON.parse(fs.readFileSync(szPath, "utf8"));
+    const zones = Array.isArray(szPayload.zones) ? szPayload.zones : [];
+    if (zones.length) {
+      await db.collection("secret_zones").createIndex({ kind: 1, order: 1 });
+      await db.collection("secret_zones").createIndex({ boss_heroid: 1 });
+      const szOps = zones.map((z, idx) => {
+        const doc = {
+          _id: String(z.key),
+          key: String(z.key),
+          order: Number(z.order) || idx + 1,
+          kind: z.kind || "speedrun",
+          boss_cn: z.boss_cn || "",
+          boss_heroid: Number(z.boss_heroid) || 0,
+          boss_avatar: z.boss_avatar || "",
+          est_time: z.est_time || { vi: "", en: "", zh: "" },
+          short_name: z.short_name || { vi: "", en: "", zh: "" },
+          title: z.title || { vi: "", en: "", zh: "" },
+          desc: z.desc || { vi: "", en: "", zh: "" },
+          gimmick_tag: z.gimmick_tag || { vi: "", en: "", zh: "" },
+          search_aliases: z.search_aliases || "",
+          rules: Array.isArray(z.rules) ? z.rules : [],
+          modes: Array.isArray(z.modes) ? z.modes : [],
+          stage_count: (z.modes || []).reduce((acc, m) => acc + ((m.stages && m.stages.length) || 0), 0),
+          updatedAt: nowIso,
+        };
+        return {
+          updateOne: {
+            filter: { _id: doc._id },
+            update: {
+              $set: doc,
+              $setOnInsert: { createdAt: nowIso },
+            },
+            upsert: true,
+          },
+        };
+      });
+      const szRes = await db.collection("secret_zones").bulkWrite(szOps);
+      console.log(`[secret_zones] synced ${zones.length} Secret Zone dungeons (upserted: ${szRes.upsertedCount}, modified: ${szRes.modifiedCount})`);
+    }
+  }
+
   // 2. Migrate initial Users, Shard Vaults, Listings, and Trade Requests if provided via seed snapshot
   const seedSnapPath = path.join(ROOT, "scripts", ".initial_migration_snapshot.json");
   if (fs.existsSync(seedSnapPath)) {
@@ -148,6 +192,7 @@ async function main() {
   const counts = {
     users: await db.collection("users").countDocuments(),
     cg_stories: await db.collection("cg_stories").countDocuments(),
+    secret_zones: await db.collection("secret_zones").countDocuments(),
     shard_vaults: await db.collection("shard_vaults").countDocuments(),
     shard_listings: await db.collection("shard_listings").countDocuments(),
     shard_trade_requests: await db.collection("shard_trade_requests").countDocuments(),

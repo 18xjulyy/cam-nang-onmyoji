@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import * as cgStoriesApi from "../api/db/cg-stories.js";
+import * as secretZonesApi from "../api/db/secret-zones.js";
 import * as usersApi from "../api/db/users.js";
 import * as shardsDbApi from "../api/db/shards.js";
 import * as cdnImgApi from "../api/cdn-img.js";
@@ -89,6 +90,7 @@ const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(u.pathname);
 
     if (pathname === "/api/db/cg-stories") return await runWebHandler(cgStoriesApi, req, res, fullUrl);
+    if (pathname === "/api/db/secret-zones") return await runWebHandler(secretZonesApi, req, res, fullUrl);
     if (pathname === "/api/db/users") return await runWebHandler(usersApi, req, res, fullUrl);
     if (pathname === "/api/db/shards") return await runWebHandler(shardsDbApi, req, res, fullUrl);
 

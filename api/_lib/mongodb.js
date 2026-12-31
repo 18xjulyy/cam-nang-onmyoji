@@ -3,14 +3,22 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { MongoClient } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
 function loadLocalEnvIfNeeded() {
   if (process.env.MONGODB_URI) return;
   try {
-    const envPath = path.resolve(process.cwd(), ".env.local");
-    if (!fs.existsSync(envPath)) return;
+    const candidates = [
+      path.join(PROJECT_ROOT, ".env.local"),
+      path.resolve(process.cwd(), ".env.local"),
+    ];
+    const envPath = candidates.find((p) => fs.existsSync(p));
+    if (!envPath) return;
     for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
       const trimmed = line.trim();
       if (!trimmed || trimmed.startsWith("#")) continue;
