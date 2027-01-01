@@ -64,24 +64,8 @@ for ck in GLOBAL_RELEASED_ALLOWLIST:
     assert ck in HERO_BY_CN, f"Missing Shikigami in hub_i18n.json: {ck}"
 
 
-def ensure_rift_boss_icon():
-    src_icon = os.path.join(PUBLIC_DIR, "assets", "icons", "event_icon.png")
-    dst_icon = os.path.join(PUBLIC_DIR, "assets", "icons", "rift_boss_icon.png")
-    if os.path.isfile(src_icon):
-        im = cv2.imread(src_icon, cv2.IMREAD_UNCHANGED)
-        if im is not None and im.shape[2] == 4:
-            bgr = im[:, :, :3]
-            alpha = im[:, :, 3:]
-            hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.int32)
-            # Shift crimson-orange Torii vortex to deep abyssal violet-indigo Rift Shadows palette
-            hsv[:, :, 0] = (hsv[:, :, 0] + 128) % 180
-            hsv[:, :, 1] = np.clip((hsv[:, :, 1] * 1.12), 0, 255)
-            out_bgr = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
-            out = np.concatenate([out_bgr, alpha], axis=2)
-            cv2.imwrite(dst_icon, out)
-
-
-ensure_rift_boss_icon()
+# Keep authentic in-game Rift's Shadows golden emblem captured directly from Global client
+assert os.path.isfile(os.path.join(PUBLIC_DIR, "assets", "icons", "rift_boss_icon.png"))
 
 S = {
     "shadow": "/local-assets/soul_icons/shadow.png",
@@ -1351,7 +1335,7 @@ RIFT_REGIONS = [
         "boss_heroid": 0,
         "boss_avatar": "/assets/rift/rift_dark_dragon.jpg",
         "est_time": {"vi": "Trừ Trần Lửa", "en": "Max-Orb Cut", "zh": "削减火上限"},
-        "short_name": {"vi": "Ám Thần Long", "en": "Dark Shinryu", "zh": "暗神龙"},
+        "short_name": {"vi": "Ám Thần Long", "en": "Shinryu's Shadow", "zh": "神龙暗域"},
         "title": {
             "vi": "Vùng Ám Thần Long — Sơ Đồ Đánh Thủ Lĩnh • Phó Tướng • Tinh Anh (Global)",
             "en": "Dark Shinryu Realm — Chief Boss • Deputy • Elite Map Lineups (Global)",
@@ -1528,14 +1512,14 @@ RIFT_REGIONS = [
     # 2. DARK HAKUZOSU FOX REALM (暗白藏主区域 — Ngự Linh Thần Nhạc)
     {
         "key": "fox",
-        "order": 2,
+        "order": 3,
         "kind": "realm",
         "totem_owner": {"vi": "Ngự Linh Thần Nhạc", "en": "Kagura's Dark Totem", "zh": "神乐暗御灵"},
         "boss_cn": "",
         "boss_heroid": 0,
         "boss_avatar": "/assets/rift/rift_dark_fox.jpg",
         "est_time": {"vi": "Giảm Đòn Đầu", "en": "1st-Hit Shield", "zh": "首段伤害衰减"},
-        "short_name": {"vi": "Ám Bạch Tạng Chủ", "en": "Dark Hakuzosu", "zh": "暗白藏主"},
+        "short_name": {"vi": "Ám Bạch Tạng Chủ", "en": "Hakuzosu's Shadow", "zh": "白藏主暗域"},
         "title": {
             "vi": "Vùng Ám Bạch Tạng Chủ — Sơ Đồ Đánh Thủ Lĩnh • Phó Tướng • Tinh Anh (Global)",
             "en": "Dark Hakuzosu Realm — Chief Boss • Deputy • Elite Map Lineups (Global)",
@@ -1717,14 +1701,14 @@ RIFT_REGIONS = [
     # 3. DARK KUROHYO PANTHER / LEOPARD REALM (暗黑豹区域 — Ngự Linh Bác Nhã)
     {
         "key": "leopard",
-        "order": 3,
+        "order": 4,
         "kind": "realm",
         "totem_owner": {"vi": "Ngự Linh Bác Nhã", "en": "Hiromasa's Dark Totem", "zh": "博雅暗御灵"},
         "boss_cn": "",
         "boss_heroid": 0,
         "boss_avatar": "/assets/rift/rift_dark_leopard.jpg",
         "est_time": {"vi": "Phản Kích & Băng", "en": "Counter & Freeze", "zh": "黑豹反击 · 冰冻"},
-        "short_name": {"vi": "Ám Hắc Báo", "en": "Dark Panther", "zh": "暗黑豹"},
+        "short_name": {"vi": "Ám Hắc Báo", "en": "Panther's Shadow", "zh": "黑豹暗域"},
         "title": {
             "vi": "Vùng Ám Hắc Báo — Sơ Đồ Đánh Thủ Lĩnh • Phó Tướng • Tinh Anh (Global)",
             "en": "Dark Panther Realm — Chief Boss • Deputy • Elite Map Lineups (Global)",
@@ -1897,14 +1881,14 @@ RIFT_REGIONS = [
     # 4. DARK KUJAKU PEACOCK REALM (暗孔雀区域 — Ngự Linh Bát Bách Tỳ Khâu Ni)
     {
         "key": "peacock",
-        "order": 4,
+        "order": 2,
         "kind": "realm",
         "totem_owner": {"vi": "Ngự Linh Bát Bách", "en": "Yao Bikuni's Dark Totem", "zh": "八百比丘尼暗御灵"},
         "boss_cn": "",
         "boss_heroid": 0,
         "boss_avatar": "/assets/rift/rift_dark_peacock.jpg",
         "est_time": {"vi": "Xóa Buff Thường", "en": "Buff Dispel", "zh": "驱散常规增益"},
-        "short_name": {"vi": "Ám Khổng Tước", "en": "Dark Peacock", "zh": "暗孔雀"},
+        "short_name": {"vi": "Ám Khổng Tước", "en": "Peacock's Shadow", "zh": "孔雀暗域"},
         "title": {
             "vi": "Vùng Ám Khổng Tước — Sơ Đồ Đánh Thủ Lĩnh • Phó Tướng • Tinh Anh (Global)",
             "en": "Dark Peacock Realm — Chief Boss • Deputy • Elite Map Lineups (Global)",
@@ -2325,6 +2309,7 @@ def attach_author_i18n(regions):
                 tm["author_i18n"] = AUTHOR_I18N_MAP[au]
 
 
+RIFT_REGIONS.sort(key=lambda r: r["order"])
 attach_author_i18n(RIFT_REGIONS)
 validate_i18n_node(RIFT_REGIONS)
 

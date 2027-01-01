@@ -171,6 +171,12 @@
       riftNodeClickHint: "Xem đội đánh mục tiêu này →",
       riftTargetBannerPrefix: "ĐỘI HÌNH ĐÁNH MỤC TIÊU:",
       riftPickRosterLabel: "Chọn đội theo kho thức thần của bạn:",
+      riftTagChiefShort: "Thủ Lĩnh",
+      riftTagDeputyShort: "Phó Tướng",
+      riftTagEliteShort: "Tinh Anh",
+      riftTagMinionShort: "Quái Nhỏ",
+      riftSerpentBarTitle: "Quái Nhỏ (Xà Ma Ám Vực) • Vòng lặp 0/100",
+      riftSerpentBarDesc: "Mỗi đợt tiêu diệt Quái Nhỏ trên bản đồ sẽ tăng cộng dồn chỉ số Công & Thủ cho toàn bộ thành viên Âm Dương Liêu.",
       secretGlobalBadge: "100% Chuẩn Bản Global",
       secretBannerKicker: "PHÓ BẢN BÍ MẬT • ĐUA TỐC BẢNG XẾP HẠNG TUẦN",
       secretBlitzBannerKicker: "PHÓ BẢN BÍ MẬT • THỬ THÁCH BÁCH CHIẾN ĐỔI TƯỚNG HÀNG NGÀY",
@@ -615,6 +621,12 @@
       riftNodeClickHint: "View lineup for this node →",
       riftTargetBannerPrefix: "ACTIVE LINEUP TARGET:",
       riftPickRosterLabel: "Choose preset by your Shikigami roster:",
+      riftTagChiefShort: "Boss",
+      riftTagDeputyShort: "Deputy",
+      riftTagEliteShort: "Elite",
+      riftTagMinionShort: "Minion",
+      riftSerpentBarTitle: "Shadow Serpents (Map Minions) • Waves 0/100",
+      riftSerpentBarDesc: "Each round of Shadow Serpent minions defeated grants a stacking Guild-wide ATK & DEF bonus across the realm.",
       secretGlobalBadge: "100% Global Server Ready",
       secretBannerKicker: "SECRET ZONE • WEEKLY TIME-ATTACK LADDER",
       secretBlitzBannerKicker: "SECRET ZONE • DAILY ROTATING SHIKIGAMI BLITZ CHALLENGE",
@@ -1059,6 +1071,12 @@
       riftNodeClickHint: "点击查看该目标阵容 →",
       riftTargetBannerPrefix: "当前阵容针对目标：",
       riftPickRosterLabel: "按您的式神图鉴切换配队：",
+      riftTagChiefShort: "首领",
+      riftTagDeputyShort: "副将",
+      riftTagEliteShort: "精英",
+      riftTagMinionShort: "小怪",
+      riftSerpentBarTitle: "暗域小怪（蛇魔）· 击杀轮次 0/100",
+      riftSerpentBarDesc: "每击杀一轮暗域小怪，即可提升全阴阳寮成员的团队攻击与防御增益。",
       secretGlobalBadge: "100% 国际服可用",
       secretBannerKicker: "秘闻副本 · 每周竞速冲榜攻略",
       secretBlitzBannerKicker: "秘闻副本 · 百战挑战每日未出战式神速刷",
@@ -3331,24 +3349,42 @@
       if (!modeObj) return "";
       const isAct = modeObj.mode_key === activeMode.mode_key;
       const rank = modeObj.rift_rank || modeObj.mode_key || "chief";
-      const nodeCount = Number(modeObj.node_count) || (rank === "chief" ? 1 : rank === "deputy" ? 2 : 6);
       const stackImgs =
         rank === "chief"
-          ? `<div class="rift-medallion-cluster is-chief">
-               <img class="rift-medallion-img" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
-               <span class="rift-medallion-count">×1</span>
+          ? `<div class="rift-ingame-squares is-chief">
+               <span class="rift-vertical-talisman is-chief">${esc(ui("riftTagChiefShort"))}</span>
+               <div class="rift-square-slot frame-chief">
+                 <img src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+                 <img class="rift-mask-corner" src="/assets/rift/ingame_mask_chief.png" alt="" loading="lazy" />
+               </div>
              </div>`
           : rank === "deputy"
-          ? `<div class="rift-medallion-cluster is-deputy">
-               <img class="rift-medallion-img is-ghost" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
-               <img class="rift-medallion-img" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
-               <span class="rift-medallion-count">×${nodeCount}</span>
+          ? `<div class="rift-ingame-squares is-deputy">
+               <span class="rift-vertical-talisman is-deputy">${esc(ui("riftTagDeputyShort"))}</span>
+               <div class="rift-square-pair">
+                 <div class="rift-square-slot frame-deputy">
+                   <img src="/cdn-img/shishen/364.png" alt="" loading="lazy" />
+                 </div>
+                 <div class="rift-square-slot frame-deputy">
+                   <img src="/cdn-img/shishen/345.png" alt="" loading="lazy" />
+                   <img class="rift-mask-corner" src="/assets/rift/ingame_mask_deputy.png" alt="" loading="lazy" />
+                 </div>
+               </div>
              </div>`
-          : `<div class="rift-medallion-cluster is-elite">
-               <img class="rift-medallion-img is-ghost-left" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
-               <img class="rift-medallion-img is-ghost-right" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
-               <img class="rift-medallion-img" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
-               <span class="rift-medallion-count">×${nodeCount}</span>
+          : `<div class="rift-ingame-squares is-elite">
+               <span class="rift-vertical-talisman is-elite">${esc(ui("riftTagEliteShort"))}</span>
+               <div class="rift-square-trio">
+                 <div class="rift-square-slot frame-elite">
+                   <img src="/cdn-img/shishen/316.png" alt="" loading="lazy" />
+                 </div>
+                 <div class="rift-square-slot frame-elite">
+                   <img src="/cdn-img/shishen/317.png" alt="" loading="lazy" />
+                 </div>
+                 <div class="rift-square-slot frame-elite">
+                   <img src="/cdn-img/shishen/333.png" alt="" loading="lazy" />
+                   <img class="rift-mask-corner" src="/assets/rift/ingame_mask_elite.png" alt="" loading="lazy" />
+                 </div>
+               </div>
              </div>`;
       return `
         <button type="button" class="rift-node-card rank-${esc(rank)} ${isAct ? "active" : ""}" data-gh-mode="${esc(modeObj.mode_key)}">
@@ -3394,19 +3430,22 @@
       ? `
       <section class="rift-battlemap-panel">
         <div class="rift-map-hud">
-          <div>
-            <div class="section-kicker" style="margin:0 0 4px;">${esc(ui("riftMapHudKicker"))}</div>
-            <div class="rift-map-realm-headline">
-              <strong>${esc(t(activeRegion.short_name))}</strong>
-              ${activeRegion.totem_owner ? `<span class="tag tag-gold">${esc(t(activeRegion.totem_owner))}</span>` : ""}
-              <span class="tag">${esc(t(activeRegion.gimmick_tag))}</span>
+          <div style="display:flex;align-items:center;gap:11px;">
+            <img class="rift-hud-mode-emblem" src="/assets/icons/rift_boss_icon.png" alt="" loading="lazy" />
+            <div>
+              <div class="section-kicker" style="margin:0 0 4px;">${esc(ui("riftMapHudKicker"))}</div>
+              <div class="rift-map-realm-headline">
+                <strong>${esc(t(activeRegion.short_name))}</strong>
+                ${activeRegion.totem_owner ? `<span class="tag tag-gold">${esc(t(activeRegion.totem_owner))}</span>` : ""}
+                <span class="tag">${esc(t(activeRegion.gimmick_tag))}</span>
+              </div>
             </div>
           </div>
           <div class="rift-attempts-hud">
             <span class="rift-attempts-label">${esc(ui("riftAttemptsHudLabel"))}</span>
-            <span class="rift-attempt-chip is-chief mono">${esc(ui("riftAttemptsChief"))}</span>
-            <span class="rift-attempt-chip is-deputy mono">${esc(ui("riftAttemptsDeputy"))}</span>
-            <span class="rift-attempt-chip is-elite mono">${esc(ui("riftAttemptsElite"))}</span>
+            <span class="rift-attempt-chip is-chief mono"><img src="/assets/rift/ingame_mask_chief.png" alt="" />${esc(ui("riftAttemptsChief"))}</span>
+            <span class="rift-attempt-chip is-deputy mono"><img src="/assets/rift/ingame_mask_deputy.png" alt="" />${esc(ui("riftAttemptsDeputy"))}</span>
+            <span class="rift-attempt-chip is-elite mono"><img src="/assets/rift/ingame_mask_elite.png" alt="" />${esc(ui("riftAttemptsElite"))}</span>
           </div>
         </div>
 
@@ -3431,6 +3470,15 @@
           </div>
           <div class="rift-pyramid-row is-base">
             ${renderRiftMapNodeCard(eliteModeObj)}
+          </div>
+        </div>
+
+        <div class="rift-serpent-footer">
+          <span class="rift-vertical-talisman is-minion">${esc(ui("riftTagMinionShort"))}</span>
+          <img class="rift-serpent-icon" src="/assets/rift/ingame_serpent.png" alt="" loading="lazy" />
+          <div class="rift-serpent-copy">
+            <div class="rift-serpent-title">${esc(ui("riftSerpentBarTitle"))}</div>
+            <div class="rift-serpent-desc">${esc(ui("riftSerpentBarDesc"))}</div>
           </div>
         </div>
       </section>`
