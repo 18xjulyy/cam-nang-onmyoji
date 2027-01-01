@@ -4590,7 +4590,13 @@
   async function hydrateCgStoriesFromMongo() {
     const data = await mongoApiFetch("/api/db/cg-stories");
     if (data && data.ok && Array.isArray(data.items) && data.items.length && STATE.hub) {
-      STATE.hub.cg_videos = data.items;
+      const staticById = new Map((STATE.hub.cg_videos || []).map((c) => [c.id, c]));
+      STATE.hub.cg_videos = data.items.map((it) => {
+        const st = staticById.get(it.id);
+        const ytId = it.youtube_id || st?.youtube_id || "";
+        const ytUrl = it.youtube_url || st?.youtube_url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "");
+        return { ...it, youtube_id: ytId, youtube_url: ytUrl };
+      });
       if (STATE.view === "cg") renderViewport();
     }
   }

@@ -1,11 +1,30 @@
 // MongoDB Atlas API — Story CG Cinematics & Multi-Language Transcripts (`cg_stories` + `users.cgLibrary`)
 
+import fs from "node:fs";
+import path from "node:path";
 import { getMongoDb, isMongoConfigured, verifySupabaseUser, jsonRes } from "../_lib/mongodb.js";
 
+let _staticYtLinksCache = null;
+function getStaticYtLinks() {
+  if (_staticYtLinksCache) return _staticYtLinksCache;
+  try {
+    const fp = path.join(process.cwd(), "data", "cg_youtube_links.json");
+    if (fs.existsSync(fp)) {
+      _staticYtLinksCache = JSON.parse(fs.readFileSync(fp, "utf8")) || {};
+      return _staticYtLinksCache;
+    }
+  } catch {}
+  return {};
+}
+
 function mapCgDocToFrontend(doc) {
+  const id = doc._id || doc.id;
   const media = doc.media || {};
+  const fallbackYt = getStaticYtLinks()[id] || {};
+  const ytId = media.youtube_id || doc.youtube_id || fallbackYt.youtube_id || "";
+  const ytUrl = media.youtube_url || doc.youtube_url || fallbackYt.youtube_url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "");
   return {
-    id: doc._id || doc.id,
+    id,
     order: Number(doc.order) || 0,
     category: doc.category || "shikigami",
     category_label: doc.category_label || { vi: "CG Thức Thần", en: "Shikigami CG", zh: "式神CG" },
@@ -15,8 +34,8 @@ function mapCgDocToFrontend(doc) {
     dialogue: doc.dialogue || { vi: [], en: [], zh: [] },
     subtitles: Array.isArray(doc.subtitles) ? doc.subtitles : [],
     featured_heroes: Array.isArray(doc.featured_heroes) ? doc.featured_heroes : [],
-    youtube_id: media.youtube_id || doc.youtube_id || "",
-    youtube_url: media.youtube_url || doc.youtube_url || "",
+    youtube_id: ytId,
+    youtube_url: ytUrl,
     mp4_url: media.mp4_url || doc.mp4_url || "",
     cover_url: media.cover_url || doc.cover_url || "",
     remote_cover: media.remote_cover || doc.remote_cover || "",
