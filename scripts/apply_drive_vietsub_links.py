@@ -27,14 +27,17 @@ def patch_team_video(team_obj: dict, bili_map: dict) -> bool:
         return False
     info = bili_map[bvid]
     did = info["drive_id"]
-    view_url = f"https://drive.google.com/file/d/{did}/view?usp=sharing"
     prev_url = f"https://drive.google.com/file/d/{did}/preview"
-    if team_obj.get("video_url") and "bilibili.com" in team_obj["video_url"]:
-        team_obj["orig_bilibili_url"] = team_obj["video_url"]
+    orig_url = team_obj.get("orig_bilibili_url") or (
+        team_obj.get("video_url")
+        if (team_obj.get("video_url") and "bilibili.com" in team_obj["video_url"])
+        else f"https://www.bilibili.com/video/{bvid}"
+    )
+    team_obj["orig_bilibili_url"] = orig_url
+    team_obj["video_url"] = orig_url
     team_obj["drive_id"] = did
     team_obj["drive_preview_url"] = prev_url
-    team_obj["drive_view_url"] = view_url
-    team_obj["video_url"] = view_url
+    team_obj.pop("drive_view_url", None)
     return True
 
 

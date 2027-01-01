@@ -201,11 +201,11 @@
       todaySpotlightKicker: "TIÊU ĐIỂM PHÙNG MA HÔM NAY",
       openFormationBtn: "Mở Sơ Đồ Đội Hình",
       copyCodeBtn: "Sao chép mã đội hình",
-      watchVideoBtn: "Mở Video Vietsub",
-      watchDriveVideoBtn: "Mở trên Google Drive",
-      driveVietsubBadge: "Vietsub • Google Drive",
+      watchVideoBtn: "Mở video gốc",
+      watchDriveVideoBtn: "Mở video gốc",
+      driveVietsubBadge: "Bản Vietsub",
       authorLabel: "Tác giả:",
-      videoLinkLabel: "Link video:",
+      videoLinkLabel: "Link video gốc:",
       copyLinkBtn: "Sao chép link",
       wideVideoBtn: "Khung rộng",
       normalVideoBtn: "Khung chuẩn",
@@ -317,11 +317,11 @@
       cgWatchYoutubeBtn: "Xem trên YouTube",
       cgPlaylistBtn: "Danh sách phát YouTube",
       cgSourceYoutubeBtn: "Nguồn phát: YouTube Vietsub 1080p",
-      cgSourceDriveBtn: "Nguồn phát: Drive Vietsub HD",
+      cgSourceDriveBtn: "Nguồn phát: Bản Vietsub HD",
       cgSourceDirectBtn: "Nguồn phát: Máy chủ gốc",
-      cgWatchDriveBtn: "Xem trên Google Drive",
+      cgWatchDriveBtn: "Mở video HD gốc",
       cgYoutubeBadge: "YouTube Vietsub",
-      cgDriveBadge: "Drive Vietsub",
+      cgDriveBadge: "Bản Vietsub",
       cgWatchFromDossier: "Xem Phim CG Có Vietsub",
       shardBannerKicker: "ÂM DƯƠNG LIÊU • KHẾ ƯỚC THỨC THẦN",
       shardBannerTitle: "Sàn Cầu Nguyện & Trao Đổi Mảnh Thức Thần",
@@ -658,11 +658,11 @@
       todaySpotlightKicker: "TODAY'S ACTIVE ENCOUNTER SPOTLIGHT",
       openFormationBtn: "Open Formation Board",
       copyCodeBtn: "Copy Lineup Code",
-      watchVideoBtn: "Open Video Guide",
-      watchDriveVideoBtn: "Open on Google Drive",
-      driveVietsubBadge: "Subbed • Google Drive",
+      watchVideoBtn: "Open Original Video",
+      watchDriveVideoBtn: "Open Original Video",
+      driveVietsubBadge: "Subtitled",
       authorLabel: "Author:",
-      videoLinkLabel: "Video URL:",
+      videoLinkLabel: "Original Video:",
       copyLinkBtn: "Copy Link",
       wideVideoBtn: "Theater Size",
       normalVideoBtn: "Standard Size",
@@ -774,11 +774,11 @@
       cgWatchYoutubeBtn: "Watch on YouTube",
       cgPlaylistBtn: "YouTube Playlist",
       cgSourceYoutubeBtn: "Source: YouTube 1080p",
-      cgSourceDriveBtn: "Source: Google Drive HD",
+      cgSourceDriveBtn: "Source: Subtitled HD",
       cgSourceDirectBtn: "Source: Original CDN",
-      cgWatchDriveBtn: "Open on Google Drive",
+      cgWatchDriveBtn: "Open Original HD Video",
       cgYoutubeBadge: "YouTube HD",
-      cgDriveBadge: "Drive HD",
+      cgDriveBadge: "Subtitled HD",
       cgWatchFromDossier: "Watch Subtitled Story CG",
       shardBannerKicker: "ONMYOJI GUILD • CONTRACT SHARD WISH",
       shardBannerTitle: "Guild Wish & Shikigami Shard Exchange",
@@ -1115,11 +1115,11 @@
       todaySpotlightKicker: "今日逢魔首领焦点",
       openFormationBtn: "打开阵容配置面板",
       copyCodeBtn: "复制阵容码",
-      watchVideoBtn: "打开攻略视频",
-      watchDriveVideoBtn: "在云盘打开视频",
-      driveVietsubBadge: "云盘高清源",
+      watchVideoBtn: "打开原视频",
+      watchDriveVideoBtn: "打开原视频",
+      driveVietsubBadge: "译制高清版",
       authorLabel: "作者：",
-      videoLinkLabel: "视频链接：",
+      videoLinkLabel: "原视频链接：",
       copyLinkBtn: "复制链接",
       wideVideoBtn: "宽屏模式",
       normalVideoBtn: "标准尺寸",
@@ -1231,11 +1231,11 @@
       cgWatchYoutubeBtn: "在 YouTube 观看",
       cgPlaylistBtn: "YouTube 播放列表",
       cgSourceYoutubeBtn: "播放源：YouTube 高清",
-      cgSourceDriveBtn: "播放源：云盘高清",
+      cgSourceDriveBtn: "播放源：译制高清源",
       cgSourceDirectBtn: "播放源：官方原画源",
-      cgWatchDriveBtn: "在云盘观看",
+      cgWatchDriveBtn: "打开原画视频",
       cgYoutubeBadge: "YouTube",
-      cgDriveBadge: "云盘高清",
+      cgDriveBadge: "高清字幕",
       cgWatchFromDossier: "观看带字幕剧情CG",
       shardBannerKicker: "阴阳寮 · 契约书碎片祈愿",
       shardBannerTitle: "式神碎片祈愿与交换大厅",
@@ -2035,10 +2035,10 @@
                 : ""
             }
             ${
-              team && (team.drive_view_url || team.video_url)
-                ? `<a class="btn" href="${esc(team.drive_view_url || team.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(
-                    team.drive_id ? ui("watchDriveVideoBtn") : ui("watchVideoBtn")
-                  )}</span></a>`
+              team && (team.orig_bilibili_url || team.bvid || team.video_url)
+                ? `<a class="btn" href="${esc(
+                    team.orig_bilibili_url || (team.bvid ? `https://www.bilibili.com/video/${team.bvid}` : team.video_url)
+                  )}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(ui("watchVideoBtn"))}</span></a>`
                 : ""
             }
           </div>
@@ -2288,9 +2288,10 @@
               team.bvid
             )}&p=1&high_quality=1&danmaku=0&autoplay=0`
           : "";
-      const primaryVideoUrl = hasTeamDrive
-        ? team.drive_view_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/view?usp=sharing`
-        : team.video_url || "";
+      const primaryVideoUrl =
+        team.orig_bilibili_url ||
+        (team.bvid ? `https://www.bilibili.com/video/${team.bvid}` : "") ||
+        (team.video_url && !team.video_url.includes("drive.google.com") ? team.video_url : "");
       const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
 
       formationHtml = `
@@ -2356,7 +2357,7 @@
                 )}</span></button>
                 <a class="btn btn-xs btn-primary" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${
                 ICONS.external
-              }<span>${esc(hasTeamDrive ? ui("watchDriveVideoBtn") : ui("watchVideoBtn"))}</span></a>
+              }<span>${esc(ui("watchVideoBtn"))}</span></a>
               </div>
             </div>
             ${
@@ -3424,9 +3425,10 @@
             team.bvid
           )}&p=1&high_quality=1&danmaku=0&autoplay=0`
         : "";
-    const guildVideoUrl = hasGuildDrive
-      ? team.drive_view_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/view?usp=sharing`
-      : team.video_url || "";
+    const guildVideoUrl =
+      team.orig_bilibili_url ||
+      (team.bvid ? `https://www.bilibili.com/video/${team.bvid}` : "") ||
+      (team.video_url && !team.video_url.includes("drive.google.com") ? team.video_url : "");
     const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
 
     const estWday = getCurrentEstWeekdayIndex();
@@ -3770,7 +3772,7 @@
               )}</span></button>
               <a class="btn btn-xs btn-primary" href="${esc(guildVideoUrl)}" target="_blank" rel="noopener noreferrer">${
               ICONS.external
-            }<span>${esc(hasGuildDrive ? ui("watchDriveVideoBtn") : ui("watchVideoBtn"))}</span></a>
+            }<span>${esc(ui("watchVideoBtn"))}</span></a>
             </div>
           </div>
           ${
@@ -4262,9 +4264,9 @@
                   <h3 style="margin:7px 0 4px;font-size:17px;">${esc(t(arch.title))}</h3>
                   <div style="font-size:12.5px;color:var(--text-muted);">${esc(t(arch.style))}</div>
                 </div>
-                <a class="btn btn-primary" href="${esc(arch.drive_view_url || arch.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(
-                arch.drive_id ? ui("watchDriveVideoBtn") : ui("watchVideoBtn")
-              )}</span></a>
+                <a class="btn btn-primary" href="${esc(
+                  arch.orig_bilibili_url || (arch.video_bvid ? `https://www.bilibili.com/video/${arch.video_bvid}` : arch.video_url)
+                )}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(ui("watchVideoBtn"))}</span></a>
               </div>
               <p style="margin:12px 0 0;font-size:13px;color:var(--text-secondary);">${esc(t(arch.summary))}</p>
               ${
@@ -5554,10 +5556,14 @@
                            : ui("cgSourceDirectBtn")
                        )}</span>
                      </button>
-                     <a class="btn btn-xs" href="${esc(hasYoutube ? ytWatchUrl : driveWatchUrl)}" target="_blank" rel="noopener noreferrer">
-                       ${ICONS.external}
-                       <span>${esc(hasYoutube ? ui("cgWatchYoutubeBtn") : ui("cgWatchDriveBtn"))}</span>
-                     </a>`
+                     ${
+                       hasYoutube
+                         ? `<a class="btn btn-xs" href="${esc(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+                              ${ICONS.external}
+                              <span>${esc(ui("cgWatchYoutubeBtn"))}</span>
+                            </a>`
+                         : ""
+                     }`
                   : ""
               }
               <a class="btn btn-xs" href="https://www.youtube.com/playlist?list=PLcFrV6Z9-ydU" target="_blank" rel="noopener noreferrer">

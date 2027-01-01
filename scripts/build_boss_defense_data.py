@@ -203,33 +203,33 @@ BONDLINGS = {
 
 AUTHOR_TRANSLATIONS = {
     "惰落珈百璃": {
-        "vi": "Đọa Lạc Già Bách Ly (Vietsub Drive)",
-        "en": "Duoluo Jiabaili (Drive HD)",
+        "vi": "Đọa Lạc Già Bách Ly (Bilibili)",
+        "en": "Duoluo Jiabaili (Bilibili)",
         "zh": "惰落珈百璃",
     },
     "术介爱喝茶": {
-        "vi": "Thuật Giới Ái Hát Trà (Vietsub Drive)",
-        "en": "Shujie Ai Hecha (Drive HD)",
+        "vi": "Thuật Giới Ái Hát Trà (Bilibili)",
+        "en": "Shujie Ai Hecha (Bilibili)",
         "zh": "术介爱喝茶",
     },
     "快乐陈小包": {
-        "vi": "Khoái Lạc Trần Tiểu Bao (Vietsub Drive)",
-        "en": "Kuaile Chen Xiaobao (Drive HD)",
+        "vi": "Khoái Lạc Trần Tiểu Bao (Bilibili)",
+        "en": "Kuaile Chen Xiaobao (Bilibili)",
         "zh": "快乐陈小包",
     },
     "小野GC": {
-        "vi": "Tiểu Dã GC (Vietsub Drive)",
-        "en": "Xiaoye GC (Drive HD)",
+        "vi": "Tiểu Dã GC (Bilibili)",
+        "en": "Xiaoye GC (Bilibili)",
         "zh": "小野GC",
     },
     "冬天猫yys": {
-        "vi": "Đông Thiên Miêu YYS (Vietsub Drive)",
-        "en": "Dongtian Mao YYS (Drive HD)",
+        "vi": "Đông Thiên Miêu YYS (Bilibili)",
+        "en": "Dongtian Mao YYS (Bilibili)",
         "zh": "冬天猫yys",
     },
     "阿毛酱": {
-        "vi": "A Mao Tương (Vietsub Drive)",
-        "en": "Amao Jiang (Drive HD)",
+        "vi": "A Mao Tương (Bilibili)",
+        "en": "Amao Jiang (Bilibili)",
         "zh": "阿毛酱",
     },
 }
