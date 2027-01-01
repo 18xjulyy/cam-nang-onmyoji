@@ -135,6 +135,139 @@ async function main() {
     }
   }
 
+  // 1C. Seed all 5 Global Rift Boss / Rift Shadows Realms into `rift_bosses`
+  const rbPath = path.join(ROOT, "public", "data", "rift_bosses_i18n.json");
+  if (fs.existsSync(rbPath)) {
+    const rbPayload = JSON.parse(fs.readFileSync(rbPath, "utf8"));
+    const regions = Array.isArray(rbPayload.regions) ? rbPayload.regions : [];
+    if (regions.length) {
+      await db.collection("rift_bosses").createIndex({ kind: 1, order: 1 });
+      await db.collection("rift_bosses").createIndex({ boss_heroid: 1 });
+      const rbOps = regions.map((r, idx) => {
+        const doc = {
+          _id: String(r.key),
+          key: String(r.key),
+          order: Number(r.order) || idx + 1,
+          kind: r.kind || "realm",
+          boss_cn: r.boss_cn || "",
+          boss_heroid: Number(r.boss_heroid) || 0,
+          boss_avatar: r.boss_avatar || "",
+          est_time: r.est_time || { vi: "", en: "", zh: "" },
+          short_name: r.short_name || { vi: "", en: "", zh: "" },
+          title: r.title || { vi: "", en: "", zh: "" },
+          desc: r.desc || { vi: "", en: "", zh: "" },
+          gimmick_tag: r.gimmick_tag || { vi: "", en: "", zh: "" },
+          search_aliases: r.search_aliases || "",
+          rules: Array.isArray(r.rules) ? r.rules : [],
+          modes: Array.isArray(r.modes) ? r.modes : [],
+          stage_count: (r.modes || []).reduce((acc, m) => acc + ((m.stages && m.stages.length) || 0), 0),
+          updatedAt: nowIso,
+        };
+        return {
+          updateOne: {
+            filter: { _id: doc._id },
+            update: {
+              $set: doc,
+              $setOnInsert: { createdAt: nowIso },
+            },
+            upsert: true,
+          },
+        };
+      });
+      const rbRes = await db.collection("rift_bosses").bulkWrite(rbOps);
+      console.log(`[rift_bosses] synced ${regions.length} Rift Boss realms (upserted: ${rbRes.upsertedCount}, modified: ${rbRes.modifiedCount})`);
+    }
+  }
+
+  // 1D. Seed all 5 Global Guild Kirin / Hunt Guides into `guild_kirin`
+  const gkPath = path.join(ROOT, "public", "data", "guild_kirin_i18n.json");
+  if (fs.existsSync(gkPath)) {
+    const gkPayload = JSON.parse(fs.readFileSync(gkPath, "utf8"));
+    const kirinRegions = Array.isArray(gkPayload.regions) ? gkPayload.regions : [];
+    if (kirinRegions.length) {
+      await db.collection("guild_kirin").createIndex({ kind: 1, order: 1 });
+      await db.collection("guild_kirin").createIndex({ day_index: 1 });
+      const gkOps = kirinRegions.map((r, idx) => {
+        const doc = {
+          _id: String(r.key),
+          key: String(r.key),
+          order: Number(r.order) || idx + 1,
+          kind: r.kind || "elemental",
+          day_index: typeof r.day_index === "number" ? r.day_index : -1,
+          boss_cn: r.boss_cn || "",
+          boss_heroid: Number(r.boss_heroid) || 0,
+          boss_avatar: r.boss_avatar || "",
+          est_time: r.est_time || { vi: "", en: "", zh: "" },
+          short_name: r.short_name || { vi: "", en: "", zh: "" },
+          title: r.title || { vi: "", en: "", zh: "" },
+          desc: r.desc || { vi: "", en: "", zh: "" },
+          gimmick_tag: r.gimmick_tag || { vi: "", en: "", zh: "" },
+          search_aliases: r.search_aliases || "",
+          rules: Array.isArray(r.rules) ? r.rules : [],
+          modes: Array.isArray(r.modes) ? r.modes : [],
+          stage_count: (r.modes || []).reduce((acc, m) => acc + ((m.stages && m.stages.length) || 0), 0),
+          updatedAt: nowIso,
+        };
+        return {
+          updateOne: {
+            filter: { _id: doc._id },
+            update: {
+              $set: doc,
+              $setOnInsert: { createdAt: nowIso },
+            },
+            upsert: true,
+          },
+        };
+      });
+      const gkRes = await db.collection("guild_kirin").bulkWrite(gkOps);
+      console.log(`[guild_kirin] synced ${kirinRegions.length} Guild Kirin guides (upserted: ${gkRes.upsertedCount}, modified: ${gkRes.modifiedCount})`);
+    }
+  }
+
+  // 1E. Seed all 5 Global Guild Boss Defense, Netherworld Gate & Dojo Guides into `guild_raids`
+  const grPath = path.join(ROOT, "public", "data", "guild_raids_i18n.json");
+  if (fs.existsSync(grPath)) {
+    const grPayload = JSON.parse(fs.readFileSync(grPath, "utf8"));
+    const raidRegions = Array.isArray(grPayload.regions) ? grPayload.regions : [];
+    if (raidRegions.length) {
+      await db.collection("guild_raids").createIndex({ kind: 1, order: 1 });
+      await db.collection("guild_raids").createIndex({ boss_heroid: 1 });
+      const grOps = raidRegions.map((r, idx) => {
+        const doc = {
+          _id: String(r.key),
+          key: String(r.key),
+          order: Number(r.order) || idx + 1,
+          kind: r.kind || "defense",
+          boss_cn: r.boss_cn || "",
+          boss_heroid: Number(r.boss_heroid) || 0,
+          boss_avatar: r.boss_avatar || "",
+          est_time: r.est_time || { vi: "", en: "", zh: "" },
+          short_name: r.short_name || { vi: "", en: "", zh: "" },
+          title: r.title || { vi: "", en: "", zh: "" },
+          desc: r.desc || { vi: "", en: "", zh: "" },
+          gimmick_tag: r.gimmick_tag || { vi: "", en: "", zh: "" },
+          search_aliases: r.search_aliases || "",
+          rules: Array.isArray(r.rules) ? r.rules : [],
+          modes: Array.isArray(r.modes) ? r.modes : [],
+          stage_count: (r.modes || []).reduce((acc, m) => acc + ((m.stages && m.stages.length) || 0), 0),
+          updatedAt: nowIso,
+        };
+        return {
+          updateOne: {
+            filter: { _id: doc._id },
+            update: {
+              $set: doc,
+              $setOnInsert: { createdAt: nowIso },
+            },
+            upsert: true,
+          },
+        };
+      });
+      const grRes = await db.collection("guild_raids").bulkWrite(grOps);
+      console.log(`[guild_raids] synced ${raidRegions.length} Guild Boss & Raid guides (upserted: ${grRes.upsertedCount}, modified: ${grRes.modifiedCount})`);
+    }
+  }
+
   // 2. Migrate initial Users, Shard Vaults, Listings, and Trade Requests if provided via seed snapshot
   const seedSnapPath = path.join(ROOT, "scripts", ".initial_migration_snapshot.json");
   if (fs.existsSync(seedSnapPath)) {
@@ -193,6 +326,9 @@ async function main() {
     users: await db.collection("users").countDocuments(),
     cg_stories: await db.collection("cg_stories").countDocuments(),
     secret_zones: await db.collection("secret_zones").countDocuments(),
+    rift_bosses: await db.collection("rift_bosses").countDocuments(),
+    guild_kirin: await db.collection("guild_kirin").countDocuments(),
+    guild_raids: await db.collection("guild_raids").countDocuments(),
     shard_vaults: await db.collection("shard_vaults").countDocuments(),
     shard_listings: await db.collection("shard_listings").countDocuments(),
     shard_trade_requests: await db.collection("shard_trade_requests").countDocuments(),

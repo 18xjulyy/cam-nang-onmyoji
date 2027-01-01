@@ -932,7 +932,7 @@ img {
 
 .schedule-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 14px;
   margin-bottom: 30px;
 }
@@ -1246,6 +1246,12 @@ img {
   display: block;
 }
 
+body:has(#heroDrawerOverlay:not([hidden])) .bili-embed-frame,
+body:has(.modal-overlay:not([hidden])) .bili-embed-frame {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .formation-title {
   margin: 6px 0 0;
   font-size: 16.5px;
@@ -1289,12 +1295,32 @@ img {
   border-color: rgba(56, 184, 135, 0.45);
 }
 
+.slot-column.is-coop-slot {
+  border-style: dashed;
+  border-color: var(--border-accent);
+}
+
+.slot-column.is-coop-slot.is-green-mark {
+  border-style: solid;
+  border-color: rgba(56, 184, 135, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.22);
+}
+
 .slot-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 4px;
   min-height: 22px;
+}
+
+.slot-top-tags {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 3px;
 }
 
 .slot-index {
@@ -1680,6 +1706,7 @@ img {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.14s ease;
 }
@@ -6044,3 +6071,39 @@ input {
     justify-content: center;
   }
 }
+
+/* Unified Guild Boss Hub: 5x3 Symmetric Grid on Wide Desktop (5 Kirin + 5 Raid + 5 Rift = 15) */
+#guildUnifiedGridMount {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1280px) {
+  #guildUnifiedGridMount {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  #guildUnifiedGridMount {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .secret-selector-toolbar > div:first-child {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .secret-zone-selector-panel .pill-group {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px;
+  }
+
+  .secret-zone-selector-panel .filter-pill {
+    white-space: nowrap;
+    height: auto;
+    min-height: 31px;
+    padding: 5px 10px;
+  }
+}
+

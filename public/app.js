@@ -10,6 +10,10 @@
   const ICONS = {
     overview: `<img class="nav-game-icon" src="/assets/icons/collection_icon.png" alt="" />`,
     encounter: `<img class="nav-game-icon" src="/assets/icons/boss_icon.png" alt="" />`,
+    guild: `<img class="nav-game-icon" src="/assets/icons/guild_raid_icon.png" alt="" />`,
+    kirin: `<img class="nav-game-icon" src="/assets/icons/guild_kirin_icon.png" alt="" />`,
+    guildraid: `<img class="nav-game-icon" src="/assets/icons/guild_raid_icon.png" alt="" />`,
+    riftboss: `<img class="nav-game-icon" src="/assets/icons/rift_boss_icon.png" alt="" />`,
     secretzone: `<img class="nav-game-icon" src="/assets/icons/secret_zone_icon.png" alt="" />`,
     uber: `<img class="nav-game-icon" src="/assets/icons/event_icon.png" alt="" />`,
     shikigami: `<img class="nav-game-icon" src="/assets/icons/units.png" alt="" />`,
@@ -45,6 +49,10 @@
       navGroup: "DANH MỤC",
       navOverview: "Tổng Quan",
       navEncounter: "Phùng Ma 7 Ngày",
+      navGuild: "Boss Hội",
+      navKirin: "Săn Kỳ Lân Hội",
+      navGuildRaid: "Boss Hội & Thoái Trị",
+      navRiftBoss: "Hiệp Gian Ám Vực",
       navSecretZone: "Đua Tốc Bí Mật",
       navUber: "Siêu Quỷ Vương",
       uberNavBadge: "Sắp mở",
@@ -80,6 +88,9 @@
       ytSubCgBtn: "Kho CG",
       ytLeftDockLabel: "Đăng Ký YouTube",
       modeEncounter: "Phùng Ma",
+      modeKirin: "Kỳ Lân Hội",
+      modeGuildRaid: "Thoái Trị & Âm Giới",
+      modeRift: "Ám Vực",
       modeDuel: "Đấu Kỹ",
       modeDraft: "Đấu Kỹ Chọn Tướng",
       modeDemon: "Bách Quỷ Dịch",
@@ -90,7 +101,68 @@
       kindHero: "Thức Thần",
       kindSoul: "Ngự Hồn",
       kindBoss: "Boss Phùng Ma",
+      kindGuild: "Boss Hội",
+      kindKirin: "Săn Kỳ Lân Hội",
+      kindGuildRaid: "Boss Hội & Thoái Trị",
+      kindRift: "Hiệp Gian Ám Vực",
       kindSecret: "Đua Tốc Bí Mật",
+      guildSelectKicker: "TỔNG HỢP BOSS ÂM DƯƠNG LIÊU • TÌM KIẾM TRONG 1 MỤC (15 GIÁO ÁN)",
+      guildTabAll: "Tất cả Boss Hội",
+      guildTabKirin: "Săn Kỳ Lân",
+      guildTabRaid: "Thoái Trị • Âm Giới • Đạo Quán",
+      guildTabRift: "Hiệp Gian Ám Vực",
+      guildBadgeKirin: "Kỳ Lân Hội",
+      guildBadgeDefense: "Boss Thoái Trị",
+      guildBadgeGateDojo: "Âm Giới & Đạo Quán",
+      guildBadgeRift: "Hiệp Gian Ám Vực",
+      guildSearchPlaceholder: "Tìm nhanh mọi Boss Hội hoặc Thức Thần (Kỳ Lân, Thiết Thử, Niên Thú, Tiểu Quỷ, Ám Vực, Âm Giới, Đạo Quán...)",
+      guildEmptyFilter: "Không tìm thấy giáo án Boss Hội phù hợp từ khóa.",
+      raidGlobalBadge: "100% Chuẩn Bản Global",
+      raidDefenseBannerKicker: "BOSS ÂM DƯƠNG LIÊU • THỦ LĨNH THOÁI TRỊ THỨ 7 (THIẾT THỬ • NIÊN THÚ • TIỂU QUỶ)",
+      raidGateBannerKicker: "HOẠT ĐỘNG ÂM DƯƠNG LIÊU • ÂM GIỚI CHI MÔN 70 TẦNG & ĐẠO QUÁN ĐỘT PHÁ",
+      raidRegionSelectKicker: "CHỌN BOSS HỘI THOÁI TRỊ, ÂM GIỚI 70 TẦNG HOẶC ĐẠO QUÁN (5 GIÁO ÁN)",
+      raidKindAll: "Tất cả",
+      raidKindDefense: "Thủ Lĩnh Thoái Trị",
+      raidKindRaid: "Âm Giới & Đạo Quán",
+      raidTagDefense: "Boss Hội T7",
+      raidTagRaid: "Âm Giới / Đạo Quán",
+      raidSearchPlaceholder: "Tìm Boss Hội (Thiết Thử, Niên Thú, Tiểu Quỷ, Âm Giới, Đạo Quán, Linh Lộc, Tu Tá, Bình Tướng Môn...)",
+      raidEmptyFilter: "Không tìm thấy giáo án Boss Hội phù hợp từ khóa.",
+      raidModeKicker: "CHỌN PHƯƠNG ÁN ĐỘI HÌNH MỚI NHẤT CHUẨN GLOBAL",
+      raidStageKicker: "CHỌN BIẾN THỂ ĐỘI HÌNH & MỐC TỐC ĐỘ",
+      raidRulesTitle: "3 Mẹo Vận Hành & Lắp 2 Đội Thoái Trị Không Trùng Ngự Trên Global",
+      raidCopySummaryBtn: "Sao chép tóm tắt đội hình",
+      kirinCoopTag: "Mượn Hiệp Chiến",
+      kirinGlobalBadge: "100% Chuẩn Bản Global",
+      kirinBannerKicker: "SĂN BẮN ÂM DƯƠNG LIÊU • KỲ LÂN THEO NGÀY (T2 – T5 MÁY CHỦ)",
+      kirinUnivBannerKicker: "SĂN BẮN ÂM DƯƠNG LIÊU • TỔ HỢP 4 KỲ LÂN 5+1 HIỆP CHIẾN",
+      kirinRegionSelectKicker: "CHỌN KỲ LÂN THEO NGÀY HOẶC TỔ HỢP 1 ĐỘI ĐÁNH CẢ 4 NGÀY (5 GIÁO ÁN)",
+      kirinKindAll: "Tất cả",
+      kirinKindUniversal: "Tổ Hợp 4 Kỳ Lân",
+      kirinKindElemental: "Hỏa • Phong • Thủy • Lôi",
+      kirinTagUniversal: "Đa Dụng 4 Ngày",
+      kirinTagElemental: "Kỳ Lân Ngày",
+      kirinSearchPlaceholder: "Tìm Kỳ Lân hoặc chủ lực (Hỏa, Phong, Thủy, Lôi, Lộc Minh, Miêu Xuyên, Tu Tá, Thiên Chiếu...)",
+      kirinEmptyFilter: "Không tìm thấy giáo án Săn Kỳ Lân Hội phù hợp từ khóa.",
+      kirinModeKicker: "CHỌN PHƯƠNG ÁN ĐỘI HÌNH THEO KHO THỨC THẦN & QUY MÔ HỘI",
+      kirinStageKicker: "CHỌN BIẾN THỂ ĐỘI HÌNH & MỐC CHỈ SỐ",
+      kirinRulesTitle: "3 Nguyên Tắc Mượn Hiệp Chiến Ô #6 & Ăn Ngự Tiểu Kỳ Lân (Global)",
+      kirinCopySummaryBtn: "Sao chép tóm tắt đội hình",
+      riftGlobalBadge: "100% Chuẩn Bản Global",
+      riftBannerKicker: "BOSS ÂM DƯƠNG LIÊU • HIỆP GIAN ÁM VỰC (T7 • CN • T2)",
+      riftUltraBannerKicker: "BOSS ÂM DƯƠNG LIÊU • HIỆP GIAN ÁM VỰC & CỰC • X2 MÁU",
+      riftRegionSelectKicker: "CHỌN VÙNG ÁM VỰC & TỔ HỢP 1 ĐỘI ĐÁNH CẢ 4 VÙNG (5 GIÁO ÁN)",
+      riftKindAll: "Tất cả",
+      riftKindUniversal: "Tổ Hợp 4 Vùng & Cực",
+      riftKindRealm: "Khắc Chế Từng Vùng",
+      riftTagUniversal: "Đa Dụng 4 Vùng",
+      riftTagRealm: "Khắc Chế Vùng",
+      riftSearchPlaceholder: "Tìm vùng Ám Vực hoặc chủ lực (Thần Long, Bạch Hồ, Hắc Báo, Khổng Tước, Bình Tướng Môn, Cát Diệp, Thiên Chiếu...)",
+      riftEmptyFilter: "Không tìm thấy giáo án Hiệp Gian Ám Vực phù hợp từ khóa.",
+      riftModeKicker: "CHỌN PHƯƠNG ÁN ĐỘI HÌNH THEO KHO THỨC THẦN GLOBAL",
+      riftStageKicker: "CHỌN MỤC TIÊU (THỦ LĨNH • PHÓ TƯỚNG • TINH ANH)",
+      riftRulesTitle: "3 Nguyên Tắc Khắc Chế Cơ Chế Ám Vực & Đạt Trần Thưởng Cá Nhân (Global)",
+      riftCopySummaryBtn: "Sao chép tóm tắt đội hình",
       secretGlobalBadge: "100% Chuẩn Bản Global",
       secretBannerKicker: "PHÓ BẢN BÍ MẬT • ĐUA TỐC BẢNG XẾP HẠNG TUẦN",
       secretBlitzBannerKicker: "PHÓ BẢN BÍ MẬT • THỬ THÁCH BÁCH CHIẾN ĐỔI TƯỚNG HÀNG NGÀY",
@@ -165,6 +237,10 @@
       passiveTag: "Bị động",
       skillUpgradesTitle: "Hiệu ứng nâng cấp kỹ năng",
       featuredBossTeams: "Xuất hiện trong đội hình Phùng Ma",
+      featuredGuildTeams: "Xuất hiện trong đội hình Boss Hội",
+      featuredKirinTeams: "Xuất hiện trong đội hình Săn Kỳ Lân Hội",
+      featuredRaidTeams: "Xuất hiện trong đội hình Boss Hội & Thoái Trị",
+      featuredRiftTeams: "Xuất hiện trong đội hình Hiệp Gian Ám Vực",
       featuredPvpTeams: "Góp mặt trong đội hình Đấu Kỹ",
       preAwakeBtn: "Trước Thức Tỉnh",
       postAwakeBtn: "Sau Thức Tỉnh",
@@ -206,7 +282,7 @@
       builderSpeedInput: "Tốc độ",
       builderOnmyojiName: "Anh Kiệt / Âm Dương Sư",
       builderSize5Btn: "5 Thức Thần (Đội chuẩn)",
-      builderSize6Btn: "6 Thức Thần (Ca Kỹ)",
+      builderSize6Btn: "6 Thức Thần (Ca Kỹ / Kỳ Lân)",
       speedTimelineTitle: "Thứ Tự Ra Chiêu Thực Tế (Từ Nhanh Đến Chậm)",
       cgSearchPlaceholder: "Tìm phim CG theo tên thức thần, cốt truyện...",
       cgSynopsisLabel: "Bối Cảnh & Tóm Tắt Cốt Truyện",
@@ -409,6 +485,10 @@
       navGroup: "DIRECTORY",
       navOverview: "Overview",
       navEncounter: "7-Day Encounter",
+      navGuild: "Guild Bosses",
+      navKirin: "Guild Kirin Hunt",
+      navGuildRaid: "Guild Boss & Raids",
+      navRiftBoss: "Rift Boss (Shadows)",
       navSecretZone: "Secret Zone Speed",
       navUber: "Uber Boss",
       uberNavBadge: "Coming Soon",
@@ -444,6 +524,9 @@
       ytSubCgBtn: "CG Vault",
       ytLeftDockLabel: "Subscribe YouTube",
       modeEncounter: "Encounter",
+      modeKirin: "Guild Kirin",
+      modeGuildRaid: "Boss Defense & Gate",
+      modeRift: "Rift Boss",
       modeDuel: "Celebrity Duel",
       modeDraft: "Draft Duel",
       modeDemon: "Demon Duel",
@@ -454,7 +537,68 @@
       kindHero: "Shikigami",
       kindSoul: "Soul Set",
       kindBoss: "Encounter Boss",
+      kindGuild: "Guild Boss",
+      kindKirin: "Guild Kirin Hunt",
+      kindGuildRaid: "Guild Boss & Raids",
+      kindRift: "Rift Boss (Shadows)",
       kindSecret: "Secret Zone Speed",
+      guildSelectKicker: "UNIFIED GUILD BOSS COMPENDIUM • ALL-IN-ONE SEARCH (15 GUIDES)",
+      guildTabAll: "All Guild Bosses",
+      guildTabKirin: "Kirin Hunt",
+      guildTabRaid: "Defense • Gate • Dojo",
+      guildTabRift: "Rift Shadows",
+      guildBadgeKirin: "Kirin Hunt",
+      guildBadgeDefense: "Boss Defense",
+      guildBadgeGateDojo: "Gate & Dojo",
+      guildBadgeRift: "Rift Shadows",
+      guildSearchPlaceholder: "Search any Guild Boss or Shikigami (Kirin, Coin Spirit, Nian, Imp, Rift, Netherworld Gate, Dojo...)",
+      guildEmptyFilter: "No Guild Boss guide matches your search.",
+      raidGlobalBadge: "100% Global Server Ready",
+      raidDefenseBannerKicker: "GUILD BOSS DEFENSE • SATURDAY RAID (COIN SPIRIT • NIAN • PLUNDERER IMP)",
+      raidGateBannerKicker: "GUILD ACTIVITIES • NETHERWORLD GATE 70F & GUILD DOJO RAID",
+      raidRegionSelectKicker: "SELECT GUILD BOSS DEFENSE, NETHERWORLD GATE 70F, OR DOJO RAID (5 GUIDES)",
+      raidKindAll: "All",
+      raidKindDefense: "Boss Defense (Sat)",
+      raidKindRaid: "Netherworld & Dojo",
+      raidTagDefense: "Boss Defense",
+      raidTagRaid: "Gate / Dojo",
+      raidSearchPlaceholder: "Search Guild Boss (Coin Spirit, Nian, Imp, Netherworld Gate, Dojo, SP Suzuka, Susanoo, Masakado...)",
+      raidEmptyFilter: "No Guild Boss & Raid lineup matches your search.",
+      raidModeKicker: "SELECT LATEST GLOBAL-COMPATIBLE LINEUP TIER",
+      raidStageKicker: "SELECT BUILD VARIANT & SPEED BENCHMARK",
+      raidRulesTitle: "3 Core Zero-Conflict & Speed-Bridge Rules on Global Server",
+      raidCopySummaryBtn: "Copy Lineup Summary",
+      kirinCoopTag: "Co-op Borrow",
+      kirinGlobalBadge: "100% Global Server Ready",
+      kirinBannerKicker: "GUILD HUNT • ELEMENTAL KIRIN RAID (MON – THU EST)",
+      kirinUnivBannerKicker: "GUILD HUNT • ALL-4-KIRINS 5+1 CO-OP COMPENDIUM",
+      kirinRegionSelectKicker: "SELECT DAILY ELEMENTAL KIRIN OR ALL-4-DAYS UNIVERSAL GUIDE (5 GUIDES)",
+      kirinKindAll: "All",
+      kirinKindUniversal: "All 4 Kirins",
+      kirinKindElemental: "Fire • Wind • Water • Thunder",
+      kirinTagUniversal: "All-4-Days Meta",
+      kirinTagElemental: "Daily Kirin",
+      kirinSearchPlaceholder: "Search Kirin or Carry (Fire, Wind, Water, Lightning, Otakemaru, Nekogawa, Susanoo, Amaterasu...)",
+      kirinEmptyFilter: "No Guild Kirin lineup matches your search.",
+      kirinModeKicker: "SELECT LINEUP TIER BY GLOBAL ROSTER & GUILD CLEAR SPEED",
+      kirinStageKicker: "SELECT BUILD VARIANT & STAT BENCHMARK",
+      kirinRulesTitle: "3 Core Co-op Slot #6 & Mini-Kirin Split Rules on Global Server",
+      kirinCopySummaryBtn: "Copy Lineup Summary",
+      riftGlobalBadge: "100% Global Server Ready",
+      riftBannerKicker: "GUILD RAID • RIFT SHADOWS (FRI • SAT • SUN EST)",
+      riftUltraBannerKicker: "GUILD RAID • RIFT SHADOWS & ULTRA 2X-HP META",
+      riftRegionSelectKicker: "SELECT RIFT REALM OR ALL-4-REALMS UNIVERSAL GUIDE (5 GUIDES)",
+      riftKindAll: "All",
+      riftKindUniversal: "All 4 Realms & Ultra",
+      riftKindRealm: "Realm Counters",
+      riftTagUniversal: "All-Realms Meta",
+      riftTagRealm: "Realm Counter",
+      riftSearchPlaceholder: "Search Rift Realm or Carry (Dragon, Fox, Leopard, Peacock, Masakado, Kuzunoha, Amaterasu...)",
+      riftEmptyFilter: "No Rift Boss lineup matches your search.",
+      riftModeKicker: "SELECT LINEUP TIER BY GLOBAL ROSTER & SOUL QUALITY",
+      riftStageKicker: "SELECT TARGET TIER (CHIEF BOSS • DEPUTY • ELITE)",
+      riftRulesTitle: "3 Core Realm-Counter & Personal Reward-Cap Rules on Global Server",
+      riftCopySummaryBtn: "Copy Lineup Summary",
       secretGlobalBadge: "100% Global Server Ready",
       secretBannerKicker: "SECRET ZONE • WEEKLY TIME-ATTACK LADDER",
       secretBlitzBannerKicker: "SECRET ZONE • DAILY ROTATING SHIKIGAMI BLITZ CHALLENGE",
@@ -529,6 +673,10 @@
       passiveTag: "Passive",
       skillUpgradesTitle: "Skill Level Upgrades",
       featuredBossTeams: "Featured in Encounter Lineups",
+      featuredGuildTeams: "Featured in Guild Boss Lineups",
+      featuredKirinTeams: "Featured in Guild Kirin Lineups",
+      featuredRaidTeams: "Featured in Guild Boss & Raid Lineups",
+      featuredRiftTeams: "Featured in Rift Boss Lineups",
       featuredPvpTeams: "Featured in Celebrity PvP Lineups",
       preAwakeBtn: "Pre-Awakened",
       postAwakeBtn: "Post-Awakened",
@@ -570,7 +718,7 @@
       builderSpeedInput: "Speed",
       builderOnmyojiName: "Champion / Onmyoji",
       builderSize5Btn: "5 Shikigami (Standard)",
-      builderSize6Btn: "6 Shikigami (Songstress)",
+      builderSize6Btn: "6 Shikigami (Songstress / Kirin)",
       speedTimelineTitle: "Computed Turn-Order Timeline (Fastest to Slowest)",
       cgSearchPlaceholder: "Search CG cinematics by Shikigami or arc...",
       cgSynopsisLabel: "Story Context & Translated Synopsis",
@@ -773,6 +921,10 @@
       navGroup: "导航目录",
       navOverview: "战术总览",
       navEncounter: "逢魔七日首领",
+      navGuild: "阴阳寮首领",
+      navKirin: "狩猎战 · 麒麟",
+      navGuildRaid: "寮退治 · 阴界 · 道馆",
+      navRiftBoss: "狭间暗域",
       navSecretZone: "秘闻竞速",
       navUber: "超鬼王征伐",
       uberNavBadge: "即将上线",
@@ -808,6 +960,9 @@
       ytSubCgBtn: "CG 影院",
       ytLeftDockLabel: "订阅频道",
       modeEncounter: "逢魔之时",
+      modeKirin: "狩猎战麒麟",
+      modeGuildRaid: "首领退治 & 阴界",
+      modeRift: "狭间暗域",
       modeDuel: "名士斗技",
       modeDraft: "协同 / 百鬼弈",
       modeDemon: "平安京麻将棋",
@@ -818,7 +973,68 @@
       kindHero: "式神",
       kindSoul: "御魂",
       kindBoss: "逢魔首领",
+      kindGuild: "阴阳寮首领",
+      kindKirin: "狩猎战 · 麒麟",
+      kindGuildRaid: "寮退治 · 阴界 · 道馆",
+      kindRift: "狭间暗域",
       kindSecret: "秘闻竞速",
+      guildSelectKicker: "阴阳寮全首领总览 · 一站式检索与高分攻略（共 15 大专题）",
+      guildTabAll: "全部寮首领",
+      guildTabKirin: "狩猎战麒麟",
+      guildTabRaid: "退治 · 阴界 · 道馆",
+      guildTabRift: "狭间暗域",
+      guildBadgeKirin: "狩猎战麒麟",
+      guildBadgeDefense: "首领退治",
+      guildBadgeGateDojo: "阴界与道馆",
+      guildBadgeRift: "狭间暗域",
+      guildSearchPlaceholder: "一键搜索全部阴阳寮首领或式神（麒麟、铁鼠、年兽、小鬼、狭间暗域、阴界之门、道馆...）",
+      guildEmptyFilter: "未找到匹配的阴阳寮首领攻略。",
+      raidGlobalBadge: "100% 国际服可用",
+      raidDefenseBannerKicker: "阴阳寮首领退治 · 周六三大首领（铁鼠 · 年兽 · 冥界小鬼）",
+      raidGateBannerKicker: "阴阳寮日常讨伐 · 阴界之门 70 层 & 道馆双馆主突破",
+      raidRegionSelectKicker: "选择首领退治、阴界之门 70 层或道馆突破方案（共 5 大专题）",
+      raidKindAll: "全部",
+      raidKindDefense: "首领退治（周六）",
+      raidKindRaid: "阴界 & 道馆",
+      raidTagDefense: "首领退治",
+      raidTagRaid: "阴界 / 道馆",
+      raidSearchPlaceholder: "搜索寮首领或主C（铁鼠、年兽、冥界小鬼、阴界之门、道馆、铃鹿、须佐、平将门...）",
+      raidEmptyFilter: "未找到匹配的阴阳寮首领阵容攻略。",
+      raidModeKicker: "按国际服最新环境与阴阳寮击杀速度选择方案",
+      raidStageKicker: "选择具体配置变阵与配速指标",
+      raidRulesTitle: "三大机制破防与双阵容零冲突配装要点（国际服通用）",
+      raidCopySummaryBtn: "复制阵容配置摘要",
+      kirinCoopTag: "寮友协战",
+      kirinGlobalBadge: "100% 国际服可用",
+      kirinBannerKicker: "阴阳寮狩猎战 · 四大属性麒麟（周一至周四开放）",
+      kirinUnivBannerKicker: "阴阳寮狩猎战 · 四麒麟通用 5+1 协战冲榜总览",
+      kirinRegionSelectKicker: "选择每日属性麒麟或四麒麟通用方案（共 5 大专题）",
+      kirinKindAll: "全部",
+      kirinKindUniversal: "四麒麟通用",
+      kirinKindElemental: "火 · 风 · 水 · 雷",
+      kirinTagUniversal: "四日通吃",
+      kirinTagElemental: "单日专配",
+      kirinSearchPlaceholder: "搜索属性麒麟或核心主C（火、风、水、雷、麓铭大岳丸、猫川、须佐、天照...）",
+      kirinEmptyFilter: "未找到匹配的狩猎战麒麟阵容攻略。",
+      kirinModeKicker: "按国际服式神图鉴与阴阳寮击杀速度选择方案",
+      kirinStageKicker: "选择具体配置变阵与面板指标",
+      kirinRulesTitle: "狩猎战三大协战借人与小麒麟抢御魂要点（国际服通用）",
+      kirinCopySummaryBtn: "复制阵容配置摘要",
+      riftGlobalBadge: "100% 国际服可用",
+      riftBannerKicker: "阴阳寮讨伐 · 狭间暗域（周五至周日开放）",
+      riftUltraBannerKicker: "阴阳寮讨伐 · 狭间暗域 & 极双倍血量高分攻略",
+      riftRegionSelectKicker: "选择暗域四大区域或四区域通用方案（共 5 大专题）",
+      riftKindAll: "全部",
+      riftKindUniversal: "四区域通用 · 极",
+      riftKindRealm: "单区域机制克制",
+      riftTagUniversal: "四域通吃",
+      riftTagRealm: "机制克制",
+      riftSearchPlaceholder: "搜索暗域区域或核心主C（神龙、白藏主、黑豹、孔雀、平将门、葛叶、天照...）",
+      riftEmptyFilter: "未找到匹配的狭间暗域阵容攻略。",
+      riftModeKicker: "按国际服式神图鉴与御魂练度选择方案",
+      riftStageKicker: "选择讨伐目标（首领 · 副将 · 精英）",
+      riftRulesTitle: "狭间暗域三大区域克制与满档奖励要点（国际服通用）",
+      riftCopySummaryBtn: "复制阵容配置摘要",
       secretGlobalBadge: "100% 国际服可用",
       secretBannerKicker: "秘闻副本 · 每周竞速冲榜攻略",
       secretBlitzBannerKicker: "秘闻副本 · 百战挑战每日未出战式神速刷",
@@ -893,6 +1109,10 @@
       passiveTag: "被动",
       skillUpgradesTitle: "技能升级效果",
       featuredBossTeams: "登场逢魔冲榜阵容",
+      featuredGuildTeams: "登场阴阳寮首领阵容",
+      featuredKirinTeams: "登场狩猎战麒麟阵容",
+      featuredRaidTeams: "登场寮退治 / 阴界 / 道馆阵容",
+      featuredRiftTeams: "登场狭间暗域阵容",
       featuredPvpTeams: "登场名士斗技阵容",
       preAwakeBtn: "觉醒前",
       postAwakeBtn: "觉醒后",
@@ -934,7 +1154,7 @@
       builderSpeedInput: "速度",
       builderOnmyojiName: "英杰 / 阴阳师",
       builderSize5Btn: "5人常规阵容",
-      builderSize6Btn: "6人歌伎阵容",
+      builderSize6Btn: "6人阵容（歌伎 / 麒麟协战）",
       speedTimelineTitle: "实战出手顺序时间轴（由快至慢）",
       cgSearchPlaceholder: "按式神名称或篇章搜索官方CG...",
       cgSynopsisLabel: "剧情背景与篇章梗概",
@@ -1202,6 +1422,13 @@
     view: "overview",
     selectedBossKey: null,
     selectedBuffKeyByBoss: {},
+    guildHubState: { activeUid: "kr__universal", groupFilter: "all", q: "", modeKeyByUid: {}, stageKeyByMode: {} },
+    guildKirin: null,
+    guildKirinState: { regionKey: "universal", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
+    guildRaids: null,
+    guildRaidState: { regionKey: "tesso_defense", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
+    riftBosses: null,
+    riftBossState: { regionKey: "universal", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
     secretZones: null,
     secretZoneState: { zoneKey: "yoto", kindFilter: "all", q: "", modeKeyByZone: {}, stageKeyByMode: {} },
     heroFilter: { q: "", rarity: "all", role: "all", metaOnly: false },
@@ -1564,6 +1791,7 @@
     const navDefs = [
       { id: "overview", label: ui("navOverview"), icon: ICONS.overview },
       { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter },
+      { id: "guild", label: ui("navGuild"), icon: ICONS.guild },
       { id: "secretzone", label: ui("navSecretZone"), icon: ICONS.secretzone },
       { id: "uber", label: ui("navUber"), icon: ICONS.uber, badge: ui("uberNavBadge") },
       { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami },
@@ -1685,10 +1913,13 @@
       : "";
 
     const schedules = [
-      { title: ui("modeEncounter"), open: ls.encounter_open, text: cleanScheduleText(hub.schedules.encounter) },
-      { title: ui("modeDuel"), open: ls.duel_open, text: cleanScheduleText(hub.schedules.duel) },
-      { title: ui("modeDraft"), open: ls.draft_open, text: cleanScheduleText(hub.schedules.draft) },
-      { title: ui("modeDemon"), open: ls.demon_duel_open, text: cleanScheduleText(hub.schedules.demon) },
+      { title: ui("modeEncounter"), open: ls.encounter_open, text: cleanScheduleText(hub.schedules.encounter), jumpView: "encounter" },
+      { title: ui("modeKirin"), open: ls.kirin_open, text: cleanScheduleText(getKirinScheduleObj()), jumpView: "guild", jumpGuildGroup: "kirin" },
+      { title: ui("modeGuildRaid"), open: ls.guild_raid_open, text: cleanScheduleText(getGuildRaidScheduleObj()), jumpView: "guild", jumpGuildGroup: "raid" },
+      { title: ui("modeRift"), open: ls.rift_open, text: cleanScheduleText(getRiftScheduleObj()), jumpView: "guild", jumpGuildGroup: "rift" },
+      { title: ui("modeDuel"), open: ls.duel_open, text: cleanScheduleText(hub.schedules.duel), jumpView: "pvp", jumpPvpSub: "duel" },
+      { title: ui("modeDraft"), open: ls.draft_open, text: cleanScheduleText(hub.schedules.draft), jumpView: "pvp", jumpPvpSub: "draft" },
+      { title: ui("modeDemon"), open: ls.demon_duel_open, text: cleanScheduleText(hub.schedules.demon), jumpView: "pvp", jumpPvpSub: "demon" },
     ];
 
     const topHeroes = hub.shikigami.filter((h) => h.is_meta_2026).slice(0, 12);
@@ -1771,8 +2002,8 @@
       <section class="schedule-grid">
         ${schedules
           .map(
-            (s) => `
-          <article class="schedule-card">
+            (s, sIdx) => `
+          <article class="schedule-card" style="cursor:pointer;" data-sched-idx="${sIdx}">
             <span class="schedule-card-title">${esc(s.title)}</span>
             <div class="schedule-card-time">${esc(s.text)}</div>
           </article>`
@@ -1807,6 +2038,22 @@
 
     container.querySelector("#btnBannerOpenWelcome")?.addEventListener("click", () => {
       openWelcomeModal();
+    });
+
+    container.querySelectorAll("[data-sched-idx]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const s = schedules[Number(card.dataset.schedIdx)];
+        if (!s || !s.jumpView) return;
+        if (s.jumpView === "guild" && s.jumpGuildGroup) {
+          STATE.guildHubState.groupFilter = s.jumpGuildGroup;
+          STATE.guildHubState.q = "";
+          const firstInGroup = getAllGuildBossEntries().find((e) => e.guildGroup === s.jumpGuildGroup);
+          if (firstInGroup) STATE.guildHubState.activeUid = firstInGroup.uid;
+        } else if (s.jumpView === "pvp" && s.jumpPvpSub) {
+          STATE.pvpFilter.subtab = s.jumpPvpSub;
+        }
+        setView(s.jumpView);
+      });
     });
 
     bindCommonCardActions(container);
@@ -2593,6 +2840,828 @@
   }
 
   /* ========================================================================
+     View 2C: Rift Boss (Rift Shadows & Ultra Rift — 100% Global Compatible)
+     ======================================================================== */
+
+  function getRiftScheduleObj() {
+    if (window.ONMYOJI_RIFT_BOSSES && window.ONMYOJI_RIFT_BOSSES.schedule) {
+      return window.ONMYOJI_RIFT_BOSSES.schedule;
+    }
+    return {
+      vi: "T7, CN, T2: 07:00 – 09:00",
+      en: "Fri, Sat, Sun: 19:00 – 21:00 EST",
+      zh: "周五至周日：19:00 – 21:00 美东",
+    };
+  }
+
+  function getRiftRegionsList() {
+    if (Array.isArray(STATE.riftBosses) && STATE.riftBosses.length) {
+      return STATE.riftBosses;
+    }
+    if (
+      window.ONMYOJI_RIFT_BOSSES &&
+      Array.isArray(window.ONMYOJI_RIFT_BOSSES.regions) &&
+      window.ONMYOJI_RIFT_BOSSES.regions.length
+    ) {
+      return window.ONMYOJI_RIFT_BOSSES.regions;
+    }
+    return [];
+  }
+
+  function matchesRiftRegionQuery(region, rawQuery) {
+    if (!region) return false;
+    const q = String(rawQuery || "").trim();
+    if (!q) return true;
+    const kindAliases =
+      region.kind === "ultra"
+        ? "4 vung da dung universal ultra cuc 极 四区域通用"
+        : "khac che vung realm dragon fox leopard peacock 暗域";
+    if (matchesI18nQuery(region.short_name, q, `${region.search_aliases || ""} ${kindAliases}`)) return true;
+    if (matchesI18nQuery(region.title, q)) return true;
+    if (matchesI18nQuery(region.gimmick_tag, q)) return true;
+    const bossHero = findHeroById(region.boss_heroid) || findHeroByCn(region.boss_cn);
+    if (bossHero && matchesHeroQuery(bossHero, q)) return true;
+    for (const m of region.modes || []) {
+      if (matchesI18nQuery(m.title, q)) return true;
+      for (const st of m.stages || []) {
+        if (st.team && matchesI18nQuery(st.team.title, q)) return true;
+        for (const mem of (st.team && st.team.members) || []) {
+          const mh = findHeroByCn(mem.cn_key);
+          if (mh && matchesHeroQuery(mh, q)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function buildRiftSummaryText(region, mode, stage) {
+    const team = stage.team;
+    const lines = [
+      `【${t(region.title)}】`,
+      `• ${t(mode.title)} — ${t(stage.floor_badge)} (${t(stage.time_badge)})`,
+      ...(team.lineup_code ? [`• ${ui("copyCodeBtn")}: ${team.lineup_code}`] : []),
+      `• ${t(team.speed_axis)}`,
+      "",
+      ...team.members.map((m) => `#${m.slot_num} ${t(m.name)} — ${t(m.souls)} (${t(m.stats)}) | ${t(m.note)}`),
+    ];
+    return lines.join("\n");
+  }
+
+
+  /* ========================================================================
+     View 2D: Guild Kirin Hunt (Mon–Thu Elemental Kirin + 5+1 Co-op Global)
+     ======================================================================== */
+
+  function getKirinScheduleObj() {
+    if (window.ONMYOJI_GUILD_KIRIN && window.ONMYOJI_GUILD_KIRIN.schedule) {
+      return window.ONMYOJI_GUILD_KIRIN.schedule;
+    }
+    return {
+      vi: "T3, T4, T5, T6: 07:00 – 09:00",
+      en: "Mon – Thu: 19:00 – 21:00 EST",
+      zh: "周一至周四：19:00 – 21:00 美东",
+    };
+  }
+
+  function getKirinRegionsList() {
+    if (Array.isArray(STATE.guildKirin) && STATE.guildKirin.length) {
+      return STATE.guildKirin;
+    }
+    if (
+      window.ONMYOJI_GUILD_KIRIN &&
+      Array.isArray(window.ONMYOJI_GUILD_KIRIN.regions) &&
+      window.ONMYOJI_GUILD_KIRIN.regions.length
+    ) {
+      return window.ONMYOJI_GUILD_KIRIN.regions;
+    }
+    return [];
+  }
+
+  function getCurrentEstWeekdayIndex() {
+    const estNow = new Date(Date.now() - 5 * 3600 * 1000);
+    return (estNow.getUTCDay() + 6) % 7; // 0=Mon..6=Sun
+  }
+
+  function matchesKirinRegionQuery(region, rawQuery) {
+    if (!region) return false;
+    const q = String(rawQuery || "").trim();
+    if (!q) return true;
+    const kindAliases =
+      region.kind === "universal"
+        ? "4 ky lan universal da dung 四麒麟通用"
+        : "hoa phong thuy loi fire wind water lightning thunder 狩猎战";
+    if (matchesI18nQuery(region.short_name, q, `${region.search_aliases || ""} ${kindAliases}`)) return true;
+    if (matchesI18nQuery(region.title, q)) return true;
+    if (matchesI18nQuery(region.gimmick_tag, q)) return true;
+    const bossHero = findHeroById(region.boss_heroid) || findHeroByCn(region.boss_cn);
+    if (bossHero && matchesHeroQuery(bossHero, q)) return true;
+    for (const m of region.modes || []) {
+      if (matchesI18nQuery(m.title, q)) return true;
+      for (const st of m.stages || []) {
+        if (st.team && matchesI18nQuery(st.team.title, q)) return true;
+        for (const mem of (st.team && st.team.members) || []) {
+          const mh = findHeroByCn(mem.cn_key);
+          if (mh && matchesHeroQuery(mh, q)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function buildKirinSummaryText(region, mode, stage) {
+    const team = stage.team;
+    const lines = [
+      `【${t(region.title)}】`,
+      `• ${t(mode.title)} — ${t(stage.floor_badge)} (${t(stage.time_badge)})`,
+      ...(team.lineup_code ? [`• ${ui("copyCodeBtn")}: ${team.lineup_code}`] : []),
+      `• ${t(team.speed_axis)}`,
+      "",
+      ...team.members.map(
+        (m) =>
+          `#${m.slot_num}${m.is_coop_slot ? ` [${ui("kirinCoopTag")}]` : ""} ${t(m.name)} — ${t(m.souls)} (${t(m.stats)}) | ${t(m.note)}`
+      ),
+    ];
+    return lines.join("\n");
+  }
+
+
+  /* ========================================================================
+     View 2E: Guild Boss Defense, Netherworld Gate 70F & Dojo (100% Global)
+     ======================================================================== */
+
+  function getGuildRaidScheduleObj() {
+    if (window.ONMYOJI_GUILD_RAIDS && window.ONMYOJI_GUILD_RAIDS.schedule) {
+      return window.ONMYOJI_GUILD_RAIDS.schedule;
+    }
+    return {
+      vi: "Thoái Trị T7 • Âm Giới T7–T2",
+      en: "Sat Defense • Fri–Sun Gate EST",
+      zh: "周六退治 · 周五至周日阴界",
+    };
+  }
+
+  function getGuildRaidRegionsList() {
+    if (Array.isArray(STATE.guildRaids) && STATE.guildRaids.length) {
+      return STATE.guildRaids;
+    }
+    if (
+      window.ONMYOJI_GUILD_RAIDS &&
+      Array.isArray(window.ONMYOJI_GUILD_RAIDS.regions) &&
+      window.ONMYOJI_GUILD_RAIDS.regions.length
+    ) {
+      return window.ONMYOJI_GUILD_RAIDS.regions;
+    }
+    return [];
+  }
+
+  function matchesGuildRaidRegionQuery(region, rawQuery) {
+    if (!region) return false;
+    const q = String(rawQuery || "").trim();
+    if (!q) return true;
+    const kindAliases =
+      region.kind === "defense"
+        ? "boss hoi thu linh thoai tri boss defense 首领退治"
+        : "am gioi chi mon dao quan netherworld gate dojo 阴界之门 道馆";
+    if (matchesI18nQuery(region.short_name, q, `${region.search_aliases || ""} ${kindAliases}`)) return true;
+    if (matchesI18nQuery(region.title, q)) return true;
+    if (matchesI18nQuery(region.gimmick_tag, q)) return true;
+    const bossHero = findHeroById(region.boss_heroid) || findHeroByCn(region.boss_cn);
+    if (bossHero && matchesHeroQuery(bossHero, q)) return true;
+    for (const m of region.modes || []) {
+      if (matchesI18nQuery(m.title, q)) return true;
+      for (const st of m.stages || []) {
+        if (st.team && matchesI18nQuery(st.team.title, q)) return true;
+        for (const mem of (st.team && st.team.members) || []) {
+          const mh = findHeroByCn(mem.cn_key);
+          if (mh && matchesHeroQuery(mh, q)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function buildGuildRaidSummaryText(region, mode, stage) {
+    const team = stage.team;
+    const lines = [
+      `【${t(region.title)}】`,
+      `• ${t(mode.title)} — ${t(stage.floor_badge)} (${t(stage.time_badge)})`,
+      ...(team.lineup_code ? [`• ${ui("copyCodeBtn")}: ${team.lineup_code}`] : []),
+      `• ${t(team.speed_axis)}`,
+      "",
+      ...team.members.map((m) => `#${m.slot_num} ${t(m.name)} — ${t(m.souls)} (${t(m.stats)}) | ${t(m.note)}`),
+    ];
+    return lines.join("\n");
+  }
+
+
+  /* ========================================================================
+     View 2F: Unified Guild Bosses Hub (Kirin + Defense/Gate/Dojo + Rift = 15)
+     ======================================================================== */
+
+  function getAllGuildBossEntries() {
+    const out = [];
+    getKirinRegionsList().forEach((r) => {
+      out.push({ uid: `kr__${r.key}`, guildGroup: "kirin", raw: r });
+    });
+    getGuildRaidRegionsList().forEach((r) => {
+      out.push({ uid: `gr__${r.key}`, guildGroup: "raid", raw: r });
+    });
+    getRiftRegionsList().forEach((r) => {
+      out.push({ uid: `rf__${r.key}`, guildGroup: "rift", raw: r });
+    });
+    return out;
+  }
+
+  function getGuildEntryBadgeMeta(entry, estWday) {
+    const r = entry.raw;
+    if (entry.guildGroup === "kirin") {
+      const isToday = typeof r.day_index === "number" && r.day_index >= 0 && r.day_index === estWday;
+      const isUniv = r.kind === "universal";
+      return {
+        groupBadge: ui("guildBadgeKirin"),
+        groupClass: isUniv ? "tag-vermilion" : "tag-gold",
+        isToday,
+      };
+    }
+    if (entry.guildGroup === "raid") {
+      const isDef = r.kind === "defense";
+      const isToday = isDef && estWday === 5;
+      return {
+        groupBadge: isDef ? ui("guildBadgeDefense") : ui("guildBadgeGateDojo"),
+        groupClass: isDef ? "tag-vermilion" : "tag-gold",
+        isToday,
+      };
+    }
+    const isToday = estWday >= 4 && estWday <= 6;
+    const isUniv = r.kind === "ultra";
+    return {
+      groupBadge: ui("guildBadgeRift"),
+      groupClass: isUniv ? "tag-vermilion" : "tag-gold",
+      isToday,
+    };
+  }
+
+  function matchesGuildEntryQuery(entry, rawQuery) {
+    if (!entry || !entry.raw) return false;
+    const q = String(rawQuery || "").trim();
+    if (!q) return true;
+    const commonGuildAliases = "guild boss hoi am duong lieu 阴阳寮 首领";
+    if (entry.guildGroup === "kirin") {
+      if (matchesKirinRegionQuery(entry.raw, q)) return true;
+      return matchesI18nQuery(entry.raw.short_name, q, `${commonGuildAliases} san ky lan kirin hunt 狩猎战`);
+    }
+    if (entry.guildGroup === "raid") {
+      if (matchesGuildRaidRegionQuery(entry.raw, q)) return true;
+      return matchesI18nQuery(entry.raw.short_name, q, `${commonGuildAliases} thoai tri am gioi dao quan defense gate dojo 退治 阴界 道馆`);
+    }
+    if (matchesRiftRegionQuery(entry.raw, q)) return true;
+    return matchesI18nQuery(entry.raw.short_name, q, `${commonGuildAliases} hiep gian am vuc rift shadows 狭间暗域`);
+  }
+
+  function getFilteredGuildEntries(entries, ghState) {
+    const q = String(ghState.q || "").trim();
+    const byGroupAndQuery = entries.filter((e) => {
+      if (ghState.groupFilter !== "all" && e.guildGroup !== ghState.groupFilter) return false;
+      if (q && !matchesGuildEntryQuery(e, q)) return false;
+      return true;
+    });
+    if (!byGroupAndQuery.length && q && ghState.groupFilter !== "all") {
+      return entries.filter((e) => matchesGuildEntryQuery(e, q));
+    }
+    return byGroupAndQuery;
+  }
+
+  function renderGuildHubCardsHtml(entries, activeUid, ghState) {
+    const estWday = getCurrentEstWeekdayIndex();
+    const filtered = getFilteredGuildEntries(entries, ghState);
+    if (!filtered.length) {
+      return `<div class="secret-dungeon-empty">${esc(ui("guildEmptyFilter"))}</div>`;
+    }
+    return filtered
+      .map((entry) => {
+        const r = entry.raw;
+        const isAct = entry.uid === activeUid;
+        const meta = getGuildEntryBadgeMeta(entry, estWday);
+        return `
+        <button type="button" class="secret-dungeon-card ${isAct ? "active" : ""}" data-gh-uid="${esc(entry.uid)}">
+          <div class="secret-dungeon-card-head">
+            <img class="secret-dungeon-avatar" src="${esc(r.boss_avatar)}" alt="${esc(t(r.short_name))}" loading="lazy" />
+            <div class="secret-dungeon-meta">
+              <div class="secret-dungeon-badges">
+                <span class="tag ${meta.groupClass}">${esc(meta.groupBadge)}</span>
+                ${meta.isToday ? `<span class="tag tag-jade">${esc(ui("todayTag"))}</span>` : ""}
+                <span class="secret-dungeon-time mono">${esc(t(r.est_time))}</span>
+              </div>
+              <div class="secret-dungeon-name">${esc(t(r.short_name))}</div>
+            </div>
+          </div>
+          <div class="secret-dungeon-gimmick">${esc(t(r.gimmick_tag))}</div>
+        </button>`;
+      })
+      .join("");
+  }
+
+  function buildGuildEntrySummaryText(entry, mode, stage) {
+    if (entry.guildGroup === "kirin") return buildKirinSummaryText(entry.raw, mode, stage);
+    if (entry.guildGroup === "raid") return buildGuildRaidSummaryText(entry.raw, mode, stage);
+    return buildRiftSummaryText(entry.raw, mode, stage);
+  }
+
+  function renderGuildHub(container) {
+    const entries = getAllGuildBossEntries();
+    if (!entries.length) {
+      container.innerHTML = `<div class="secret-dungeon-empty">${esc(ui("searchEmpty"))}</div>`;
+      return;
+    }
+
+    const ghState = STATE.guildHubState;
+    const activeEntry = entries.find((e) => e.uid === ghState.activeUid) || entries[0];
+    ghState.activeUid = activeEntry.uid;
+    const activeRegion = activeEntry.raw;
+
+    const modes = activeRegion.modes || [];
+    const wantedModeKey = ghState.modeKeyByUid[activeEntry.uid] || (modes[0] && modes[0].mode_key);
+    const activeMode = modes.find((m) => m.mode_key === wantedModeKey) || modes[0];
+    const modeStageMapKey = `${activeEntry.uid}__${activeMode.mode_key}`;
+    const wantedStageKey = ghState.stageKeyByMode[modeStageMapKey] || activeMode.stages[0].stage_key;
+    const activeStage = activeMode.stages.find((s) => s.stage_key === wantedStageKey) || activeMode.stages[0];
+    const team = activeStage.team;
+
+    const totalCount = entries.length;
+    const kirinCount = entries.filter((e) => e.guildGroup === "kirin").length;
+    const raidCount = entries.filter((e) => e.guildGroup === "raid").length;
+    const riftCount = entries.filter((e) => e.guildGroup === "rift").length;
+
+    const groupTabs = [
+      { id: "all", label: `${ui("guildTabAll")} (${totalCount})` },
+      { id: "kirin", label: `${ui("guildTabKirin")} (${kirinCount})` },
+      { id: "raid", label: `${ui("guildTabRaid")} (${raidCount})` },
+      { id: "rift", label: `${ui("guildTabRift")} (${riftCount})` },
+    ];
+
+    const groupPillsHtml = groupTabs
+      .map(
+        (gt) =>
+          `<button type="button" class="filter-pill ${ghState.groupFilter === gt.id ? "active" : ""}" data-gh-group="${esc(gt.id)}">${esc(
+            gt.label
+          )}</button>`
+      )
+      .join("");
+
+    const modeGridColsClass = modes.length <= 2 ? "cols-2" : "cols-3";
+    const modeTabsHtml = modes
+      .map((m) => {
+        const isAct = m.mode_key === activeMode.mode_key;
+        return `
+        <button type="button" class="secret-mode-card ${isAct ? "active" : ""}" data-gh-mode="${esc(m.mode_key)}">
+          <div class="secret-mode-top">
+            <span class="tag ${isAct ? "tag-gold" : ""}">${esc(t(m.badge))}</span>
+          </div>
+          <div class="secret-mode-title">${esc(t(m.title))}</div>
+          <div class="secret-mode-sub">${esc(t(m.subtitle))}</div>
+        </button>`;
+      })
+      .join("");
+
+    const stageTabsHtml = activeMode.stages
+      .map((st) => {
+        const isAct = st.stage_key === activeStage.stage_key;
+        return `
+        <button type="button" class="secret-stage-pill ${isAct ? "active" : ""}" data-gh-stage="${esc(st.stage_key)}">
+          <span class="secret-stage-floor">${esc(t(st.floor_badge))}</span>
+          <span class="secret-stage-time mono">${esc(t(st.time_badge))}</span>
+        </button>`;
+      })
+      .join("");
+
+    const slotsHtml = team.members
+      .map((m) => {
+        const hero = findHeroByCn(m.cn_key);
+        const avatarSrc = hero ? hero.avatar_url : m.avatar_url || "";
+        const colClasses = [
+          "slot-column",
+          m.is_green_mark ? "is-green-mark" : "",
+          m.is_coop_slot ? "is-coop-slot" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return `
+        <article class="${colClasses}">
+          <div class="slot-top-bar">
+            <span class="slot-index">#${m.slot_num}</span>
+            <span class="slot-top-tags">
+              ${m.is_coop_slot ? `<span class="tag tag-gold">${esc(ui("kirinCoopTag"))}</span>` : ""}
+              ${m.is_green_mark ? `<span class="tag tag-jade">${esc(ui("greenMark"))}</span>` : ""}
+            </span>
+          </div>
+          <div class="slot-hero-box" data-open-cn="${esc(m.cn_key)}" title="${esc(ui("clickHeroHint"))}">
+            <img class="slot-hero-avatar" src="${esc(avatarSrc)}" alt="${esc(t(m.name))}" loading="lazy" />
+            <div class="slot-hero-name">${esc(t(m.name))}</div>
+          </div>
+          <div class="slot-soul-dock">
+            ${renderSoulMedallionsHtml(m.four_icons, m.two_icons)}
+            <div class="slot-soul-label">${esc(t(m.souls))}</div>
+          </div>
+          <div class="slot-stats-pill">${esc(t(m.stats))}</div>
+          <div class="slot-meta-notes">
+            <div class="slot-lock-line">${esc(t(m.skill_lock))}</div>
+            <div>${esc(t(m.note))}</div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    const speedParts = [];
+    {
+      const rawSpd = t(team.speed_axis);
+      let cur = "";
+      let depth = 0;
+      for (let i = 0; i < rawSpd.length; i++) {
+        const ch0 = rawSpd[i];
+        if (ch0 === "(" || ch0 === "（") depth++;
+        else if ((ch0 === ")" || ch0 === "）") && depth > 0) depth--;
+        if (ch0 === ">" && depth === 0) {
+          if (cur.trim()) speedParts.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch0;
+        }
+      }
+      if (cur.trim()) speedParts.push(cur.trim());
+    }
+    const speedChainHtml = speedParts
+      .map(
+        (seg, i) =>
+          `<span class="speed-chain-pill">${esc(seg)}</span>${
+            i < speedParts.length - 1 ? `<span class="speed-chain-sep">&gt;</span>` : ""
+          }`
+      )
+      .join("");
+
+    const ch = team.champion_setup;
+    const bd = team.bondling_setup;
+    const champSkillsHtml = ch
+      ? [
+          ...(ch.equipped_skills || []).map(
+            (sk) => `
+            <div class="champ-skill-chip">
+              <div class="champ-skill-icon-wrap">
+                <img class="champ-skill-icon" src="${esc(sk.icon_url)}" alt="${esc(t(sk.name))}" loading="lazy" />
+              </div>
+              <div class="champ-skill-copy">
+                <span class="champ-skill-name">${esc(t(sk.name))}</span>
+                <span class="champ-skill-kind">${esc(t(sk.kind))}</span>
+              </div>
+            </div>`
+          ),
+          ch.unequip_skill
+            ? `
+            <div class="champ-skill-chip is-unequip">
+              <div class="champ-skill-icon-wrap">
+                <img class="champ-skill-icon" src="${esc(ch.unequip_skill.icon_url)}" alt="${esc(t(ch.unequip_skill.name))}" loading="lazy" />
+                <span class="champ-skill-ban">×</span>
+              </div>
+              <div class="champ-skill-copy">
+                <span class="champ-skill-name">${esc(t(ch.unequip_skill.name))}</span>
+                <span class="champ-skill-kind">${esc(t(ch.unequip_skill.kind))}</span>
+              </div>
+            </div>`
+            : "",
+        ].join("")
+      : "";
+
+    const stepsArr = (team.battle_steps && team.battle_steps[STATE.lang]) || [];
+    const rulesHtml = (activeRegion.rules || [])
+      .map(
+        (r, i) => `
+        <div class="secret-rule-item">
+          <span class="phase-num">${i + 1}</span>
+          <div>${esc(t(r))}</div>
+        </div>`
+      )
+      .join("");
+
+    const embedUrl = team.bvid
+      ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+          team.bvid
+        )}&p=1&high_quality=1&danmaku=0&autoplay=0`
+      : "";
+    const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
+
+    const estWday = getCurrentEstWeekdayIndex();
+    const badgeMeta = getGuildEntryBadgeMeta(activeEntry, estWday);
+    let bannerKicker = ui("raidDefenseBannerKicker");
+    let modeKicker = ui("raidModeKicker");
+    let stageKicker = ui("raidStageKicker");
+    let rulesTitle = ui("raidRulesTitle");
+    let copySummaryLabel = ui("raidCopySummaryBtn");
+    let scheduleBadge = t(activeRegion.est_time);
+
+    if (activeEntry.guildGroup === "kirin") {
+      bannerKicker = activeRegion.kind === "universal" ? ui("kirinUnivBannerKicker") : ui("kirinBannerKicker");
+      modeKicker = ui("kirinModeKicker");
+      stageKicker = ui("kirinStageKicker");
+      rulesTitle = ui("kirinRulesTitle");
+      copySummaryLabel = ui("kirinCopySummaryBtn");
+      scheduleBadge = cleanScheduleText(getKirinScheduleObj());
+    } else if (activeEntry.guildGroup === "raid") {
+      bannerKicker = activeRegion.kind === "defense" ? ui("raidDefenseBannerKicker") : ui("raidGateBannerKicker");
+      modeKicker = ui("raidModeKicker");
+      stageKicker = ui("raidStageKicker");
+      rulesTitle = ui("raidRulesTitle");
+      copySummaryLabel = ui("raidCopySummaryBtn");
+      scheduleBadge = t(activeRegion.est_time);
+    } else {
+      bannerKicker = activeRegion.kind === "ultra" ? ui("riftUltraBannerKicker") : ui("riftBannerKicker");
+      modeKicker = ui("riftModeKicker");
+      stageKicker = ui("riftStageKicker");
+      rulesTitle = ui("riftRulesTitle");
+      copySummaryLabel = ui("riftCopySummaryBtn");
+      scheduleBadge = cleanScheduleText(getRiftScheduleObj());
+    }
+
+    container.innerHTML = `
+      <section class="secret-zone-selector-panel">
+        <div class="secret-selector-toolbar">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("guildSelectKicker"))}</div>
+            <div class="pill-group" role="group">${groupPillsHtml}</div>
+          </div>
+          <div class="secret-selector-search-wrap">
+            <input
+              id="guildUnifiedSearch"
+              type="search"
+              autocomplete="off"
+              class="inline-search secret-dungeon-search"
+              placeholder="${esc(ui("guildSearchPlaceholder"))}"
+              value="${esc(ghState.q)}"
+            />
+          </div>
+        </div>
+        <div id="guildUnifiedGridMount" class="secret-dungeon-grid">
+          ${renderGuildHubCardsHtml(entries, activeEntry.uid, ghState)}
+        </div>
+      </section>
+
+      <section class="secret-hero-banner">
+        <div class="secret-hero-left">
+          <img
+            class="secret-boss-portrait"
+            src="${esc(activeRegion.boss_avatar)}"
+            alt="${esc(t(activeRegion.short_name))}"
+            style="cursor:pointer;"
+            data-open-heroid="${activeRegion.boss_heroid}"
+            title="${esc(ui("clickHeroHint"))}"
+          />
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
+              <span class="section-kicker" style="margin:0;">${esc(bannerKicker)}</span>
+              ${badgeMeta.isToday ? `<span class="tag tag-jade">${esc(ui("todayTag"))}</span>` : ""}
+              <span class="tag ${badgeMeta.groupClass}">${esc(badgeMeta.groupBadge)}</span>
+              <span class="tag tag-jade">${esc(ui("raidGlobalBadge"))}</span>
+              <span class="tag mono">${esc(scheduleBadge)}</span>
+              <span class="tag">${esc(t(activeRegion.gimmick_tag))}</span>
+            </div>
+            <h2 class="secret-hero-title">${esc(t(activeRegion.title))}</h2>
+            <p class="secret-hero-desc">${esc(t(activeRegion.desc))}</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:8px;">${esc(modeKicker)}</div>
+        <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
+      </section>
+
+      <section class="buff-stepper-panel" style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:8px;">${esc(stageKicker)}</div>
+        <div class="secret-stage-row">${stageTabsHtml}</div>
+        <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
+      </section>
+
+      <section class="formation-card">
+        <div class="formation-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span class="tag tag-gold">${esc(t(activeStage.floor_badge))}</span>
+              <span class="tag tag-vermilion mono">${esc(t(activeStage.time_badge))}</span>
+              <span class="tag tag-jade">${esc(t(team.score_badge))}</span>
+            </div>
+            <h2 class="formation-title">${esc(cleanTeamTitle(team.title))}</h2>
+          </div>
+          <div class="formation-actions">
+            <button type="button" class="btn" id="btnGuildLoadBuilder">${ICONS.builder}<span>${esc(ui("loadBuilderBtn"))}</span></button>
+            <button type="button" class="btn" id="btnGuildCopySummary">${ICONS.copy}<span>${esc(copySummaryLabel)}</span></button>
+            ${
+              team.lineup_code
+                ? `<button type="button" class="btn btn-primary" data-copy="${esc(team.lineup_code)}">${ICONS.copy}<span>${esc(
+                    ui("copyCodeBtn")
+                  )}</span></button>`
+                : ""
+            }
+          </div>
+        </div>
+
+        ${
+          team.video_url
+            ? `
+        <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
+          <div class="video-credit-strip">
+            <div class="video-credit-meta">
+              ${
+                authorDisplay
+                  ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
+                      ui("authorLabel")
+                    )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
+                  : ""
+              }
+              <span class="video-meta-item">
+                ${ICONS.video}
+                <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
+                <a class="video-direct-link" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${esc(
+              team.video_url
+            )}</a>
+              </span>
+            </div>
+            <div class="video-stage-controls">
+              <button type="button" class="btn btn-xs" data-copy="${esc(team.video_url)}">${ICONS.copy}<span>${esc(
+              ui("copyLinkBtn")
+            )}</span></button>
+              ${
+                !STATE.videoCollapsed
+                  ? `<button type="button" class="btn btn-xs" id="btnGuildToggleVideoWide">${ICONS.expand}<span>${esc(
+                      STATE.videoWide ? ui("normalVideoBtn") : ui("wideVideoBtn")
+                    )}</span></button>`
+                  : ""
+              }
+              <button type="button" class="btn btn-xs" id="btnGuildToggleVideoCollapse"><span>${esc(
+                STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
+              )}</span></button>
+              <a class="btn btn-xs btn-primary" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${
+              ICONS.external
+            }<span>${esc(ui("watchVideoBtn"))}</span></a>
+            </div>
+          </div>
+          ${
+            !STATE.videoCollapsed && embedUrl
+              ? `<div class="video-player-stage ${STATE.videoWide ? "is-wide" : ""}">
+                  <iframe
+                    class="bili-embed-frame"
+                    src="${esc(embedUrl)}"
+                    scrolling="no"
+                    frameborder="0"
+                    allowfullscreen="true"
+                    allow="fullscreen; autoplay; encrypted-media"
+                  ></iframe>
+                </div>`
+              : ""
+          }
+        </div>`
+            : ""
+        }
+
+        <div class="formation-slots-scroll">
+          <div class="formation-slots-grid" style="--slot-count: ${team.members.length};">${slotsHtml}</div>
+        </div>
+
+        <div class="tactical-spec-grid">
+          <div class="tactical-left-stack">
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.speed}<span>${esc(ui("speedAxisOnlyTitle"))}</span></div>
+              <div class="speed-chain-wrap">${speedChainHtml}</div>
+            </div>
+
+            ${
+              ch
+                ? `
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.shikigami}<span>${esc(ui("championSkillsTitle"))}</span></div>
+              <div class="champ-header-row">
+                <img class="champ-portrait" src="${esc(ch.avatar_url)}" alt="${esc(t(ch.name))}" loading="lazy" />
+                <div>
+                  <div class="champ-name">${esc(t(ch.name))}</div>
+                  <span class="tag tag-gold" style="margin-top:4px;">${esc(t(ch.role_tag))}</span>
+                </div>
+              </div>
+              <div class="champ-skills-grid">${champSkillsHtml}</div>
+            </div>`
+                : ""
+            }
+
+            ${
+              bd
+                ? `
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.souls}<span>${esc(ui("bondlingCardTitle"))}</span></div>
+              <div class="bondling-row">
+                <img src="${esc(bd.icon_url)}" alt="${esc(t(bd.name))}" loading="lazy" />
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);">${esc(t(bd.name))}</div>
+                  <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${esc(t(bd.imprint_note))}</div>
+                </div>
+              </div>
+            </div>`
+                : ""
+            }
+          </div>
+
+          <div class="tactical-left-stack">
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.steps}<span>${esc(ui("phaseStepsTitle"))}</span></div>
+              <div class="phase-timeline">
+                ${stepsArr
+                  .map(
+                    (st, idx) => `
+                  <div class="phase-step">
+                    <span class="phase-num">${idx + 1}</span>
+                    <div>${esc(st)}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="spec-box">
+              <div class="spec-box-title">${ICONS.speed}<span>${esc(rulesTitle)}</span></div>
+              <div class="phase-timeline">${rulesHtml}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const bindGuildCardButtons = (scope) => {
+      scope.querySelectorAll("[data-gh-uid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          STATE.guildHubState.activeUid = btn.dataset.ghUid;
+          renderGuildHub(container);
+        });
+      });
+    };
+
+    bindGuildCardButtons(container);
+
+    container.querySelectorAll("[data-gh-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextGroup = btn.dataset.ghGroup;
+        STATE.guildHubState.groupFilter = nextGroup;
+        if (nextGroup !== "all" && activeEntry.guildGroup !== nextGroup) {
+          const firstMatch = entries.find((e) => e.guildGroup === nextGroup);
+          if (firstMatch) STATE.guildHubState.activeUid = firstMatch.uid;
+        }
+        renderGuildHub(container);
+      });
+    });
+
+    container.querySelector("#guildUnifiedSearch")?.addEventListener("input", (e) => {
+      STATE.guildHubState.q = e.target.value;
+      const mount = container.querySelector("#guildUnifiedGridMount");
+      if (mount) {
+        mount.innerHTML = renderGuildHubCardsHtml(entries, activeEntry.uid, STATE.guildHubState);
+        bindGuildCardButtons(mount);
+      }
+    });
+
+    container.querySelectorAll("[data-gh-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.guildHubState.modeKeyByUid[activeEntry.uid] = btn.dataset.ghMode;
+        renderGuildHub(container);
+      });
+    });
+
+    container.querySelectorAll("[data-gh-stage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.guildHubState.stageKeyByMode[modeStageMapKey] = btn.dataset.ghStage;
+        renderGuildHub(container);
+      });
+    });
+
+    container.querySelector("#btnGuildLoadBuilder")?.addEventListener("click", () => {
+      loadEncounterTeamIntoBuilder(team);
+    });
+
+    container.querySelector("#btnGuildCopySummary")?.addEventListener("click", () => {
+      copyText(buildGuildEntrySummaryText(activeEntry, activeMode, activeStage));
+    });
+
+    container.querySelector("#btnGuildToggleVideoWide")?.addEventListener("click", () => {
+      STATE.videoWide = !STATE.videoWide;
+      renderGuildHub(container);
+    });
+
+    container.querySelector("#btnGuildToggleVideoCollapse")?.addEventListener("click", () => {
+      STATE.videoCollapsed = !STATE.videoCollapsed;
+      renderGuildHub(container);
+    });
+
+    bindCommonCardActions(container);
+
+    requestAnimationFrame(() => {
+      container.querySelector(".secret-dungeon-card.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+  }
+
+  /* ========================================================================
      View 3: Shikigami & Official Skills Codex (222 Shikigami)
      ======================================================================== */
 
@@ -3091,7 +4160,9 @@
       };
     });
     STATE.builderSlots = newSlots;
-    if (team.champion_setup && team.champion_setup.key === "seimei") {
+    if (team.champion_setup && typeof team.champion_setup.spd === "number") {
+      STATE.builderOnmyojiSpd = team.champion_setup.spd;
+    } else if (team.champion_setup && team.champion_setup.key === "seimei") {
       STATE.builderOnmyojiSpd = 128;
     } else {
       STATE.builderOnmyojiSpd = 142;
@@ -3120,6 +4191,39 @@
           team: b.normal_teams[0],
         });
       }
+    });
+    getKirinRegionsList().forEach((r) => {
+      (r.modes || []).forEach((m) => {
+        (m.stages || []).forEach((st) => {
+          presets.push({
+            id: `kr__${r.key}__${st.stage_key}`,
+            label: `[${ui("modeKirin")} - ${t(r.short_name)}] ${t(st.floor_badge)} — ${t(m.badge)}`,
+            team: st.team,
+          });
+        });
+      });
+    });
+    getGuildRaidRegionsList().forEach((r) => {
+      (r.modes || []).forEach((m) => {
+        (m.stages || []).forEach((st) => {
+          presets.push({
+            id: `gr__${r.key}__${st.stage_key}`,
+            label: `[${ui("kindGuildRaid")} - ${t(r.short_name)}] ${t(st.floor_badge)} — ${t(m.badge)}`,
+            team: st.team,
+          });
+        });
+      });
+    });
+    getRiftRegionsList().forEach((r) => {
+      (r.modes || []).forEach((m) => {
+        (m.stages || []).forEach((st) => {
+          presets.push({
+            id: `rf__${r.key}__${st.stage_key}`,
+            label: `[${ui("modeRift")} - ${t(r.short_name)}] ${t(st.floor_badge)} — ${t(m.badge)}`,
+            team: st.team,
+          });
+        });
+      });
     });
     getSecretZonesList().forEach((z) => {
       const zKindLabel = z.kind === "blitz" ? ui("secretTagBlitz") : ui("secretTagSpeed");
@@ -3563,6 +4667,61 @@
         </div>`
         : "";
 
+    const guildMatches = [];
+    const estWdayForDrawer = getCurrentEstWeekdayIndex();
+    getAllGuildBossEntries().forEach((entry) => {
+      const r = entry.raw;
+      const meta = getGuildEntryBadgeMeta(entry, estWdayForDrawer);
+      (r.modes || []).forEach((m) => {
+        (m.stages || []).forEach((st) => {
+          const hitMem = ((st.team && st.team.members) || []).find((mem) => mem.cn_key === hero.name.zh);
+          if (hitMem && guildMatches.length < 6) {
+            const dedupKey = `${entry.uid}__${m.mode_key}`;
+            if (!guildMatches.some((x) => x.dedupKey === dedupKey)) {
+              guildMatches.push({
+                dedupKey,
+                uid: entry.uid,
+                mode_key: m.mode_key,
+                stage_key: st.stage_key,
+                group_badge: meta.groupBadge,
+                region_name: r.short_name,
+                stage_name: st.floor_badge,
+                souls: hitMem.souls,
+                stats: hitMem.stats,
+              });
+            }
+          }
+        });
+      });
+    });
+
+    const guildTeamsHtml = guildMatches.length
+      ? `
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:7px;">${esc(ui("featuredGuildTeams"))}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${guildMatches
+              .map(
+                (gt) => `
+              <button type="button" class="btn" style="justify-content:space-between;height:auto;padding:8px 11px;" data-jump-guild-uid="${esc(
+                gt.uid
+              )}" data-jump-guild-mode="${esc(gt.mode_key)}" data-jump-guild-stage="${esc(gt.stage_key)}">
+                <span style="text-align:left;">
+                  <span style="color:var(--accent-gold);font-weight:700;">[${esc(gt.group_badge)}]</span> <strong>${esc(
+                  t(gt.region_name)
+                )}</strong> • ${esc(t(gt.stage_name))}
+                  <span style="display:block;font-size:11.3px;color:var(--text-muted);font-weight:400;">${esc(t(gt.souls))} (${esc(
+                  t(gt.stats)
+                )})</span>
+                </span>
+                ${ICONS.arrowRight}
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
     const heroShardJumpHtml = ["UR", "SP", "SSR", "SR"].includes(hero.rarity)
       ? `
         <div>
@@ -3695,6 +4854,7 @@
             ${heroShardJumpHtml}
             ${heroCgHtml}
             ${encTeamsHtml}
+            ${guildTeamsHtml}
             ${pvpTeamsHtml}
           </section>
         </div>
@@ -3764,6 +4924,21 @@
         STATE.cgFilter.activeId = btn.dataset.jumpCg;
         closeHeroDrawer();
         setView("cg");
+      });
+    });
+
+    body.querySelectorAll("[data-jump-guild-uid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const uid = btn.dataset.jumpGuildUid;
+        const mk = btn.dataset.jumpGuildMode;
+        const sk = btn.dataset.jumpGuildStage;
+        STATE.guildHubState.activeUid = uid;
+        STATE.guildHubState.groupFilter = "all";
+        STATE.guildHubState.q = "";
+        if (mk) STATE.guildHubState.modeKeyByUid[uid] = mk;
+        if (mk && sk) STATE.guildHubState.stageKeyByMode[`${uid}__${mk}`] = sk;
+        closeHeroDrawer();
+        setView("guild");
       });
     });
 
@@ -4606,6 +5781,30 @@
     if (data && data.ok && Array.isArray(data.items) && data.items.length) {
       STATE.secretZones = data.items;
       if (STATE.view === "secretzone" || STATE.view === "builder") renderViewport();
+    }
+  }
+
+  async function hydrateRiftBossesFromMongo() {
+    const data = await mongoApiFetch("/api/db/rift-bosses");
+    if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+      STATE.riftBosses = data.items;
+      if (STATE.view === "guild" || STATE.view === "riftboss" || STATE.view === "builder") renderViewport();
+    }
+  }
+
+  async function hydrateGuildKirinFromMongo() {
+    const data = await mongoApiFetch("/api/db/guild-kirin");
+    if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+      STATE.guildKirin = data.items;
+      if (STATE.view === "guild" || STATE.view === "kirin" || STATE.view === "builder") renderViewport();
+    }
+  }
+
+  async function hydrateGuildRaidsFromMongo() {
+    const data = await mongoApiFetch("/api/db/guild-raids");
+    if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+      STATE.guildRaids = data.items;
+      if (STATE.view === "guild" || STATE.view === "guildraid" || STATE.view === "builder") renderViewport();
     }
   }
 
@@ -7429,6 +8628,7 @@
     if (!vp || !STATE.hub) return;
     if (STATE.view === "overview") renderOverview(vp);
     else if (STATE.view === "encounter") renderEncounter(vp);
+    else if (STATE.view === "guild" || STATE.view === "kirin" || STATE.view === "guildraid" || STATE.view === "riftboss") renderGuildHub(vp);
     else if (STATE.view === "secretzone") renderSecretZone(vp);
     else if (STATE.view === "uber") renderUberBoss(vp);
     else if (STATE.view === "shikigami") renderShikigami(vp);
@@ -7452,8 +8652,26 @@
       }
 
       const hits = [];
+      const estWdaySearch = getCurrentEstWeekdayIndex();
+      getAllGuildBossEntries().forEach((entry) => {
+        if (hits.length < 7 && matchesGuildEntryQuery(entry, q)) {
+          const r = entry.raw;
+          const meta = getGuildEntryBadgeMeta(entry, estWdaySearch);
+          hits.push({
+            kind: `${ui("kindGuild")} • ${meta.groupBadge}`,
+            name: t(r.title),
+            img: r.boss_avatar,
+            act: () => {
+              STATE.guildHubState.activeUid = entry.uid;
+              STATE.guildHubState.groupFilter = "all";
+              STATE.guildHubState.q = "";
+              setView("guild");
+            },
+          });
+        }
+      });
       getSecretZonesList().forEach((z) => {
-        if (hits.length < 8 && matchesSecretZoneQuery(z, q)) {
+        if (hits.length < 10 && matchesSecretZoneQuery(z, q)) {
           const zKind = z.kind === "blitz" ? `${ui("kindSecret")} • ${ui("secretTagBlitz")}` : ui("kindSecret");
           hits.push({
             kind: zKind,
@@ -7713,14 +8931,47 @@
     STATE.hub = await fetchHubPayload(false);
     hydrateCgStoriesFromMongo();
     hydrateSecretZonesFromMongo();
+    hydrateRiftBossesFromMongo();
+    hydrateGuildKirinFromMongo();
+    hydrateGuildRaidsFromMongo();
     try {
       const sp = new URLSearchParams(window.location.search);
       const qView = sp.get("view");
       if (
         qView &&
-        ["overview", "encounter", "secretzone", "uber", "shikigami", "souls", "pvp", "builder", "shards", "cg"].includes(qView)
+        ["overview", "encounter", "guild", "kirin", "guildraid", "riftboss", "secretzone", "uber", "shikigami", "souls", "pvp", "builder", "shards", "cg"].includes(qView)
       ) {
-        STATE.view = qView;
+        if (qView === "kirin") {
+          STATE.view = "guild";
+          STATE.guildHubState.groupFilter = "kirin";
+          STATE.guildHubState.activeUid = "kr__universal";
+        } else if (qView === "guildraid") {
+          STATE.view = "guild";
+          STATE.guildHubState.groupFilter = "raid";
+          STATE.guildHubState.activeUid = "gr__tesso_defense";
+        } else if (qView === "riftboss") {
+          STATE.view = "guild";
+          STATE.guildHubState.groupFilter = "rift";
+          STATE.guildHubState.activeUid = "rf__universal";
+        } else {
+          STATE.view = qView;
+        }
+      }
+      const qGuild = sp.get("guild");
+      if (qGuild) {
+        STATE.guildHubState.activeUid = qGuild;
+      }
+      const qRaid = sp.get("raid");
+      if (qRaid) {
+        STATE.guildHubState.activeUid = `gr__${qRaid}`;
+      }
+      const qKirin = sp.get("kirin");
+      if (qKirin) {
+        STATE.guildHubState.activeUid = `kr__${qKirin}`;
+      }
+      const qRift = sp.get("rift");
+      if (qRift) {
+        STATE.guildHubState.activeUid = `rf__${qRift}`;
       }
       const qZone = sp.get("zone");
       if (qZone) {

@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 
 import * as cgStoriesApi from "../api/db/cg-stories.js";
 import * as secretZonesApi from "../api/db/secret-zones.js";
+import * as riftBossesApi from "../api/db/rift-bosses.js";
+import * as guildKirinApi from "../api/db/guild-kirin.js";
+import * as guildRaidsApi from "../api/db/guild-raids.js";
 import * as usersApi from "../api/db/users.js";
 import * as shardsDbApi from "../api/db/shards.js";
 import * as cdnImgApi from "../api/cdn-img.js";
@@ -49,6 +52,9 @@ function computeLiveClockStatus() {
     duel_grand_open: (estMins >= 12 * 60 && estMins <= 14 * 60) || (estMins >= 19 * 60 && estMins <= 21 * 60),
     draft_open: estWday <= 4 ? estMins >= 18 * 60 : estMins >= 9 * 60,
     encounter_open: estMins >= 17 * 60 || estMins <= 2 * 60,
+    kirin_open: estWday <= 3 && estMins >= 19 * 60 && estMins <= 21 * 60,
+    guild_raid_open: (estWday === 5 && estMins >= 10 * 60 && estMins <= 23 * 60) || (estWday >= 4 && estMins >= 19 * 60 && estMins <= 21 * 60),
+    rift_open: estWday >= 4 && estMins >= 19 * 60 && estMins <= 21 * 60,
     demon_duel_open: true,
   };
 }
@@ -91,6 +97,9 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === "/api/db/cg-stories") return await runWebHandler(cgStoriesApi, req, res, fullUrl);
     if (pathname === "/api/db/secret-zones") return await runWebHandler(secretZonesApi, req, res, fullUrl);
+    if (pathname === "/api/db/rift-bosses") return await runWebHandler(riftBossesApi, req, res, fullUrl);
+    if (pathname === "/api/db/guild-kirin") return await runWebHandler(guildKirinApi, req, res, fullUrl);
+    if (pathname === "/api/db/guild-raids") return await runWebHandler(guildRaidsApi, req, res, fullUrl);
     if (pathname === "/api/db/users") return await runWebHandler(usersApi, req, res, fullUrl);
     if (pathname === "/api/db/shards") return await runWebHandler(shardsDbApi, req, res, fullUrl);
 
