@@ -2341,3 +2341,9 @@ total_stages = sum(len(m["stages"]) for r in RIFT_REGIONS for m in r["modes"])
 print(
     f"[OK] Built {len(RIFT_REGIONS)} Rift Boss regions | {total_modes} presets | {total_stages} target stages -> {OUT_JS_PATH} & {OUT_JSON_PATH}"
 )
+
+try:
+    import apply_drive_vietsub_links
+    apply_drive_vietsub_links.main()
+except Exception:
+    pass

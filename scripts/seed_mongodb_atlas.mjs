@@ -69,6 +69,9 @@ async function main() {
         media: {
           youtube_id: cg.youtube_id || "",
           youtube_url: cg.youtube_url || "",
+          drive_id: cg.drive_id || "",
+          drive_preview_url: cg.drive_preview_url || "",
+          drive_view_url: cg.drive_view_url || "",
           mp4_url: cg.mp4_url || "",
           cover_url: cg.cover_url || "",
           remote_cover: cg.remote_cover || "",

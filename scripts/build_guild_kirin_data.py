@@ -2770,3 +2770,9 @@ with open(js_out_path, "w", encoding="utf-8") as f:
 print(
     f"[OK] Built {len(REGIONS)} Guild Kirin guides | {total_modes} presets | {total_stages} target stages -> {js_out_path}"
 )
+
+try:
+    import apply_drive_vietsub_links
+    apply_drive_vietsub_links.main()
+except Exception:
+    pass

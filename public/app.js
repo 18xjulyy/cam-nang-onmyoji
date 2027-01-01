@@ -199,7 +199,9 @@
       todaySpotlightKicker: "TIÊU ĐIỂM PHÙNG MA HÔM NAY",
       openFormationBtn: "Mở Sơ Đồ Đội Hình",
       copyCodeBtn: "Sao chép mã đội hình",
-      watchVideoBtn: "Mở trên Bilibili",
+      watchVideoBtn: "Mở Video Vietsub",
+      watchDriveVideoBtn: "Mở trên Google Drive",
+      driveVietsubBadge: "Vietsub • Google Drive",
       authorLabel: "Tác giả:",
       videoLinkLabel: "Link video:",
       copyLinkBtn: "Sao chép link",
@@ -313,8 +315,11 @@
       cgWatchYoutubeBtn: "Xem trên YouTube",
       cgPlaylistBtn: "Danh sách phát YouTube",
       cgSourceYoutubeBtn: "Nguồn phát: YouTube Vietsub 1080p",
+      cgSourceDriveBtn: "Nguồn phát: Drive Vietsub HD",
       cgSourceDirectBtn: "Nguồn phát: Máy chủ gốc",
+      cgWatchDriveBtn: "Xem trên Google Drive",
       cgYoutubeBadge: "YouTube Vietsub",
+      cgDriveBadge: "Drive Vietsub",
       cgWatchFromDossier: "Xem Phim CG Có Vietsub",
       shardBannerKicker: "ÂM DƯƠNG LIÊU • KHẾ ƯỚC THỨC THẦN",
       shardBannerTitle: "Sàn Cầu Nguyện & Trao Đổi Mảnh Thức Thần",
@@ -649,7 +654,9 @@
       todaySpotlightKicker: "TODAY'S ACTIVE ENCOUNTER SPOTLIGHT",
       openFormationBtn: "Open Formation Board",
       copyCodeBtn: "Copy Lineup Code",
-      watchVideoBtn: "Open on Bilibili",
+      watchVideoBtn: "Open Video Guide",
+      watchDriveVideoBtn: "Open on Google Drive",
+      driveVietsubBadge: "Subbed • Google Drive",
       authorLabel: "Author:",
       videoLinkLabel: "Video URL:",
       copyLinkBtn: "Copy Link",
@@ -763,8 +770,11 @@
       cgWatchYoutubeBtn: "Watch on YouTube",
       cgPlaylistBtn: "YouTube Playlist",
       cgSourceYoutubeBtn: "Source: YouTube 1080p",
+      cgSourceDriveBtn: "Source: Google Drive HD",
       cgSourceDirectBtn: "Source: Original CDN",
+      cgWatchDriveBtn: "Open on Google Drive",
       cgYoutubeBadge: "YouTube HD",
+      cgDriveBadge: "Drive HD",
       cgWatchFromDossier: "Watch Subtitled Story CG",
       shardBannerKicker: "ONMYOJI GUILD • CONTRACT SHARD WISH",
       shardBannerTitle: "Guild Wish & Shikigami Shard Exchange",
@@ -1099,7 +1109,9 @@
       todaySpotlightKicker: "今日逢魔首领焦点",
       openFormationBtn: "打开阵容配置面板",
       copyCodeBtn: "复制阵容码",
-      watchVideoBtn: "在 Bilibili 打开",
+      watchVideoBtn: "打开攻略视频",
+      watchDriveVideoBtn: "在云盘打开视频",
+      driveVietsubBadge: "云盘高清源",
       authorLabel: "作者：",
       videoLinkLabel: "视频链接：",
       copyLinkBtn: "复制链接",
@@ -1213,8 +1225,11 @@
       cgWatchYoutubeBtn: "在 YouTube 观看",
       cgPlaylistBtn: "YouTube 播放列表",
       cgSourceYoutubeBtn: "播放源：YouTube 高清",
+      cgSourceDriveBtn: "播放源：云盘高清",
       cgSourceDirectBtn: "播放源：官方原画源",
+      cgWatchDriveBtn: "在云盘观看",
       cgYoutubeBadge: "YouTube",
+      cgDriveBadge: "云盘高清",
       cgWatchFromDossier: "观看带字幕剧情CG",
       shardBannerKicker: "阴阳寮 · 契约书碎片祈愿",
       shardBannerTitle: "式神碎片祈愿与交换大厅",
@@ -2013,8 +2028,10 @@
                 : ""
             }
             ${
-              team && team.video_url
-                ? `<a class="btn" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(ui("watchVideoBtn"))}</span></a>`
+              team && (team.drive_view_url || team.video_url)
+                ? `<a class="btn" href="${esc(team.drive_view_url || team.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(
+                    team.drive_id ? ui("watchDriveVideoBtn") : ui("watchVideoBtn")
+                  )}</span></a>`
                 : ""
             }
           </div>
@@ -2256,11 +2273,17 @@
           ].join("")
         : "";
 
-      const embedUrl = team.bvid
-        ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
-            team.bvid
-          )}&p=1&high_quality=1&danmaku=0&autoplay=0`
-        : "";
+      const hasTeamDrive = Boolean(team.drive_id || team.drive_preview_url);
+      const embedUrl = hasTeamDrive
+        ? team.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/preview`
+        : team.bvid
+          ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+              team.bvid
+            )}&p=1&high_quality=1&danmaku=0&autoplay=0`
+          : "";
+      const primaryVideoUrl = hasTeamDrive
+        ? team.drive_view_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/view?usp=sharing`
+        : team.video_url || "";
       const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
 
       formationHtml = `
@@ -2285,11 +2308,16 @@
           </div>
 
           ${
-            team.video_url
+            primaryVideoUrl
               ? `
           <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
             <div class="video-credit-strip">
               <div class="video-credit-meta">
+                ${
+                  hasTeamDrive
+                    ? `<span class="tag tag-jade">${esc(ui("driveVietsubBadge"))}</span>`
+                    : ""
+                }
                 ${
                   authorDisplay
                     ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
@@ -2300,13 +2328,13 @@
                 <span class="video-meta-item">
                   ${ICONS.video}
                   <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
-                  <a class="video-direct-link" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${esc(
-                team.video_url
+                  <a class="video-direct-link" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+                primaryVideoUrl
               )}</a>
                 </span>
               </div>
               <div class="video-stage-controls">
-                <button type="button" class="btn btn-xs" data-copy="${esc(team.video_url)}">${ICONS.copy}<span>${esc(
+                <button type="button" class="btn btn-xs" data-copy="${esc(primaryVideoUrl)}">${ICONS.copy}<span>${esc(
                 ui("copyLinkBtn")
               )}</span></button>
                 ${
@@ -2319,9 +2347,9 @@
                 <button type="button" class="btn btn-xs" id="btnToggleVideoCollapse"><span>${esc(
                   STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
                 )}</span></button>
-                <a class="btn btn-xs btn-primary" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${
+                <a class="btn btn-xs btn-primary" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${
                 ICONS.external
-              }<span>${esc(ui("watchVideoBtn"))}</span></a>
+              }<span>${esc(hasTeamDrive ? ui("watchDriveVideoBtn") : ui("watchVideoBtn"))}</span></a>
               </div>
             </div>
             ${
@@ -2332,6 +2360,7 @@
                       src="${esc(embedUrl)}"
                       scrolling="no"
                       frameborder="0"
+                      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                       allowfullscreen="true"
                       allow="fullscreen; autoplay; encrypted-media"
                     ></iframe>
@@ -3295,11 +3324,17 @@
       )
       .join("");
 
-    const embedUrl = team.bvid
-      ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
-          team.bvid
-        )}&p=1&high_quality=1&danmaku=0&autoplay=0`
-      : "";
+    const hasGuildDrive = Boolean(team.drive_id || team.drive_preview_url);
+    const embedUrl = hasGuildDrive
+      ? team.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/preview`
+      : team.bvid
+        ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+            team.bvid
+          )}&p=1&high_quality=1&danmaku=0&autoplay=0`
+        : "";
+    const guildVideoUrl = hasGuildDrive
+      ? team.drive_view_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/view?usp=sharing`
+      : team.video_url || "";
     const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
 
     const estWday = getCurrentEstWeekdayIndex();
@@ -3595,11 +3630,16 @@
         </div>
 
         ${
-          team.video_url
+          guildVideoUrl
             ? `
         <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
           <div class="video-credit-strip">
             <div class="video-credit-meta">
+              ${
+                hasGuildDrive
+                  ? `<span class="tag tag-jade">${esc(ui("driveVietsubBadge"))}</span>`
+                  : ""
+              }
               ${
                 authorDisplay
                   ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
@@ -3610,13 +3650,13 @@
               <span class="video-meta-item">
                 ${ICONS.video}
                 <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
-                <a class="video-direct-link" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${esc(
-              team.video_url
+                <a class="video-direct-link" href="${esc(guildVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+              guildVideoUrl
             )}</a>
               </span>
             </div>
             <div class="video-stage-controls">
-              <button type="button" class="btn btn-xs" data-copy="${esc(team.video_url)}">${ICONS.copy}<span>${esc(
+              <button type="button" class="btn btn-xs" data-copy="${esc(guildVideoUrl)}">${ICONS.copy}<span>${esc(
               ui("copyLinkBtn")
             )}</span></button>
               ${
@@ -3629,9 +3669,9 @@
               <button type="button" class="btn btn-xs" id="btnGuildToggleVideoCollapse"><span>${esc(
                 STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
               )}</span></button>
-              <a class="btn btn-xs btn-primary" href="${esc(team.video_url)}" target="_blank" rel="noopener noreferrer">${
+              <a class="btn btn-xs btn-primary" href="${esc(guildVideoUrl)}" target="_blank" rel="noopener noreferrer">${
               ICONS.external
-            }<span>${esc(ui("watchVideoBtn"))}</span></a>
+            }<span>${esc(hasGuildDrive ? ui("watchDriveVideoBtn") : ui("watchVideoBtn"))}</span></a>
             </div>
           </div>
           ${
@@ -3642,6 +3682,7 @@
                     src="${esc(embedUrl)}"
                     scrolling="no"
                     frameborder="0"
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                     allowfullscreen="true"
                     allow="fullscreen; autoplay; encrypted-media"
                   ></iframe>
@@ -4115,15 +4156,33 @@
             <article class="pvp-card">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;">
                 <div>
-                  <span class="tag tag-gold">${esc(t(arch.badge))}</span>
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <span class="tag tag-gold">${esc(t(arch.badge))}</span>
+                    ${arch.drive_id ? `<span class="tag tag-jade">${esc(ui("driveVietsubBadge"))}</span>` : ""}
+                  </div>
                   <h3 style="margin:7px 0 4px;font-size:17px;">${esc(t(arch.title))}</h3>
                   <div style="font-size:12.5px;color:var(--text-muted);">${esc(t(arch.style))}</div>
                 </div>
-                <a class="btn" href="${esc(arch.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(
-                ui("watchVideoBtn")
+                <a class="btn btn-primary" href="${esc(arch.drive_view_url || arch.video_url)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(
+                arch.drive_id ? ui("watchDriveVideoBtn") : ui("watchVideoBtn")
               )}</span></a>
               </div>
               <p style="margin:12px 0 0;font-size:13px;color:var(--text-secondary);">${esc(t(arch.summary))}</p>
+              ${
+                arch.drive_id || arch.drive_preview_url
+                  ? `<div class="video-player-stage" style="margin-top:12px;">
+                       <iframe
+                         class="bili-embed-frame"
+                         src="${esc(arch.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(arch.drive_id)}/preview`)}"
+                         scrolling="no"
+                         frameborder="0"
+                         allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                         allowfullscreen="true"
+                         loading="lazy"
+                       ></iframe>
+                     </div>`
+                  : ""
+              }
               <div class="pvp-units-grid">
                 ${arch.units
                   .map((u) => {
@@ -5310,25 +5369,31 @@
         : "";
 
     const hasYoutube = Boolean(activeCg.youtube_id);
-    const useYoutubeEmbed = hasYoutube && STATE.cgPlayerSource !== "direct";
+    const hasDrive = Boolean(activeCg.drive_id || activeCg.drive_preview_url);
+    const hasCloudEmbed = hasYoutube || hasDrive;
+    const useCloudEmbed = hasCloudEmbed && STATE.cgPlayerSource !== "direct";
     const ytWatchUrl = activeCg.youtube_url || (hasYoutube ? `https://www.youtube.com/watch?v=${activeCg.youtube_id}` : "");
-    const ytEmbedUrl = hasYoutube
+    const driveWatchUrl =
+      activeCg.drive_view_url || (activeCg.drive_id ? `https://drive.google.com/file/d/${encodeURIComponent(activeCg.drive_id)}/view?usp=sharing` : "");
+    const cloudEmbedUrl = hasYoutube
       ? `https://www.youtube.com/embed/${encodeURIComponent(activeCg.youtube_id)}?rel=0&modestbranding=1&playsinline=1`
-      : "";
+      : hasDrive
+        ? activeCg.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(activeCg.drive_id)}/preview`
+        : "";
 
     container.innerHTML = `
       <section class="cg-theater-card">
         <div class="cg-left-col">
           <div id="cgStageWrap" class="cg-video-stage">
             ${
-              useYoutubeEmbed
+              useCloudEmbed
                 ? `<iframe
                      id="cgYoutubeFrame"
                      class="cg-youtube-iframe"
-                     src="${esc(ytEmbedUrl)}"
+                     src="${esc(cloudEmbedUrl)}"
                      title="${esc(t(activeCg.title))}"
                      loading="eager"
-                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                      referrerpolicy="strict-origin-when-cross-origin"
                      allowfullscreen
                    ></iframe>`
@@ -5379,14 +5444,20 @@
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               ${
-                hasYoutube
-                  ? `<button type="button" id="btnToggleCgSource" class="btn btn-xs ${useYoutubeEmbed ? "btn-primary" : ""}">
+                hasCloudEmbed
+                  ? `<button type="button" id="btnToggleCgSource" class="btn btn-xs ${useCloudEmbed ? "btn-primary" : ""}">
                        ${ICONS.video}
-                       <span>${esc(useYoutubeEmbed ? ui("cgSourceYoutubeBtn") : ui("cgSourceDirectBtn"))}</span>
+                       <span>${esc(
+                         useCloudEmbed
+                           ? hasYoutube
+                             ? ui("cgSourceYoutubeBtn")
+                             : ui("cgSourceDriveBtn")
+                           : ui("cgSourceDirectBtn")
+                       )}</span>
                      </button>
-                     <a class="btn btn-xs" href="${esc(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+                     <a class="btn btn-xs" href="${esc(hasYoutube ? ytWatchUrl : driveWatchUrl)}" target="_blank" rel="noopener noreferrer">
                        ${ICONS.external}
-                       <span>${esc(ui("cgWatchYoutubeBtn"))}</span>
+                       <span>${esc(hasYoutube ? ui("cgWatchYoutubeBtn") : ui("cgWatchDriveBtn"))}</span>
                      </a>`
                   : ""
               }
@@ -5395,7 +5466,7 @@
                 <span>${esc(ui("cgPlaylistBtn"))}</span>
               </a>
               ${
-                !useYoutubeEmbed && subs.length
+                !useCloudEmbed && subs.length
                   ? `<button type="button" id="btnToggleCgSub" class="btn btn-xs ${
                       STATE.cgSubEnabled ? "btn-primary" : ""
                     }">
@@ -5621,7 +5692,13 @@
             <article class="cg-card ${item.id === STATE.cgFilter.activeId ? "active" : ""}" data-select-cg="${esc(item.id)}">
               <div class="cg-thumb-wrap">
                 <img src="${esc(item.cover_url)}" alt="${esc(t(item.title))}" loading="lazy" referrerpolicy="no-referrer" />
-                ${item.youtube_id ? `<span class="cg-yt-badge">${esc(ui("cgYoutubeBadge"))}</span>` : ""}
+                ${
+                  item.youtube_id
+                    ? `<span class="cg-yt-badge">${esc(ui("cgYoutubeBadge"))}</span>`
+                    : item.drive_id
+                      ? `<span class="cg-yt-badge is-drive">${esc(ui("cgDriveBadge"))}</span>`
+                      : ""
+                }
                 <span class="cg-play-pill">${ICONS.video}</span>
               </div>
               <div class="cg-card-body">

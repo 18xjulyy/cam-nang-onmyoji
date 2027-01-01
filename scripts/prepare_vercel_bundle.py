@@ -164,6 +164,12 @@ def main():
         with open(js_path, "w", encoding="utf-8") as f:
             json.dump(hdata, f, ensure_ascii=False, indent=2)
 
+    try:
+        import apply_drive_vietsub_links
+        apply_drive_vietsub_links.main()
+    except Exception:
+        pass
+
 
 if __name__ == "__main__":
     main()

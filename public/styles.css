@@ -2001,6 +2001,11 @@ body:has(.modal-overlay:not([hidden])) .bili-embed-frame {
   z-index: 2;
 }
 
+.cg-yt-badge.is-drive {
+  background: linear-gradient(135deg, #1b8a5a, #115e3d);
+  border-color: rgba(164, 244, 206, 0.55);
+}
+
 .cg-native-video::cue {
   background: transparent;
   color: transparent;

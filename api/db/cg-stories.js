@@ -23,6 +23,11 @@ function mapCgDocToFrontend(doc) {
   const fallbackYt = getStaticYtLinks()[id] || {};
   const ytId = media.youtube_id || doc.youtube_id || fallbackYt.youtube_id || "";
   const ytUrl = media.youtube_url || doc.youtube_url || fallbackYt.youtube_url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "");
+  const driveId = media.drive_id || doc.drive_id || "";
+  const drivePreviewUrl =
+    media.drive_preview_url || doc.drive_preview_url || (driveId ? `https://drive.google.com/file/d/${driveId}/preview` : "");
+  const driveViewUrl =
+    media.drive_view_url || doc.drive_view_url || (driveId ? `https://drive.google.com/file/d/${driveId}/view?usp=sharing` : "");
   return {
     id,
     order: Number(doc.order) || 0,
@@ -36,6 +41,9 @@ function mapCgDocToFrontend(doc) {
     featured_heroes: Array.isArray(doc.featured_heroes) ? doc.featured_heroes : [],
     youtube_id: ytId,
     youtube_url: ytUrl,
+    drive_id: driveId,
+    drive_preview_url: drivePreviewUrl,
+    drive_view_url: driveViewUrl,
     mp4_url: media.mp4_url || doc.mp4_url || "",
     cover_url: media.cover_url || doc.cover_url || "",
     remote_cover: media.remote_cover || doc.remote_cover || "",
