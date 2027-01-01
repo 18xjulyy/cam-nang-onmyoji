@@ -13,7 +13,10 @@
       "asr_cues": 14,
       "ocr_cues": 10,
       "vi_cues": 24,
-      "size_mb": 64.34
+      "size_mb": 68.28,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV11ZUPzfEBS": {
       "bvid": "BV11ZUPzfEBS",
@@ -27,7 +30,10 @@
       "asr_cues": 1,
       "ocr_cues": 12,
       "vi_cues": 13,
-      "size_mb": 78.57
+      "size_mb": 90.88,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1914x1080"
     },
     "BV1wLCczPEG7": {
       "bvid": "BV1wLCczPEG7",
@@ -41,7 +47,10 @@
       "asr_cues": 16,
       "ocr_cues": 0,
       "vi_cues": 16,
-      "size_mb": 86.41
+      "size_mb": 98.64,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1oryfzsESw": {
       "bvid": "BV1oryfzsESw",
@@ -55,7 +64,10 @@
       "asr_cues": 44,
       "ocr_cues": 0,
       "vi_cues": 44,
-      "size_mb": 59.77
+      "size_mb": 89.37,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1G81ezSEis": {
       "bvid": "BV1G81ezSEis",
@@ -69,7 +81,10 @@
       "asr_cues": 7,
       "ocr_cues": 1,
       "vi_cues": 8,
-      "size_mb": 88.41
+      "size_mb": 101.96,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1gVU6ziEGB": {
       "bvid": "BV1gVU6ziEGB",
@@ -83,7 +98,10 @@
       "asr_cues": 0,
       "ocr_cues": 12,
       "vi_cues": 12,
-      "size_mb": 66.35
+      "size_mb": 79.15,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1Gb2Kz6ETn": {
       "bvid": "BV1Gb2Kz6ETn",
@@ -97,7 +115,10 @@
       "asr_cues": 0,
       "ocr_cues": 6,
       "vi_cues": 6,
-      "size_mb": 55.94
+      "size_mb": 81.72,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x840"
     },
     "BV1MMrSBxEe5": {
       "bvid": "BV1MMrSBxEe5",
@@ -111,7 +132,10 @@
       "asr_cues": 74,
       "ocr_cues": 0,
       "vi_cues": 74,
-      "size_mb": 89.13
+      "size_mb": 61.98,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x886"
     },
     "BV1L3sz6vERM": {
       "bvid": "BV1L3sz6vERM",
@@ -125,7 +149,10 @@
       "asr_cues": 16,
       "ocr_cues": 0,
       "vi_cues": 16,
-      "size_mb": 128.3
+      "size_mb": 93.33,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1XPkyziErJ": {
       "bvid": "BV1XPkyziErJ",
@@ -139,7 +166,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 236.83
+      "size_mb": 131.62,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1yKyUzBEPk": {
       "bvid": "BV1yKyUzBEPk",
@@ -153,7 +183,10 @@
       "asr_cues": 45,
       "ocr_cues": 0,
       "vi_cues": 45,
-      "size_mb": 203.71
+      "size_mb": 129.44,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1Yksh6GEpU": {
       "bvid": "BV1Yksh6GEpU",
@@ -167,7 +200,10 @@
       "asr_cues": 2,
       "ocr_cues": 0,
       "vi_cues": 2,
-      "size_mb": 170.82
+      "size_mb": 112.57,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x960"
     },
     "BV1SvmdzkEqL": {
       "bvid": "BV1SvmdzkEqL",
@@ -181,7 +217,10 @@
       "asr_cues": 57,
       "ocr_cues": 0,
       "vi_cues": 57,
-      "size_mb": 189.62
+      "size_mb": 122.34,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1qeCjzKEmj": {
       "bvid": "BV1qeCjzKEmj",
@@ -195,7 +234,10 @@
       "asr_cues": 42,
       "ocr_cues": 0,
       "vi_cues": 42,
-      "size_mb": 155.82
+      "size_mb": 98.74,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1q3Wd61EHK": {
       "bvid": "BV1q3Wd61EHK",
@@ -209,7 +251,10 @@
       "asr_cues": 95,
       "ocr_cues": 0,
       "vi_cues": 95,
-      "size_mb": 243.02
+      "size_mb": 151.38,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1SjSxzcE19": {
       "bvid": "BV1SjSxzcE19",
@@ -223,7 +268,10 @@
       "asr_cues": 26,
       "ocr_cues": 0,
       "vi_cues": 26,
-      "size_mb": 173.46
+      "size_mb": 118.21,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1YXybzvEeM": {
       "bvid": "BV1YXybzvEeM",
@@ -237,7 +285,10 @@
       "asr_cues": 27,
       "ocr_cues": 2,
       "vi_cues": 29,
-      "size_mb": 193.89
+      "size_mb": 110.94,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1EP1xzvE2F": {
       "bvid": "BV1EP1xzvE2F",
@@ -251,7 +302,10 @@
       "asr_cues": 24,
       "ocr_cues": 0,
       "vi_cues": 24,
-      "size_mb": 43.24
+      "size_mb": 94.64,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1908x1078"
     },
     "BV1jgSTzWEYv": {
       "bvid": "BV1jgSTzWEYv",
@@ -265,7 +319,10 @@
       "asr_cues": 8,
       "ocr_cues": 0,
       "vi_cues": 8,
-      "size_mb": 64.77
+      "size_mb": 140.42,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1kuWq6NEne": {
       "bvid": "BV1kuWq6NEne",
@@ -279,7 +336,10 @@
       "asr_cues": 0,
       "ocr_cues": 1,
       "vi_cues": 1,
-      "size_mb": 65.9
+      "size_mb": 143.27,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1mqkpzeEje": {
       "bvid": "BV1mqkpzeEje",
@@ -293,7 +353,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 54.73
+      "size_mb": 121.42,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1TdCtzDEK9": {
       "bvid": "BV1TdCtzDEK9",
@@ -307,7 +370,10 @@
       "asr_cues": 45,
       "ocr_cues": 1,
       "vi_cues": 46,
-      "size_mb": 62.5
+      "size_mb": 133.59,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1wLUazAEEV": {
       "bvid": "BV1wLUazAEEV",
@@ -321,7 +387,10 @@
       "asr_cues": 0,
       "ocr_cues": 1,
       "vi_cues": 1,
-      "size_mb": 63.86
+      "size_mb": 135.83,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1914x1080"
     },
     "BV1Gm1kzgE9z": {
       "bvid": "BV1Gm1kzgE9z",
@@ -335,7 +404,10 @@
       "asr_cues": 16,
       "ocr_cues": 0,
       "vi_cues": 13,
-      "size_mb": 52.49
+      "size_mb": 114.66,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1HkCizaEmc": {
       "bvid": "BV1HkCizaEmc",
@@ -349,7 +421,10 @@
       "asr_cues": 0,
       "ocr_cues": 2,
       "vi_cues": 2,
-      "size_mb": 53.53
+      "size_mb": 116.05,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1X5sU6WEUk": {
       "bvid": "BV1X5sU6WEUk",
@@ -363,7 +438,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 47.44
+      "size_mb": 103.21,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV16Fy6z6Ew4": {
       "bvid": "BV16Fy6z6Ew4",
@@ -377,7 +455,10 @@
       "asr_cues": 15,
       "ocr_cues": 0,
       "vi_cues": 15,
-      "size_mb": 40.66
+      "size_mb": 93.6,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1908x1080"
     },
     "BV1LtmUzNEEY": {
       "bvid": "BV1LtmUzNEEY",
@@ -391,7 +472,10 @@
       "asr_cues": 0,
       "ocr_cues": 1,
       "vi_cues": 1,
-      "size_mb": 42.88
+      "size_mb": 94.73,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1Vz2yz7EBz": {
       "bvid": "BV1Vz2yz7EBz",
@@ -405,7 +489,10 @@
       "asr_cues": 1,
       "ocr_cues": 2,
       "vi_cues": 3,
-      "size_mb": 54.81
+      "size_mb": 117.58,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1tiUDzhE1u": {
       "bvid": "BV1tiUDzhE1u",
@@ -419,7 +506,10 @@
       "asr_cues": 14,
       "ocr_cues": 1,
       "vi_cues": 15,
-      "size_mb": 53.06
+      "size_mb": 116.45,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1KG1LzJEP1": {
       "bvid": "BV1KG1LzJEP1",
@@ -433,7 +523,10 @@
       "asr_cues": 28,
       "ocr_cues": 0,
       "vi_cues": 28,
-      "size_mb": 39.77
+      "size_mb": 92.52,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x884"
     },
     "BV1z7nFzYEwP": {
       "bvid": "BV1z7nFzYEwP",
@@ -447,7 +540,10 @@
       "asr_cues": 0,
       "ocr_cues": 7,
       "vi_cues": 7,
-      "size_mb": 56.56
+      "size_mb": 125.07,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV15jJkz3Enm": {
       "bvid": "BV15jJkz3Enm",
@@ -461,7 +557,10 @@
       "asr_cues": 0,
       "ocr_cues": 6,
       "vi_cues": 6,
-      "size_mb": 50.17
+      "size_mb": 108.01,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1aHntzeEes": {
       "bvid": "BV1aHntzeEes",
@@ -475,7 +574,10 @@
       "asr_cues": 0,
       "ocr_cues": 8,
       "vi_cues": 8,
-      "size_mb": 46.8
+      "size_mb": 103.35,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1Dr421E7Hs": {
       "bvid": "BV1Dr421E7Hs",
@@ -489,7 +591,10 @@
       "asr_cues": 2,
       "ocr_cues": 3,
       "vi_cues": 4,
-      "size_mb": 13.35
+      "size_mb": 30.91,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1280x640"
     },
     "BV1NH4y1f71y": {
       "bvid": "BV1NH4y1f71y",
@@ -503,7 +608,10 @@
       "asr_cues": 0,
       "ocr_cues": 3,
       "vi_cues": 3,
-      "size_mb": 22.09
+      "size_mb": 47.86,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV13wHYz2Ecf": {
       "bvid": "BV13wHYz2Ecf",
@@ -517,7 +625,10 @@
       "asr_cues": 25,
       "ocr_cues": 0,
       "vi_cues": 25,
-      "size_mb": 54.38
+      "size_mb": 124.77,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x886"
     },
     "BV1Kf3q6mEfN": {
       "bvid": "BV1Kf3q6mEfN",
@@ -531,7 +642,10 @@
       "asr_cues": 76,
       "ocr_cues": 0,
       "vi_cues": 76,
-      "size_mb": 41.36
+      "size_mb": 93.27,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1brYAzZEH5": {
       "bvid": "BV1brYAzZEH5",
@@ -545,7 +659,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 55.82
+      "size_mb": 120.0,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1826x1080"
     },
     "BV1u4411t7xw": {
       "bvid": "BV1u4411t7xw",
@@ -559,7 +676,10 @@
       "asr_cues": 0,
       "ocr_cues": 1,
       "vi_cues": 1,
-      "size_mb": 139.08
+      "size_mb": 314.36,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1792x828"
     },
     "BV1jd316XEUX": {
       "bvid": "BV1jd316XEUX",
@@ -573,7 +693,10 @@
       "asr_cues": 79,
       "ocr_cues": 0,
       "vi_cues": 79,
-      "size_mb": 36.1
+      "size_mb": 84.11,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1912x1080"
     },
     "BV16m421p7QH": {
       "bvid": "BV16m421p7QH",
@@ -587,7 +710,10 @@
       "asr_cues": 0,
       "ocr_cues": 8,
       "vi_cues": 8,
-      "size_mb": 14.76
+      "size_mb": 35.83,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x960"
     },
     "BV1HzcizxE5p": {
       "bvid": "BV1HzcizxE5p",
@@ -601,7 +727,10 @@
       "asr_cues": 4,
       "ocr_cues": 0,
       "vi_cues": 4,
-      "size_mb": 52.74
+      "size_mb": 112.87,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1VK4y1i7y2": {
       "bvid": "BV1VK4y1i7y2",
@@ -615,7 +744,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 81.57
+      "size_mb": 181.95,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x960"
     },
     "BV1xRNT67ERW": {
       "bvid": "BV1xRNT67ERW",
@@ -629,7 +761,10 @@
       "asr_cues": 26,
       "ocr_cues": 0,
       "vi_cues": 26,
-      "size_mb": 48.91
+      "size_mb": 106.64,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x960"
     },
     "BV16UWNztEXw": {
       "bvid": "BV16UWNztEXw",
@@ -643,7 +778,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 47.91
+      "size_mb": 103.72,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1280x720"
     },
     "BV1Vb4y1u7CP": {
       "bvid": "BV1Vb4y1u7CP",
@@ -657,7 +795,10 @@
       "asr_cues": 0,
       "ocr_cues": 2,
       "vi_cues": 2,
-      "size_mb": 39.21
+      "size_mb": 82.34,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1TaRdB3Ekd": {
       "bvid": "BV1TaRdB3Ekd",
@@ -671,7 +812,10 @@
       "asr_cues": 64,
       "ocr_cues": 0,
       "vi_cues": 64,
-      "size_mb": 116.68
+      "size_mb": 255.45,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x886"
     },
     "BV1Kx4y1J7vB": {
       "bvid": "BV1Kx4y1J7vB",
@@ -685,7 +829,10 @@
       "asr_cues": 0,
       "ocr_cues": 6,
       "vi_cues": 6,
-      "size_mb": 22.49
+      "size_mb": 49.75,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1kUsR6sEHr": {
       "bvid": "BV1kUsR6sEHr",
@@ -699,7 +846,10 @@
       "asr_cues": 12,
       "ocr_cues": 0,
       "vi_cues": 12,
-      "size_mb": 22.78
+      "size_mb": 53.2,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x884"
     },
     "BV1MU411Z7hA": {
       "bvid": "BV1MU411Z7hA",
@@ -713,7 +863,10 @@
       "asr_cues": 104,
       "ocr_cues": 0,
       "vi_cues": 104,
-      "size_mb": 24.73
+      "size_mb": 57.03,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1ibFMzvEYN": {
       "bvid": "BV1ibFMzvEYN",
@@ -727,7 +880,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 38.07
+      "size_mb": 83.59,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x960"
     },
     "BV1uRAgzTEdo": {
       "bvid": "BV1uRAgzTEdo",
@@ -741,7 +897,10 @@
       "asr_cues": 1,
       "ocr_cues": 3,
       "vi_cues": 4,
-      "size_mb": 120.45
+      "size_mb": 253.04,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1BhyRz1Eze": {
       "bvid": "BV1BhyRz1Eze",
@@ -755,7 +914,10 @@
       "asr_cues": 0,
       "ocr_cues": 3,
       "vi_cues": 3,
-      "size_mb": 33.55
+      "size_mb": 72.95,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x884"
     },
     "BV16kADzqEbZ": {
       "bvid": "BV16kADzqEbZ",
@@ -769,7 +931,10 @@
       "asr_cues": 24,
       "ocr_cues": 0,
       "vi_cues": 24,
-      "size_mb": 42.44
+      "size_mb": 91.72,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x864"
     },
     "BV1CYAAzMEEg": {
       "bvid": "BV1CYAAzMEEg",
@@ -783,7 +948,10 @@
       "asr_cues": 0,
       "ocr_cues": 1,
       "vi_cues": 1,
-      "size_mb": 39.01
+      "size_mb": 86.33,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1916x1080"
     },
     "BV1rDn86GEC1": {
       "bvid": "BV1rDn86GEC1",
@@ -797,7 +965,10 @@
       "asr_cues": 105,
       "ocr_cues": 0,
       "vi_cues": 105,
-      "size_mb": 115.89
+      "size_mb": 259.89,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x886"
     },
     "BV1k3S4zWEY5": {
       "bvid": "BV1k3S4zWEY5",
@@ -811,7 +982,10 @@
       "asr_cues": 10,
       "ocr_cues": 0,
       "vi_cues": 10,
-      "size_mb": 57.24
+      "size_mb": 125.28,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x864"
     },
     "BV1ozpn61EEC": {
       "bvid": "BV1ozpn61EEC",
@@ -825,7 +999,10 @@
       "asr_cues": 0,
       "ocr_cues": 0,
       "vi_cues": 0,
-      "size_mb": 207.56
+      "size_mb": 445.97,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1iUhJ6FEP9": {
       "bvid": "BV1iUhJ6FEP9",
@@ -839,7 +1016,10 @@
       "asr_cues": 17,
       "ocr_cues": 0,
       "vi_cues": 17,
-      "size_mb": 33.25
+      "size_mb": 76.08,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1908x1080"
     },
     "BV1uhzSBXEtH": {
       "bvid": "BV1uhzSBXEtH",
@@ -853,7 +1033,10 @@
       "asr_cues": 93,
       "ocr_cues": 0,
       "vi_cues": 93,
-      "size_mb": 167.49
+      "size_mb": 366.69,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1274x720"
     },
     "BV1qiu36SEAR": {
       "bvid": "BV1qiu36SEAR",
@@ -867,7 +1050,10 @@
       "asr_cues": 11,
       "ocr_cues": 0,
       "vi_cues": 11,
-      "size_mb": 21.5
+      "size_mb": 51.75,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1908x1078"
     },
     "BV1f2jH6MEyL": {
       "bvid": "BV1f2jH6MEyL",
@@ -881,7 +1067,10 @@
       "asr_cues": 1,
       "ocr_cues": 2,
       "vi_cues": 3,
-      "size_mb": 15.42
+      "size_mb": 34.34,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x886"
     },
     "BV1gHtKecEGs": {
       "bvid": "BV1gHtKecEGs",
@@ -895,7 +1084,10 @@
       "asr_cues": 0,
       "ocr_cues": 8,
       "vi_cues": 8,
-      "size_mb": 23.22
+      "size_mb": 51.98,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1CP4H6PEVW": {
       "bvid": "BV1CP4H6PEVW",
@@ -909,7 +1101,10 @@
       "asr_cues": 21,
       "ocr_cues": 0,
       "vi_cues": 21,
-      "size_mb": 17.03
+      "size_mb": 40.71,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1PuNSeUEu7": {
       "bvid": "BV1PuNSeUEu7",
@@ -923,7 +1118,10 @@
       "asr_cues": 0,
       "ocr_cues": 4,
       "vi_cues": 4,
-      "size_mb": 38.63
+      "size_mb": 86.23,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     },
     "BV1ZCDzYCEYa": {
       "bvid": "BV1ZCDzYCEYa",
@@ -937,7 +1135,10 @@
       "asr_cues": 0,
       "ocr_cues": 7,
       "vi_cues": 7,
-      "size_mb": 22.82
+      "size_mb": 51.51,
+      "upgraded_1080p": true,
+      "resolution": "1920x1080",
+      "src_resolution": "1920x1080"
     }
   }
 }
