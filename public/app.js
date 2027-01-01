@@ -160,6 +160,17 @@
       riftStageKicker: "CHỌN MỤC TIÊU (THỦ LĨNH • PHÓ TƯỚNG • TINH ANH)",
       riftRulesTitle: "3 Nguyên Tắc Khắc Chế Cơ Chế Ám Vực & Đạt Trần Thưởng Cá Nhân (Global)",
       riftCopySummaryBtn: "Sao chép tóm tắt đội hình",
+      riftMapHudKicker: "BẢN ĐỒ HIỆP GIAN ÁM VỰC TRONG GAME • BẤM CHỌN CON BOSS BẠN CẦN ĐÁNH",
+      riftAttemptsHudLabel: "Lượt cá nhân:",
+      riftAttemptsChief: "Thủ Lĩnh 2/2",
+      riftAttemptsDeputy: "Phó Tướng 4/4",
+      riftAttemptsElite: "Tinh Anh 6/6",
+      riftSealLinkChief: "▲ Liên kết Phong Ấn: Hạ 2 Phó Tướng → Xóa sạch 2 hộ vệ hai bên Thủ Lĩnh ▲",
+      riftSealLinkDeputy: "▲ Liên kết Phong Ấn: Hạ 6 Tinh Anh → Giảm mạnh máu quái phụ Phó Tướng ▲",
+      riftNodeViewing: "● Đang xem đội này",
+      riftNodeClickHint: "Xem đội đánh mục tiêu này →",
+      riftTargetBannerPrefix: "ĐỘI HÌNH ĐÁNH MỤC TIÊU:",
+      riftPickRosterLabel: "Chọn đội theo kho thức thần của bạn:",
       secretGlobalBadge: "100% Chuẩn Bản Global",
       secretBannerKicker: "PHÓ BẢN BÍ MẬT • ĐUA TỐC BẢNG XẾP HẠNG TUẦN",
       secretBlitzBannerKicker: "PHÓ BẢN BÍ MẬT • THỬ THÁCH BÁCH CHIẾN ĐỔI TƯỚNG HÀNG NGÀY",
@@ -593,6 +604,17 @@
       riftStageKicker: "SELECT TARGET TIER (CHIEF BOSS • DEPUTY • ELITE)",
       riftRulesTitle: "3 Core Realm-Counter & Personal Reward-Cap Rules on Global Server",
       riftCopySummaryBtn: "Copy Lineup Summary",
+      riftMapHudKicker: "IN-GAME RIFT'S SHADOW BATTLE MAP • TAP THE EXACT BOSS NODE YOU ARE FIGHTING",
+      riftAttemptsHudLabel: "Your Attempts:",
+      riftAttemptsChief: "Chief 2/2",
+      riftAttemptsDeputy: "Deputy 4/4",
+      riftAttemptsElite: "Elite 6/6",
+      riftSealLinkChief: "▲ Seal Link: Defeat 2 Deputies → Removes the Chief Boss's 2 side guards ▲",
+      riftSealLinkDeputy: "▲ Seal Link: Defeat 6 Elites → Weakens Deputy escort minions ▲",
+      riftNodeViewing: "● Viewing This Team",
+      riftNodeClickHint: "View lineup for this node →",
+      riftTargetBannerPrefix: "ACTIVE LINEUP TARGET:",
+      riftPickRosterLabel: "Choose preset by your Shikigami roster:",
       secretGlobalBadge: "100% Global Server Ready",
       secretBannerKicker: "SECRET ZONE • WEEKLY TIME-ATTACK LADDER",
       secretBlitzBannerKicker: "SECRET ZONE • DAILY ROTATING SHIKIGAMI BLITZ CHALLENGE",
@@ -1026,6 +1048,17 @@
       riftStageKicker: "选择讨伐目标（首领 · 副将 · 精英）",
       riftRulesTitle: "狭间暗域三大区域克制与满档奖励要点（国际服通用）",
       riftCopySummaryBtn: "复制阵容配置摘要",
+      riftMapHudKicker: "游戏内狭间暗域三层节点地图 · 点击当前攻打目标立即显示对应阵容",
+      riftAttemptsHudLabel: "个人挑战次数：",
+      riftAttemptsChief: "首领 2/2",
+      riftAttemptsDeputy: "副将 4/4",
+      riftAttemptsElite: "精英 6/6",
+      riftSealLinkChief: "▲ 封印联动：击败下方 2 只副将 → 直接清除首领两侧护卫小怪 ▲",
+      riftSealLinkDeputy: "▲ 封印联动：击败下方 6 只精英 → 大幅削弱副将随从血量 ▲",
+      riftNodeViewing: "● 当前正在查看",
+      riftNodeClickHint: "点击查看该目标阵容 →",
+      riftTargetBannerPrefix: "当前阵容针对目标：",
+      riftPickRosterLabel: "按您的式神图鉴切换配队：",
       secretGlobalBadge: "100% 国际服可用",
       secretBannerKicker: "秘闻副本 · 每周竞速冲榜攻略",
       secretBlitzBannerKicker: "秘闻副本 · 百战挑战每日未出战式神速刷",
@@ -3071,7 +3104,8 @@
     return buildRiftSummaryText(entry.raw, mode, stage);
   }
 
-  function renderGuildHub(container) {
+  function renderGuildHub(container, opts = {}) {
+    const prevScrollY = window.scrollY;
     const entries = getAllGuildBossEntries();
     if (!entries.length) {
       container.innerHTML = `<div class="secret-dungeon-empty">${esc(ui("searchEmpty"))}</div>`;
@@ -3275,6 +3309,170 @@
       scheduleBadge = cleanScheduleText(getRiftScheduleObj());
     }
 
+    const isRiftView = activeEntry.guildGroup === "rift";
+    const riftEntries = entries.filter((e) => e.guildGroup === "rift");
+
+    const renderRiftNodePreviewAvatars = (modeObj) => {
+      const sampleStage =
+        (modeObj.stages || []).find((s) => s.stage_key === ghState.stageKeyByMode[`${activeEntry.uid}__${modeObj.mode_key}`]) ||
+        (modeObj.stages && modeObj.stages[0]);
+      const mems = (sampleStage && sampleStage.team && sampleStage.team.members) || [];
+      return mems
+        .slice(0, 5)
+        .map((mem) => {
+          const h = findHeroByCn(mem.cn_key);
+          const src = h ? h.avatar_url : mem.avatar_url || "";
+          return `<img class="rift-node-mini-hero" src="${esc(src)}" alt="${esc(t(mem.name))}" loading="lazy" />`;
+        })
+        .join("");
+    };
+
+    const renderRiftMapNodeCard = (modeObj) => {
+      if (!modeObj) return "";
+      const isAct = modeObj.mode_key === activeMode.mode_key;
+      const rank = modeObj.rift_rank || modeObj.mode_key || "chief";
+      const nodeCount = Number(modeObj.node_count) || (rank === "chief" ? 1 : rank === "deputy" ? 2 : 6);
+      const stackImgs =
+        rank === "chief"
+          ? `<div class="rift-medallion-cluster is-chief">
+               <img class="rift-medallion-img" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+               <span class="rift-medallion-count">×1</span>
+             </div>`
+          : rank === "deputy"
+          ? `<div class="rift-medallion-cluster is-deputy">
+               <img class="rift-medallion-img is-ghost" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+               <img class="rift-medallion-img" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+               <span class="rift-medallion-count">×${nodeCount}</span>
+             </div>`
+          : `<div class="rift-medallion-cluster is-elite">
+               <img class="rift-medallion-img is-ghost-left" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+               <img class="rift-medallion-img is-ghost-right" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+               <img class="rift-medallion-img" src="${esc(activeRegion.boss_avatar)}" alt="" loading="lazy" />
+               <span class="rift-medallion-count">×${nodeCount}</span>
+             </div>`;
+      return `
+        <button type="button" class="rift-node-card rank-${esc(rank)} ${isAct ? "active" : ""}" data-gh-mode="${esc(modeObj.mode_key)}">
+          ${stackImgs}
+          <div class="rift-node-main">
+            <div class="rift-node-badges">
+              <span class="tag ${rank === "chief" ? "tag-vermilion" : rank === "deputy" ? "tag-gold" : "tag-jade"}">${esc(t(modeObj.badge))}</span>
+              ${modeObj.quota_badge ? `<span class="tag mono">${esc(t(modeObj.quota_badge))}</span>` : ""}
+              ${modeObj.hp_badge ? `<span class="rift-node-hp mono">${esc(t(modeObj.hp_badge))}</span>` : ""}
+            </div>
+            <div class="rift-node-title">${esc(t(modeObj.title))}</div>
+            <div class="rift-node-sub">${esc(t(modeObj.subtitle))}</div>
+          </div>
+          <div class="rift-node-right">
+            <div class="rift-node-roster-strip">${renderRiftNodePreviewAvatars(modeObj)}</div>
+            <span class="rift-node-cta">${esc(isAct ? ui("riftNodeViewing") : ui("riftNodeClickHint"))}</span>
+          </div>
+        </button>`;
+    };
+
+    const chiefModeObj = isRiftView ? modes.find((m) => m.mode_key === "chief") || modes[0] : null;
+    const deputyModeObj = isRiftView ? modes.find((m) => m.mode_key === "deputy") || modes[1] : null;
+    const eliteModeObj = isRiftView ? modes.find((m) => m.mode_key === "elite") || modes[2] : null;
+
+    const riftPortalStripHtml = isRiftView
+      ? riftEntries
+          .map((re) => {
+            const rr = re.raw;
+            const isPortalAct = re.uid === activeEntry.uid;
+            return `
+            <button type="button" class="rift-portal-pill ${isPortalAct ? "active" : ""}" data-rift-portal="${esc(re.uid)}">
+              <img src="${esc(rr.boss_avatar)}" alt="${esc(t(rr.short_name))}" loading="lazy" />
+              <div class="rift-portal-copy">
+                <span class="rift-portal-name">${esc(t(rr.short_name))}</span>
+                <span class="rift-portal-sub">${esc(rr.totem_owner ? t(rr.totem_owner) : t(rr.est_time))}</span>
+              </div>
+            </button>`;
+          })
+          .join("")
+      : "";
+
+    const riftInGameBattleMapHtml = isRiftView
+      ? `
+      <section class="rift-battlemap-panel">
+        <div class="rift-map-hud">
+          <div>
+            <div class="section-kicker" style="margin:0 0 4px;">${esc(ui("riftMapHudKicker"))}</div>
+            <div class="rift-map-realm-headline">
+              <strong>${esc(t(activeRegion.short_name))}</strong>
+              ${activeRegion.totem_owner ? `<span class="tag tag-gold">${esc(t(activeRegion.totem_owner))}</span>` : ""}
+              <span class="tag">${esc(t(activeRegion.gimmick_tag))}</span>
+            </div>
+          </div>
+          <div class="rift-attempts-hud">
+            <span class="rift-attempts-label">${esc(ui("riftAttemptsHudLabel"))}</span>
+            <span class="rift-attempt-chip is-chief mono">${esc(ui("riftAttemptsChief"))}</span>
+            <span class="rift-attempt-chip is-deputy mono">${esc(ui("riftAttemptsDeputy"))}</span>
+            <span class="rift-attempt-chip is-elite mono">${esc(ui("riftAttemptsElite"))}</span>
+          </div>
+        </div>
+
+        <div class="rift-portal-strip" role="tablist">${riftPortalStripHtml}</div>
+
+        <div class="rift-pyramid-tree">
+          <div class="rift-pyramid-row is-apex">
+            ${renderRiftMapNodeCard(chiefModeObj)}
+          </div>
+          <div class="rift-seal-link">
+            <span class="rift-seal-line"></span>
+            <span class="rift-seal-pill">${esc(ui("riftSealLinkChief"))}</span>
+            <span class="rift-seal-line"></span>
+          </div>
+          <div class="rift-pyramid-row is-mid">
+            ${renderRiftMapNodeCard(deputyModeObj)}
+          </div>
+          <div class="rift-seal-link">
+            <span class="rift-seal-line"></span>
+            <span class="rift-seal-pill">${esc(ui("riftSealLinkDeputy"))}</span>
+            <span class="rift-seal-line"></span>
+          </div>
+          <div class="rift-pyramid-row is-base">
+            ${renderRiftMapNodeCard(eliteModeObj)}
+          </div>
+        </div>
+      </section>`
+      : `
+      <section style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:8px;">${esc(modeKicker)}</div>
+        <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
+      </section>
+
+      <section class="buff-stepper-panel" style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:8px;">${esc(stageKicker)}</div>
+        <div class="secret-stage-row">${stageTabsHtml}</div>
+        <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
+      </section>`;
+
+    const riftFormationTargetCalloutHtml = isRiftView
+      ? `
+        <div class="rift-target-callout">
+          <div class="rift-target-callout-top">
+            <img class="rift-target-totem" src="${esc(activeRegion.boss_avatar)}" alt="${esc(t(activeRegion.short_name))}" />
+            <div class="rift-target-copy">
+              <div class="rift-target-kicker">${esc(ui("riftTargetBannerPrefix"))}</div>
+              <div class="rift-target-headline">
+                <span>${esc(t(activeMode.title))}</span>
+                ${activeMode.quota_badge ? `<span class="tag tag-gold mono">${esc(t(activeMode.quota_badge))}</span>` : ""}
+                ${activeMode.hp_badge ? `<span class="tag mono">${esc(t(activeMode.hp_badge))}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="rift-roster-switcher">
+            <span class="rift-roster-label">${esc(ui("riftPickRosterLabel"))}</span>
+            <div class="secret-stage-row">${stageTabsHtml}</div>
+          </div>
+          <div class="buff-mechanic-banner" style="margin-top:8px;">${esc(t(activeStage.mechanic_note))}</div>
+        </div>`
+      : "";
+
+    const bossPortraitAttrs =
+      Number(activeRegion.boss_heroid) > 0
+        ? `style="cursor:pointer;" data-open-heroid="${activeRegion.boss_heroid}" title="${esc(ui("clickHeroHint"))}"`
+        : "";
+
     container.innerHTML = `
       <section class="secret-zone-selector-panel">
         <div class="secret-selector-toolbar">
@@ -3304,15 +3502,14 @@
             class="secret-boss-portrait"
             src="${esc(activeRegion.boss_avatar)}"
             alt="${esc(t(activeRegion.short_name))}"
-            style="cursor:pointer;"
-            data-open-heroid="${activeRegion.boss_heroid}"
-            title="${esc(ui("clickHeroHint"))}"
+            ${bossPortraitAttrs}
           />
           <div>
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
               <span class="section-kicker" style="margin:0;">${esc(bannerKicker)}</span>
               ${badgeMeta.isToday ? `<span class="tag tag-jade">${esc(ui("todayTag"))}</span>` : ""}
               <span class="tag ${badgeMeta.groupClass}">${esc(badgeMeta.groupBadge)}</span>
+              ${activeRegion.totem_owner ? `<span class="tag tag-gold">${esc(t(activeRegion.totem_owner))}</span>` : ""}
               <span class="tag tag-jade">${esc(ui("raidGlobalBadge"))}</span>
               <span class="tag mono">${esc(scheduleBadge)}</span>
               <span class="tag">${esc(t(activeRegion.gimmick_tag))}</span>
@@ -3323,18 +3520,10 @@
         </div>
       </section>
 
-      <section style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(modeKicker)}</div>
-        <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
-      </section>
+      ${riftInGameBattleMapHtml}
 
-      <section class="buff-stepper-panel" style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(stageKicker)}</div>
-        <div class="secret-stage-row">${stageTabsHtml}</div>
-        <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
-      </section>
-
-      <section class="formation-card">
+      <section class="formation-card" id="guildFormationCardMount">
+        ${riftFormationTargetCalloutHtml}
         <div class="formation-header">
           <div>
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
@@ -3488,13 +3677,28 @@
     const bindGuildCardButtons = (scope) => {
       scope.querySelectorAll("[data-gh-uid]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          STATE.guildHubState.activeUid = btn.dataset.ghUid;
+          const nextUid = btn.dataset.ghUid;
+          if (activeEntry.guildGroup === "rift" && nextUid.startsWith("rf__") && activeMode?.mode_key) {
+            STATE.guildHubState.modeKeyByUid[nextUid] = STATE.guildHubState.modeKeyByUid[nextUid] || activeMode.mode_key;
+          }
+          STATE.guildHubState.activeUid = nextUid;
           renderGuildHub(container);
         });
       });
     };
 
     bindGuildCardButtons(container);
+
+    container.querySelectorAll("[data-rift-portal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextUid = btn.dataset.riftPortal;
+        if (activeMode?.mode_key) {
+          STATE.guildHubState.modeKeyByUid[nextUid] = activeMode.mode_key;
+        }
+        STATE.guildHubState.activeUid = nextUid;
+        renderGuildHub(container, { keepScroll: true });
+      });
+    });
 
     container.querySelectorAll("[data-gh-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3520,14 +3724,14 @@
     container.querySelectorAll("[data-gh-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         STATE.guildHubState.modeKeyByUid[activeEntry.uid] = btn.dataset.ghMode;
-        renderGuildHub(container);
+        renderGuildHub(container, { keepScroll: true });
       });
     });
 
     container.querySelectorAll("[data-gh-stage]").forEach((btn) => {
       btn.addEventListener("click", () => {
         STATE.guildHubState.stageKeyByMode[modeStageMapKey] = btn.dataset.ghStage;
-        renderGuildHub(container);
+        renderGuildHub(container, { keepScroll: true });
       });
     });
 
@@ -3541,19 +3745,19 @@
 
     container.querySelector("#btnGuildToggleVideoWide")?.addEventListener("click", () => {
       STATE.videoWide = !STATE.videoWide;
-      renderGuildHub(container);
+      renderGuildHub(container, { keepScroll: true });
     });
 
     container.querySelector("#btnGuildToggleVideoCollapse")?.addEventListener("click", () => {
       STATE.videoCollapsed = !STATE.videoCollapsed;
-      renderGuildHub(container);
+      renderGuildHub(container, { keepScroll: true });
     });
 
     bindCommonCardActions(container);
 
-    requestAnimationFrame(() => {
-      container.querySelector(".secret-dungeon-card.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
+    if (opts.keepScroll) {
+      window.scrollTo(0, prevScrollY);
+    }
   }
 
   /* ========================================================================
@@ -8831,7 +9035,7 @@
         } else if (qView === "riftboss") {
           STATE.view = "guild";
           STATE.guildHubState.groupFilter = "rift";
-          STATE.guildHubState.activeUid = "rf__universal";
+          STATE.guildHubState.activeUid = "rf__dragon";
         } else {
           STATE.view = qView;
         }

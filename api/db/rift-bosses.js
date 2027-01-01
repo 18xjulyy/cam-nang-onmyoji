@@ -13,6 +13,7 @@ function mapRiftRegionDoc(doc) {
     key: doc._id || doc.key,
     order: Number(doc.order) || 0,
     kind: doc.kind || "realm",
+    totem_owner: doc.totem_owner || { vi: "", en: "", zh: "" },
     boss_cn: doc.boss_cn || "",
     boss_heroid: Number(doc.boss_heroid) || 0,
     boss_avatar: doc.boss_avatar || "",

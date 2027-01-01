@@ -149,6 +149,7 @@ async function main() {
           key: String(r.key),
           order: Number(r.order) || idx + 1,
           kind: r.kind || "realm",
+          totem_owner: r.totem_owner || { vi: "", en: "", zh: "" },
           boss_cn: r.boss_cn || "",
           boss_heroid: Number(r.boss_heroid) || 0,
           boss_avatar: r.boss_avatar || "",
