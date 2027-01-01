@@ -106,13 +106,15 @@
       kindGuildRaid: "Boss Hội & Thoái Trị",
       kindRift: "Hiệp Gian Ám Vực",
       kindSecret: "Đua Tốc Bí Mật",
-      guildSelectKicker: "TỔNG HỢP BOSS ÂM DƯƠNG LIÊU • TÌM KIẾM TRONG 1 MỤC (10 GIÁO ÁN)",
+      guildSelectKicker: "TỔNG HỢP BOSS ÂM DƯƠNG LIÊU • TÌM KIẾM TRONG 1 MỤC (14 GIÁO ÁN)",
       guildTabAll: "Tất cả Boss Hội",
       guildTabKirin: "Săn Kỳ Lân",
       guildTabRift: "Hiệp Gian Ám Vực",
+      guildTabDefense: "Boss Defense • Thứ 7",
       guildBadgeKirin: "Kỳ Lân Hội",
       guildBadgeRift: "Hiệp Gian Ám Vực",
-      guildSearchPlaceholder: "Tìm nhanh Boss Hội hoặc Thức Thần (Kỳ Lân, Hỏa, Phong, Thủy, Lôi, Hiệp Gian Ám Vực, Thần Long, Bạch Hồ, Hắc Báo, Khổng Tước...)",
+      guildBadgeDefense: "Boss Defense T7",
+      guildSearchPlaceholder: "Tìm nhanh Boss Hội hoặc Thức Thần (Boss Defense, Tiểu Quỷ, Thiết Thử, Niên Thú, Kỳ Lân, Hiệp Gian Ám Vực, Thần Long...)",
       guildEmptyFilter: "Không tìm thấy giáo án Boss Hội phù hợp từ khóa.",
       raidGlobalBadge: "100% Chuẩn Bản Global",
       raidDefenseBannerKicker: "BOSS ÂM DƯƠNG LIÊU • THỦ LĨNH THOÁI TRỊ THỨ 7 (THIẾT THỬ • NIÊN THÚ • TIỂU QUỶ)",
@@ -561,13 +563,15 @@
       kindGuildRaid: "Guild Boss & Raids",
       kindRift: "Rift Boss (Shadows)",
       kindSecret: "Secret Zone Speed",
-      guildSelectKicker: "UNIFIED GUILD BOSS COMPENDIUM • ALL-IN-ONE SEARCH (10 GUIDES)",
+      guildSelectKicker: "UNIFIED GUILD BOSS COMPENDIUM • ALL-IN-ONE SEARCH (14 GUIDES)",
       guildTabAll: "All Guild Bosses",
       guildTabKirin: "Kirin Hunt",
       guildTabRift: "Rift Shadows",
+      guildTabDefense: "Boss Defense • Sat",
       guildBadgeKirin: "Kirin Hunt",
       guildBadgeRift: "Rift Shadows",
-      guildSearchPlaceholder: "Search any Guild Boss or Shikigami (Kirin, Fire, Wind, Water, Thunder, Rift Shadows, Dragon, Fox, Leopard, Peacock...)",
+      guildBadgeDefense: "Boss Defense",
+      guildSearchPlaceholder: "Search any Guild Boss or Shikigami (Boss Defense, Plunderer, Coin Spirit, Nian, Kirin, Rift Shadows, Dragon...)",
       guildEmptyFilter: "No Guild Boss guide matches your search.",
       raidGlobalBadge: "100% Global Server Ready",
       raidDefenseBannerKicker: "GUILD BOSS DEFENSE • SATURDAY RAID (COIN SPIRIT • NIAN • PLUNDERER IMP)",
@@ -1016,13 +1020,15 @@
       kindGuildRaid: "寮退治 · 阴界 · 道馆",
       kindRift: "狭间暗域",
       kindSecret: "秘闻竞速",
-      guildSelectKicker: "阴阳寮全首领总览 · 一站式检索与高分攻略（共 10 大专题）",
+      guildSelectKicker: "阴阳寮全首领总览 · 一站式检索与高分攻略（共 14 大专题）",
       guildTabAll: "全部寮首领",
       guildTabKirin: "狩猎战麒麟",
       guildTabRift: "狭间暗域",
+      guildTabDefense: "首领退治 · 周六",
       guildBadgeKirin: "狩猎战麒麟",
       guildBadgeRift: "狭间暗域",
-      guildSearchPlaceholder: "一键搜索阴阳寮首领或式神（麒麟、火、风、水、雷、狭间暗域、神龙、白藏主、黑豹、孔雀...）",
+      guildBadgeDefense: "首领退治",
+      guildSearchPlaceholder: "一键搜索阴阳寮首领或式神（首领退治、冥界小鬼、铁鼠、年兽、麒麟、狭间暗域、神龙...）",
       guildEmptyFilter: "未找到匹配的阴阳寮首领攻略。",
       raidGlobalBadge: "100% 国际服可用",
       raidDefenseBannerKicker: "阴阳寮首领退治 · 周六三大首领（铁鼠 · 年兽 · 冥界小鬼）",
@@ -1482,6 +1488,7 @@
     guildHubState: { activeUid: "kr__universal", groupFilter: "all", q: "", modeKeyByUid: {}, stageKeyByMode: {} },
     guildKirin: null,
     guildKirinState: { regionKey: "universal", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
+    bossDefense: null,
     guildRaids: null,
     guildRaidState: { regionKey: "tesso_defense", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
     riftBosses: null,
@@ -3056,7 +3063,73 @@
 
 
   /* ========================================================================
-     View 2F: Unified Guild Bosses Hub (Kirin Hunt + Rift Shadows = 10 Guides)
+     View 2E: Saturday Boss Defense (10:00 – 23:00 Saturday EST — 100% Global)
+     ======================================================================== */
+
+  function getBossDefenseScheduleObj() {
+    if (window.ONMYOJI_BOSS_DEFENSE && window.ONMYOJI_BOSS_DEFENSE.schedule) {
+      return window.ONMYOJI_BOSS_DEFENSE.schedule;
+    }
+    return {
+      vi: "Thứ 7: 22:00 – 11:00 CN (10:00–23:00 Máy Chủ)",
+      en: "Saturday: 10:00 – 23:00 EST",
+      zh: "周六：10:00 – 23:00 美东",
+    };
+  }
+
+  function getBossDefenseRegionsList() {
+    if (Array.isArray(STATE.bossDefense) && STATE.bossDefense.length) {
+      return STATE.bossDefense;
+    }
+    if (
+      window.ONMYOJI_BOSS_DEFENSE &&
+      Array.isArray(window.ONMYOJI_BOSS_DEFENSE.regions) &&
+      window.ONMYOJI_BOSS_DEFENSE.regions.length
+    ) {
+      return window.ONMYOJI_BOSS_DEFENSE.regions;
+    }
+    return [];
+  }
+
+  function matchesBossDefenseRegionQuery(region, rawQuery) {
+    if (!region) return false;
+    const q = String(rawQuery || "").trim();
+    if (!q) return true;
+    const kindAliases = "boss defense thu linh thoai tri thu 7 saturday thiet thu nien thu minh gioi tieu quy bao tu plunderer coin spirit nian 首领退治";
+    if (matchesI18nQuery(region.short_name, q, `${region.search_aliases || ""} ${kindAliases}`)) return true;
+    if (matchesI18nQuery(region.title, q)) return true;
+    if (matchesI18nQuery(region.gimmick_tag, q)) return true;
+    const bossHero = findHeroById(region.boss_heroid) || findHeroByCn(region.boss_cn);
+    if (bossHero && matchesHeroQuery(bossHero, q)) return true;
+    for (const m of region.modes || []) {
+      if (matchesI18nQuery(m.title, q)) return true;
+      for (const st of m.stages || []) {
+        if (st.team && matchesI18nQuery(st.team.title, q)) return true;
+        for (const mem of (st.team && st.team.members) || []) {
+          const mh = findHeroByCn(mem.cn_key);
+          if (mh && matchesHeroQuery(mh, q)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function buildBossDefenseSummaryText(region, mode, stage) {
+    const team = stage.team;
+    const lines = [
+      `【${t(region.title)}】`,
+      `• ${t(mode.title)} — ${t(stage.floor_badge)} (${t(stage.time_badge)})`,
+      ...(team.lineup_code ? [`• ${ui("copyCodeBtn")}: ${team.lineup_code}`] : []),
+      `• ${t(team.speed_axis)}`,
+      "",
+      ...team.members.map((m) => `#${m.slot_num} ${t(m.name)} — ${t(m.souls)} (${t(m.stats)}) | ${t(m.note)}`),
+    ];
+    return lines.join("\n");
+  }
+
+
+  /* ========================================================================
+     View 2F: Unified Guild Bosses Hub (Kirin + Rift Shadows + Boss Defense = 14)
      ======================================================================== */
 
   function getAllGuildBossEntries() {
@@ -3066,6 +3139,9 @@
     });
     getRiftRegionsList().forEach((r) => {
       out.push({ uid: `rf__${r.key}`, guildGroup: "rift", raw: r });
+    });
+    getBossDefenseRegionsList().forEach((r) => {
+      out.push({ uid: `bd__${r.key}`, guildGroup: "defense", raw: r });
     });
     return out;
   }
@@ -3077,6 +3153,15 @@
       const isUniv = r.kind === "universal";
       return {
         groupBadge: ui("guildBadgeKirin"),
+        groupClass: isUniv ? "tag-vermilion" : "tag-gold",
+        isToday,
+      };
+    }
+    if (entry.guildGroup === "defense") {
+      const isToday = estWday === 5; // Saturday EST (0=Mon..5=Sat..6=Sun)
+      const isUniv = r.kind === "universal";
+      return {
+        groupBadge: ui("guildBadgeDefense"),
         groupClass: isUniv ? "tag-vermilion" : "tag-gold",
         isToday,
       };
@@ -3098,6 +3183,10 @@
     if (entry.guildGroup === "kirin") {
       if (matchesKirinRegionQuery(entry.raw, q)) return true;
       return matchesI18nQuery(entry.raw.short_name, q, `${commonGuildAliases} san ky lan kirin hunt 狩猎战`);
+    }
+    if (entry.guildGroup === "defense") {
+      if (matchesBossDefenseRegionQuery(entry.raw, q)) return true;
+      return matchesI18nQuery(entry.raw.short_name, q, `${commonGuildAliases} boss defense thu linh thoai tri saturday 首领退治`);
     }
     if (matchesRiftRegionQuery(entry.raw, q)) return true;
     return matchesI18nQuery(entry.raw.short_name, q, `${commonGuildAliases} hiep gian am vuc rift shadows 狭间暗域`);
@@ -3148,6 +3237,7 @@
 
   function buildGuildEntrySummaryText(entry, mode, stage) {
     if (entry.guildGroup === "kirin") return buildKirinSummaryText(entry.raw, mode, stage);
+    if (entry.guildGroup === "defense") return buildBossDefenseSummaryText(entry.raw, mode, stage);
     return buildRiftSummaryText(entry.raw, mode, stage);
   }
 
@@ -3175,11 +3265,13 @@
     const totalCount = entries.length;
     const kirinCount = entries.filter((e) => e.guildGroup === "kirin").length;
     const riftCount = entries.filter((e) => e.guildGroup === "rift").length;
+    const defenseCount = entries.filter((e) => e.guildGroup === "defense").length;
 
     const groupTabs = [
       { id: "all", label: `${ui("guildTabAll")} (${totalCount})` },
       { id: "kirin", label: `${ui("guildTabKirin")} (${kirinCount})` },
       { id: "rift", label: `${ui("guildTabRift")} (${riftCount})` },
+      { id: "defense", label: `${ui("guildTabDefense")} (${defenseCount})` },
     ];
 
     const groupPillsHtml = groupTabs
@@ -3353,6 +3445,13 @@
       rulesTitle = ui("kirinRulesTitle");
       copySummaryLabel = ui("kirinCopySummaryBtn");
       scheduleBadge = cleanScheduleText(getKirinScheduleObj());
+    } else if (activeEntry.guildGroup === "defense") {
+      bannerKicker = ui("raidDefenseBannerKicker");
+      modeKicker = ui("raidModeKicker");
+      stageKicker = ui("raidStageKicker");
+      rulesTitle = ui("raidRulesTitle");
+      copySummaryLabel = ui("raidCopySummaryBtn");
+      scheduleBadge = cleanScheduleText(getBossDefenseScheduleObj());
     } else {
       bannerKicker = activeRegion.kind === "ultra" ? ui("riftUltraBannerKicker") : ui("riftBannerKicker");
       modeKicker = ui("riftModeKicker");
@@ -6013,11 +6112,11 @@
     }
   }
 
-  async function hydrateGuildRaidsFromMongo() {
-    const data = await mongoApiFetch("/api/db/guild-raids");
+  async function hydrateBossDefenseFromMongo() {
+    const data = await mongoApiFetch("/api/db/boss-defense");
     if (data && data.ok && Array.isArray(data.items) && data.items.length) {
-      STATE.guildRaids = data.items;
-      if (STATE.view === "guild" || STATE.view === "guildraid" || STATE.view === "builder") renderViewport();
+      STATE.bossDefense = data.items;
+      if (STATE.view === "guild" || STATE.view === "bossdefense" || STATE.view === "builder") renderViewport();
     }
   }
 
@@ -9146,17 +9245,22 @@
     hydrateSecretZonesFromMongo();
     hydrateRiftBossesFromMongo();
     hydrateGuildKirinFromMongo();
+    hydrateBossDefenseFromMongo();
     try {
       const sp = new URLSearchParams(window.location.search);
       const qView = sp.get("view");
       if (
         qView &&
-        ["overview", "encounter", "guild", "kirin", "guildraid", "riftboss", "secretzone", "uber", "shikigami", "souls", "pvp", "builder", "shards", "cg"].includes(qView)
+        ["overview", "encounter", "guild", "kirin", "bossdefense", "guildraid", "riftboss", "secretzone", "uber", "shikigami", "souls", "pvp", "builder", "shards", "cg"].includes(qView)
       ) {
-        if (qView === "kirin" || qView === "guildraid") {
+        if (qView === "kirin") {
           STATE.view = "guild";
-          STATE.guildHubState.groupFilter = qView === "kirin" ? "kirin" : "all";
+          STATE.guildHubState.groupFilter = "kirin";
           STATE.guildHubState.activeUid = "kr__universal";
+        } else if (qView === "bossdefense" || qView === "guildraid") {
+          STATE.view = "guild";
+          STATE.guildHubState.groupFilter = "defense";
+          STATE.guildHubState.activeUid = "bd__defense_universal";
         } else if (qView === "riftboss") {
           STATE.view = "guild";
           STATE.guildHubState.groupFilter = "rift";

@@ -228,6 +228,49 @@ async function main() {
     }
   }
 
+  // 1E. Seed all 4 Global Saturday Boss Defense Guides into `boss_defense`
+  const bdPath = path.join(ROOT, "public", "data", "boss_defense_i18n.json");
+  if (fs.existsSync(bdPath)) {
+    const bdPayload = JSON.parse(fs.readFileSync(bdPath, "utf8"));
+    const bdRegions = Array.isArray(bdPayload.regions) ? bdPayload.regions : [];
+    if (bdRegions.length) {
+      await db.collection("boss_defense").createIndex({ kind: 1, order: 1 });
+      const bdOps = bdRegions.map((r, idx) => {
+        const doc = {
+          _id: String(r.key),
+          key: String(r.key),
+          order: Number(r.order) || idx + 1,
+          kind: r.kind || "boss",
+          boss_cn: r.boss_cn || "",
+          boss_heroid: Number(r.boss_heroid) || 0,
+          boss_avatar: r.boss_avatar || "",
+          est_time: r.est_time || { vi: "", en: "", zh: "" },
+          short_name: r.short_name || { vi: "", en: "", zh: "" },
+          title: r.title || { vi: "", en: "", zh: "" },
+          desc: r.desc || { vi: "", en: "", zh: "" },
+          gimmick_tag: r.gimmick_tag || { vi: "", en: "", zh: "" },
+          search_aliases: r.search_aliases || "",
+          rules: Array.isArray(r.rules) ? r.rules : [],
+          modes: Array.isArray(r.modes) ? r.modes : [],
+          stage_count: (r.modes || []).reduce((acc, m) => acc + ((m.stages && m.stages.length) || 0), 0),
+          updatedAt: nowIso,
+        };
+        return {
+          updateOne: {
+            filter: { _id: doc._id },
+            update: {
+              $set: doc,
+              $setOnInsert: { createdAt: nowIso },
+            },
+            upsert: true,
+          },
+        };
+      });
+      const bdRes = await db.collection("boss_defense").bulkWrite(bdOps);
+      console.log(`[boss_defense] synced ${bdRegions.length} Boss Defense guides (upserted: ${bdRes.upsertedCount}, modified: ${bdRes.modifiedCount})`);
+    }
+  }
+
   // Drop obsolete non-Global `guild_raids` collection if present
   try {
     await db.collection("guild_raids").drop();
@@ -294,6 +337,7 @@ async function main() {
     secret_zones: await db.collection("secret_zones").countDocuments(),
     rift_bosses: await db.collection("rift_bosses").countDocuments(),
     guild_kirin: await db.collection("guild_kirin").countDocuments(),
+    boss_defense: await db.collection("boss_defense").countDocuments(),
     shard_vaults: await db.collection("shard_vaults").countDocuments(),
     shard_listings: await db.collection("shard_listings").countDocuments(),
     shard_trade_requests: await db.collection("shard_trade_requests").countDocuments(),

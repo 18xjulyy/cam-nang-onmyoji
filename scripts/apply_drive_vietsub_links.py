@@ -121,6 +121,23 @@ def main():
             f.write("window.ONMYOJI_RIFT_BOSSES = " + json.dumps(rift, ensure_ascii=False) + ";\n")
         print(f"[OK] Patched Rift Bosses ({r_cnt} stages) -> JSON + JS")
 
+    # 4. Patch boss_defense_i18n.json & boss_defense_data.js
+    def_json_fp = os.path.join(PUB_DATA_DIR, "boss_defense_i18n.json")
+    if os.path.isfile(def_json_fp):
+        defense = json.load(open(def_json_fp, encoding="utf-8"))
+        d_cnt = 0
+        for r in defense.get("regions", []):
+            for m in r.get("modes", []):
+                for st in m.get("stages", []):
+                    if patch_team_video(st.get("team"), bili_map):
+                        d_cnt += 1
+        with open(def_json_fp, "w", encoding="utf-8") as f:
+            json.dump(defense, f, ensure_ascii=False, indent=2)
+        def_js_fp = os.path.join(PUBLIC_DIR, "boss_defense_data.js")
+        with open(def_js_fp, "w", encoding="utf-8") as f:
+            f.write("window.ONMYOJI_BOSS_DEFENSE = " + json.dumps(defense, ensure_ascii=False) + ";\n")
+        print(f"[OK] Patched Boss Defense ({d_cnt} stages) -> JSON + JS")
+
 
 if __name__ == "__main__":
     main()

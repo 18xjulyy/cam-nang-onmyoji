@@ -47,6 +47,7 @@ import build_i18n_database as bid  # noqa: E402
 HUB_JSON = os.path.join(WEB_ROOT, "public", "data", "hub_i18n.json")
 KIRIN_JSON = os.path.join(WEB_ROOT, "public", "data", "guild_kirin_i18n.json")
 RIFT_JSON = os.path.join(WEB_ROOT, "public", "data", "rift_bosses_i18n.json")
+DEFENSE_JSON = os.path.join(WEB_ROOT, "public", "data", "boss_defense_i18n.json")
 BILI_MANIFEST_PATH = os.path.join(DATA_DIR, "drive_bilibili_vietsub_manifest.json")
 
 TEMP_BILI_DIR = os.path.join(
@@ -293,6 +294,17 @@ def collect_61_bilibili_catalog() -> list[dict]:
             for st in m.get("stages", []):
                 t = st.get("team") or {}
                 register(t.get("bvid", ""), "AmVuc", f"Ám Vực • {r_vi} ({m_vi})", r_cn, t)
+
+    # 3B. Saturday Boss Defense (6 new videos)
+    if os.path.isfile(DEFENSE_JSON):
+        defense = json.load(open(DEFENSE_JSON, encoding="utf-8"))
+        for r in defense.get("regions", []):
+            r_vi = ((r.get("short_name") or {}).get("vi") or "Boss Defense").strip()
+            r_cn = r.get("boss_cn") or "首领退治"
+            for m in r.get("modes", []):
+                for st in m.get("stages", []):
+                    t = st.get("team") or {}
+                    register(t.get("bvid", ""), "BossDefense", f"Boss Defense • {r_vi}", f"首领退治 {r_cn}", t)
 
     # 4. PvP Archetypes (2 videos)
     for a in hub.get("pvp_archetypes", []):

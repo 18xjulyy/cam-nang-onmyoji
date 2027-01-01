@@ -8,6 +8,7 @@ import * as cgStoriesApi from "../api/db/cg-stories.js";
 import * as secretZonesApi from "../api/db/secret-zones.js";
 import * as riftBossesApi from "../api/db/rift-bosses.js";
 import * as guildKirinApi from "../api/db/guild-kirin.js";
+import * as bossDefenseApi from "../api/db/boss-defense.js";
 import * as usersApi from "../api/db/users.js";
 import * as shardsDbApi from "../api/db/shards.js";
 import * as cdnImgApi from "../api/cdn-img.js";
@@ -98,6 +99,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === "/api/db/secret-zones") return await runWebHandler(secretZonesApi, req, res, fullUrl);
     if (pathname === "/api/db/rift-bosses") return await runWebHandler(riftBossesApi, req, res, fullUrl);
     if (pathname === "/api/db/guild-kirin") return await runWebHandler(guildKirinApi, req, res, fullUrl);
+    if (pathname === "/api/db/boss-defense") return await runWebHandler(bossDefenseApi, req, res, fullUrl);
     if (pathname === "/api/db/users") return await runWebHandler(usersApi, req, res, fullUrl);
     if (pathname === "/api/db/shards") return await runWebHandler(shardsDbApi, req, res, fullUrl);
 
