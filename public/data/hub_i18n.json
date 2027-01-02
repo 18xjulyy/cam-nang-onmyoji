@@ -9353,7 +9353,212 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV16Fy6z6Ew4/",
               "drive_id": "1vUvrEMkSI4o0aAm9cHOUVhEmvXQTE1RM",
-              "drive_preview_url": "https://drive.google.com/file/d/1vUvrEMkSI4o0aAm9cHOUVhEmvXQTE1RM/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1vUvrEMkSI4o0aAm9cHOUVhEmvXQTE1RM/preview",
+              "video_synopsis": {
+                "vi": "Fujiwara mang Cầm Nguyệt Tề Minh + Thần Điểu Kinh Huyền (bắt buộc THÁO nội tại Điều Luật Nhuận Tâm!). Lưu ý chỉ số: cả Kannazuki, Shokurei và SP Momiji đều phải có Tấn Công cao hơn Himiko để đầu trận Himiko không kéo nhầm.",
+                "en": "Fujiwara equips Moontune Resonance + Sonic Featherstring (MUST UNEQUIP passive Harmonious Tuning!). Stat rule: Kannazuki, Shokurei, and SP Momiji must all have higher ATK than Himiko so Himiko never pulls the wrong unit.",
+                "zh": "藤原携带「琴月齐鸣 + 神鸟惊弦」（务必卸下调律润心被动！）。面板铁律：神无月、食灵、SP红叶的攻击均需高于卑弥呼，防止卑弥呼拉错目标。"
+              },
+              "video_subtitles": [
+                {
+                  "start": 8,
+                  "tag": {
+                    "vi": "Mở đầu",
+                    "en": "Intro",
+                    "zh": "前言"
+                  },
+                  "vi": "Xe Phùng Ma Cực ngày càng đánh nhanh — sử dụng quy trình Fujiwara mang Thần Điểu Kinh Huyền phá giáp Boss để đua Top 213M+.",
+                  "en": "Ultra Encounter rooms clear fast — use Fujiwara's Sonic Featherstring DEF-break rotation to push 213M+ Top 1 damage.",
+                  "zh": "极逢魔车速越来越快，试试这套藤原携带神鸟惊弦的破防冲榜流程（2.13亿+）。"
+                },
+                {
+                  "start": 13,
+                  "tag": {
+                    "vi": "Mã đội",
+                    "en": "Code",
+                    "zh": "阵容码"
+                  },
+                  "vi": "Mã Đội Hình Cực Thổ Tri Thù (Buff Mạnh Hỏa): có thể quét QR trên video hoặc bấm nút «Sao chép mã đội hình» ngay góc trên thẻ này.",
+                  "en": "Ultra Tsuchigumo (Strong Fire) Lineup Code: scan the QR in-video or click «Copy Lineup Code» at the top-right of this card.",
+                  "zh": "极土蜘蛛（惊弦）猛火阵容码：可扫码导入或直接点击上方「复制阵容码」按钮。"
+                },
+                {
+                  "start": 17,
+                  "tag": {
+                    "vi": "Bước ①",
+                    "en": "Step ①",
+                    "zh": "步骤 ①"
+                  },
+                  "vi": "Khai cuộc (Chế độ Tay): Himiko dùng Kỹ Năng 2 kéo Kuzunoha 1 lần rồi khóa ngay Hợp Thủ; Kuzunoha khóa Kỹ Năng 2 chỉ định kéo Fujiwara.",
+                  "en": "Opening (Manual): Himiko casts Skill 2 once to pull Kuzunoha, then lock Co-Guard; lock Kuzunoha on Skill 2 targeting Fujiwara.",
+                  "zh": "开局操作①：卑弥呼2技能拉葛叶一次后锁合守；葛叶锁2技能拉藤原。"
+                },
+                {
+                  "start": 21,
+                  "tag": {
+                    "vi": "Bước ②",
+                    "en": "Step ②",
+                    "zh": "步骤 ②"
+                  },
+                  "vi": "Thiết lập kỹ năng các vị trí còn lại: Fujiwara và Shokurei khóa Đánh Thường, SP Momiji khóa Hợp Thủ, Kannazuki bật Yêu Thuật xuyên suốt trận.",
+                  "en": "Remaining skill locks: lock Fujiwara and Shokurei on Basic Attack, lock SP Momiji on Co-Guard, and keep Kannazuki on Auto Skill all fight.",
+                  "zh": "开局操作②：藤原与食灵锁普攻，SP红叶锁合守，神无月全程开妖术。"
+                },
+                {
+                  "start": 37,
+                  "tag": {
+                    "vi": "Bước ③",
+                    "en": "Step ③",
+                    "zh": "步骤 ③"
+                  },
+                  "vi": "Khi Kannazuki tích đủ 5 tầng Tăng Sát Thương và Kuzunoha đủ 3 tầng Cửu Vĩ Chi Lực → chuyển Kuzunoha về Yêu Thuật để tự động Huyễn Hóa.",
+                  "en": "Once Kannazuki reaches 5 DMG-Boost stacks and Kuzunoha has 3 Nine-Tails Power stacks → switch Kuzunoha back to Auto Skill to transform.",
+                  "zh": "操作③：等神无月叠满5层增伤、葛叶叠满3层九尾之力后，将葛叶切回妖术自动幻化。"
+                },
+                {
+                  "start": 57,
+                  "tag": {
+                    "vi": "Bước ④",
+                    "en": "Step ④",
+                    "zh": "步骤 ④"
+                  },
+                  "vi": "Ngay sau khi Kuzunoha Huyễn Hóa xong → khóa lại Kỹ Năng 2 cho Kuzunoha để tiếp tục kéo Fujiwara tích tầng.",
+                  "en": "Right after Kuzunoha finishes transforming → lock Kuzunoha back onto Skill 2 pulling Fujiwara.",
+                  "zh": "操作④：葛叶幻化完成后，重新锁2技能拉藤原。"
+                },
+                {
+                  "start": 65,
+                  "tag": {
+                    "vi": "Bước ⑤",
+                    "en": "Step ⑤",
+                    "zh": "步骤 ⑤"
+                  },
+                  "vi": "Khi Fujiwara tích đủ 9 tầng Âm Luật → chuyển Fujiwara về Yêu Thuật để tự thả Cầm Nguyệt Tề Minh, thả xong khóa ngay Kỹ Năng 3 (Thần Điểu).",
+                  "en": "Once Fujiwara reaches 9 Melody stacks → switch Fujiwara to Auto Skill to cast Moontune Resonance, then immediately lock Skill 3.",
+                  "zh": "操作⑤：藤原叠满9层音律后切回妖术，自动施放琴月齐鸣后立即锁3技能（神鸟惊弦）。"
+                },
+                {
+                  "start": 73,
+                  "tag": {
+                    "vi": "Bước ⑥",
+                    "en": "Step ⑥",
+                    "zh": "步骤 ⑥"
+                  },
+                  "vi": "Sau khi Fujiwara thả Cầm Nguyệt: chuyển Kuzunoha về Yêu Thuật, đổi Himiko sang khóa Kỹ Năng 2 kéo Kuzunoha (nếu Kuzunoha chưa có tầng tăng tốc thì cho Fujiwara bấm 1 lần Hợp Thủ rồi khóa Kỹ Năng 3).",
+                  "en": "After Moontune casts: set Kuzunoha to Auto Skill and lock Himiko on Skill 2 pulling Kuzunoha (if Kuzunoha lacks a SPD stack, let Fujiwara cast Co-Guard once before locking Skill 3).",
+                  "zh": "操作⑥：藤原放琴月后葛叶切回妖术、卑弥呼锁2拉葛叶；若葛叶此时没有加速层数，让藤原放一次合守再锁3。"
+                },
+                {
+                  "start": 81,
+                  "tag": {
+                    "vi": "Kiểm tra",
+                    "en": "Check",
+                    "zh": "加速确认"
+                  },
+                  "vi": "Nếu Kuzunoha đã có sẵn 1 tầng tăng tốc trên đầu thì Fujiwara cứ khóa thẳng Kỹ Năng 3 không cần bấm Hợp Thủ.",
+                  "en": "If Kuzunoha already has 1 SPD buff stack, simply keep Fujiwara locked on Skill 3.",
+                  "zh": "只要葛叶身上已经有一层加速了，藤原直接锁3技能即可。"
+                },
+                {
+                  "start": 93,
+                  "tag": {
+                    "vi": "Pha 2",
+                    "en": "Phase 2",
+                    "zh": "二阶段"
+                  },
+                  "vi": "Bước vào Giai đoạn 2: Đánh Dấu Đỏ lên thân chính Boss Cực Thổ Tri Thù và để máy tự đánh (Auto).",
+                  "en": "Entering Phase 2: place Red Mark on the main Ultra Tsuchigumo body and let Full Auto run.",
+                  "zh": "进入二阶段后：红标BOSS本体即可挂机输出。"
+                },
+                {
+                  "start": 101,
+                  "tag": {
+                    "vi": "Bước ⑦",
+                    "en": "Step ⑦",
+                    "zh": "步骤 ⑦"
+                  },
+                  "vi": "Lưu ý cơ chế máu Boss: Tại các mốc 90% • 70% • 50% • 30% máu, Boss sẽ gọi bầy Nhện Con — có thể canh lượt Kuzunoha ra chiêu dọn sạch ngay.",
+                  "en": "Boss HP thresholds: At 90% • 70% • 50% • 30% HP, Tsuchigumo summons Spiderlings — time Kuzunoha's turn to wipe them cleanly.",
+                  "zh": "注意⑦：BOSS血量在90%、70%、50%、30%时会召唤小蜘蛛，可提前卡条让葛叶一波清掉。"
+                },
+                {
+                  "start": 177,
+                  "tag": {
+                    "vi": "Tình huống",
+                    "en": "RNG Note",
+                    "zh": "实战细节"
+                  },
+                  "vi": "Nếu Himiko lỡ bị khống chế 1 nhịp cũng không làm rơi buff (vì Kuzunoha mới 1 tầng tăng tốc nên chưa chạy lố lượt).",
+                  "en": "Even if Himiko gets CC'd once, buffs won't drop because 1-stack SPD Kuzunoha doesn't outrun the buff window.",
+                  "zh": "实战细节：卑弥呼被控一次也不会掉加成，因为一层加速的葛叶跑条没那么快。"
+                },
+                {
+                  "start": 185,
+                  "tag": {
+                    "vi": "Bước ⑧",
+                    "en": "Step ⑧",
+                    "zh": "步骤 ⑧"
+                  },
+                  "vi": "Khi Boss còn xíu máu cuối: chuyển Fujiwara & Himiko sang Đánh Thường nhường nhịp, canh nổ thêm 1 lần sát thương độc Ngự Hồn Thổ Tri Thù.",
+                  "en": "Final sliver of Boss HP: switch Fujiwara & Himiko to Basic Attack to stall animations and trigger one extra Tsuchigumo Soul poison pop.",
+                  "zh": "收尾⑧：最后一点血量可将藤原、卑弥呼切普攻，看能否多炸出一次土蜘蛛御魂伤害。"
+                },
+                {
+                  "start": 201,
+                  "tag": {
+                    "vi": "Kết quả",
+                    "en": "Result",
+                    "zh": "结算登顶"
+                  },
+                  "vi": "Tổng kết 213.44M sát thương — Top 1 bỏ xa toàn phòng (đạt 4500 điểm tối đa mà không cần dùng SP Kiyohime).",
+                  "en": "Final score: 213.44M DMG — commanding Top 1 finish (max 4500 points without needing SP Kiyohime).",
+                  "zh": "结算：2.134亿断层登顶拿下4500满分，彻底告别缚骨清姬。"
+                },
+                {
+                  "start": 205,
+                  "tag": {
+                    "vi": "Anh Kiệt",
+                    "en": "Champion",
+                    "zh": "英杰契灵"
+                  },
+                  "vi": "Cấu hình Fujiwara & Khế Linh: Mang Cầm Nguyệt + Thần Điểu (NHỚ THÁO nội tại Điều Luật Nhuận Tâm!). Khế Linh Nguyệt Ma Thỏ: tối ưu nhất là 3 Tề Minh + 2 hoặc 3 Kinh Huyền.",
+                  "en": "Fujiwara & Bondling: Equip Moontune + Featherstring (REMEMBER TO UNEQUIP passive Harmonious Tuning!). Lunar Lepus Bondling: 3 Moontune + 2/3 Featherstring is optimal.",
+                  "zh": "藤原与契灵：带琴月+神鸟（别忘了卸掉调律被动！）；契灵月魔兔以3齐鸣+2/3惊弦最佳。"
+                },
+                {
+                  "start": 209,
+                  "tag": {
+                    "vi": "Trục tốc",
+                    "en": "Speed & DPS",
+                    "zh": "配速与主C"
+                  },
+                  "vi": "Trục tốc & Kuzunoha: Kannazuki, Himiko (>220) > Fujiwara (142) > SP Momiji, Shokurei, Kuzunoha. Kuzunoha mang Cuồng Cốt + Thổ Tri Thù (~100% CM; khi tính ngự cộng thêm +5702 Công & +38.5% STCM).",
+                  "en": "Speed & Kuzunoha: Kannazuki, Himiko (>220) > Fujiwara (142) > SP Momiji, Shokurei, Kuzunoha. Kuzunoha runs Kyokotsu + Tsuchigumo (~100% CRIT; add +5702 ATK & +38.5% CDMG in calculator).",
+                  "zh": "配速与葛叶：神无月、卑弥呼(>220) > 藤原(142) > 红叶、食灵、葛叶；葛叶带狂土满暴（算御魂额外填攻击5702、爆伤38.5）。"
+                },
+                {
+                  "start": 213,
+                  "tag": {
+                    "vi": "Hỗ trợ 1",
+                    "en": "Supports 1",
+                    "zh": "神无月配置"
+                  },
+                  "vi": "Ngự Hồn Kannazuki: Mang Luân Nhập Đạo + Thận Khí Lâu (Tốc / Công / Máu ưu tiên Kháng Hiệu Ứng, chú ý Tấn Công phải lớn hơn Himiko!).",
+                  "en": "Kannazuki Souls: Soultaker + Shinkirou (SPD / ATK / HP prioritizing Effect RES; total ATK must exceed Himiko!).",
+                  "zh": "神无月御魂：轮入道+蜃气楼（速攻生算抵抗，注意总攻击必须大于卑弥呼！）。"
+                },
+                {
+                  "start": 217,
+                  "tag": {
+                    "vi": "Hỗ trợ 2",
+                    "en": "Supports 2",
+                    "zh": "食灵红叶"
+                  },
+                  "vi": "Ngự Hồn Shokurei & SP Momiji: Shokurei mang Đồ Phật + Thận Khí Lâu; SP Momiji mang Du Xích Tử + Thận Khí Lâu (Máu / Kháng / Công ưu tiên Kháng — cả 2 đều phải có Công cao hơn Himiko!).",
+                  "en": "Shokurei & SP Momiji Souls: Shokurei runs Nuribotoke + Shinkirou; SP Momiji runs Abura-akago + Shinkirou (HP / RES / ATK prioritizing Effect RES — both must have higher ATK than Himiko!).",
+                  "zh": "食灵与SP红叶：食灵涂佛蜃气楼，SP红叶油赤子蜃气楼（生抗X算抵抗，两者总攻击同样必须大于卑弥呼！）。"
+                }
+              ]
             }
           ]
         },

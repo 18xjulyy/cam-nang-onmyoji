@@ -498,6 +498,12 @@
       welcomeFbBtn: "Liên hệ Admin qua Facebook",
       welcomeDetailBtn: "Xem lời chào",
       welcomeEnterBtn: "Bắt đầu khám phá",
+      gpOrigHdBadge: "Video HD Gốc",
+      gpSourceBiliBtn: "Nguồn phát: Bilibili HD Gốc",
+      gpSourceDriveBtn: "Nguồn phát: Drive HD Gốc",
+      gpSynopsisKicker: "LƯU Ý CỐT LÕI & CHỐNG LỖI THAO TÁC",
+      gpTranscriptKicker: "PHỤ ĐỀ & THAO TÁC THEO GIÂY (BẤM ĐỂ TUA)",
+      gpFullscreenBtn: "Toàn màn hình",
     },
     en: {
       pageTitle: "Onmyoji Handbook",
@@ -955,6 +961,12 @@
       welcomeFbBtn: "Contact Admin on Facebook",
       welcomeDetailBtn: "Read Notice",
       welcomeEnterBtn: "Start Exploring",
+      gpOrigHdBadge: "Original HD Video",
+      gpSourceBiliBtn: "Source: Original Bilibili HD",
+      gpSourceDriveBtn: "Source: Clean Google Drive HD",
+      gpSynopsisKicker: "CORE MECHANIC & ANTI-FAIL RULES",
+      gpTranscriptKicker: "TIMESTAMPED ACTIONS & SUBTITLES (CLICK TO SEEK)",
+      gpFullscreenBtn: "Fullscreen",
     },
     zh: {
       pageTitle: "阴阳师指南",
@@ -1412,6 +1424,12 @@
       welcomeFbBtn: "通过 Facebook 联系管理员",
       welcomeDetailBtn: "查看公告",
       welcomeEnterBtn: "开始探索",
+      gpOrigHdBadge: "原画高清视频",
+      gpSourceBiliBtn: "播放源：B站原画高清",
+      gpSourceDriveBtn: "播放源：云端纯净原画",
+      gpSynopsisKicker: "核心机制与防翻车要点",
+      gpTranscriptKicker: "按秒实战操作与字幕（点击跳转）",
+      gpFullscreenBtn: "全屏观看",
     },
   };
 
@@ -1482,6 +1500,8 @@
     sidebarCollapsed: localStorage.getItem("onmyoji_sidebar_collapsed") === "1",
     videoCollapsed: false,
     videoWide: false,
+    gpVideoSourceByBvid: {},
+    gpActiveCueByBvid: {},
     view: "overview",
     selectedBossKey: null,
     selectedBuffKeyByBoss: {},
@@ -2128,6 +2148,275 @@
      View 2: 7-Day Encounter Bosses & Native Visual Formation Board
      ======================================================================== */
 
+  function formatGpMmSs(sec) {
+    const total = Math.max(0, Math.floor(Number(sec) || 0));
+    const mm = String(Math.floor(total / 60)).padStart(2, "0");
+    const ss = String(total % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }
+
+  function renderGameplayVideoTheaterHtml(team) {
+    const subs = Array.isArray(team?.video_subtitles) ? team.video_subtitles : [];
+    const bvid = team?.bvid || "";
+    const hasTeamDrive = Boolean(team?.drive_id || team?.drive_preview_url);
+    const primaryVideoUrl =
+      team?.orig_bilibili_url ||
+      (bvid ? `https://www.bilibili.com/video/${bvid}` : "") ||
+      (team?.video_url && !team.video_url.includes("drive.google.com") ? team.video_url : "");
+    if (!primaryVideoUrl) return "";
+
+    const authorDisplay = team?.author_i18n ? t(team.author_i18n) : team?.author || "";
+
+    // Two-Column Untouched HD Video + Side-by-Side Timestamped Action/Subtitle Theater
+    if (subs.length > 0 && bvid) {
+      const srcMode = STATE.gpVideoSourceByBvid[bvid] || "bili";
+      const useDrive = srcMode === "drive" && hasTeamDrive;
+      const activeIdx = Number.isInteger(STATE.gpActiveCueByBvid[bvid]) ? STATE.gpActiveCueByBvid[bvid] : -1;
+      const seekSec = activeIdx >= 0 && subs[activeIdx] ? Math.max(0, Math.floor(Number(subs[activeIdx].start) || 0)) : 0;
+      const biliEmbedUrl = `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+        bvid
+      )}&p=1&high_quality=1&danmaku=0&autoplay=${seekSec > 0 ? 1 : 0}${seekSec > 0 ? `&t=${seekSec}` : ""}`;
+      const driveEmbedUrl = hasTeamDrive
+        ? team.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/preview`
+        : "";
+      const finalEmbedUrl = useDrive ? driveEmbedUrl : biliEmbedUrl;
+      const synopsisText = team.video_synopsis ? t(team.video_synopsis) : "";
+
+      if (STATE.videoCollapsed) {
+        return `
+          <div class="gp-theater-card is-collapsed">
+            <div class="gp-controls-row">
+              <div class="video-credit-meta">
+                <span class="tag tag-jade">${esc(ui("gpOrigHdBadge"))}</span>
+                ${
+                  authorDisplay
+                    ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
+                        ui("authorLabel")
+                      )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
+                    : ""
+                }
+                <span class="video-meta-item">
+                  ${ICONS.video}
+                  <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
+                  <a class="video-direct-link" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+          primaryVideoUrl
+        )}</a>
+                </span>
+              </div>
+              <div class="video-stage-controls">
+                <button type="button" class="btn btn-xs" id="btnToggleVideoCollapse"><span>${esc(ui("showVideoBtn"))}</span></button>
+                <a class="btn btn-xs btn-primary" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${
+          ICONS.external
+        }<span>${esc(ui("watchVideoBtn"))}</span></a>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="gp-theater-card" data-gp-bvid="${esc(bvid)}">
+          <div class="gp-theater-left">
+            <div id="gpVideoStageWrap" class="gp-video-stage">
+              <iframe
+                id="gpActiveIframe"
+                class="bili-embed-frame"
+                src="${esc(finalEmbedUrl)}"
+                scrolling="no"
+                frameborder="0"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen="true"
+              ></iframe>
+            </div>
+            <div class="gp-controls-bar">
+              <div class="gp-controls-row">
+                <div class="video-credit-meta">
+                  <span class="tag tag-jade">${esc(ui("gpOrigHdBadge"))}</span>
+                  ${
+                    authorDisplay
+                      ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
+                          ui("authorLabel")
+                        )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
+                      : ""
+                  }
+                </div>
+                <div class="video-stage-controls" style="flex-wrap:wrap;">
+                  ${
+                    hasTeamDrive
+                      ? `<button type="button" class="btn btn-xs ${!useDrive ? "btn-primary" : ""}" id="btnToggleGpSource">
+                           ${ICONS.video}
+                           <span>${esc(useDrive ? ui("gpSourceDriveBtn") : ui("gpSourceBiliBtn"))}</span>
+                         </button>`
+                      : ""
+                  }
+                  <button type="button" class="btn btn-xs" data-copy="${esc(primaryVideoUrl)}">${ICONS.copy}<span>${esc(
+        ui("copyLinkBtn")
+      )}</span></button>
+                  <button type="button" class="btn btn-xs" id="btnGpFullscreen">${ICONS.expand}<span>${esc(
+        ui("gpFullscreenBtn")
+      )}</span></button>
+                  <button type="button" class="btn btn-xs" id="btnToggleVideoCollapse"><span>${esc(ui("hideVideoBtn"))}</span></button>
+                  <a class="btn btn-xs btn-primary" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${
+        ICONS.external
+      }<span>${esc(ui("watchVideoBtn"))}</span></a>
+                </div>
+              </div>
+              <div class="video-meta-item">
+                ${ICONS.video}
+                <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
+                <a class="video-direct-link" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+        primaryVideoUrl
+      )}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="gp-theater-right">
+            ${
+              synopsisText
+                ? `<div>
+                     <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("gpSynopsisKicker"))}</div>
+                     <div class="cg-synopsis-box">${esc(synopsisText)}</div>
+                   </div>`
+                : ""
+            }
+            <div>
+              <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("gpTranscriptKicker"))}</div>
+              <div id="gpTranscriptBox" class="gp-transcript-box">
+                ${subs
+                  .map((seg, idx) => {
+                    const lineTxt = seg[STATE.lang] || seg.vi || seg.en || "";
+                    const tagTxt = seg.tag ? t(seg.tag) : "";
+                    return `
+                      <button type="button" class="cg-sub-line ${idx === activeIdx ? "is-active" : ""}" data-gp-sub-idx="${idx}" data-gp-sub-start="${
+                      Number(seg.start) || 0
+                    }">
+                        <span class="cg-sub-time mono">${esc(formatGpMmSs(seg.start))}</span>
+                        <span class="cg-sub-text">${
+                          tagTxt ? `<span class="gp-sub-tag">${esc(tagTxt)}</span>` : ""
+                        }${esc(lineTxt)}</span>
+                      </button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Legacy single-column fallback for videos without curated side-by-side subtitles yet
+    const embedUrl = hasTeamDrive
+      ? team.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/preview`
+      : bvid
+        ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+            bvid
+          )}&p=1&high_quality=1&danmaku=0&autoplay=0`
+        : "";
+
+    return `
+      <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
+        <div class="video-credit-strip">
+          <div class="video-credit-meta">
+            ${hasTeamDrive ? `<span class="tag tag-jade">${esc(ui("driveVietsubBadge"))}</span>` : ""}
+            ${
+              authorDisplay
+                ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
+                    ui("authorLabel")
+                  )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
+                : ""
+            }
+            <span class="video-meta-item">
+              ${ICONS.video}
+              <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
+              <a class="video-direct-link" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+      primaryVideoUrl
+    )}</a>
+            </span>
+          </div>
+          <div class="video-stage-controls">
+            <button type="button" class="btn btn-xs" data-copy="${esc(primaryVideoUrl)}">${ICONS.copy}<span>${esc(
+      ui("copyLinkBtn")
+    )}</span></button>
+            ${
+              !STATE.videoCollapsed
+                ? `<button type="button" class="btn btn-xs" id="btnToggleVideoWide">${ICONS.expand}<span>${esc(
+                    STATE.videoWide ? ui("normalVideoBtn") : ui("wideVideoBtn")
+                  )}</span></button>`
+                : ""
+            }
+            <button type="button" class="btn btn-xs" id="btnToggleVideoCollapse"><span>${esc(
+              STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
+            )}</span></button>
+            <a class="btn btn-xs btn-primary" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${
+      ICONS.external
+    }<span>${esc(ui("watchVideoBtn"))}</span></a>
+          </div>
+        </div>
+        ${
+          !STATE.videoCollapsed && embedUrl
+            ? `<div class="video-player-stage ${STATE.videoWide ? "is-wide" : ""}">
+                 <iframe
+                   class="bili-embed-frame"
+                   src="${esc(embedUrl)}"
+                   scrolling="no"
+                   frameborder="0"
+                   allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                   allowfullscreen="true"
+                 ></iframe>
+               </div>`
+            : ""
+        }
+      </div>`;
+  }
+
+  function bindGameplayVideoTheaterEvents(container, team, rerenderFn) {
+    const bvid = team?.bvid || "";
+    container.querySelector("#btnToggleVideoWide")?.addEventListener("click", () => {
+      STATE.videoWide = !STATE.videoWide;
+      rerenderFn();
+    });
+    container.querySelector("#btnToggleVideoCollapse")?.addEventListener("click", () => {
+      STATE.videoCollapsed = !STATE.videoCollapsed;
+      rerenderFn();
+    });
+    container.querySelector("#btnToggleGpSource")?.addEventListener("click", () => {
+      if (!bvid) return;
+      const cur = STATE.gpVideoSourceByBvid[bvid] || "bili";
+      STATE.gpVideoSourceByBvid[bvid] = cur === "bili" ? "drive" : "bili";
+      rerenderFn();
+    });
+    container.querySelector("#btnGpFullscreen")?.addEventListener("click", () => {
+      const stage = container.querySelector("#gpVideoStageWrap");
+      if (!stage) return;
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.();
+      } else {
+        stage.requestFullscreen?.();
+      }
+    });
+    container.querySelectorAll("[data-gp-sub-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!bvid) return;
+        const idx = Number(btn.dataset.gpSubIdx) || 0;
+        const sec = Math.max(0, Math.floor(Number(btn.dataset.gpSubStart) || 0));
+        STATE.gpActiveCueByBvid[bvid] = idx;
+        const wasDrive = STATE.gpVideoSourceByBvid[bvid] === "drive";
+        STATE.gpVideoSourceByBvid[bvid] = "bili";
+        if (wasDrive) {
+          rerenderFn();
+          return;
+        }
+        container.querySelectorAll("[data-gp-sub-idx]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const iframe = container.querySelector("#gpActiveIframe");
+        if (iframe) {
+          iframe.src = `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
+            bvid
+          )}&p=1&high_quality=1&danmaku=0&autoplay=1&t=${sec}`;
+        }
+      });
+    });
+  }
+
   function renderEncounter(container) {
     const bosses = STATE.hub.encounter_bosses;
     if (!STATE.selectedBossKey) {
@@ -2280,20 +2569,6 @@
           ].join("")
         : "";
 
-      const hasTeamDrive = Boolean(team.drive_id || team.drive_preview_url);
-      const embedUrl = hasTeamDrive
-        ? team.drive_preview_url || `https://drive.google.com/file/d/${encodeURIComponent(team.drive_id)}/preview`
-        : team.bvid
-          ? `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
-              team.bvid
-            )}&p=1&high_quality=1&danmaku=0&autoplay=0`
-          : "";
-      const primaryVideoUrl =
-        team.orig_bilibili_url ||
-        (team.bvid ? `https://www.bilibili.com/video/${team.bvid}` : "") ||
-        (team.video_url && !team.video_url.includes("drive.google.com") ? team.video_url : "");
-      const authorDisplay = team.author_i18n ? t(team.author_i18n) : team.author || "";
-
       formationHtml = `
         <section class="formation-card">
           <div class="formation-header">
@@ -2315,69 +2590,7 @@
             </div>
           </div>
 
-          ${
-            primaryVideoUrl
-              ? `
-          <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
-            <div class="video-credit-strip">
-              <div class="video-credit-meta">
-                ${
-                  hasTeamDrive
-                    ? `<span class="tag tag-jade">${esc(ui("driveVietsubBadge"))}</span>`
-                    : ""
-                }
-                ${
-                  authorDisplay
-                    ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
-                        ui("authorLabel")
-                      )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
-                    : ""
-                }
-                <span class="video-meta-item">
-                  ${ICONS.video}
-                  <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
-                  <a class="video-direct-link" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
-                primaryVideoUrl
-              )}</a>
-                </span>
-              </div>
-              <div class="video-stage-controls">
-                <button type="button" class="btn btn-xs" data-copy="${esc(primaryVideoUrl)}">${ICONS.copy}<span>${esc(
-                ui("copyLinkBtn")
-              )}</span></button>
-                ${
-                  !STATE.videoCollapsed
-                    ? `<button type="button" class="btn btn-xs" id="btnToggleVideoWide">${ICONS.expand}<span>${esc(
-                        STATE.videoWide ? ui("normalVideoBtn") : ui("wideVideoBtn")
-                      )}</span></button>`
-                    : ""
-                }
-                <button type="button" class="btn btn-xs" id="btnToggleVideoCollapse"><span>${esc(
-                  STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
-                )}</span></button>
-                <a class="btn btn-xs btn-primary" href="${esc(primaryVideoUrl)}" target="_blank" rel="noopener noreferrer">${
-                ICONS.external
-              }<span>${esc(ui("watchVideoBtn"))}</span></a>
-              </div>
-            </div>
-            ${
-              !STATE.videoCollapsed && embedUrl
-                ? `<div class="video-player-stage ${STATE.videoWide ? "is-wide" : ""}">
-                    <iframe
-                      class="bili-embed-frame"
-                      src="${esc(embedUrl)}"
-                      scrolling="no"
-                      frameborder="0"
-                      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                      allowfullscreen="true"
-                      allow="fullscreen; autoplay; encrypted-media"
-                    ></iframe>
-                  </div>`
-                : ""
-            }
-          </div>`
-              : ""
-          }
+          ${renderGameplayVideoTheaterHtml(team)}
 
           <div class="formation-slots-scroll">
             <div class="formation-slots-grid" style="--slot-count: ${team.members.length};">${slotsHtml}</div>
@@ -2466,15 +2679,7 @@
       if (team) loadEncounterTeamIntoBuilder(team);
     });
 
-    container.querySelector("#btnToggleVideoWide")?.addEventListener("click", () => {
-      STATE.videoWide = !STATE.videoWide;
-      renderEncounter(container);
-    });
-
-    container.querySelector("#btnToggleVideoCollapse")?.addEventListener("click", () => {
-      STATE.videoCollapsed = !STATE.videoCollapsed;
-      renderEncounter(container);
-    });
+    bindGameplayVideoTheaterEvents(container, team, () => renderEncounter(container));
 
     bindCommonCardActions(container);
 
