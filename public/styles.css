@@ -1299,6 +1299,11 @@ img {
   flex-wrap: wrap;
 }
 
+.gp-controls-bar .video-stage-controls {
+  flex-shrink: 1;
+  flex-wrap: wrap;
+}
+
 .gp-theater-right {
   display: flex;
   flex-direction: column;
