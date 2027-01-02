@@ -7004,3 +7004,510 @@ input {
 }
 
 
+
+/* ==========================================================================
+   Principal UI/UX Architecture v13 — Zero-Fluff Executive Tactical System
+   ========================================================================== */
+
+[data-theme="dark"] .workspace {
+  background:
+    radial-gradient(1100px 360px at 50% -110px, rgba(214, 178, 110, 0.065), transparent 72%),
+    radial-gradient(800px 320px at 92% 0%, rgba(132, 86, 219, 0.045), transparent 68%);
+}
+
+[data-theme="light"] .workspace {
+  background:
+    radial-gradient(1000px 320px at 50% -110px, rgba(154, 111, 38, 0.055), transparent 70%);
+}
+
+/* Sleeker Command Topbar & Tighter Viewport Rhythm */
+.topbar {
+  height: 56px;
+  padding: 0 22px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.global-search-input {
+  height: 34px;
+  padding-right: 34px;
+  border-radius: 9px;
+}
+
+.global-search-input:focus + .search-kbd {
+  opacity: 0;
+}
+
+.viewport {
+  padding: 16px 22px 44px;
+}
+
+/* Categorized 3-Tier Architectural Sidebar */
+.sidebar {
+  padding: 14px 11px 12px;
+}
+
+.brand-header {
+  padding: 2px 8px 13px;
+  margin-bottom: 10px;
+}
+
+.nav-list {
+  gap: 11px;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-section + .nav-section {
+  padding-top: 9px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nav-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  padding: 0 10px 4px;
+}
+
+.nav-item {
+  position: relative;
+  padding: 7.5px 10px;
+  border-radius: 8px;
+  font-size: 13.2px;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(214, 178, 110, 0.14) 0%, rgba(214, 178, 110, 0.03) 100%);
+  border-color: rgba(214, 178, 110, 0.28);
+  color: var(--text-primary);
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(214, 178, 110, 0.55);
+}
+
+.nav-item svg,
+.nav-item .nav-game-icon {
+  width: 21px;
+  height: 21px;
+}
+
+/* Executive Overview Dashboard: Compact Support Strip + Asymmetric Bento + Quick Modules */
+.overview-support-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.overview-support-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.overview-support-mascot {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-surface-2);
+  flex-shrink: 0;
+}
+
+.overview-support-text {
+  font-size: 12.2px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-support-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.overview-bento-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.92fr);
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+.overview-bento-top .spotlight-card {
+  margin-bottom: 0;
+  padding: 18px 20px;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.overview-bento-top .spotlight-title {
+  font-size: 20px;
+}
+
+.overview-bento-top .spotlight-mech {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.overview-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.overview-guild-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-accent);
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--accent-gold-soft) 160%);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.overview-guild-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-gold);
+}
+
+.overview-guild-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 1.5px solid var(--border-accent);
+  background: var(--bg-surface-2);
+  flex-shrink: 0;
+}
+
+.overview-guild-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.overview-guild-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-guild-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-sched-panel {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.overview-sched-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overview-sched-panel .schedule-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.overview-sched-panel .schedule-card {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-surface-2);
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.overview-sched-panel .schedule-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-surface-3);
+}
+
+.schedule-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.overview-sched-panel .schedule-card-title {
+  font-size: 11.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-sched-panel .schedule-card-time {
+  font-size: 11.5px;
+}
+
+.overview-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.overview-module-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.overview-module-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-accent);
+  background: var(--bg-surface-2);
+}
+
+.overview-module-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.overview-module-icon svg,
+.overview-module-icon .nav-game-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.overview-module-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.overview-module-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-module-sub {
+  font-size: 11.4px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-module-arrow {
+  color: var(--text-muted);
+  display: inline-flex;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.overview-module-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.overview-module-card:hover .overview-module-arrow {
+  color: var(--accent-gold);
+  transform: translateX(2px);
+}
+
+/* Streamlined Selectors, Compact Stepper, Symmetric Secret Zone Grid & Pro Cards */
+.secret-zone-selector-panel {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.secret-selector-toolbar {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#szDungeonGridMount {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#szDungeonGridMount[data-card-count="6"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.buff-stepper-panel.is-compact {
+  padding: 11px 13px;
+  margin-bottom: 12px;
+}
+
+.buff-stepper-panel.is-compact .buff-step-btn {
+  padding: 8px 6px;
+  gap: 5px;
+}
+
+.buff-stepper-panel.is-compact .buff-step-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.buff-stepper-panel.is-compact .buff-mechanic-banner {
+  margin-top: 9px;
+  padding: 7px 11px;
+  font-size: 12.2px;
+}
+
+.formation-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--border-strong);
+}
+
+.formation-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gold), rgba(214, 178, 110, 0.18) 65%, transparent);
+  pointer-events: none;
+}
+
+.slot-column:hover {
+  border-color: var(--border-strong);
+}
+
+.shard-command-bar {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.filter-toolbar {
+  margin-bottom: 14px;
+  padding: 10px 13px;
+}
+
+.section-header {
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 16.5px;
+}
+
+@media (max-width: 1180px) {
+  .overview-bento-top {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1020px) {
+  #szDungeonGridMount,
+  #szDungeonGridMount[data-card-count="6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .overview-support-text {
+    white-space: normal;
+  }
+
+  .overview-bento-top .spotlight-card {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .overview-sched-panel .schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-module-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .shard-command-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .shard-command-bar #btnOpenPostShardModal {
+    width: 100%;
+    justify-content: center;
+  }
+}

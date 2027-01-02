@@ -509,6 +509,16 @@
       gpSynopsisKicker: "LƯU Ý CỐT LÕI & CHỐNG LỖI THAO TÁC",
       gpTranscriptKicker: "PHỤ ĐỀ & THAO TÁC THEO GIÂY (BẤM ĐỂ TUA)",
       gpFullscreenBtn: "Toàn màn hình",
+      navSecPve: "CHIẾN THUẬT PVE",
+      navSecCodex: "TRA CỨU & ĐỐI KHÁNG",
+      navSecCommunity: "CỘNG ĐỒNG & THƯ VIỆN",
+      ovBookmarkHint: "Lưu dấu trang (Ctrl+D) để mở nhanh • Cần góp ý hoặc báo lỗi hãy nhắn Admin",
+      ovGuildTodayKicker: "BOSS HỘI HÔM NAY",
+      ovOpenGuildBtn: "Mở Boss Hội",
+      ovModEncounterSub: "7 Boss • 31 Video 1080p",
+      ovModGuildSub: "Kỳ Lân • Ám Vực • Defense",
+      ovModSecretSub: "12 Phó Bản • Tầng 1–10",
+      ovModShardsSub: "Ghép Mảnh 2 Chiều & Kho",
     },
     en: {
       pageTitle: "Onmyoji Handbook",
@@ -977,6 +987,16 @@
       gpSynopsisKicker: "CORE MECHANIC & ANTI-FAIL RULES",
       gpTranscriptKicker: "TIMESTAMPED ACTIONS & SUBTITLES (CLICK TO SEEK)",
       gpFullscreenBtn: "Fullscreen",
+      navSecPve: "PVE TACTICS",
+      navSecCodex: "CODEX & PVP",
+      navSecCommunity: "COMMUNITY & MEDIA",
+      ovBookmarkHint: "Bookmark (Ctrl+D) for quick access • Contact Admin for updates or bug reports",
+      ovGuildTodayKicker: "TODAY'S GUILD BOSS",
+      ovOpenGuildBtn: "Open Guild Hub",
+      ovModEncounterSub: "7 Bosses • 31 1080p Videos",
+      ovModGuildSub: "Kirin • Rift • Defense",
+      ovModSecretSub: "12 Zones • Stage 1–10",
+      ovModShardsSub: "2-Way Match & Vault",
     },
     zh: {
       pageTitle: "阴阳师指南",
@@ -1445,6 +1465,16 @@
       gpSynopsisKicker: "核心机制与防翻车要点",
       gpTranscriptKicker: "按秒实战操作与字幕（点击跳转）",
       gpFullscreenBtn: "全屏观看",
+      navSecPve: "PVE 攻坚",
+      navSecCodex: "图鉴与斗技",
+      navSecCommunity: "社区与影院",
+      ovBookmarkHint: "收藏书签 (Ctrl+D) 快速访问 • 补充攻略或报错请联系管理员",
+      ovGuildTodayKicker: "今日阴阳寮首领",
+      ovOpenGuildBtn: "前往寮首领",
+      ovModEncounterSub: "7大首领 • 31部1080p视频",
+      ovModGuildSub: "麒麟 • 狭间 • 首领退治",
+      ovModSecretSub: "12大秘闻 • 1–10层",
+      ovModShardsSub: "双向匹配与碎片库",
     },
   };
 
@@ -1891,31 +1921,55 @@
       btn.classList.toggle("active", btn.dataset.lang === STATE.lang);
     });
 
-    const navDefs = [
-      { id: "overview", label: ui("navOverview"), icon: ICONS.overview },
-      { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter },
-      { id: "guild", label: ui("navGuild"), icon: ICONS.guild },
-      { id: "secretzone", label: ui("navSecretZone"), icon: ICONS.secretzone },
-      { id: "uber", label: ui("navUber"), icon: ICONS.uber, badge: ui("uberNavBadge") },
-      { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami },
-      { id: "souls", label: ui("navSouls"), icon: ICONS.souls },
-      { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp },
-      { id: "builder", label: ui("navBuilder"), icon: ICONS.builder },
-      { id: "shards", label: ui("navShards"), icon: ICONS.shards },
-      { id: "cg", label: ui("navCg"), icon: ICONS.cg },
+    const navGroups = [
+      {
+        heading: ui("navSecPve"),
+        items: [
+          { id: "overview", label: ui("navOverview"), icon: ICONS.overview },
+          { id: "encounter", label: ui("navEncounter"), icon: ICONS.encounter },
+          { id: "guild", label: ui("navGuild"), icon: ICONS.guild },
+          { id: "secretzone", label: ui("navSecretZone"), icon: ICONS.secretzone },
+        ],
+      },
+      {
+        heading: ui("navSecCodex"),
+        items: [
+          { id: "shikigami", label: ui("navShikigami"), icon: ICONS.shikigami },
+          { id: "souls", label: ui("navSouls"), icon: ICONS.souls },
+          { id: "pvp", label: ui("navPvp"), icon: ICONS.pvp },
+          { id: "builder", label: ui("navBuilder"), icon: ICONS.builder },
+        ],
+      },
+      {
+        heading: ui("navSecCommunity"),
+        items: [
+          { id: "shards", label: ui("navShards"), icon: ICONS.shards },
+          { id: "cg", label: ui("navCg"), icon: ICONS.cg },
+          { id: "uber", label: ui("navUber"), icon: ICONS.uber, badge: ui("uberNavBadge") },
+        ],
+      },
     ];
+    const navDefs = navGroups.flatMap((g) => g.items);
 
     const currentDef = navDefs.find((n) => n.id === STATE.view) || navDefs[0];
     document.getElementById("topbarTitle").textContent = currentDef.label;
 
     const navEl = document.getElementById("mainNav");
-    navEl.innerHTML = navDefs
+    navEl.innerHTML = navGroups
       .map(
-        (n) => `
-        <button type="button" class="nav-item ${STATE.view === n.id ? "active" : ""}" data-nav="${n.id}">
-          <span class="nav-item-left">${n.icon}<span>${esc(n.label)}</span></span>
-          ${n.badge ? `<span class="nav-soon-badge">${esc(n.badge)}</span>` : ""}
-        </button>`
+        (grp) => `
+        <div class="nav-section">
+          <div class="nav-group-label">${esc(grp.heading)}</div>
+          ${grp.items
+            .map(
+              (n) => `
+            <button type="button" class="nav-item ${STATE.view === n.id ? "active" : ""}" data-nav="${n.id}">
+              <span class="nav-item-left">${n.icon}<span>${esc(n.label)}</span></span>
+              ${n.badge ? `<span class="nav-soon-badge">${esc(n.badge)}</span>` : ""}
+            </button>`
+            )
+            .join("")}
+        </div>`
       )
       .join("");
 
@@ -2024,103 +2078,145 @@
       { title: ui("modeDemon"), open: ls.demon_duel_open, text: cleanScheduleText(hub.schedules.demon), jumpView: "pvp", jumpPvpSub: "demon" },
     ];
 
+    const estWday = getCurrentEstWeekdayIndex();
+    const guildEntries = getAllGuildBossEntries();
+    let todayGuildUid = "rf__dragon";
+    if (estWday === 0) todayGuildUid = "kr__fire";
+    else if (estWday === 1) todayGuildUid = "kr__wind";
+    else if (estWday === 2) todayGuildUid = "kr__water";
+    else if (estWday === 3) todayGuildUid = "kr__lightning";
+    else if (estWday === 5) todayGuildUid = "bd__defense_universal";
+    const todayGuildEntry = guildEntries.find((e) => e.uid === todayGuildUid) || guildEntries[0];
+    const todayGuildMeta = todayGuildEntry ? getGuildEntryBadgeMeta(todayGuildEntry, estWday) : null;
+
+    const quickModules = [
+      { id: "encounter", title: ui("navEncounter"), sub: ui("ovModEncounterSub"), icon: ICONS.encounter },
+      { id: "guild", title: ui("navGuild"), sub: ui("ovModGuildSub"), icon: ICONS.guild },
+      { id: "secretzone", title: ui("navSecretZone"), sub: ui("ovModSecretSub"), icon: ICONS.secretzone },
+      { id: "shards", title: ui("navShards"), sub: ui("ovModShardsSub"), icon: ICONS.shards },
+    ];
+
     const topHeroes = hub.shikigami.filter((h) => h.is_meta_2026).slice(0, 12);
 
     container.innerHTML = `
-      <section class="welcome-banner">
-        <img class="welcome-banner-mascot is-left" src="/assets/mascots/ibaraki_bow.png" alt="Tỳ Mộc Đồng Tử" />
-        <div class="welcome-banner-content">
-          <div class="welcome-banner-top">
-            <span class="tag tag-gold">${esc(ui("welcomeKicker"))}</span>
-            <h2 class="welcome-banner-title">${esc(ui("welcomeTitle"))}</h2>
-          </div>
-          <p class="welcome-banner-desc">${esc(ui("welcomeBannerDesc"))}</p>
-          <div class="welcome-banner-actions">
-            <a class="btn btn-fb" href="${esc(ADMIN_FB_URL)}" target="_blank" rel="noopener noreferrer">
-              ${ICONS.facebook}
-              <span>${esc(ui("welcomeFbBtn"))}</span>
-            </a>
-            <button type="button" class="btn" id="btnBannerOpenWelcome">
-              <span>${esc(ui("welcomeDetailBtn"))}</span>
-            </button>
-          </div>
+      <div class="overview-support-strip">
+        <div class="overview-support-left">
+          <img class="overview-support-mascot" src="/assets/mascots/ibaraki_bow.png" alt="Tỳ Mộc Đồng Tử" />
+          <span class="overview-support-text">${esc(ui("ovBookmarkHint"))}</span>
         </div>
-        <img class="welcome-banner-mascot is-right" src="/assets/mascots/shuten_bow.png" alt="Tửu Thôn Đồng Tử" />
-      </section>
-
-      <section class="spotlight-card">
-        <div>
-          <div class="section-kicker">${esc(ui("todaySpotlightKicker"))} • ${esc(t(todayBoss.day_full))}</div>
-          <div class="spotlight-boss-head">
-            <img class="spotlight-boss-icon" src="${esc(todayBoss.boss_icon_url)}" alt="${esc(t(todayBoss.name))}" />
-            <div>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="tag ${todayBoss.is_ultra ? "tag-vermilion" : ""}">${esc(todayBoss.is_ultra ? ui("ultraTag") : ui("normalTag"))}</span>
-                ${buff ? `<span class="tag tag-gold">${esc(ui("thisWeekTag"))}: ${esc(t(buff.name))}</span>` : ""}
-                ${team ? `<span class="tag tag-jade">${esc(t(team.score_badge))}</span>` : ""}
-              </div>
-              <h2 class="spotlight-title">${esc(t(todayBoss.name))}</h2>
-            </div>
-          </div>
-          <p class="spotlight-mech">${esc(buff ? t(buff.mechanic) : team ? cleanTeamTitle(team.title) : "")}</p>
-          <div class="spotlight-actions">
-            <button type="button" class="btn btn-primary" id="btnJumpTodayBoss">
-              <span>${esc(ui("openFormationBtn"))}</span>
-              ${ICONS.arrowRight}
-            </button>
-            ${
-              team && team.lineup_code
-                ? `<button type="button" class="btn" data-copy="${esc(team.lineup_code)}">${ICONS.copy}<span>${esc(ui("copyCodeBtn"))}</span></button>`
-                : ""
-            }
-            ${
-              team && (team.orig_bilibili_url || team.bvid || team.video_url)
-                ? `<a class="btn" href="${esc(
-                    team.orig_bilibili_url || (team.bvid ? `https://www.bilibili.com/video/${team.bvid}` : team.video_url)
-                  )}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${esc(ui("watchVideoBtn"))}</span></a>`
-                : ""
-            }
-          </div>
-        </div>
-
-        <div class="spotlight-preview">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:12px;font-weight:700;color:var(--accent-gold);">${esc(team ? cleanTeamTitle(team.title) : "")}</span>
-          </div>
-          <div class="spotlight-roster" style="--slot-count: ${team ? team.members.length : 5};">${rosterHtml}</div>
-          ${
-            team
-              ? `<div style="font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:9px;">${esc(t(team.speed_axis))}</div>`
-              : ""
-          }
-        </div>
-      </section>
-
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">${esc(ui("scheduleKicker"))}</div>
-          <h2 class="section-title">${esc(ui("scheduleTitle"))}</h2>
+        <div class="overview-support-actions">
+          <a class="btn btn-xs btn-fb" href="${esc(ADMIN_FB_URL)}" target="_blank" rel="noopener noreferrer">
+            ${ICONS.facebook}
+            <span>Facebook Admin</span>
+          </a>
+          <button type="button" class="btn btn-xs" id="btnBannerOpenWelcome">
+            <span>${esc(ui("welcomeDetailBtn"))}</span>
+          </button>
         </div>
       </div>
 
-      <section class="schedule-grid">
-        ${schedules
+      <div class="overview-bento-top">
+        <section class="spotlight-card">
+          <div>
+            <div class="section-kicker">${esc(ui("todaySpotlightKicker"))} • ${esc(t(todayBoss.day_full))}</div>
+            <div class="spotlight-boss-head">
+              <img class="spotlight-boss-icon" src="${esc(todayBoss.boss_icon_url)}" alt="${esc(t(todayBoss.name))}" />
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="tag ${todayBoss.is_ultra ? "tag-vermilion" : ""}">${esc(todayBoss.is_ultra ? ui("ultraTag") : ui("normalTag"))}</span>
+                  ${buff ? `<span class="tag tag-gold">${esc(ui("thisWeekTag"))}: ${esc(t(buff.name))}</span>` : ""}
+                  ${team ? `<span class="tag tag-jade">${esc(t(team.score_badge))}</span>` : ""}
+                </div>
+                <h2 class="spotlight-title">${esc(t(todayBoss.name))}</h2>
+              </div>
+            </div>
+            <p class="spotlight-mech">${esc(buff ? t(buff.mechanic) : team ? cleanTeamTitle(team.title) : "")}</p>
+            <div class="spotlight-actions">
+              <button type="button" class="btn btn-primary" id="btnJumpTodayBoss">
+                <span>${esc(ui("openFormationBtn"))}</span>
+                ${ICONS.arrowRight}
+              </button>
+              ${
+                team && team.lineup_code
+                  ? `<button type="button" class="btn" data-copy="${esc(team.lineup_code)}">${ICONS.copy}<span>${esc(ui("copyCodeBtn"))}</span></button>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <div class="spotlight-preview">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--accent-gold);">${esc(team ? cleanTeamTitle(team.title) : "")}</span>
+            </div>
+            <div class="spotlight-roster" style="--slot-count: ${team ? team.members.length : 5};">${rosterHtml}</div>
+            ${
+              team
+                ? `<div style="font-size:11.3px;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:8px;">${esc(t(team.speed_axis))}</div>`
+                : ""
+            }
+          </div>
+        </section>
+
+        <section class="overview-side-panel">
+          ${
+            todayGuildEntry
+              ? `
+            <div class="overview-guild-card" id="btnJumpTodayGuild" role="button" tabindex="0">
+              <img class="overview-guild-avatar" src="${esc(todayGuildEntry.raw.boss_avatar)}" alt="${esc(t(todayGuildEntry.raw.short_name))}" />
+              <div class="overview-guild-copy">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="section-kicker" style="margin:0;">${esc(ui("ovGuildTodayKicker"))}</span>
+                  ${todayGuildMeta ? `<span class="tag ${todayGuildMeta.groupClass}">${esc(todayGuildMeta.groupBadge)}</span>` : ""}
+                </div>
+                <div class="overview-guild-name">${esc(t(todayGuildEntry.raw.short_name))}</div>
+                <div class="overview-guild-sub">${esc(t(todayGuildEntry.raw.gimmick_tag))}</div>
+              </div>
+              <span class="btn btn-xs btn-primary">${esc(ui("ovOpenGuildBtn"))}</span>
+            </div>`
+              : ""
+          }
+
+          <div class="overview-sched-panel">
+            <div class="overview-sched-head">
+              <span class="section-kicker" style="margin:0;">${esc(ui("scheduleTitle"))}</span>
+            </div>
+            <div class="schedule-grid">
+              ${schedules
+                .map(
+                  (s, sIdx) => `
+                <article class="schedule-card" data-sched-idx="${sIdx}">
+                  <div class="schedule-card-top">
+                    <span class="status-dot ${s.open ? "open" : ""}"></span>
+                    <span class="schedule-card-title">${esc(s.title)}</span>
+                  </div>
+                  <div class="schedule-card-time">${esc(s.text)}</div>
+                </article>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="overview-module-grid">
+        ${quickModules
           .map(
-            (s, sIdx) => `
-          <article class="schedule-card" style="cursor:pointer;" data-sched-idx="${sIdx}">
-            <span class="schedule-card-title">${esc(s.title)}</span>
-            <div class="schedule-card-time">${esc(s.text)}</div>
-          </article>`
+            (qm) => `
+          <button type="button" class="overview-module-card" data-jump-mod="${qm.id}">
+            <span class="overview-module-icon">${qm.icon}</span>
+            <span class="overview-module-copy">
+              <span class="overview-module-title">${esc(qm.title)}</span>
+              <span class="overview-module-sub">${esc(qm.sub)}</span>
+            </span>
+            <span class="overview-module-arrow">${ICONS.arrowRight}</span>
+          </button>`
           )
           .join("")}
       </section>
 
       <div class="section-header">
-        <div>
-          <div class="section-kicker">${esc(ui("metaShowcaseKicker"))}</div>
-          <h2 class="section-title">${esc(ui("metaShowcaseTitle"))}</h2>
-        </div>
-        <button type="button" class="btn" id="btnBrowseAllHeroes">
+        <h2 class="section-title">${esc(ui("metaShowcaseTitle"))}</h2>
+        <button type="button" class="btn btn-xs" id="btnBrowseAllHeroes">
           <span>${esc(ui("viewAllShikigami"))}</span>
           ${ICONS.arrowRight}
         </button>
@@ -2134,6 +2230,19 @@
     container.querySelector("#btnJumpTodayBoss")?.addEventListener("click", () => {
       STATE.selectedBossKey = todayBoss.boss_key;
       setView("encounter");
+    });
+
+    container.querySelector("#btnJumpTodayGuild")?.addEventListener("click", () => {
+      if (todayGuildEntry) {
+        STATE.guildHubState.groupFilter = todayGuildEntry.guildGroup;
+        STATE.guildHubState.activeUid = todayGuildEntry.uid;
+        STATE.guildHubState.q = "";
+      }
+      setView("guild");
+    });
+
+    container.querySelectorAll("[data-jump-mod]").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.dataset.jumpMod));
     });
 
     container.querySelector("#btnBrowseAllHeroes")?.addEventListener("click", () => {
@@ -2751,14 +2860,8 @@
     let stepperHtml = "";
     if (boss.is_ultra && boss.buff_steps.length) {
       stepperHtml = `
-        <section class="buff-stepper-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-            <div>
-              <div class="section-kicker">${esc(ui("buffStepperKicker"))}</div>
-              <div style="font-size:15px;font-weight:700;">${esc(ui("buffStepperTitle"))}</div>
-            </div>
-          </div>
-          <div class="buff-stepper-grid">
+        <section class="buff-stepper-panel is-compact">
+          <div class="buff-stepper-grid" style="margin-top:0;">
             ${boss.buff_steps
               .map((bs) => {
                 const isAct = buff && bs.buff_key === buff.buff_key;
@@ -3217,13 +3320,16 @@
     const bannerKicker = isBlitzZone ? ui("secretBlitzBannerKicker") : ui("secretBannerKicker");
     const rulesHeading = activeZone.key === "yoto" ? ui("secretRulesTitle") : ui("secretZoneRulesTitle");
 
+    const szFilteredCount = zones.filter((z) => {
+      if (szState.kindFilter !== "all" && z.kind !== szState.kindFilter) return false;
+      if (szState.q && !matchesSecretZoneQuery(z, szState.q)) return false;
+      return true;
+    }).length;
+
     container.innerHTML = `
       <section class="secret-zone-selector-panel">
         <div class="secret-selector-toolbar">
-          <div>
-            <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("secretDungeonSelectKicker"))}</div>
-            <div class="pill-group" role="group">${kindPillsHtml}</div>
-          </div>
+          <div class="pill-group" role="group">${kindPillsHtml}</div>
           <div class="secret-selector-search-wrap">
             <input
               id="szDungeonSearch"
@@ -3235,46 +3341,27 @@
             />
           </div>
         </div>
-        <div id="szDungeonGridMount" class="secret-dungeon-grid">
+        <div id="szDungeonGridMount" class="secret-dungeon-grid" data-card-count="${szFilteredCount}">
           ${renderSecretDungeonCardsHtml(zones, activeZone.key, szState)}
         </div>
       </section>
 
-      <section class="secret-hero-banner">
-        <div class="secret-hero-left">
-          <img
-            class="secret-boss-portrait"
-            src="${esc(activeZone.boss_avatar)}"
-            alt="${esc(t(activeZone.short_name))}"
-            style="cursor:pointer;"
-            data-open-heroid="${activeZone.boss_heroid}"
-            title="${esc(ui("clickHeroHint"))}"
-          />
-          <div>
-            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
-              <span class="section-kicker" style="margin:0;">${esc(bannerKicker)}</span>
-              <span class="tag ${isBlitzZone ? "tag-vermilion" : "tag-gold"}">${esc(
-                isBlitzZone ? ui("secretTagBlitz") : ui("secretTagSpeed")
-              )}</span>
-              <span class="tag tag-jade">${esc(ui("secretGlobalBadge"))}</span>
-              <span class="tag">${esc(t(activeZone.gimmick_tag))}</span>
-            </div>
-            <h2 class="secret-hero-title">${esc(t(activeZone.title))}</h2>
-            <p class="secret-hero-desc">${esc(t(activeZone.desc))}</p>
-          </div>
-        </div>
-      </section>
+      ${
+        modes.length > 1
+          ? `<section style="margin-bottom:12px;">
+               <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
+             </section>`
+          : ""
+      }
 
-      <section style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("secretModeKicker"))}</div>
-        <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
-      </section>
-
-      <section class="buff-stepper-panel" style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(ui("secretStageKicker"))}</div>
-        <div class="secret-stage-row">${stageTabsHtml}</div>
-        <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
-      </section>
+      ${
+        activeMode.stages.length > 1
+          ? `<section class="buff-stepper-panel is-compact" style="margin-bottom:12px;">
+               <div class="secret-stage-row">${stageTabsHtml}</div>
+               <div class="buff-mechanic-banner" style="margin-top:8px;">${esc(t(activeStage.mechanic_note))}</div>
+             </section>`
+          : ""
+      }
 
       <section class="formation-card">
         <div class="formation-header">
@@ -3389,6 +3476,12 @@
       STATE.secretZoneState.q = e.target.value;
       const mount = container.querySelector("#szDungeonGridMount");
       if (mount) {
+        const nextCnt = zones.filter((z) => {
+          if (STATE.secretZoneState.kindFilter !== "all" && z.kind !== STATE.secretZoneState.kindFilter) return false;
+          if (STATE.secretZoneState.q && !matchesSecretZoneQuery(z, STATE.secretZoneState.q)) return false;
+          return true;
+        }).length;
+        mount.dataset.cardCount = String(nextCnt);
         mount.innerHTML = renderSecretDungeonCardsHtml(zones, activeZone.key, STATE.secretZoneState);
         bindZoneButtons(mount);
       }
@@ -4110,60 +4203,35 @@
             ${renderRiftMapNodeCard(eliteModeObj)}
           </div>
         </div>
-
-        <div class="rift-serpent-footer">
-          <span class="rift-vertical-talisman is-minion">${esc(ui("riftTagMinionShort"))}</span>
-          <img class="rift-serpent-icon" src="/assets/rift/ingame_serpent.png" alt="" loading="lazy" />
-          <div class="rift-serpent-copy">
-            <div class="rift-serpent-title">${esc(ui("riftSerpentBarTitle"))}</div>
-            <div class="rift-serpent-desc">${esc(ui("riftSerpentBarDesc"))}</div>
-          </div>
-        </div>
       </section>`
       : `
       ${
         modes.length > 1
           ? `<section style="margin-bottom:12px;">
-               <div class="section-kicker" style="margin-bottom:8px;">${esc(modeKicker)}</div>
                <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
              </section>`
           : ""
       }
       ${
         activeMode.stages.length > 1
-          ? `<section class="buff-stepper-panel" style="margin-bottom:12px;">
-               <div class="section-kicker" style="margin-bottom:8px;">${esc(stageKicker)}</div>
+          ? `<section class="buff-stepper-panel is-compact" style="margin-bottom:12px;">
                <div class="secret-stage-row">${stageTabsHtml}</div>
-               <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
+               <div class="buff-mechanic-banner" style="margin-top:8px;">${esc(t(activeStage.mechanic_note))}</div>
              </section>`
           : ""
       }`;
 
-    const riftFormationTargetCalloutHtml = isRiftView
-      ? `
+    const riftFormationTargetCalloutHtml =
+      isRiftView && activeMode.stages.length > 1
+        ? `
         <div class="rift-target-callout">
-          <div class="rift-target-callout-top">
-            <img class="rift-target-totem" src="${esc(activeRegion.boss_avatar)}" alt="${esc(t(activeRegion.short_name))}" />
-            <div class="rift-target-copy">
-              <div class="rift-target-kicker">${esc(ui("riftTargetBannerPrefix"))}</div>
-              <div class="rift-target-headline">
-                <span>${esc(t(activeMode.title))}</span>
-                ${activeMode.quota_badge ? `<span class="tag tag-gold mono">${esc(t(activeMode.quota_badge))}</span>` : ""}
-                ${activeMode.hp_badge ? `<span class="tag mono">${esc(t(activeMode.hp_badge))}</span>` : ""}
-              </div>
-            </div>
+          <div class="rift-roster-switcher">
+            <span class="rift-roster-label">${esc(ui("riftPickRosterLabel"))}</span>
+            <div class="secret-stage-row">${stageTabsHtml}</div>
           </div>
-          ${
-            activeMode.stages.length > 1
-              ? `<div class="rift-roster-switcher">
-                   <span class="rift-roster-label">${esc(ui("riftPickRosterLabel"))}</span>
-                   <div class="secret-stage-row">${stageTabsHtml}</div>
-                 </div>`
-              : ""
-          }
           <div class="buff-mechanic-banner" style="margin-top:8px;">${esc(t(activeStage.mechanic_note))}</div>
         </div>`
-      : "";
+        : "";
 
     const filteredNow = getFilteredGuildEntries(entries, ghState);
     const hideRiftTopCards = isRiftView && !String(ghState.q || "").trim();
@@ -4171,10 +4239,7 @@
     container.innerHTML = `
       <section class="secret-zone-selector-panel ${hideRiftTopCards ? "is-compact-toolbar" : ""}">
         <div class="secret-selector-toolbar" style="${hideRiftTopCards ? "margin-bottom:0;" : ""}">
-          <div>
-            <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("guildSelectKicker"))}</div>
-            <div class="pill-group" role="group">${groupPillsHtml}</div>
-          </div>
+          <div class="pill-group" role="group">${groupPillsHtml}</div>
           <div class="secret-selector-search-wrap">
             <input
               id="guildUnifiedSearch"
@@ -4976,17 +5041,6 @@
     const soulOptions = STATE.hub.souls.map((s) => ({ id: s.soul_id, label: t(s.name) }));
 
     container.innerHTML = `
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">${esc(ui("builderKicker"))}</div>
-          <h2 class="section-title">${esc(ui("builderTitle"))}</h2>
-        </div>
-        <button type="button" class="btn btn-primary" id="btnExportBuildSheet">
-          ${ICONS.copy}
-          <span>${esc(ui("builderExportBtn"))}</span>
-        </button>
-      </div>
-
       <div class="filter-toolbar">
         <div class="pill-group" role="group">
           <button type="button" class="filter-pill ${!isSix ? "active" : ""}" data-builder-size="5">${esc(ui("builderSize5Btn"))}</button>
@@ -4994,15 +5048,18 @@
         </div>
 
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;">
-          <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">${esc(ui("builderLoadPresetLabel"))}</span>
-          <select id="builderPresetSelect" class="builder-select" style="max-width:340px;">
+          <select id="builderPresetSelect" class="builder-select" style="max-width:320px;">
             <option value="">${esc(ui("builderSelectPreset"))}</option>
             ${presets.map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}
           </select>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:6px;">
             <span style="font-size:12.5px;color:var(--text-secondary);white-space:nowrap;">${esc(ui("builderOnmyojiName"))}:</span>
-            <input type="number" id="builderOnmSpd" class="builder-input mono" style="width:82px;" min="100" max="300" value="${STATE.builderOnmyojiSpd}" />
+            <input type="number" id="builderOnmSpd" class="builder-input mono" style="width:76px;" min="100" max="300" value="${STATE.builderOnmyojiSpd}" />
           </div>
+          <button type="button" class="btn btn-primary" id="btnExportBuildSheet">
+            ${ICONS.copy}
+            <span>${esc(ui("builderExportBtn"))}</span>
+          </button>
         </div>
       </div>
 
@@ -8171,25 +8228,7 @@
     }
 
     const bannerHtml = `
-      <section class="shard-hero-banner">
-        <div class="shard-banner-left">
-          <div class="shard-torii-badge">
-            <img src="/assets/icons/guild_icon.png" alt="" />
-          </div>
-          <div class="shard-banner-copy">
-            <span class="section-kicker">${esc(ui("shardBannerKicker"))}</span>
-            <h2 class="shard-banner-title">${esc(ui("shardBannerTitle"))}</h2>
-            <p class="shard-banner-desc">${esc(ui("shardBannerDesc"))}</p>
-          </div>
-        </div>
-        <div class="shard-banner-actions">
-          <button type="button" id="btnOpenPostShardModal" class="btn btn-primary">
-            <span>${esc(ui("shardPostBtn"))}</span>
-          </button>
-        </div>
-      </section>
-
-      <div class="shard-subtabs-bar">
+      <div class="shard-subtabs-bar shard-command-bar">
         <div class="pill-group">
           <button type="button" class="filter-pill ${sf.subtab === "board" ? "active" : ""}" data-shard-tab="board">
             ${esc(ui("shardTabBoard"))}
@@ -8202,6 +8241,9 @@
             ${esc(ui("shardTabVault"))}
           </button>
         </div>
+        <button type="button" id="btnOpenPostShardModal" class="btn btn-primary">
+          <span>${esc(ui("shardPostBtn"))}</span>
+        </button>
       </div>
     `;
 
@@ -9566,7 +9608,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270102_v12";
+  const HUB_BUNDLE_VERSION = "20270103_v13";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
@@ -9783,10 +9825,6 @@
     renderChrome();
     renderViewport();
     renderTelemetry();
-
-    if (!localStorage.getItem("onmyoji_welcome_v1")) {
-      openWelcomeModal();
-    }
 
     setInterval(renderTelemetry, 1000);
     setInterval(() => {
