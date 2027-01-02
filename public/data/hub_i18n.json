@@ -9354,6 +9354,10 @@
               "orig_bilibili_url": "https://www.bilibili.com/video/BV16Fy6z6Ew4/",
               "drive_id": "1vUvrEMkSI4o0aAm9cHOUVhEmvXQTE1RM",
               "drive_preview_url": "https://drive.google.com/file/d/1vUvrEMkSI4o0aAm9cHOUVhEmvXQTE1RM/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV16Fy6z6Ew4_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV16Fy6z6Ew4_720p.mp4"
+              },
               "video_synopsis": {
                 "vi": "Fujiwara mang Cầm Nguyệt Tề Minh + Thần Điểu Kinh Huyền (bắt buộc THÁO nội tại Điều Luật Nhuận Tâm!). Lưu ý chỉ số: cả Kannazuki, Shokurei và SP Momiji đều phải có Tấn Công cao hơn Himiko để đầu trận Himiko không kéo nhầm.",
                 "en": "Fujiwara equips Moontune Resonance + Sonic Featherstring (MUST UNEQUIP passive Harmonious Tuning!). Stat rule: Kannazuki, Shokurei, and SP Momiji must all have higher ATK than Himiko so Himiko never pulls the wrong unit.",

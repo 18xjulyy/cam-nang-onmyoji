@@ -499,8 +499,13 @@
       welcomeDetailBtn: "Xem lời chào",
       welcomeEnterBtn: "Bắt đầu khám phá",
       gpOrigHdBadge: "Video HD Gốc",
-      gpSourceBiliBtn: "Nguồn phát: Bilibili HD Gốc",
-      gpSourceDriveBtn: "Nguồn phát: Drive HD Gốc",
+      gpSourceNativeBtn: "Nguồn phát: Trình phát HD Web",
+      gpSourceBiliBtn: "Dự phòng: Bilibili",
+      gpSourceDriveBtn: "Dự phòng: Google Drive",
+      gpQualityLabel: "Độ phân giải:",
+      gpLiveSubOnBtn: "Phụ đề nổi: Bật",
+      gpLiveSubOffBtn: "Phụ đề nổi: Tắt",
+      gpSpeedPrefix: "Tốc độ:",
       gpSynopsisKicker: "LƯU Ý CỐT LÕI & CHỐNG LỖI THAO TÁC",
       gpTranscriptKicker: "PHỤ ĐỀ & THAO TÁC THEO GIÂY (BẤM ĐỂ TUA)",
       gpFullscreenBtn: "Toàn màn hình",
@@ -962,8 +967,13 @@
       welcomeDetailBtn: "Read Notice",
       welcomeEnterBtn: "Start Exploring",
       gpOrigHdBadge: "Original HD Video",
-      gpSourceBiliBtn: "Source: Original Bilibili HD",
-      gpSourceDriveBtn: "Source: Clean Google Drive HD",
+      gpSourceNativeBtn: "Source: Web HD Player",
+      gpSourceBiliBtn: "Backup: Bilibili",
+      gpSourceDriveBtn: "Backup: Google Drive",
+      gpQualityLabel: "Quality:",
+      gpLiveSubOnBtn: "Overlay Sub: On",
+      gpLiveSubOffBtn: "Overlay Sub: Off",
+      gpSpeedPrefix: "Speed:",
       gpSynopsisKicker: "CORE MECHANIC & ANTI-FAIL RULES",
       gpTranscriptKicker: "TIMESTAMPED ACTIONS & SUBTITLES (CLICK TO SEEK)",
       gpFullscreenBtn: "Fullscreen",
@@ -1425,8 +1435,13 @@
       welcomeDetailBtn: "查看公告",
       welcomeEnterBtn: "开始探索",
       gpOrigHdBadge: "原画高清视频",
-      gpSourceBiliBtn: "播放源：B站原画高清",
-      gpSourceDriveBtn: "播放源：云端纯净原画",
+      gpSourceNativeBtn: "播放源：网页高清直放",
+      gpSourceBiliBtn: "备用源：B站内嵌",
+      gpSourceDriveBtn: "备用源：云端原画",
+      gpQualityLabel: "清晰度：",
+      gpLiveSubOnBtn: "悬浮字幕：开",
+      gpLiveSubOffBtn: "悬浮字幕：关",
+      gpSpeedPrefix: "倍速：",
       gpSynopsisKicker: "核心机制与防翻车要点",
       gpTranscriptKicker: "按秒实战操作与字幕（点击跳转）",
       gpFullscreenBtn: "全屏观看",
@@ -1502,6 +1517,10 @@
     videoWide: false,
     gpVideoSourceByBvid: {},
     gpActiveCueByBvid: {},
+    gpPendingSeekByBvid: {},
+    gpVideoQuality: localStorage.getItem("onmyoji_gp_quality") || "1080p",
+    gpLiveSubOn: localStorage.getItem("onmyoji_gp_livesub") !== "0",
+    gpPlaybackRate: 1,
     view: "overview",
     selectedBossKey: null,
     selectedBuffKeyByBoss: {},
@@ -2169,8 +2188,20 @@
 
     // Two-Column Untouched HD Video + Side-by-Side Timestamped Action/Subtitle Theater
     if (subs.length > 0 && bvid) {
-      const srcMode = STATE.gpVideoSourceByBvid[bvid] || "bili";
-      const useDrive = srcMode === "drive" && hasTeamDrive;
+      const streams =
+        team?.video_streams && (team.video_streams["1080p"] || team.video_streams["720p"])
+          ? team.video_streams
+          : null;
+      const defaultMode = streams ? "native" : "bili";
+      const srcMode = STATE.gpVideoSourceByBvid[bvid] || defaultMode;
+      const useNative = Boolean(streams && srcMode === "native");
+      const useDrive = !useNative && srcMode === "drive" && hasTeamDrive;
+      const has1080 = Boolean(streams && streams["1080p"]);
+      const has720 = Boolean(streams && streams["720p"]);
+      const activeQuality =
+        STATE.gpVideoQuality === "720p" && has720 ? "720p" : has1080 ? "1080p" : "720p";
+      const activeStreamUrl = useNative ? streams[activeQuality] || streams["1080p"] || streams["720p"] : "";
+
       const activeIdx = Number.isInteger(STATE.gpActiveCueByBvid[bvid]) ? STATE.gpActiveCueByBvid[bvid] : -1;
       const seekSec = activeIdx >= 0 && subs[activeIdx] ? Math.max(0, Math.floor(Number(subs[activeIdx].start) || 0)) : 0;
       const biliEmbedUrl = `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
@@ -2181,6 +2212,12 @@
         : "";
       const finalEmbedUrl = useDrive ? driveEmbedUrl : biliEmbedUrl;
       const synopsisText = team.video_synopsis ? t(team.video_synopsis) : "";
+      const sourceBtnLabel = useNative
+        ? ui("gpSourceNativeBtn")
+        : useDrive
+          ? ui("gpSourceDriveBtn")
+          : ui("gpSourceBiliBtn");
+      const posterAttr = team?.cover_url ? ` poster="${esc(team.cover_url)}"` : "";
 
       if (STATE.videoCollapsed) {
         return `
@@ -2217,20 +2254,55 @@
         <div class="gp-theater-card" data-gp-bvid="${esc(bvid)}">
           <div class="gp-theater-left">
             <div id="gpVideoStageWrap" class="gp-video-stage">
-              <iframe
-                id="gpActiveIframe"
-                class="bili-embed-frame"
-                src="${esc(finalEmbedUrl)}"
-                scrolling="no"
-                frameborder="0"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowfullscreen="true"
-              ></iframe>
+              ${
+                useNative
+                  ? `<video
+                       id="gpNativeVideo"
+                       class="cg-native-video"
+                       controls
+                       playsinline
+                       preload="metadata"${posterAttr}
+                       src="${esc(activeStreamUrl)}"
+                     ></video>
+                     <div id="gpQualityHudBadge" class="gp-quality-hud-badge">${esc(
+                       activeQuality === "1080p" ? "1080p HD" : "720p HD"
+                     )}</div>
+                     <div id="gpLiveSubOverlay" class="cg-live-sub-overlay"></div>`
+                  : `<iframe
+                       id="gpActiveIframe"
+                       class="bili-embed-frame"
+                       src="${esc(finalEmbedUrl)}"
+                       scrolling="no"
+                       frameborder="0"
+                       allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                       allowfullscreen="true"
+                     ></iframe>`
+              }
             </div>
             <div class="gp-controls-bar">
               <div class="gp-controls-row">
-                <div class="video-credit-meta">
+                <div class="video-credit-meta" style="flex-wrap:wrap;">
                   <span class="tag tag-jade">${esc(ui("gpOrigHdBadge"))}</span>
+                  ${
+                    useNative && (has1080 || has720)
+                      ? `<div class="gp-quality-segmented" role="group" aria-label="${esc(ui("gpQualityLabel"))}">
+                           ${
+                             has1080
+                               ? `<button type="button" class="gp-q-btn ${
+                                   activeQuality === "1080p" ? "is-active" : ""
+                                 }" data-gp-quality="1080p">1080p HD</button>`
+                               : ""
+                           }
+                           ${
+                             has720
+                               ? `<button type="button" class="gp-q-btn ${
+                                   activeQuality === "720p" ? "is-active" : ""
+                                 }" data-gp-quality="720p">720p</button>`
+                               : ""
+                           }
+                         </div>`
+                      : ""
+                  }
                   ${
                     authorDisplay
                       ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
@@ -2241,10 +2313,22 @@
                 </div>
                 <div class="video-stage-controls" style="flex-wrap:wrap;">
                   ${
-                    hasTeamDrive
-                      ? `<button type="button" class="btn btn-xs ${!useDrive ? "btn-primary" : ""}" id="btnToggleGpSource">
+                    useNative
+                      ? `<button type="button" class="btn btn-xs ${
+                          STATE.gpLiveSubOn ? "btn-primary" : ""
+                        }" id="btnToggleGpLiveSub">
+                           <span>${esc(STATE.gpLiveSubOn ? ui("gpLiveSubOnBtn") : ui("gpLiveSubOffBtn"))}</span>
+                         </button>
+                         <button type="button" class="btn btn-xs" id="btnCycleGpSpeed">
+                           <span>${esc(ui("gpSpeedPrefix"))} ${esc(String(STATE.gpPlaybackRate || 1))}x</span>
+                         </button>`
+                      : ""
+                  }
+                  ${
+                    streams || hasTeamDrive
+                      ? `<button type="button" class="btn btn-xs ${useNative ? "btn-primary" : ""}" id="btnToggleGpSource">
                            ${ICONS.video}
-                           <span>${esc(useDrive ? ui("gpSourceDriveBtn") : ui("gpSourceBiliBtn"))}</span>
+                           <span>${esc(sourceBtnLabel)}</span>
                          </button>`
                       : ""
                   }
@@ -2370,6 +2454,191 @@
 
   function bindGameplayVideoTheaterEvents(container, team, rerenderFn) {
     const bvid = team?.bvid || "";
+    const subs = Array.isArray(team?.video_subtitles) ? team.video_subtitles : [];
+    const streams =
+      team?.video_streams && (team.video_streams["1080p"] || team.video_streams["720p"])
+        ? team.video_streams
+        : null;
+    const hasTeamDrive = Boolean(team?.drive_id || team?.drive_preview_url);
+    const videoEl = container.querySelector("#gpNativeVideo");
+    const overlayEl = container.querySelector("#gpLiveSubOverlay");
+    const transcriptBox = container.querySelector("#gpTranscriptBox");
+
+    function updateActiveCueUi(idx, showOverlayForce = false, curTime = null) {
+      if (bvid) {
+        STATE.gpActiveCueByBvid[bvid] = idx;
+      }
+      const rows = container.querySelectorAll("[data-gp-sub-idx]");
+      let activeRow = null;
+      rows.forEach((b) => {
+        const bIdx = Number(b.dataset.gpSubIdx);
+        const match = bIdx === idx;
+        b.classList.toggle("is-active", match);
+        if (match) activeRow = b;
+      });
+      if (activeRow && transcriptBox) {
+        const rowTop = activeRow.offsetTop - transcriptBox.offsetTop;
+        const targetScroll = rowTop - transcriptBox.clientHeight / 2 + activeRow.clientHeight / 2;
+        transcriptBox.scrollTo({
+          top: Math.max(0, targetScroll),
+          behavior: "smooth",
+        });
+      }
+      if (overlayEl) {
+        if (!STATE.gpLiveSubOn || idx < 0 || !subs[idx]) {
+          overlayEl.textContent = "";
+          overlayEl.classList.remove("is-visible");
+          return;
+        }
+        const seg = subs[idx];
+        const segStart = Number(seg.start) || 0;
+        const nextStart = subs[idx + 1] ? Number(subs[idx + 1].start) || segStart + 15 : segStart + 16;
+        const maxEnd = Math.min(nextStart - 0.15, segStart + 16);
+        const withinOverlayWindow = showOverlayForce || curTime === null || (curTime >= segStart && curTime <= maxEnd);
+        if (!withinOverlayWindow) {
+          overlayEl.textContent = "";
+          overlayEl.classList.remove("is-visible");
+          return;
+        }
+        const tagTxt = seg.tag ? t(seg.tag) : "";
+        const lineTxt = seg[STATE.lang] || seg.vi || seg.en || "";
+        overlayEl.textContent = tagTxt ? `[${tagTxt}] ${lineTxt}` : lineTxt;
+        overlayEl.classList.add("is-visible");
+      }
+    }
+
+    if (videoEl) {
+      if (STATE.gpPlaybackRate && STATE.gpPlaybackRate !== 1) {
+        videoEl.playbackRate = STATE.gpPlaybackRate;
+      }
+
+      const pendingSeek = bvid && Number.isFinite(STATE.gpPendingSeekByBvid[bvid]) ? STATE.gpPendingSeekByBvid[bvid] : null;
+      if (pendingSeek !== null) {
+        delete STATE.gpPendingSeekByBvid[bvid];
+        const applyPending = () => {
+          videoEl.removeEventListener("loadedmetadata", applyPending);
+          try {
+            videoEl.currentTime = pendingSeek;
+          } catch {}
+          videoEl.play().catch(() => {});
+        };
+        if (videoEl.readyState >= 1) {
+          applyPending();
+        } else {
+          videoEl.addEventListener("loadedmetadata", applyPending);
+        }
+      }
+
+      let lastSyncedIdx = Number.isInteger(STATE.gpActiveCueByBvid[bvid]) ? STATE.gpActiveCueByBvid[bvid] : -1;
+      const syncFromVideoTime = () => {
+        if (!subs.length) return;
+        const cur = Number(videoEl.currentTime) || 0;
+        let foundIdx = -1;
+        for (let i = 0; i < subs.length; i += 1) {
+          const s = Number(subs[i].start) || 0;
+          if (cur + 0.12 >= s) {
+            foundIdx = i;
+          } else {
+            break;
+          }
+        }
+        if (foundIdx !== lastSyncedIdx) {
+          lastSyncedIdx = foundIdx;
+          updateActiveCueUi(foundIdx, false, cur);
+        } else if (overlayEl) {
+          if (!STATE.gpLiveSubOn || foundIdx < 0 || !subs[foundIdx]) {
+            overlayEl.classList.remove("is-visible");
+          } else {
+            const seg = subs[foundIdx];
+            const segStart = Number(seg.start) || 0;
+            const nextStart = subs[foundIdx + 1] ? Number(subs[foundIdx + 1].start) || segStart + 15 : segStart + 16;
+            const maxEnd = Math.min(nextStart - 0.15, segStart + 16);
+            if (cur >= segStart && cur <= maxEnd) {
+              const tagTxt = seg.tag ? t(seg.tag) : "";
+              const lineTxt = seg[STATE.lang] || seg.vi || seg.en || "";
+              overlayEl.textContent = tagTxt ? `[${tagTxt}] ${lineTxt}` : lineTxt;
+              overlayEl.classList.add("is-visible");
+            } else {
+              overlayEl.classList.remove("is-visible");
+            }
+          }
+        }
+      };
+
+      videoEl.addEventListener("timeupdate", syncFromVideoTime);
+      videoEl.addEventListener("seeked", syncFromVideoTime);
+    }
+
+    // In-place 1080p HD <-> 720p quality switcher (0 external redirect)
+    container.querySelectorAll("[data-gp-quality]").forEach((qBtn) => {
+      qBtn.addEventListener("click", () => {
+        const nextQ = qBtn.dataset.gpQuality;
+        if (!nextQ || !streams || !streams[nextQ]) return;
+        STATE.gpVideoQuality = nextQ;
+        try {
+          localStorage.setItem("onmyoji_gp_quality", nextQ);
+        } catch {}
+        container.querySelectorAll("[data-gp-quality]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.gpQuality === nextQ)
+        );
+        const badge = container.querySelector("#gpQualityHudBadge");
+        if (badge) {
+          badge.textContent = nextQ === "1080p" ? "1080p HD" : "720p HD";
+        }
+        if (videoEl && videoEl.getAttribute("src") !== streams[nextQ]) {
+          const savedTime = Number(videoEl.currentTime) || 0;
+          const wasPaused = videoEl.paused;
+          const savedRate = videoEl.playbackRate || STATE.gpPlaybackRate || 1;
+          const onLoaded = () => {
+            videoEl.removeEventListener("loadedmetadata", onLoaded);
+            try {
+              if (savedTime > 0 && Number.isFinite(videoEl.duration)) {
+                videoEl.currentTime = Math.min(savedTime, Math.max(0, videoEl.duration - 0.25));
+              } else if (savedTime > 0) {
+                videoEl.currentTime = savedTime;
+              }
+            } catch {}
+            videoEl.playbackRate = savedRate;
+            if (!wasPaused) {
+              videoEl.play().catch(() => {});
+            }
+          };
+          videoEl.addEventListener("loadedmetadata", onLoaded);
+          videoEl.src = streams[nextQ];
+          videoEl.load();
+        }
+      });
+    });
+
+    container.querySelector("#btnToggleGpLiveSub")?.addEventListener("click", (e) => {
+      STATE.gpLiveSubOn = !STATE.gpLiveSubOn;
+      try {
+        localStorage.setItem("onmyoji_gp_livesub", STATE.gpLiveSubOn ? "1" : "0");
+      } catch {}
+      const btnEl = e.currentTarget;
+      btnEl.classList.toggle("btn-primary", STATE.gpLiveSubOn);
+      const span = btnEl.querySelector("span");
+      if (span) {
+        span.textContent = STATE.gpLiveSubOn ? ui("gpLiveSubOnBtn") : ui("gpLiveSubOffBtn");
+      }
+      const curIdx = bvid && Number.isInteger(STATE.gpActiveCueByBvid[bvid]) ? STATE.gpActiveCueByBvid[bvid] : -1;
+      updateActiveCueUi(curIdx, true, videoEl ? Number(videoEl.currentTime) || 0 : null);
+    });
+
+    container.querySelector("#btnCycleGpSpeed")?.addEventListener("click", (e) => {
+      const rates = [1, 1.25, 1.5, 2, 0.75];
+      const curIdx = rates.indexOf(Number(STATE.gpPlaybackRate) || 1);
+      const nextRate = rates[(curIdx + 1) % rates.length];
+      STATE.gpPlaybackRate = nextRate;
+      if (videoEl) {
+        videoEl.playbackRate = nextRate;
+      }
+      const span = e.currentTarget.querySelector("span");
+      if (span) {
+        span.textContent = `${ui("gpSpeedPrefix")} ${nextRate}x`;
+      }
+    });
+
     container.querySelector("#btnToggleVideoWide")?.addEventListener("click", () => {
       STATE.videoWide = !STATE.videoWide;
       rerenderFn();
@@ -2380,8 +2649,14 @@
     });
     container.querySelector("#btnToggleGpSource")?.addEventListener("click", () => {
       if (!bvid) return;
-      const cur = STATE.gpVideoSourceByBvid[bvid] || "bili";
-      STATE.gpVideoSourceByBvid[bvid] = cur === "bili" ? "drive" : "bili";
+      const modes = [];
+      if (streams) modes.push("native");
+      if (hasTeamDrive) modes.push("drive");
+      modes.push("bili");
+      const defaultMode = streams ? "native" : "bili";
+      const cur = STATE.gpVideoSourceByBvid[bvid] || defaultMode;
+      const curPos = Math.max(0, modes.indexOf(cur));
+      STATE.gpVideoSourceByBvid[bvid] = modes[(curPos + 1) % modes.length];
       rerenderFn();
     });
     container.querySelector("#btnGpFullscreen")?.addEventListener("click", () => {
@@ -2399,14 +2674,40 @@
         const idx = Number(btn.dataset.gpSubIdx) || 0;
         const sec = Math.max(0, Math.floor(Number(btn.dataset.gpSubStart) || 0));
         STATE.gpActiveCueByBvid[bvid] = idx;
+
+        if (streams) {
+          if ((STATE.gpVideoSourceByBvid[bvid] || "native") !== "native") {
+            STATE.gpVideoSourceByBvid[bvid] = "native";
+            STATE.gpPendingSeekByBvid[bvid] = sec;
+            rerenderFn();
+            return;
+          }
+          if (videoEl) {
+            updateActiveCueUi(idx, true, sec);
+            const seekNow = () => {
+              videoEl.removeEventListener("loadedmetadata", seekNow);
+              try {
+                videoEl.currentTime = sec;
+              } catch {}
+              videoEl.play().catch(() => {});
+            };
+            if (videoEl.readyState >= 1) {
+              seekNow();
+            } else {
+              videoEl.addEventListener("loadedmetadata", seekNow);
+              videoEl.load();
+            }
+            return;
+          }
+        }
+
         const wasDrive = STATE.gpVideoSourceByBvid[bvid] === "drive";
         STATE.gpVideoSourceByBvid[bvid] = "bili";
         if (wasDrive) {
           rerenderFn();
           return;
         }
-        container.querySelectorAll("[data-gp-sub-idx]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
+        updateActiveCueUi(idx, true, sec);
         const iframe = container.querySelector("#gpActiveIframe");
         if (iframe) {
           iframe.src = `https://player.bilibili.com/player.html?isOutside=true&bvid=${encodeURIComponent(
@@ -9331,7 +9632,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270102_v3";
+  const HUB_BUNDLE_VERSION = "20270102_v4";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
