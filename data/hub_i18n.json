@@ -7585,7 +7585,172 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1EP1xzvE2F/",
               "drive_id": "1LPeo0iaSjrA2eTZGK3byIoptqlOrg9K2",
-              "drive_preview_url": "https://drive.google.com/file/d/1LPeo0iaSjrA2eTZGK3byIoptqlOrg9K2/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1LPeo0iaSjrA2eTZGK3byIoptqlOrg9K2/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1EP1xzvE2F_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1EP1xzvE2F_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Đội hình 298M+ Top 1 Cực Địa Chấn Niệm (Biến Dị • Đấu Hồn) dùng Sasori chưa thức tỉnh 99–100 tốc để tiết kiệm hành động: đầu trận Himiko kéo bản thân rồi khóa Đánh Thường, SP Kinnara quét tượng cá STCM, Sasori cắm độc rồi khóa Đánh Thường. Khi SP Kinnara đủ 4 tầng ấn Hủy Diệt, Kannazuki bật Yêu Thuật kéo SP Kinnara, Izanami nhồi 3 lần Chiêu 2 cho SP Kinnara hứng cầu sáng kích hoạt Khế Linh Soul Edge của Fujiwara!",
+                "en": "298M+ Rank #1 Ultra Namazu (Mutation: Combat Spirit) featuring 99–100 SPD unawakened Sasori to minimize animation turns: Himiko self-pulls once then locks Basic ATK, SP Kinnara clears the CRIT DMG fish totem, and Sasori casts Skill 3 then locks Basic ATK. Once SP Kinnara hits 4 Ruin marks, Kannazuki switches to Skill on SP Kinnara while Izanami feeds 3 Skill 2 turns so SP Kinnara tanks the light orbs and triggers Fujiwara's Soul Edge Bondling!",
+                "zh": "极地震鲶【斗魂】2.98亿登顶不觉醒蝎女流程：开局卑弥呼2拉自己后锁普攻，SP紧那罗开大收掉爆伤海坊主，99速不觉醒蝎女开大后锁普攻省时间；SP紧那罗叠满4层毁灭印记后神无月切妖术绿标SP紧，伊邪那美连给3次二技能配合BOSS吐光球提前打出藤原道长薙魂增伤！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 7,
+                  "tag": {
+                    "vi": "Đội Hình Đấu Hồn • Sasori Chưa Thức Tỉnh",
+                    "en": "Combat Spirit • Unawakened Sasori",
+                    "zh": "斗魂词条 · 不觉醒蝎女"
+                  },
+                  "vi": "Đội hình Cực Địa Chấn Niệm dùng Sasori chưa thức tỉnh (tốc 99–100 tiết kiệm lượt hơn Sakuya), áp dụng tốt cho cả Đấu Hồn, Cuồng Phong và Chú Thuật.",
+                  "en": "Ultra Namazu lineup featuring 99–100 SPD unawakened Sasori (fewer wasted turns and stronger Monkey-phase burst than Sakuya), valid for Combat Spirit, Gale, and Incantation.",
+                  "zh": "极地震鲶不觉醒蝎女冲顶阵容（99-100低速比咲耶更省行动时间且猴子阶段伤害更高），通吃斗魂、狂风与咒术词条。"
+                },
+                {
+                  "start": 19,
+                  "tag": {
+                    "vi": "Mở Màn • Himiko Tự Kéo & Khóa Đánh Thường",
+                    "en": "Opener • Himiko Self-Pull & Basic ATK",
+                    "zh": "开局 · 卑2自己后锁普攻"
+                  },
+                  "vi": "Mở màn: Himiko dùng Chiêu 2 kéo chính mình rồi khóa Đánh Thường; Izanami và Kannazuki khóa Đánh Thường, các vị trí còn lại để Yêu Thuật.",
+                  "en": "Opener: Himiko casts Skill 2 on herself then locks Basic ATK; Izanami and Kannazuki lock Basic ATK while everyone else uses Skills.",
+                  "zh": "开局操作：卑弥呼2技能拉自己后锁普攻，伊邪那美与神无月锁普攻，其余单位保持妖术。"
+                },
+                {
+                  "start": 26,
+                  "tag": {
+                    "vi": "Hạ Tượng Cá STCM • Sasori Cắm Độc",
+                    "en": "Clear CRIT DMG Totem • Sasori S3",
+                    "zh": "收爆伤鱼头 · 蝎女开大锁普"
+                  },
+                  "vi": "SP Kinnara tung đại chiêu dọn gọn tượng cá tăng STCM; Sasori tung Chiêu 3 cắm độc vào Boss rồi khóa Đánh Thường xuyên suốt trận.",
+                  "en": "SP Kinnara casts Skill 3 to clear the CRIT DMG fish totem; Sasori casts Skill 3 onto Namazu then locks Basic ATK for the rest of the run.",
+                  "zh": "SP紧那罗开大收掉爆伤鱼头，不觉醒蝎女开3技能挂毒后全程锁普攻。"
+                },
+                {
+                  "start": 38,
+                  "tag": {
+                    "vi": "Treo Máy Đợi 4 Tầng Ấn Hủy Diệt",
+                    "en": "Wait for 4 Ruin Mark Stacks",
+                    "zh": "挂机等SP紧4层毁灭印记"
+                  },
+                  "vi": "Giữ nguyên Tự Động chờ Izanami tích đủ 4 tầng ấn Hủy Diệt lên người SP Kinnara. Lưu ý Fujiwara tối thiểu cấp 57 + Ngự Linh 40, bắt buộc tháo nội tại Điều Luật Nhuận Tâm.",
+                  "en": "Stay on Auto until SP Kinnara accumulates 4 stacks of Izanami's Ruin mark. Note: Fujiwara requires Lv.57+ with Lv.40 Totem and must unequip his healing passive.",
+                  "zh": "挂机等待SP紧那罗叠满4层毁灭印记；注意藤原道长最低57级+40级御灵，且务必卸载被动“调律润心”。"
+                },
+                {
+                  "start": 51,
+                  "tag": {
+                    "vi": "Đủ 4 Tầng Ấn • Bật Yêu Thuật Kéo SP Kinnara",
+                    "en": "4 Stacks Ready • Switch to Skill Pulls",
+                    "zh": "满4层印记 · 切妖术绿标紧"
+                  },
+                  "vi": "Ngay khi SP Kinnara đủ 4 tầng ấn: chuyển Kannazuki về Yêu Thuật và đặt Dấu Xanh vào SP Kinnara; vòng kế tiếp khóa Chiêu 2 cho cả Himiko và Izanami.",
+                  "en": "Once SP Kinnara reaches 4 stacks: switch Kannazuki back to Skill and Green-Mark SP Kinnara; on the next cycle lock Skill 2 on both Himiko and Izanami.",
+                  "zh": "SP紧满4层印记后：神无月切回妖术并绿标SP紧那罗，卑弥呼与伊邪那美下一轮锁2技能。"
+                },
+                {
+                  "start": 64,
+                  "tag": {
+                    "vi": "Izanami Nhồi 3 Lần Chiêu 2 Cho SP Kinnara",
+                    "en": "Izanami Feeds 3x Skill 2 to SP Kinnara",
+                    "zh": "卑拉美 · 那美连给紧3次二"
+                  },
+                  "vi": "Sau lượt kéo SP Kinnara: chuyển Dấu Xanh sang Izanami để Himiko kéo Izanami rồi tắt Dấu Xanh; Izanami cấp liên tiếp 3 lần Chiêu 2 cho SP Kinnara xong thì khóa lại Đánh Thường.",
+                  "en": "After pulling SP Kinnara: Green-Mark Izanami so Himiko pulls her, then clear Green Mark; let Izanami cast Skill 2 onto SP Kinnara 3 times before locking Basic ATK.",
+                  "zh": "拉完SP紧后改绿标那美→卑弥呼拉那美后取消绿标→那美给SP紧放满3次二技能后锁回普攻。"
+                },
+                {
+                  "start": 70,
+                  "tag": {
+                    "vi": "Fujiwara Thả Cầm Nguyệt Rồi Khóa Chiêu 2",
+                    "en": "Fujiwara Casts Moon Zither & Locks S2",
+                    "zh": "藤原放完琴月齐鸣后锁2"
+                  },
+                  "vi": "Fujiwara tung xong Cầm Nguyệt Tề Minh thì khóa cố định ở Chiêu 2. (Sasori chưa thức tỉnh 4 sao Đồ Phật Máu/Máu/Máu sẽ an toàn không sợ gục sớm).",
+                  "en": "Once Fujiwara finishes casting Moon Zither, lock him on Skill 2. (4-star unawakened Sasori on triple-HP Nuribotoke stays completely safe.)",
+                  "zh": "藤原道长放完琴月齐鸣后锁2技能（4星不觉醒涂佛生生生蝎女即可稳定存活无翻车风险）。"
+                },
+                {
+                  "start": 89,
+                  "tag": {
+                    "vi": "Hứng Cầu Sáng • Kích Hoạt Khế Linh Soul Edge",
+                    "en": "Tank Light Orbs • Proc Soul Edge Boost",
+                    "zh": "吃BOSS光球 · 触发薙魂增伤"
+                  },
+                  "vi": "Lần Chiêu 2 thứ 3 của Izanami rút cạn máu SP Kinnara đúng nhịp Boss phun cầu sáng: Fujiwara lao ra đỡ đòn hộ SP Kinnara, kích hoạt ngay bùa tăng sát thương của Khế Linh Soul Edge!",
+                  "en": "Izanami's 3rd Skill 2 drops SP Kinnara to 1 HP right as Namazu fires light orbs: Fujiwara intercepts the hits for SP Kinnara, triggering the Soul Edge Bondling DMG buff!",
+                  "zh": "那美第三次二技能压血配合BOSS吐光球：SP紧吃球由藤原道长分担伤害，成功提前打出薙魂契灵加成！"
+                },
+                {
+                  "start": 102,
+                  "tag": {
+                    "vi": "Mốc 75% Máu • Giai Đoạn Khỉ Con",
+                    "en": "75% HP • Mischievous Monkey Phase",
+                    "zh": "75%血量 · 猴子阶段处理"
+                  },
+                  "vi": "Máu Boss xuống 75% xuất hiện Khỉ Con: đặt Dấu Xanh SP Kinnara dồn sát thương hạ nhanh Khỉ. Nếu chẳng may SP Kinnara bị Khỉ đá choáng, bật Chiêu 3 của Fujiwara giải khống rồi khóa lại Chiêu 2.",
+                  "en": "At 75% Boss HP the Monkey spawns: keep Green Mark on SP Kinnara to burst it down. If the Monkey stuns SP Kinnara, cast Fujiwara Skill 3 once to cleanse then re-lock Skill 2.",
+                  "zh": "75%血进入猴子阶段：集火秒猴子；若SP紧被猴子踢晕，猴子结束后藤原先切3技能解控再锁回2技能。"
+                },
+                {
+                  "start": 152,
+                  "tag": {
+                    "vi": "Mốc 20% Máu • Cổng Torii & Canh Giữ Lượt",
+                    "en": "20% HP • Torii Gate Turn-Holding",
+                    "zh": "20%血鸟居 · 80%击破卡条"
+                  },
+                  "vi": "Máu Boss xuống 20% xuất hiện Cổng Torii (phá 80% sẽ chuyển pha): canh chuyển sang Thủ Công giữ lượt ở đơn vị đi ngay trước Himiko hoặc SP Kinnara (nếu trên Boss còn ấn Thổ Tri Thù có thể giữ trước lượt Boss).",
+                  "en": "At 20% HP the Torii Gate appears (transitions at 80% break): switch to Manual and hold the turn right before Himiko or SP Kinnara (or right before Namazu if Tsuchigumo mark is active).",
+                  "zh": "20%血出鸟居（击破80%转阶段）：切手动卡在卑弥呼或SP紧前置单位等转阶段（鲶鱼挂着土蜘蛛也可卡BOSS前置单位）。"
+                },
+                {
+                  "start": 177,
+                  "tag": {
+                    "vi": "Hạ Tốc 1x Ở 77% • Đón Boss Rơi Xuống",
+                    "en": "1x Speed at 77% • Catch Boss Landing",
+                    "zh": "切1倍速 · 77%击破切回自动"
+                  },
+                  "vi": "Nếu đơn vị đang giữ lượt là Himiko / Kannazuki / Fujiwara: hạ tốc độ góc trái xuống 1x, khi thanh phá Torii đạt 77% thì bật lại Tự Động, chờ Cá Trê rơi xuống sân rồi bật lại tốc 2x!",
+                  "en": "If holding turn on Himiko, Kannazuki, or Fujiwara: toggle bottom-left speed to 1x, re-enable Auto at 77% Torii break, and switch back to 2x speed once Namazu crashes down!",
+                  "zh": "若卡在卑弥呼/神无月/藤原回合：左下角切1倍速，鸟居77%击破时切回自动，等地震鲶落回场内再切回2倍速！"
+                },
+                {
+                  "start": 190,
+                  "tag": {
+                    "vi": "Pha Cuối • Nổ Ấn Thổ Tri Thù Kết Liễu",
+                    "en": "Final Stretch • Detonate Tsuchigumo",
+                    "zh": "最后阶段 · 那美视情况开大炸土"
+                  },
+                  "vi": "Giai đoạn nước rút sau khi Cá Trê rơi xuống: giữ Tự Động kéo SP Kinnara xả sát thương, cuối trận có thể cho Izanami bật Chiêu 3 kích nổ nốt sát thương Thổ Tri Thù.",
+                  "en": "Final stretch after Namazu lands: keep Auto pulling SP Kinnara, and optionally cast Izanami Skill 3 right at the end to pop remaining Tsuchigumo poison.",
+                  "zh": "最后冲刺阶段：切回自动持续拉SP紧输出，收尾可看情况让伊邪那美开大引爆土蜘蛛伤害。"
+                },
+                {
+                  "start": 203,
+                  "tag": {
+                    "vi": "Tổng Kết Hạng 1 • 298.75M (4500 Điểm)",
+                    "en": "Rank #1 Clear • 298.75M (4500 Pts)",
+                    "zh": "2.98亿第一名4500满分结算"
+                  },
+                  "vi": "Kết thúc trận với 298.75 triệu sát thương — Top 1 toàn phòng, hạng S tuyệt đối 4500 điểm!",
+                  "en": "Battle cleared with 298.75M total damage — Rank #1 finish and a perfect 4500 S-rank score!",
+                  "zh": "最终打出2.987亿总伤害斩获全场第一名，S级4500满分结算！"
+                },
+                {
+                  "start": 209,
+                  "tag": {
+                    "vi": "Bảng Ngự Hồn & Chuẩn Tốc Toàn Đội",
+                    "en": "Full Soul Panels & Speed Tuning",
+                    "zh": "全队御魂面板与配速细节"
+                  },
+                  "vi": "Chuẩn tốc: 204 > Kannazuki (Điệu Bình Hỏa) > 202.5 > 199.9 > Himiko (Điệu Bình Hỏa) > 199.6 > 135 > SP Kinnara (Cuồng Cốt + Thổ Tri Thù) > 133.8 > 119 > Izanami (set lẻ Công cao nhất đội) > 118 > 100 > Sasori chưa thức tỉnh (Đồ Phật Máu/Máu/Máu) > 99.",
+                  "en": "Speed order: 204 > Kannazuki (Tsurubebi) > 202.5 > 199.9 > Himiko (Tsurubebi) > 199.6 > 135 > SP Kinnara (Kyokotsu + Tsuchigumo) > 133.8 > 119 > Izanami (broken set, highest ATK) > 118 > 100 > unawakened Sasori (Nuribotoke HP/HP/HP) > 99.",
+                  "zh": "配速总结：204>神无月(钓瓶火)>202.5>199.9>卑弥呼(钓瓶火)>199.6>135>SP紧(狂骨土蜘蛛)>133.8>119>那美(散件全队最高攻)>118>100>不觉醒蝎女(涂佛生生生)>99。"
+                }
+              ]
             }
           ]
         },
@@ -7924,7 +8089,128 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1YXybzvEeM/",
               "drive_id": "1Q8UV5uPS66zedQXh39REmpoho5jFsDfv",
-              "drive_preview_url": "https://drive.google.com/file/d/1Q8UV5uPS66zedQXh39REmpoho5jFsDfv/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1Q8UV5uPS66zedQXh39REmpoho5jFsDfv/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1YXybzvEeM_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1YXybzvEeM_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Thực chiến 4500 điểm Top 1 Cực Địa Chấn Niệm (Biến Dị • Cuồng Phong — 184.93M trong 03:51): vận hành bộ khung Kannazuki + Himiko + SP Kinnara + Izanami + Sasori + Fujiwara (Khế Linh Soul Edge). Phá giáp sớm bằng độc Sasori, tích đủ 4 tầng ấn Hủy Diệt rồi dồn 3 lượt Chiêu 2 Izanami hứng cầu sáng kích Soul Edge, xử lý gọn Khỉ Con ở 75% máu và canh giữ lượt Kannazuki ở Cổng Torii 75.9% để lấy trọn 4500 điểm!",
+                "en": "Live 4500-pt Rank #1 Ultra Namazu run (Mutation: Gale — 184.93M in 03:51): running Kannazuki + Himiko + SP Kinnara + Izanami + Sasori + Fujiwara (Soul Edge Bondling). Shreds DEF with Sasori, stacks 4 Ruin marks on SP Kinnara before feeding 3x Izanami Skill 2 into Namazu's light orbs to proc Soul Edge, bursts the 75% HP Monkey, and holds Kannazuki's turn at 75.9% Torii break!",
+                "zh": "极地震鲶【狂风】3分51秒1.84亿第一名4500满分实战：采用神无月+卑弥呼+SP紧那罗+伊邪那美+蝎女+藤原道长（薙魂契灵）体系，前期叠满4层印记吃光球触发薙魂，75%血速清小猴子，20%血鸟居阶段精准卡条神无月衔接落地爆发！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Cuồng Phong • Sảnh Chờ Đội Hình",
+                    "en": "Gale Mutation • Lineup Setup",
+                    "zh": "异变狂风 · 进场阵容确认"
+                  },
+                  "vi": "Biến Dị • Cuồng Phong (Thức thần có tốc độ càng cao càng được cường hóa mạnh trong chiến đấu): xuất trận với Kannazuki, Himiko, SP Kinnara, Izanami, Sasori và Fujiwara mang Khế Linh Soul Edge.",
+                  "en": "Mutation: Gale (higher-SPD units gain stronger combat bonuses): deploying Kannazuki, Himiko, SP Kinnara, Izanami, Sasori, and Fujiwara with a Soul Edge Bondling.",
+                  "zh": "异变·狂风词条（高速度式神获得更强增益）：出战阵容为神无月、卑弥呼、SP紧那罗、伊邪那美、蝎女与携带薙魂契灵的藤原道长。"
+                },
+                {
+                  "start": 15,
+                  "tag": {
+                    "vi": "Khởi Đầu Pha 1 • Quét Tượng Cá Hải Phường Chủ",
+                    "en": "Phase 1 Opener • Clear Umibozu Totem",
+                    "zh": "开局阶段 · 击破爆伤海坊主"
+                  },
+                  "vi": "Vào trận (Boss có 10 tầng Da Dày Thịt Béo): Himiko kéo bản thân rồi chuyển Đánh Thường, Kannazuki và Izanami Đánh Thường, SP Kinnara tung Chiêu 3 hạ tượng cá STCM để lấy bùa lợi trước khi Boss Ngưng Thị.",
+                  "en": "Battle start (Namazu holds 10 Thick Skin stacks): Himiko self-pulls then locks Basic ATK, Kannazuki and Izanami Basic ATK, and SP Kinnara clears the CRIT DMG totem before Namazu's Gaze.",
+                  "zh": "开局BOSS拥有10层皮糙肉厚：卑弥呼拉自己后切普攻，神无月与那美普攻，SP紧那罗大招收掉爆伤海坊主获取祝福。"
+                },
+                {
+                  "start": 36,
+                  "tag": {
+                    "vi": "Sasori Cắm Độc • Tích 4 Tầng Ấn Hủy Diệt",
+                    "en": "Sasori Venom • Stack 4 Ruin Marks",
+                    "zh": "蝎女挂毒 · 叠4层毁灭印记"
+                  },
+                  "vi": "Sasori cắm Chiêu 3 trừ giáp lên Cá Trê rồi khóa Đánh Thường; Fujiwara dựng Cầm Nguyệt rồi khóa Chiêu 2 trong lúc chờ SP Kinnara tích đủ 4 tầng ấn Hủy Diệt.",
+                  "en": "Sasori applies Skill 3 venom onto Namazu then locks Basic ATK; Fujiwara deploys Moon Zither and locks Skill 2 while SP Kinnara builds 4 Ruin mark stacks.",
+                  "zh": "蝎女挂完3技能后锁普攻，藤原道长展开琴月后锁2技能，等待SP紧那罗叠满4层毁灭印记。"
+                },
+                {
+                  "start": 78,
+                  "tag": {
+                    "vi": "Chuyển Yêu Thuật • Kéo Nhịp SP Kinnara & Izanami",
+                    "en": "Switch to Skills • Pull SP Kinnara & Izanami",
+                    "zh": "切回妖术 · 卑美联动拉紧"
+                  },
+                  "vi": "SP Kinnara đủ 4 tầng ấn: Kannazuki bật lại Yêu Thuật đặt Dấu Xanh vào SP Kinnara, sau đó Himiko và Izanami bật Chiêu 2 để Izanami nhồi liên hoàn 3 lượt Thời Chi Khích cho SP Kinnara.",
+                  "en": "With 4 Ruin marks active on SP Kinnara: Kannazuki switches to Skill on SP Kinnara, then Himiko and Izanami lock Skill 2 so Izanami feeds 3 consecutive turns to SP Kinnara.",
+                  "zh": "SP紧叠满4层印记：神无月切妖术绿标SP紧那罗，卑弥呼与伊邪那美切2技能连续赋予SP紧行动回合。"
+                },
+                {
+                  "start": 99,
+                  "tag": {
+                    "vi": "Bóc Sạch 10 Tầng Giáp • Hứng Cầu Sáng Kích Soul Edge",
+                    "en": "Strip 10 Armor Layers • Light Orb Soul Edge",
+                    "zh": "破除10层减伤 · 吃球触发薙魂"
+                  },
+                  "vi": "Độc Sasori kết hợp chuỗi đại chiêu của SP Kinnara bóc lớp Da Dày từ 10 xuống 4 rồi về 0 (01:53); Boss phun chùm cầu sáng vào SP Kinnara giúp Fujiwara đỡ đòn kích hoạt tăng sát thương Soul Edge!",
+                  "en": "Sasori's venom and SP Kinnara's burst strip Thick Skin from 10 to 4 to 0 (01:53); Namazu's light-orb barrage hits SP Kinnara so Fujiwara shares damage and triggers Soul Edge!",
+                  "zh": "蝎女减防配合SP紧连发大招将皮糙肉厚从10层迅速剥离清零（01:53），同时吃下BOSS光球触发藤原薙魂增伤！"
+                },
+                {
+                  "start": 127,
+                  "tag": {
+                    "vi": "Mốc 75% Máu • Dồn Sát Thương Hạ Khỉ Con",
+                    "en": "75% HP • Focus Down the Monkey",
+                    "zh": "75%血量 · 集火速清小猴子"
+                  },
+                  "vi": "Khỉ Con Tinh Nghịch xuất hiện (ghét kẻ địch tăng thanh hành động): chấm Dấu Đỏ vào Khỉ Con và giữ Dấu Xanh SP Kinnara để dồn sát thương hạ gục nhanh tránh bị phạt choáng.",
+                  "en": "The Mischievous Monkey spawns at 75% HP (punishes enemy action-bar boosts): Red-Mark the Monkey and keep Green Mark on SP Kinnara to burst it down cleanly.",
+                  "zh": "75%血刷出淘气的小猴子（敌方拉条会受惩罚）：红标小猴子、保持绿标SP紧那罗全力爆发将其秒杀。"
+                },
+                {
+                  "start": 155,
+                  "tag": {
+                    "vi": "Hạ Xong Khỉ Con • Bùng Nổ 150 Triệu Sát Thương",
+                    "en": "Monkey Cleared • 150M Damage Surge",
+                    "zh": "击破猴子 · 伤害飙升破1.5亿"
+                  },
+                  "vi": "Hạ xong Khỉ Con nhận bùa tăng sát thương vĩnh viễn lên Địa Chấn Niệm: chuỗi đại chiêu của SP Kinnara đẩy tổng sát thương vọt từ 99 triệu lên hơn 151 triệu trước pha Cổng Torii!",
+                  "en": "Defeating the Monkey grants a permanent DMG bonus against Namazu: SP Kinnara's combos skyrocket personal damage from 99M past 151M heading into the Torii phase!",
+                  "zh": "击败小猴子获得对地震鲶高额增伤Buff，SP紧那罗火力全开将个人伤害从9900万一路推至1.51亿以上！"
+                },
+                {
+                  "start": 197,
+                  "tag": {
+                    "vi": "Mốc 20% Máu • Giữ Lượt Kannazuki Đợi Torii 80%",
+                    "en": "20% HP • Hold Kannazuki Until 80% Torii",
+                    "zh": "20%血鸟居 · 手动卡条神无月"
+                  },
+                  "vi": "Cá Trê rút ra biển dựng Cổng Torii: chuyển góc trái sang Thủ Công, đứng giữ lượt ở Kannazuki nhìn % phá hủy Torii bên trái tăng từ 48.8% lên 75.9% để canh đúng nhịp 80% chuyển pha.",
+                  "en": "Namazu retreats behind the Torii Gate: switch to Manual and hold Kannazuki's turn while watching Torii break progress climb from 48.8% to 75.9% right before the 80% transition.",
+                  "zh": "进入鸟居阶段：左下角切手动停在神无月回合卡条，观察左侧鸟居击破百分比从48.8%涨至75.9%临近80%转阶段。"
+                },
+                {
+                  "start": 218,
+                  "tag": {
+                    "vi": "Phá Vỡ Cổng Torii • Xả Sát Thương Kết Liễu",
+                    "en": "Torii Broken • Final Auto Burst",
+                    "zh": "冲天失败 · 落地切自动收尾"
+                  },
+                  "vi": "Cổng Torii vỡ, Địa Chấn Niệm rơi xuống choáng váng: bật lại Tự Động để Kannazuki và Himiko dồn lượt cho SP Kinnara dứt điểm toàn bộ cây máu cuối!",
+                  "en": "Torii shatters and Namazu crashes back down stunned: toggle Auto back on so Kannazuki and Himiko funnel turns into SP Kinnara to finish the boss!",
+                  "zh": "地震鲶冲天失败落回战场：立刻切回自动让神无月与卑弥呼拉起SP紧那罗完成收尾爆发！"
+                },
+                {
+                  "start": 239,
+                  "tag": {
+                    "vi": "Tổng Kết 03:51 • Top 1 184.93M (4500 Điểm)",
+                    "en": "03:51 Clear • Rank #1 184.93M (4500 Pts)",
+                    "zh": "3分51秒第一名4500满分结算"
+                  },
+                  "vi": "Hoàn thành siêu tốc trong 03:51 trên chuyến xe tốc độ cao — đạt 184.93 triệu sát thương, Top 1 toàn đoàn và 4500 điểm hạng S!",
+                  "en": "Cleared in a blistering 03:51 inside a fast lobby — 184.93M damage, Rank #1 overall, and a full 4500 S-rank score!",
+                  "zh": "快车仅耗时3分51秒通关，斩获1.849亿伤害全场第一名、S级4500满分！"
+                }
+              ]
             }
           ]
         },
@@ -8266,7 +8552,139 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1jgSTzWEYv/",
               "drive_id": "1D-Tqbzc_kPndMJPntAvBXCCPKadMreQv",
-              "drive_preview_url": "https://drive.google.com/file/d/1D-Tqbzc_kPndMJPntAvBXCCPKadMreQv/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1D-Tqbzc_kPndMJPntAvBXCCPKadMreQv/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1jgSTzWEYv_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1jgSTzWEYv_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình số 2 chuẩn 292.4M (4500 điểm) cho Cực Địa Chấn Niệm (Biến Dị • Chú Thuật): Kannazuki mở màn Chiêu 3 vào Himiko rồi đánh thường 3 lượt, SP Kinnara tốc >133.8 vượt mặt Boss ăn thêm 1 nhịp nổ Thổ Tri Thù (+1.4M sát thương), Izanami trên xe nhanh chuyển chuỗi kỹ năng thành 2-2-2 để ăn trọn Soul Edge trước pha Khỉ Con!",
+                "en": " Optimized 2nd rotation (292.4M, 4500 pts) for Ultra Namazu (Mutation: Incantation): Kannazuki opens with Skill 3 onto Himiko followed by 3 Basic ATKs, >133.8 SPD SP Kinnara outspeeds Namazu for an extra Tsuchigumo detonation (+1.4M DMG), and Izanami uses a 2-2-2 skill sequence in fast lobbies to trigger Soul Edge cleanly before the Monkey phase!",
+                "zh": "极地震鲶【咒术】2.92亿4500满分通用第二流程：开局神无月3技能给卑弥呼后普攻三次，SP紧那罗配速>133.8超车BOSS多炸一轮土蜘蛛，快车伊邪那美采用2-2-2连拉提前吃满藤原60级薙魂增伤！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Đội Hình Chú Thuật • Quy Trình Tối Ưu Số 2",
+                    "en": "Incantation • Optimized 2nd Rotation",
+                    "zh": "异变咒术 · 卑紧通用第二流程"
+                  },
+                  "vi": "Biến Dị • Chú Thuật: xuất trận với Kannazuki (202.5–205), Himiko (198.1–199.9), SP Kinnara (>133.8 vượt tốc Boss), Izanami (118–119, Công cao nhất đội), Sasori 6 sao (107–110) và Fujiwara cấp 60 mang Khế Linh Soul Edge.",
+                  "en": "Mutation: Incantation lineup: Kannazuki (202.5–205), Himiko (198.1–199.9), SP Kinnara (>133.8 SPD to lap Namazu), Izanami (118–119, highest ATK), 6-star Sasori (107–110), and Lv.60 Fujiwara with Soul Edge.",
+                  "zh": "异变·咒术出战配置：神无月(202.5-205)、卑弥呼(198.1-199.9)、SP紧(>133.8超车BOSS)、伊邪那美(118-119全队最高攻)、蝎女(107-110)与60级薙魂藤原道长。"
+                },
+                {
+                  "start": 10,
+                  "tag": {
+                    "vi": "Mở Màn • Kannazuki Buff Himiko & Hạ Tượng STCM",
+                    "en": "Opener • Kannazuki S3 Himiko & CRIT Totem",
+                    "zh": "开局 · 神无月3给卑后切普攻"
+                  },
+                  "vi": "Đầu trận: Kannazuki dùng Chiêu 3 lên Himiko rồi chuyển sang Đánh Thường 3 lượt; Himiko dùng Chiêu 2 tự kéo bản thân, đánh thường vào tượng cá STCM rồi SP Kinnara tung Chiêu 3 kết liễu tượng cá STCM.",
+                  "en": "Opener: Kannazuki casts Skill 3 on Himiko then Basic ATKs for 3 turns; Himiko self-pulls with Skill 2, taps the CRIT DMG fish totem, and SP Kinnara finishes it with Skill 3.",
+                  "zh": "开局流程：神无月3技能给卑弥呼后改普攻三次；卑弥呼2拉自己普攻爆伤海坊主，随后SP紧那罗开3技能收掉爆伤海坊主。"
+                },
+                {
+                  "start": 37,
+                  "tag": {
+                    "vi": "Sasori Cắm Độc • Tích Đủ Tầng Trước Khi Kéo",
+                    "en": "Sasori S3 • Conserve Turns While Stacking",
+                    "zh": "蝎女挂3锁普 · 前期普攻过渡"
+                  },
+                  "vi": "Izanami đánh thường, Sasori tung Chiêu 3 cắm độc lên Boss rồi khóa Đánh Thường; Himiko và Kannazuki duy trì Đánh Thường qua các nhịp Boss dậm đất để SP Kinnara tích ấn Hủy Diệt.",
+                  "en": "Izanami Basic ATKs, Sasori casts Skill 3 onto Namazu then locks Basic ATK; Himiko and Kannazuki keep Basic Attacking through Namazu's slams while SP Kinnara stacks Ruin marks.",
+                  "zh": "那美普攻、蝎女开3挂毒后锁普攻；卑弥呼与神无月前期保持普攻过渡，等待SP紧叠满印记。"
+                },
+                {
+                  "start": 91,
+                  "tag": {
+                    "vi": "Kannazuki Bật Lại Chiêu 3 • Chuẩn Bị Chuỗi 2-2-2",
+                    "en": "Kannazuki Unlocks S3 • Prep 2-2-2 Chain",
+                    "zh": "神无月切回3 · 卑美准备切2"
+                  },
+                  "vi": "Khi lớp Da Dày bắt đầu vỡ nhanh (còn 4 tầng): Kannazuki bật lại Chiêu 3 đặt Dấu Xanh vào SP Kinnara; sau lượt đánh thường này chuyển cả Himiko và Izanami sang khóa Chiêu 2.",
+                  "en": "As Thick Skin drops to 4 stacks: Kannazuki switches back to Skill 3 on SP Kinnara; right after their current Basic ATKs, switch both Himiko and Izanami to Skill 2.",
+                  "zh": "皮糙肉厚压至4层：神无月切回3技能绿标SP紧那罗，卑弥呼与伊邪那美行动后双双切换为2技能。"
+                },
+                {
+                  "start": 109,
+                  "tag": {
+                    "vi": "Chuỗi Izanami 2-2-2 • Rút Máu Ăn Trọn Soul Edge",
+                    "en": "Izanami 2-2-2 Chain • 1-HP Soul Edge Proc",
+                    "zh": "那美222压空血 · 吃满薙魂"
+                  },
+                  "vi": "Himiko kéo Izanami để Izanami nhồi chuỗi Chiêu 2-2-2 rút SP Kinnara về sát đáy máu đúng lúc Boss xả đòn (01:49): Fujiwara cấp 60 đỡ đòn kích hoạt Soul Edge rồi tung Chiêu 3 hồi phục, sau lượt Chiêu 2 thứ 3 thì Izanami khóa Đánh Thường!",
+                  "en": "Himiko pulls Izanami so Izanami chains 2-2-2, dropping SP Kinnara to critical HP right into Namazu's barrage (01:49): Lv.60 Fujiwara shares the hit to proc Soul Edge then casts Skill 3, and Izanami locks Basic ATK!",
+                  "zh": "卑2拉美→那美采用2-2-2连拉将SP紧压至空血吃下BOSS攻击（01:49）触发60级藤原薙魂，藤原开3续航，那美放完第三次2技能后锁普攻！"
+                },
+                {
+                  "start": 127,
+                  "tag": {
+                    "vi": "Canh Giữ Lượt Trước Mốc 75% Máu Vào Pha Khỉ",
+                    "en": "Hold Turn Right Before 75% HP Monkey",
+                    "zh": "75%血前 · 手动卡条进猴子"
+                  },
+                  "vi": "Khi máu Boss sát mốc 75% (02:07): chuyển sang Thủ Công giữ lượt ở Kannazuki để đồng đội đẩy Boss qua ngưỡng 75% gọi Khỉ Con ra ngay mà không phí nhịp kéo.",
+                  "en": "As Boss HP approaches 75% (02:07): switch to Manual and hold Kannazuki's turn so lobby damage pushes Namazu past 75% into the Monkey spawn without wasting a pull.",
+                  "zh": "BOSS血量临近75%时（02:07）：切手动卡住神无月回合等进猴子阶段，避免浪费拉条回合。"
+                },
+                {
+                  "start": 145,
+                  "tag": {
+                    "vi": "Giai Đoạn Khỉ Con • Chấm Đỏ Khỉ & Canh Chuyển Pha",
+                    "en": "Monkey Phase • Red-Mark Monkey & Burst",
+                    "zh": "猴子阶段 · 红标猴子速清"
+                  },
+                  "vi": "Khỉ Con nhảy ra sân: bật Tự Động, giữ Dấu Xanh SP Kinnara và chấm Dấu Đỏ vào Khỉ Con để nổ sát thương Thổ Tri Thù (nếu Khỉ mới nổ 2 lần Thổ Tri Thù thì tới lượt Izanami có thể bật Chiêu 3 kéo nổ lần thứ 3).",
+                  "en": "Monkey enters the field: enable Auto, Green-Mark SP Kinnara, and Red-Mark the Monkey to detonate Tsuchigumo marks (if only 2 Tsuchigumo ticks pop, Izanami can cast Skill 3 to trigger a 3rd).",
+                  "zh": "猴子出场后切回自动：绿标SP紧、红标小猴子全力灌伤（若猴子只炸了2次土蜘蛛，那美行动时可开3补拉第3次炸土）。"
+                },
+                {
+                  "start": 199,
+                  "tag": {
+                    "vi": "Giữa Trận • Fujiwara Khóa Chiêu 2 Duy Trì Nhịp Nổ",
+                    "en": "Midgame • Fujiwara Locks S2 for 250M+ Push",
+                    "zh": "中盘爆发 · 藤原锁2稳推2.5亿"
+                  },
+                  "vi": "Sau khi Khỉ Con gục (02:52): khóa Fujiwara ở Chiêu 2 và để chế độ Tự Động xuyên suốt pha giữa trận, đẩy tổng sát thương từ 92 triệu vượt mốc 252 triệu!",
+                  "en": "Once the Monkey falls (02:52): lock Fujiwara on Skill 2 and ride Full Auto through the midgame, pushing total damage from 92M past 252M!",
+                  "zh": "清掉小猴子后藤原锁2技能全程自动输出，总伤害从9100万一路飙升突破2.52亿！"
+                },
+                {
+                  "start": 253,
+                  "tag": {
+                    "vi": "Cổng Torii 20% Máu • Giữ Lượt Himiko Đợi 77%",
+                    "en": "20% HP Torii • Hold Himiko Until 77%",
+                    "zh": "鸟居阶段 · 卡卑弥呼至77%切自动"
+                  },
+                  "vi": "Vào pha Cổng Torii (04:13): chuyển Thủ Công giữ lượt ở Himiko, chờ thanh phá Torii bên trái đạt 77.0% (04:22) thì bật lại Tự Động để đón đầu nhịp Cá Trê rơi xuống!",
+                  "en": "Entering the Torii Gate phase (04:13): switch to Manual to hold Himiko's turn, then re-enable Auto right as Torii break reaches 77.0% (04:22) so the team bursts Namazu on landing!",
+                  "zh": "进入鸟居阶段（04:13）：手动卡住卑弥呼回合，待左侧鸟居击破达77.0%（04:22）切回自动无缝衔接BOSS落地！"
+                },
+                {
+                  "start": 280,
+                  "tag": {
+                    "vi": "Đợt Dồn Sát Thương Cuối • Cán Mốc 292.4 Triệu",
+                    "en": "Final Landing Burst • 292.4M Total Damage",
+                    "zh": "落地收尾 · 2.92亿高分斩杀"
+                  },
+                  "vi": "Cá Trê rơi xuống sân: chuỗi đại chiêu cuối của SP Kinnara khép lại trận đấu ở mốc hơn 292.4 triệu sát thương, chắc suất 4500 điểm tuyệt đối!",
+                  "en": "Namazu crashes back onto the stage: SP Kinnara's closing volley finishes the fight above 292.4M total damage for a guaranteed 4500-pt clear!",
+                  "zh": "地震鲶落地后SP紧那罗火力全开完成斩杀，总伤害定格2.92亿以上稳拿4500满分！"
+                },
+                {
+                  "start": 307,
+                  "tag": {
+                    "vi": "Bảng Ngự Hồn & Kỹ Năng Fujiwara (3 Cầm 2 Xảo)",
+                    "en": "Soul Panels & Fujiwara 3-ZitherBondling",
+                    "zh": "御魂面板与藤原3琴2巧契灵"
+                  },
+                  "vi": "Trưng bày chi tiết Ngự Hồn cuối video: Kannazuki & Himiko mang Điệu Bình Hỏa + Thận Khí Lâu (Tốc / Thủ / Chí Mạng), Sasori Đồ Phật + Thận Khí Lâu (Máu/Máu/Máu, 0% Chí Mạng), Fujiwara cấp 60 mang Khế Linh Soul Edge (ưu tiên 3 Cầm Nguyệt + 2 Xảo Vận).",
+                  "en": "End-of-video equipment showcase: Kannazuki & Himiko run Tsurubebi + Shinkirou (SPD / DEF / CRIT), Sasori runs triple-HP Nuribotoke + Shinkirou (0% CRIT), and Lv.60 Fujiwara equips a Soul Edge Bondling (3 Moon Zither + 2 Aria).",
+                  "zh": "片尾面板展示：神无月与卑弥呼携带钓瓶火蜃气楼（速防暴），蝎女涂佛蜃气楼（生生生零暴防抢球），60级藤原道长配3琴2巧薙魂契灵。"
+                }
+              ]
             }
           ]
         },
@@ -8605,7 +9023,128 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1kuWq6NEne/",
               "drive_id": "1laPPY4L-Jjw_o7VBUUuVOjlosaPNE1vu",
-              "drive_preview_url": "https://drive.google.com/file/d/1laPPY4L-Jjw_o7VBUUuVOjlosaPNE1vu/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1laPPY4L-Jjw_o7VBUUuVOjlosaPNE1vu/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1kuWq6NEne_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1kuWq6NEne_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình 329M+ (4500 điểm) cho Cực Địa Chấn Niệm (Biến Dị • Mạnh Hỏa): chuẩn tốc Himiko 199.6–199.9 để vượt lượt trước pha giữ thanh hành động vào Khỉ Con, SP Kinnara >133.8 ăn thêm nhịp nổ Thổ Tri Thù, Izanami dùng chuỗi 2-2-2 rút máu kích hoạt Khế Linh Soul Edge của Fujiwara cấp 60 ngay trước mốc 75% máu!",
+                "en": "329M+ (4500-pt) Ultra Namazu rotation (Mutation: Raging Fire): tunes Himiko to 199.6–199.9 SPD for clean pre-Monkey turn control, >133.8 SPD SP Kinnara for an extra Tsuchigumo detonation, and Izanami's 2-2-2 chain to proc Lv.60 Fujiwara's Soul Edge Bondling right before the 75% HP Monkey phase!",
+                "zh": "极地震鲶【猛火】3.29亿4500满分通用流程：卑弥呼卡199.6-199.9速优化进猴子前卡条节奏，SP紧那罗>133.8速超车BOSS多炸一轮土蜘蛛，伊邪那美采用2-2-2压血在进猴子前稳定吃满60级藤原薙魂增伤！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Mạnh Hỏa • Đội Hình 6 Sao Chuẩn Tốc",
+                    "en": "Raging Fire • Speed-Tuned 6-Star Lineup",
+                    "zh": "异变猛火 · 卑紧通用阵容配置"
+                  },
+                  "vi": "Biến Dị • Mạnh Hỏa: Kannazuki (202.5–205), Himiko (199.6–199.9), SP Kinnara (>133.8), Izanami (118–121, Công cao nhất đội), Sasori (107–110, Đồ Phật Máu/Máu/Máu) và Fujiwara cấp 60 mang Khế Linh Soul Edge.",
+                  "en": "Mutation: Raging Fire lineup: Kannazuki (202.5–205), Himiko (199.6–199.9), SP Kinnara (>133.8), Izanami (118–121, highest ATK), Sasori (107–110, triple-HP Nuribotoke), and Lv.60 Fujiwara with Soul Edge.",
+                  "zh": "异变·猛火出战配置：神无月(202.5-205)、卑弥呼(199.6-199.9)、SP紧(>133.8)、伊邪那美(118-121全队最高攻)、涂佛蝎女(107-110)与60级薙魂藤原道长。"
+                },
+                {
+                  "start": 19,
+                  "tag": {
+                    "vi": "Mở Màn • Kannazuki Buff Himiko & Hạ Tượng STCM",
+                    "en": "Opener • Kannazuki S3 Himiko & CRIT Totem",
+                    "zh": "开局 · 神无月3给卑收爆伤鱼头"
+                  },
+                  "vi": "Vào trận: Kannazuki dùng Chiêu 3 cho Himiko rồi chuyển Đánh Thường 3 lượt; Himiko tự kéo bằng Chiêu 2, đánh thường tượng cá STCM để SP Kinnara tung Chiêu 3 hạ gục ngay trước nhịp Boss Ngưng Thị.",
+                  "en": "Battle start: Kannazuki casts Skill 3 on Himiko then Basic ATKs 3 times; Himiko self-pulls with Skill 2, taps the CRIT DMG fish totem, and SP Kinnara clears it with Skill 3.",
+                  "zh": "开局：神无月3给卑弥呼后切三次普攻；卑2拉自己普攻爆伤海坊主，SP紧那罗开3技能收掉爆伤鱼头。"
+                },
+                {
+                  "start": 37,
+                  "tag": {
+                    "vi": "Sasori Cắm Độc • Đánh Thường Tích Ấn Hủy Diệt",
+                    "en": "Sasori Venom • Basic ATK While Stacking",
+                    "zh": "蝎女挂毒锁普 · 叠毁灭印记"
+                  },
+                  "vi": "Sasori tung Chiêu 3 cắm độc lên Cá Trê rồi khóa Đánh Thường; Izanami, Himiko và Kannazuki đánh thường giữ nhịp qua các đợt Boss dậm đất chờ SP Kinnara đủ tầng ấn.",
+                  "en": "Sasori casts Skill 3 onto Namazu then locks Basic ATK; Izanami, Himiko, and Kannazuki Basic ATK through Namazu's slams while SP Kinnara stacks Ruin marks.",
+                  "zh": "蝎女开3挂毒后锁普攻；伊邪那美、卑弥呼与神无月保持普攻过渡，等待SP紧那罗叠满印记。"
+                },
+                {
+                  "start": 93,
+                  "tag": {
+                    "vi": "Kannazuki Mở Lại Chiêu 3 • Bắt Đầu Nhịp Kéo Kép",
+                    "en": "Kannazuki Unlocks S3 • Start Dual Pulls",
+                    "zh": "神无月切回妖术 · 卑美切2技能"
+                  },
+                  "vi": "Lớp Da Dày giảm xuống 7 tầng: Kannazuki bật lại Chiêu 3 đặt Dấu Xanh SP Kinnara; sau lượt đánh thường kế tiếp, chuyển cả Himiko và Izanami sang khóa Chiêu 2.",
+                  "en": "As Thick Skin drops to 7 stacks: Kannazuki switches back to Skill 3 on SP Kinnara; after their next Basic ATKs, lock both Himiko and Izanami on Skill 2.",
+                  "zh": "皮糙肉厚降至7层：神无月切回3技能绿标SP紧，卑弥呼与伊邪那美行动后切换锁2技能。"
+                },
+                {
+                  "start": 111,
+                  "tag": {
+                    "vi": "Chuỗi Izanami 2-2-2 • Ăn Cầu Sáng Kích Soul Edge",
+                    "en": "Izanami 2-2-2 • Light-Orb Soul Edge Proc",
+                    "zh": "那美222压血 · 吃光球触发薙魂"
+                  },
+                  "vi": "Izanami dồn chuỗi Chiêu 2-2-2 rút cạn máu SP Kinnara đúng nhịp Boss xả cầu sáng (01:51, bóc về 0 tầng giáp): Fujiwara đỡ đòn kích hoạt bùa tăng sát thương Soul Edge, sau đó Izanami khóa Đánh Thường!",
+                  "en": "Izanami chains 2-2-2 to drop SP Kinnara low right as Namazu unleashes its light-orb volley (01:51, 0 Thick Skin stacks left): Fujiwara intercepts to proc Soul Edge, then Izanami locks Basic ATK!",
+                  "zh": "那美连给三次2技能将SP紧压至空血吃下BOSS光球（01:51破完10层减伤），成功打出藤原薙魂增伤，随后那美锁普攻！"
+                },
+                {
+                  "start": 139,
+                  "tag": {
+                    "vi": "Mốc 75% Máu • Hạ Nhanh Khỉ Con Tinh Nghịch",
+                    "en": "75% HP • Burst the Mischievous Monkey",
+                    "zh": "75%血量 · 红标小猴子速清"
+                  },
+                  "vi": "Máu Boss chạm 75% gọi Khỉ Con ra sân: giữ Dấu Xanh SP Kinnara và chấm Dấu Đỏ vào Khỉ Con để dồn sát thương nổ ấn Thổ Tri Thù hạ gục nhanh trong 35 giây.",
+                  "en": "Namazu hits 75% HP and summons the Monkey: keep Green Mark on SP Kinnara and Red-Mark the Monkey to detonate Tsuchigumo marks and clear it rapidly.",
+                  "zh": "75%血刷出小猴子：绿标SP紧、红标小猴子迅速灌伤引爆土蜘蛛将其击破。"
+                },
+                {
+                  "start": 176,
+                  "tag": {
+                    "vi": "Fujiwara Khóa Chiêu 2 • Tự Động Đẩy Lên 274 Triệu",
+                    "en": "Fujiwara Locks S2 • Auto Surge to 274M",
+                    "zh": "猴子结束藤原锁2 · 直推2.74亿"
+                  },
+                  "vi": "Hạ xong Khỉ Con: khóa Fujiwara ở Chiêu 2 và treo Tự Động hoàn toàn xuyên suốt giữa trận, tổng sát thương tăng vọt từ 122 triệu lên 274.75 triệu!",
+                  "en": "Monkey defeated: lock Fujiwara on Skill 2 and stay on Full Auto through the midgame as personal damage rockets from 122M to 274.75M!",
+                  "zh": "清完猴子后藤原锁2技能全程自动猛攻，个人伤害从1.22亿一路飙升至2.74亿！"
+                },
+                {
+                  "start": 259,
+                  "tag": {
+                    "vi": "Cổng Torii 20% Máu • Giữ Lượt Chờ 78% Phá Cổng",
+                    "en": "20% HP Torii • Manual Hold Until 78%",
+                    "zh": "20%血鸟居 · 手动卡条至78%"
+                  },
+                  "vi": "Vào pha Cổng Torii (04:18): chuyển sang Thủ Công đứng giữ lượt ở Izanami, chờ thanh phá Torii bên trái đạt 78% (04:27) thì bật lại Tự Động đón Cá Trê rơi xuống!",
+                  "en": "Torii Gate phase (04:18): switch to Manual and hold Izanami's turn until Torii break hits 78% (04:27), then toggle Auto back on to catch Namazu's landing!",
+                  "zh": "进入鸟居阶段（04:18）：切手动卡住那美回合等待左侧鸟居击破达78%（04:27）后切回自动！"
+                },
+                {
+                  "start": 277,
+                  "tag": {
+                    "vi": "Đợt Dứt Điểm Cuối • Vượt Mốc 329 Triệu Sát Thương",
+                    "en": "Closing Volley • 329M+ Total Damage",
+                    "zh": "落地收尾 · 突破3.29亿伤害"
+                  },
+                  "vi": "Cá Trê rơi xuống choáng váng: SP Kinnara xả trọn chuỗi đại chiêu cuối đẩy tổng sát thương vượt mốc 329.06 triệu (04:55), cầm chắc 4500 điểm tuyệt đối!",
+                  "en": "Namazu crashes back down: SP Kinnara unleashes her final burst past 329.06M total damage (04:55) for an effortless 4500-pt finish!",
+                  "zh": "地震鲶落地后SP紧那罗收尾爆发，总伤害突破3.29亿（04:55），稳稳拿下4500满分！"
+                },
+                {
+                  "start": 314,
+                  "tag": {
+                    "vi": "Bảng Ngự Hồn Himiko 200 Tốc & Fujiwara Cấp 60",
+                    "en": "200-SPD Himiko & Lv.60 Fujiwara Showcase",
+                    "zh": "卑弥呼面板与60级藤原契灵展示"
+                  },
+                  "vi": "Trưng bày bảng chỉ số cuối trận: Himiko Điệu Bình Hỏa + Thận Khí Lâu tốc ~200 (119+81), Fujiwara cấp 60 tháo nội tại hồi máu và mang Khế Linh Soul Edge (3 Cầm Nguyệt + 2 Xảo Vận).",
+                  "en": "End-of-run build showcase: ~200 SPD (119+81) Tsurubebi + Shinkirou Himiko, and Lv.60 Fujiwara (healing passive unequipped) with a 3-Zither 2-Aria Soul Edge Bondling.",
+                  "zh": "片尾面板展示：约200速钓瓶火蜃气楼卑弥呼，以及卸载回血被动、携带3琴2巧薙魂契灵的60级藤原道长。"
+                }
+              ]
             }
           ]
         },
@@ -8940,7 +9479,117 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1mqkpzeEje/",
               "drive_id": "1eXXHjFxG7UkPyK2VCZlsWYsgv2wDE5Xy",
-              "drive_preview_url": "https://drive.google.com/file/d/1eXXHjFxG7UkPyK2VCZlsWYsgv2wDE5Xy/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1eXXHjFxG7UkPyK2VCZlsWYsgv2wDE5Xy/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1mqkpzeEje_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1mqkpzeEje_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Đội hình chuyên biệt Top 1 bỏ xa toàn phòng (226.45M trong 04:20 — 4500 điểm) cho Cực Địa Chấn Niệm (Biến Dị • Tật Hành): thay Sasori bằng Sakuya tốc 120 mang Điệu Bình Hỏa kết hợp Himiko tốc cao 238–239.9 và Kannazuki 200–202 tốc. Công thức mở màn cố định, canh giữ lượt chuẩn ngay trước pha Khỉ Con để Sakuya/SP Kinnara dọn Khỉ không sợ phản đòn choáng!",
+                "en": "Dedicated Rank #1 blowout lineup (226.45M in 04:20 — 4500 pts) for Ultra Namazu (Mutation: Swift): replaces Sasori with 120-SPD Tsurubebi Sakuya alongside high-speed 238–239.9 SPD Himiko and 200–202 SPD Kannazuki. Runs a 100% deterministic early formula and holds turn entering the Monkey phase so Sakuya/SP Kinnara deletes the Monkey cleanly!",
+                "zh": "极地震鲶【疾行】专用咲耶2.26亿断层登顶流程（4分20秒4500满分）：采用238-239.9高速遗念火卑弥呼+200-202钓瓶火神无月+120速钓瓶火咲耶+SP紧那罗+涂佛那美+薙魂藤原道长，前期纯公式化操作，进猴子精准卡条一波秒猴！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 8,
+                  "tag": {
+                    "vi": "Đội Hình Chuyên Biệt Tật Hành • Sakuya 120 Tốc",
+                    "en": "Swift-Exclusive Lineup • 120-SPD Sakuya",
+                    "zh": "疾行专用阵容 · 120速咲耶出战"
+                  },
+                  "vi": "Đội hình chuyên trị Biến Dị • Tật Hành trên xe siêu nhanh: Himiko tốc cao (238–239.9, Di Niệm Hỏa + Thận Khí Lâu), Kannazuki (200–202, Điệu Bình Hỏa), SP Kinnara (120–122.2), Sakuya (đúng 120 tốc, Điệu Bình Hỏa full Chí Mạng), Izanami (118.4–118.7, Đồ Phật Công cao nhất) và Fujiwara (tháo Điều Luật Nhuận Tâm, Khế Linh Soul Edge).",
+                  "en": "Dedicated Swift-mutation fast-lobby lineup: 238–239.9 SPD Himiko (Merrow + Shinkirou), 200–202 SPD Kannazuki (Tsurubebi), 120–122.2 SPD SP Kinnara, 120 SPD Sakuya (Tsurubebi 100% CRIT), 118.4–118.7 SPD Izanami (Nuribotoke, highest ATK), and Fujiwara (Soul Edge Bondling, passive unequipped).",
+                  "zh": "疾行超快车专用配置：238-239.9速遗念火蜃气楼卑弥呼、200-202速钓瓶火神无月、120-122.2速SP紧那罗、120速满暴钓瓶火咲耶、118.4-118.7速涂佛最高攻那美与薙魂藤原（卸调律润心）。"
+                },
+                {
+                  "start": 24,
+                  "tag": {
+                    "vi": "Công Thức Mở Màn • Hạ Tượng STCM & Tích Trừ Giáp",
+                    "en": "Fixed Opener • Clear CRIT Totem & Shred DEF",
+                    "zh": "前期公式开局 · 清鱼头叠减防"
+                  },
+                  "vi": "Giai đoạn đầu chạy đúng công thức cố định: Himiko tự kéo rồi đánh thường, SP Kinnara và Sakuya dọn tượng cá STCM trong khi Sakuya liên tục tích tầng giảm thủ lên Boss.",
+                  "en": "Deterministic early opener: Himiko self-pulls then Basic ATKs while SP Kinnara and Sakuya clear the CRIT DMG fish totem and stack rapid DEF shred on Namazu.",
+                  "zh": "前期纯公式化操作：卑弥呼拉自己后切普攻，SP紧那罗配合咲耶清掉爆伤鱼头并快速叠满减防。"
+                },
+                {
+                  "start": 63,
+                  "tag": {
+                    "vi": "Chuyển Khóa Chiêu 2 • Nhồi Lượt Cho SP Kinnara",
+                    "en": "Lock Skill 2 • Funnel Turns to SP Kinnara",
+                    "zh": "切换锁2技能 · 连拉SP紧那罗"
+                  },
+                  "vi": "Khi SP Kinnara đủ tầng ấn (01:02–01:10): mở bảng kỹ năng khóa Chiêu 2 cho Himiko và Izanami, đồng thời Kannazuki đặt Dấu Xanh kéo SP Kinnara liên hoàn.",
+                  "en": "Once SP Kinnara finishes stacking marks (01:02–01:10): lock Skill 2 on both Himiko and Izanami while Kannazuki Green-Marks SP Kinnara for continuous action pulls.",
+                  "zh": "SP紧印记就位后（01:02-01:10）：切换卑弥呼与伊邪那美锁2技能，配合神无月绿标连拉SP紧那罗。"
+                },
+                {
+                  "start": 93,
+                  "tag": {
+                    "vi": "Bóc Sạch 10 Tầng Giáp • Kích Hoạt Soul Edge",
+                    "en": "0 Armor Stacks • Soul Edge Triggered",
+                    "zh": "破空10层减伤 · 触发薙魂爆发"
+                  },
+                  "vi": "Sau 3 nhịp Chiêu 2 của Izanami (01:25 khóa Izanami về Đánh Thường): toàn bộ 10 tầng Da Dày bị bóc sạch về 0 và Fujiwara đỡ đòn kích hoạt Soul Edge giúp SP Kinnara chém vọt lên 40 triệu sát thương!",
+                  "en": "After Izanami's 3rd Skill 2 (locking Basic ATK at 01:25): all 10 Thick Skin layers hit 0 and Fujiwara procs Soul Edge, propelling SP Kinnara past 40M damage!",
+                  "zh": "那美给满3次二技能切回普攻（01:25）：10层皮糙肉厚彻底清零并触发藤原薙魂，SP紧伤害迅速突破4000万！"
+                },
+                {
+                  "start": 124,
+                  "tag": {
+                    "vi": "Mốc 75% Máu • Canh Giữ Lượt Tránh Phản Đòn Khỉ",
+                    "en": "75% HP Monkey • Turn-Hold to Prevent Stun",
+                    "zh": "进猴子精准卡条 · 防反击踢晕"
+                  },
+                  "vi": "Vào pha Khỉ Con ở 75% máu: trên xe Tật Hành tốc độ rất nhanh nên cần canh giữ lượt chuẩn (02:11–02:19 giữ lượt Kannazuki) để SP Kinnara hoặc Sakuya dứt điểm gọn Khỉ Con, tránh bị phản kích đá choáng.",
+                  "en": "75% HP Monkey phase: Swift lobbies move fast, so hold Kannazuki's turn carefully (02:11–02:19) to let SP Kinnara or Sakuya finish the Monkey cleanly without risking a counter-stun.",
+                  "zh": "75%血进猴子阶段：疾行车速极快，手动精准卡条（02:11-02:19）让SP紧或咲耶收掉猴子，避免被反击踢晕乱轴。"
+                },
+                {
+                  "start": 170,
+                  "tag": {
+                    "vi": "Khóa Fujiwara Chiêu 2 • Xả Sát Thương Tới 192 Triệu",
+                    "en": "Fujiwara Locks S2 • Surge to 192M Damage",
+                    "zh": "猴子清完锁2 · 伤害飙至1.92亿"
+                  },
+                  "vi": "Dọn xong Khỉ Con (02:35): Fujiwara khóa Chiêu 2 (03:21), cả đội chạy Tự Động tốc độ cao với Sakuya đẩy thanh hành động liên tục, kéo sát thương vọt lên 192.8 triệu!",
+                  "en": "Monkey cleared (02:35): keep Fujiwara locked on Skill 2 (03:21) as Sakuya and the dual pullers drive Full Auto damage up to 192.8M!",
+                  "zh": "秒掉猴子后（02:35）藤原锁2技能（03:21），全自动高速运转将个人伤害一路推至1.928亿！"
+                },
+                {
+                  "start": 224,
+                  "tag": {
+                    "vi": "Cổng Torii 20% Máu • Giữ Lượt Himiko Đợi Phá 80%",
+                    "en": "20% HP Torii • Hold Himiko Until 80% Break",
+                    "zh": "20%血鸟居 · 手动卡住卑弥呼"
+                  },
+                  "vi": "Máu Boss xuống 20% ra Cổng Torii (03:44): chuyển Thủ Công đứng giữ lượt ở Himiko (đếm ngược 24s -> 9s ở 03:59) chờ đồng đội phá Torii sát mốc 80% chuyển pha.",
+                  "en": "At 20% HP the Torii Gate spawns (03:44): switch to Manual and hold Himiko's turn (24s down to 9s at 03:59) until lobby progress reaches the 80% break threshold.",
+                  "zh": "20%血进入鸟居阶段（03:44）：手动卡住卑弥呼回合直到鸟居击破逼近80%转阶段。"
+                },
+                {
+                  "start": 247,
+                  "tag": {
+                    "vi": "Đón Cá Trê Rơi Xuống • Chốt Hạ 226.45 Triệu",
+                    "en": "Boss Lands • 226.45M Closing Burst",
+                    "zh": "落地切自动 · 2.26亿断层收官"
+                  },
+                  "vi": "Cá Trê rơi xuống sân (04:07): bật lại Tự Động xả trọn đợt sát thương cuối, cán đích ở mốc 226.45 triệu sát thương!",
+                  "en": "Namazu crashes back down (04:07): re-enable Auto for the final burst, finishing at 226.45M total damage!",
+                  "zh": "地震鲶冲天失败落地（04:07）：切回自动完成收尾爆发，伤害定格2.264亿！"
+                },
+                {
+                  "start": 268,
+                  "tag": {
+                    "vi": "Tổng Kết 04:20 • Top 1 Bỏ Xa Toàn Phòng (4500 Điểm)",
+                    "en": "04:20 Clear • Blowout Rank #1 (4500 Pts)",
+                    "zh": "4分20秒断层第一4500满分"
+                  },
+                  "vi": "Tổng kết chỉ trong 04:20 — Top 1 toàn đoàn (226.45M, bỏ xa Top 2 hơn 23 triệu sát thương) và đạt trọn vẹn 4500 điểm hạng S!",
+                  "en": "Victory in 04:20 — Rank #1 by over 23M damage ahead of 2nd place (226.45M total) for a flawless 4500 S-rank clear!",
+                  "zh": "4分20秒极速通关，以2.264亿领先第二名超2300万伤害断层登顶，S级4500满分！"
+                }
+              ]
             }
           ]
         },
@@ -9277,7 +9926,117 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1TdCtzDEK9/",
               "drive_id": "1A2gE7CQYDwfhKgPByFvC3aI0G4Bp0u-Y",
-              "drive_preview_url": "https://drive.google.com/file/d/1A2gE7CQYDwfhKgPByFvC3aI0G4Bp0u-Y/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1A2gE7CQYDwfhKgPByFvC3aI0G4Bp0u-Y/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1TdCtzDEK9_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1TdCtzDEK9_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình hiến tế Sasori chuyên trị Cực Địa Chấn Niệm (Biến Dị • Xảo Kình — Top 1 253.73M trong 04:31, 4500 điểm): dùng Sasori sao thấp cắm Chiêu 3 rồi tự hy sinh ngay ở giây 26 để triệt tiêu hoàn toàn thời gian ra đòn về sau, giúp bộ tứ Kannazuki + Himiko + SP Kinnara + Izanami + Fujiwara (Soul Edge) quay vòng lượt thần tốc!",
+                "en": "Sacrifice-Sasori 4500-pt Rank #1 rotation (253.73M in 04:31) tailored for Ultra Namazu (Mutation: Clever Force): uses a low-star Sasori to plant Skill 3 venom and die intentionally at 00:26, eliminating all future Sasori turn animations so Kannazuki + Himiko + SP Kinnara + Izanami + Fujiwara (Soul Edge) cycle turns at maximum speed!",
+                "zh": "极地震鲶【巧劲】献祭蝎女2.53亿第一名4500满分限定流程（4分31秒）：开局低星蝎女挂完3技能后在26秒主动献祭退场省去后续所有行动耗时，神无月+卑弥呼+SP紧那罗+伊邪那美+薙魂藤原四人高速轮转冲顶！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Xảo Kình • Chiến Thuật Hiến Tế Sasori",
+                    "en": "Clever Force • Sacrifice Sasori Strategy",
+                    "zh": "异变巧劲 · 献祭蝎女限定打法"
+                  },
+                  "vi": "Biến Dị • Xảo Kình: sử dụng đội hình hiến tế Sasori sao thấp đi cùng Kannazuki, Himiko, SP Kinnara, Izanami và Fujiwara mang Khế Linh Soul Edge.",
+                  "en": "Mutation: Clever Force lineup featuring low-star Sacrifice Sasori alongside Kannazuki, Himiko, SP Kinnara, Izanami, and Fujiwara (Soul Edge Bondling).",
+                  "zh": "异变·巧劲献祭流配置：采用低星献祭蝎女搭配神无月、卑弥呼、SP紧那罗、伊邪那美与薙魂藤原道长。"
+                },
+                {
+                  "start": 17,
+                  "tag": {
+                    "vi": "Hạ Tượng Cá STCM • Sasori Cắm Độc Rồi Hiến Tế",
+                    "en": "Clear CRIT Totem • Sasori S3 & Sacrifice",
+                    "zh": "清爆伤鱼头 · 蝎女挂毒献祭退场"
+                  },
+                  "vi": "SP Kinnara quét gọn tượng cá STCM; Sasori sao thấp tung Chiêu 3 cắm độc vào Boss rồi chủ động nhận đòn hy sinh ngay ở 00:26 — giữ nguyên hiệu quả trừ giáp mà không tốn thêm bất kỳ lượt hành động nào!",
+                  "en": "SP Kinnara clears the CRIT DMG totem; low-star Sasori plants Skill 3 venom on Namazu and intentionally dies at 00:26 — locking in permanent DEF shred with zero future turn animations!",
+                  "zh": "SP紧那罗收掉爆伤海坊主，低星蝎女挂上3技能蝎毒后于00:26主动阵亡献祭，保留破防效果的同时彻底省去后续行动时间！"
+                },
+                {
+                  "start": 34,
+                  "tag": {
+                    "vi": "Khóa Đánh Thường Chờ Đủ 4 Tầng Ấn Hủy Diệt",
+                    "en": "Basic ATK Transition Until 4 Ruin Marks",
+                    "zh": "卑美前期普攻 · 等紧叠满4层印记"
+                  },
+                  "vi": "Himiko tự kéo xong chuyển về Đánh Thường (00:34); Izanami và Kannazuki duy trì Đánh Thường trong lúc Fujiwara dựng Cầm Nguyệt chờ SP Kinnara tích đủ 4 tầng ấn.",
+                  "en": "After self-pulling, switch Himiko to Basic ATK (00:34); Izanami and Kannazuki Basic ATK while Fujiwara deploys Moon Zither and SP Kinnara builds 4 Ruin marks.",
+                  "zh": "卑弥呼拉自己后切普攻（00:34），那美与神无月普攻过渡，等待SP紧那罗叠满4层印记。"
+                },
+                {
+                  "start": 93,
+                  "tag": {
+                    "vi": "Bóc Lớp Da Dày • Nhồi 3 Lượt Chiêu 2 Izanami",
+                    "en": "Strip Thick Skin • 3x Izanami Skill 2 Chain",
+                    "zh": "破除减伤层数 · 那美三连2技能"
+                  },
+                  "vi": "Khi lớp Da Dày bắt đầu vỡ từ 7 xuống 4 tầng (01:33–01:41): Kannazuki bật Yêu Thuật kéo SP Kinnara, Himiko và Izanami bật Chiêu 2 nhồi liên tiếp 3 lượt cho SP Kinnara.",
+                  "en": "As Thick Skin drops from 7 to 4 stacks (01:33–01:41): Kannazuki switches to Skill on SP Kinnara while Himiko and Izanami chain 3 Skill 2 turns onto SP Kinnara.",
+                  "zh": "皮糙肉厚由7层压至4层（01:33-01:41）：神无月切妖术拉SP紧，卑弥呼与伊邪那美切2技能连喂三次。"
+                },
+                {
+                  "start": 110,
+                  "tag": {
+                    "vi": "Hứng Chùm Cầu Sáng • Kích Hoạt Soul Edge (01:50)",
+                    "en": "Tank Light Orbs • Trigger Soul Edge (01:50)",
+                    "zh": "01:50吃满光球 · 触发藤原薙魂"
+                  },
+                  "vi": "Đúng 01:50 khi 10 tầng Da Dày vỡ sạch về 0: Boss xả chùm cầu sáng vào SP Kinnara đang thấp máu, kích hoạt Fujiwara lao ra đỡ đòn lấy bùa tăng sát thương Soul Edge, sau đó Izanami khóa Đánh Thường!",
+                  "en": "Right at 01:50 as Thick Skin hits 0: Namazu's light-orb barrage strikes low-HP SP Kinnara, causing Fujiwara to share damage and proc Soul Edge before Izanami locks Basic ATK!",
+                  "zh": "01:50十层减伤清零瞬间：低血量SP紧吃下BOSS光球触发藤原道长薙魂增伤，随后那美锁回普攻！"
+                },
+                {
+                  "start": 135,
+                  "tag": {
+                    "vi": "Mốc 75% Máu • Xử Lý Gọn Khỉ Con Với Đội 4 Người",
+                    "en": "75% HP • 4-Unit Fast Cycle Clears Monkey",
+                    "zh": "75%血猴子阶段 · 四人高频秒猴"
+                  },
+                  "vi": "Máu Boss chạm 75% gọi Khỉ Con (02:15): nhờ Sasori đã hiến tế nên vòng lượt 4 người quay cực nhanh, chỉ cần chấm Dấu Đỏ Khỉ Con là SP Kinnara dọn sạch ở 02:49!",
+                  "en": "75% HP Monkey spawns (02:15): with Sasori sacrificed, the remaining 4 Shikigami cycle turns rapidly — Red-Mark the Monkey and SP Kinnara clears it by 02:49!",
+                  "zh": "75%血出小猴子（02:15）：得益于蝎女已献祭，场上四人极速轮转，红标小猴子于02:49迅速击破！"
+                },
+                {
+                  "start": 186,
+                  "tag": {
+                    "vi": "Treo Tự Động Giữa Trận • Bứt Phá Qua 217 Triệu",
+                    "en": "Midgame Full Auto • Push Past 217M",
+                    "zh": "中盘全自动 · 伤害直冲2.17亿"
+                  },
+                  "vi": "Từ 03:05 đến 03:47: khóa Fujiwara ở Chiêu 2 và để Tự Động hoàn toàn, sát thương của SP Kinnara nhảy vọt từ 123.4 triệu lên 217.6 triệu!",
+                  "en": "From 03:05 to 03:47: lock Fujiwara on Skill 2 and stay on Full Auto as SP Kinnara surges from 123.4M to 217.6M total damage!",
+                  "zh": "03:05至03:47藤原锁2全程自动灌伤，个人伤害由1.23亿一路猛涨至2.176亿！"
+                },
+                {
+                  "start": 236,
+                  "tag": {
+                    "vi": "Cổng Torii 20% Máu • Giữ Lượt Kannazuki Đợi 80%",
+                    "en": "20% HP Torii • Hold Kannazuki to 80%",
+                    "zh": "20%血鸟居 · 手动卡条神无月"
+                  },
+                  "vi": "Cổng Torii xuất hiện (03:56): chuyển Thủ Công đứng giữ lượt ở Kannazuki nhìn % phá hủy Torii tăng từ 13.0% lên 71.8% (04:04) sát mốc 80% chuyển pha.",
+                  "en": "Torii Gate phase (03:56): switch to Manual and hold Kannazuki's turn while Torii break climbs from 13.0% to 71.8% (04:04) approaching the 80% transition.",
+                  "zh": "进入鸟居阶段（03:56）：切手动卡住神无月回合，观察鸟居击破从13.0%升至71.8%（04:04）静待80%转阶段。"
+                },
+                {
+                  "start": 253,
+                  "tag": {
+                    "vi": "Cá Trê Rơi Xuống • Dứt Điểm 253.73M Top 1 (4500 Điểm)",
+                    "en": "Boss Lands • 253.73M Rank #1 Clear (4500 Pts)",
+                    "zh": "落地斩杀 · 4分31秒2.53亿第一名"
+                  },
+                  "vi": "Cá Trê rơi xuống (04:13): bật lại Tự Động dứt điểm ở 04:31 với 253.73 triệu sát thương — Top 1 toàn phòng và đạt hạng S 4500 điểm!",
+                  "en": "Namazu crashes down (04:13): re-enable Auto to finish in 04:31 with 253.73M damage — Rank #1 overall and a full 4500 S-rank score!",
+                  "zh": "地震鲶落地（04:13）切回自动收尾，4分31秒打出2.537亿总伤害斩获全场第一名、4500满分！"
+                }
+              ]
             }
           ]
         },
@@ -9604,7 +10363,106 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1wLUazAEEV/",
               "drive_id": "1ETpUCGcFJQH_AhLCshDREcph5Wz3I0Bw",
-              "drive_preview_url": "https://drive.google.com/file/d/1ETpUCGcFJQH_AhLCshDREcph5Wz3I0Bw/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1ETpUCGcFJQH_AhLCshDREcph5Wz3I0Bw/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1wLUazAEEV_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1wLUazAEEV_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Đội hình bán tự động 4500 điểm siêu nhàn chuyên trị Cực Địa Chấn Niệm (Biến Dị • Dễ Vỡ — 266.43M): SP Otakemaru (Cuồng Cốt + Hoang Khô Lâu) + Shokurei (119 tốc cố định) + Himiko (195–198) + Kannazuki (132–133.3) + Izanami (Hỏa Linh + Thổ Tri Thù Chính Xác cao) + Fujiwara (Khế Linh Tomb Guard, Công cao hơn SP Otakemaru & Shokurei). Kannazuki buff Himiko kéo 0 lửa giúp SP Otakemaru chém trọn 8 lửa Cuồng Cốt cả trận!",
+                "en": "Effortless Semi-Auto 4500-pt lineup tailored for Ultra Namazu (Mutation: Fragile — 266.43M): SP Otakemaru (Kyokotsu + Odokuro) + Shokurei (fixed 119 SPD) + Himiko (195–198) + Kannazuki (132–133.3) + Izanami (Azure Basan + Tsuchigumo, high Effect HIT) + Fujiwara (Tomb Guard Bondling, ATK higher than SP Otakemaru & Shokurei). Kannazuki feeds Himiko for 0-Orb pulls so SP Otakemaru permanently slams at a full 8 Orbs!",
+                "zh": "极地震鲶【易碎】神卑麓食半挂机2.66亿4500满分限定流程：卑弥呼(195-198)+神无月(132-133.3)+麓铭大岳丸(狂骨荒骷髅)+固定119速食灵+高命中火灵土蜘蛛那美+镇墓兽藤原道长；神无月给卑弥呼实现0火拉鹿丸全程吃满8火狂骨增伤！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Đội Hình Bán Tự Động Dễ Vỡ • Chuẩn Tốc & Khế Linh",
+                    "en": "Semi-Auto Fragile Lineup • Speed & Bondling",
+                    "zh": "易碎限定神卑麓 · 配速与镇墓兽"
+                  },
+                  "vi": "Đội hình chuyên biệt Biến Dị • Dễ Vỡ: Himiko (195–198, Điệu Bình Hỏa + Thận Khí Lâu) > Kannazuki (132–133.3, Thủ/Thủ/Chí Mạng) > SP Otakemaru (119–125, Cuồng Cốt + Hoang Khô Lâu) > Shokurei (cố định 119 tốc, Đồ Phật + Thổ Tri Thù) > Izanami (118–119, Hỏa Linh + Thổ Tri Thù Chính Xác cao) + Fujiwara (Khế Linh Tomb Guard, Công cao hơn SP Otakemaru & Shokurei).",
+                  "en": "Mutation: Fragile semi-auto setup: Himiko (195–198, Tsurubebi + Shinkirou) > Kannazuki (132–133.3, DEF/DEF/CRIT) > SP Otakemaru (119–125, Kyokotsu + Odokuro) > Shokurei (fixed 119 SPD, Nuribotoke + Tsuchigumo) > Izanami (118–119, Azure Basan + Tsuchigumo high HIT) + Fujiwara (Tomb Guard Bondling, ATK > SP Otakemaru & Shokurei).",
+                  "zh": "易碎限定配置：195-198钓瓶火蜃气楼卑弥呼>132-133.3神无月>119-125狂骨荒骷髅鹿丸>固定119速涂佛土蜘蛛食灵>118-119高命中火灵土蜘蛛那美+镇墓兽藤原（攻击高于鹿丸与食灵）。"
+                },
+                {
+                  "start": 10,
+                  "tag": {
+                    "vi": "Nhận Diện Tượng Cá STCM • Kéo 0 Lửa Ăn Trọn 8 Quỷ Hỏa",
+                    "en": "Spot CRIT Totem • 0-Orb Pulls for Full 8-Orb Kyokotsu",
+                    "zh": "认准爆伤海坊主 · 0火拉鹿丸满8火"
+                  },
+                  "vi": "Mở màn nhìn kỹ vị trí tượng cá Hải Phường Chủ STCM để chấm Dấu Đỏ hạ trước; Kannazuki cấp hiệu ứng cho Himiko giúp Himiko kéo SP Otakemaru tốn 0 Quỷ Hỏa, luôn giữ đầy 8/8 lửa tối đa hóa Cuồng Cốt!",
+                  "en": "At battle start, spot and Red-Mark the CRIT DMG Umibozu totem first; Kannazuki buffs Himiko so Himiko pulls SP Otakemaru for 0 Orbs, keeping the bar at 8/8 Orbs for max Kyokotsu damage!",
+                  "zh": "开局看清爆伤海坊主位置优先击杀；神无月技能给卑弥呼使卑0火拉鹿丸，全程稳定吃满8火狂骨最高加成！"
+                },
+                {
+                  "start": 27,
+                  "tag": {
+                    "vi": "Giữ Ấn Điêu Linh Izanami • Fujiwara Khóa Chiêu 2",
+                    "en": "Maintain Izanami Decay • Fujiwara Locks S2",
+                    "zh": "保持那美凋零 · 藤原放阵后锁2"
+                  },
+                  "vi": "Khế Linh Tomb Guard kích hoạt; Izanami cần Chính Xác cao để không rớt ấn Điêu Linh (mất Điêu Linh mỗi nhát chém 5 đoạn sẽ hụt ~2.5M sát thương). Sau khi dựng Cầm Nguyệt, khóa Fujiwara ở Chiêu 2 (01:09).",
+                  "en": "Tomb Guard Bondling activates; high Effect HIT on Izanami keeps Decay active nonstop (dropping Decay costs ~2.5M per 5-hit slash). Once Moon Zither is up, lock Fujiwara on Skill 2 (01:09).",
+                  "zh": "镇墓兽契灵触发；伊邪那美务必堆高命中保持凋零不断（掉凋零一刀五段少约250万伤害），藤原展开琴月后于01:09锁2技能。"
+                },
+                {
+                  "start": 104,
+                  "tag": {
+                    "vi": "Bóc Sạch 10 Tầng Giáp • Bữa Tiệc Shokurei Nổ Vang",
+                    "en": "10 Armor Layers Gone • Shokurei Feast Burst",
+                    "zh": "破空减伤层 · 食灵飨食炸裂输出"
+                  },
+                  "vi": "Lớp Da Dày tụt nhanh từ 6 tầng về 0 (01:44–01:52): từng đòn chém Nghịch Hồn Tẫn Đoạn 8 lửa của SP Otakemaru được Bữa Tiệc của Shokurei ghi nhận và nổ sát thương chuẩn cực lớn!",
+                  "en": "Thick Skin drops from 6 to 0 (01:44–01:52): every 8-orb SP Otakemaru slash feeds Shokurei's Feast for massive recorded true-damage detonations!",
+                  "zh": "皮糙肉厚从6层迅速清零（01:44-01:52）：鹿丸满火逆魂尽断配合食灵飨食结算打出巨额爆发！"
+                },
+                {
+                  "start": 121,
+                  "tag": {
+                    "vi": "Canh Lượt Shokurei Vào Pha Khỉ • Chém Bay Khỉ Con",
+                    "en": "Hold Shokurei Into 75% HP • Delete the Monkey",
+                    "zh": "75%血略卡食灵 · 194万单段秒猴"
+                  },
+                  "vi": "Sát mốc 75% máu (02:01): giữ nhẹ lượt Shokurei để đón Khỉ Con xuất hiện, sau đó bật Tự Động chấm Dấu Đỏ Khỉ Con — mỗi nhát chém nổ tới 1.94 triệu mỗi đoạn, quét bay Khỉ ngay ở 02:35!",
+                  "en": "Approaching 75% HP (02:01): briefly hold Shokurei's turn for the Monkey spawn, then re-enable Auto and Red-Mark the Monkey — 1.94M per-hit slashes vaporize it by 02:35!",
+                  "zh": "临近75%血（02:01）略卡食灵回合衔接猴子出场，随后自动集火小猴子，单段高达194万光速清场（02:35）！"
+                },
+                {
+                  "start": 182,
+                  "tag": {
+                    "vi": "Bán Tự Động Nhàn Nhã • Đẩy Sát Thương Qua 219 Triệu",
+                    "en": "Hands-Free Midgame • Cruise Past 219M",
+                    "zh": "中盘半挂机平推 · 稳破2.19亿"
+                  },
+                  "vi": "Từ 03:01 đến 04:10 hoàn toàn treo máy Tự Động với thanh Quỷ Hỏa luôn đầy 8/8, tổng sát thương tăng đều từ 100.9 triệu lên 219.07 triệu!",
+                  "en": "From 03:01 to 04:10 the team cruises hands-free on Full Auto at 8/8 Orbs, climbing smoothly from 100.9M to 219.07M damage!",
+                  "zh": "03:01至04:10全程满8火自动挂机平推，个人伤害从1.0亿稳步攀升至2.19亿！"
+                },
+                {
+                  "start": 259,
+                  "tag": {
+                    "vi": "Cổng Torii 20% Máu • Giữ Lượt Fujiwara Đợi Phá 80%",
+                    "en": "20% HP Torii • Hold Fujiwara Until 80%",
+                    "zh": "20%血鸟居 · 手动卡藤原等转阶段"
+                  },
+                  "vi": "Vào pha Cổng Torii (04:19): chuyển Thủ Công giữ lượt ở Fujiwara (khi Torii đạt 66.4% tiến tới 80%), chờ Cá Trê rơi xuống ở 04:27 thì bật lại Tự Động!",
+                  "en": "Torii Gate phase (04:19): switch to Manual and hold Fujiwara's turn (66.4% climbing to 80% break), then toggle Auto back on once Namazu crashes down at 04:27!",
+                  "zh": "20%血鸟居阶段（04:19）：切手动停在藤原道长回合等80%击破转阶段，04:27鲶鱼落地立刻切回自动！"
+                },
+                {
+                  "start": 285,
+                  "tag": {
+                    "vi": "SP Otakemaru Hóa Kiếm Pha Cuối • 266.43M (4500 Điểm)",
+                    "en": "SP Otakemaru Blade Form Finale • 266.43M (4500 Pts)",
+                    "zh": "鹿丸变身收尾 · 2.66亿4500满分"
+                  },
+                  "vi": "Pha nước rút cuối trận: Shokurei cùng đồng đội hy sinh kích hoạt SP Otakemaru hóa hình thái Quy Hài vung kiếm miễn lửa hút máu liên hoàn, khép lại trận đấu với 266.43 triệu sát thương và 4500 điểm hạng S!",
+                  "en": "Closing stretch: fallen allies trigger SP Otakemaru's 0-Orb blade form for nonstop lifesteal cleaves, finishing at 266.43M damage and a full 4500 S-rank score!",
+                  "zh": "收尾阶段队友阵亡触发鹿丸归骸形态0火连斩吸血，最终斩获2.664亿高分稳拿S级4500满分！"
+                }
+              ]
             }
           ]
         }
@@ -9971,7 +10829,106 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1HkCizaEmc/",
               "drive_id": "1Eow5xoU8bKiO-aX2ZdISE7mQ-b88cWOU",
-              "drive_preview_url": "https://drive.google.com/file/d/1Eow5xoU8bKiO-aX2ZdISE7mQ-b88cWOU/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1Eow5xoU8bKiO-aX2ZdISE7mQ-b88cWOU/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1HkCizaEmc_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1HkCizaEmc_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình 151.50M Top 1 (4500 điểm trong 03:53) cho Cực Thổ Tri Thù (Biến Dị • Đấu Hồn): Himiko (>220 tốc, Công thấp nhất đội <4020) + Kannazuki (>200 tốc, Cộng Tiềm) + Kuzunoha (Ác Lâu/Ẩn Niệm + Thổ Tri Thù) + Shokurei (Đồ Phật) + SP Momiji (Du Xích Tử 0% Kháng) + Fujiwara (tháo nội tại kéo tốc Điều Luật, Khế Linh >=2 Thần Điểu Kinh Huyền). Tích đủ 9 tầng Âm Luật & 5 tầng Thần Lực mới cho Kuzunoha Soán Vị, canh giữ lượt dọn Nhện Con ở 90/70/50/30% máu!",
+                "en": "151.50M Rank #1 (4500-pt, 03:53) Ultra Tsuchigumo rotation (Mutation: Combat Spirit): Himiko (>220 SPD, lowest ATK <4020) + Kannazuki (>200 SPD, Co-Potential) + Kuzunoha (Akuro/Possessor + Tsuchigumo) + Shokurei (Nuribotoke) + SP Momiji (0% RES Abura-akago) + Fujiwara (action-advance passive unequipped, Bondling with >=2 Sonic Featherstring). Build 9 Melody stacks & 5 Divine Power stacks before Kuzunoha Usurps, then hold turns for Spiderling waves at 90/70/50/30% HP!",
+                "zh": "极土蜘蛛【斗魂】1.51亿第一名4500满分通用流程（3分53秒）：卑弥呼(>220速全队最低攻<4020)+共潜神无月(>200速)+葛叶(恶楼/隐念土蜘蛛)+涂佛食灵+零抵抗油赤子SP红叶+藤原道长（卸调律拉条被动，配≥2神鸟契灵）；叠满藤原9层音律与神无月5层神力后葛叶篡位，卡90/70/50/30%血线清小蜘蛛！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Đội Hình Đấu Hồn • Lưu Ý Nội Tại Fujiwara & Công Himiko",
+                    "en": "Combat Spirit Setup • Fujiwara Passive & Himiko ATK",
+                    "zh": "异变斗魂 · 卸调律被动与最低攻卑"
+                  },
+                  "vi": "Chuẩn bị trước trận: Fujiwara bắt buộc tháo nội tại kéo thanh hành động (Điều Luật) và mang Khế Linh có từ 2 Thần Điểu Kinh Huyền trở lên; Himiko tốc >220 giữ Công thấp nhất đội (<4020).",
+                  "en": "Pre-battle checklist: Fujiwara MUST unequip his action-advance passive and equip a Bondling with >=2 Sonic Featherstring; >220 SPD Himiko must have the lowest ATK in the squad (<4020).",
+                  "zh": "战前要点：藤原道长务必卸下“调律”拉条被动并携带≥2神鸟契灵；卑弥呼速度>220且保证攻击力全队最低（<4020）。"
+                },
+                {
+                  "start": 16,
+                  "tag": {
+                    "vi": "Pha Chân Nhện • Dấu Xanh Fujiwara & Tích 9 Tầng Vàng",
+                    "en": "Spider Legs Phase • Green-Mark Fujiwara to 9 Stacks",
+                    "zh": "蜘蛛腿阶段 · 绿标藤原普攻叠9层"
+                  },
+                  "vi": "Mở màn đặt Dấu Xanh vào Fujiwara: Himiko dùng Chiêu 3 một lần rồi khóa Hợp Thủ (00:24), Kuzunoha khóa Chiêu 2, Fujiwara đánh thường tích ấn vàng trên đầu, Shokurei đánh thường, SP Momiji khóa Hợp Thủ, Kannazuki để Yêu Thuật.",
+                  "en": "Opener: Green-Mark Fujiwara; Himiko casts Skill 3 once then locks Co-Guard (00:24), Kuzunoha locks Skill 2, Fujiwara Basic ATKs toward 9 golden stacks, Shokurei Basic ATKs, SP Momiji locks Co-Guard, and Kannazuki uses Skill.",
+                  "zh": "开局绿标藤原：卑弥呼开一次3后锁合守（00:24），葛叶锁2，藤原普攻叠头顶金色被动，食灵普攻、红叶锁合守、神无月锁妖术。"
+                },
+                {
+                  "start": 55,
+                  "tag": {
+                    "vi": "Đủ 9 Tầng Âm Luật & 5 Tầng Thần Lực • Kuzunoha Soán Vị",
+                    "en": "9 Melody & 5 Divine Stacks • Kuzunoha Usurps",
+                    "zh": "满9层音律5层神力 · 葛叶开启篡位"
+                  },
+                  "vi": "Khi ấn vàng trên đầu Fujiwara đạt 9 tầng: chuyển Himiko sang khóa Chiêu 2 (00:54); chờ Kannazuki đủ 5 tầng Thần Lực thì mở Chiêu 3 cho Kuzunoha thực hiện Soán Vị!",
+                  "en": "Once Fujiwara reaches 9 golden Melody stacks: switch Himiko to lock Skill 2 (00:54); as soon as Kannazuki hits 5 Divine Power stacks, unlock Kuzunoha Skill 3 to Usurp!",
+                  "zh": "藤原叠满9层金色音律后卑弥呼改锁2技能（00:54）；等神无月叠满5层神力后葛叶立即开大篡位！"
+                },
+                {
+                  "start": 101,
+                  "tag": {
+                    "vi": "Sau Soán Vị • Dựng Cầm Nguyệt & Khóa Thần Điểu",
+                    "en": "Post-Usurp • Moon Zither & Lock Sonic Featherstring",
+                    "zh": "篡位完成 · 放琴月补1合守后锁神鸟"
+                  },
+                  "vi": "Sau khi Kuzunoha Soán Vị và phá xong chân nhện: Fujiwara bật Cầm Nguyệt (Chiêu 3), kiểm tra trên đầu Kuzunoha có đúng 1 tầng tăng tốc Hợp Thủ rồi khóa cố định Fujiwara ở Thần Điểu Kinh Huyền; chuyển Dấu Xanh sang Kuzunoha!",
+                  "en": "After Kuzunoha Usurps and breaks the legs: Fujiwara casts Moon Zither (Skill 3), ensures Kuzunoha carries 1 Co-Guard speed buff, then locks Sonic Featherstring; move Green Mark onto Kuzunoha!",
+                  "zh": "葛叶篡位破腿后：藤原开琴月（若葛叶无加速补1个合守），随后全程锁神鸟惊弦；绿标改给葛叶挂机输出！"
+                },
+                {
+                  "start": 140,
+                  "tag": {
+                    "vi": "Đốt Máu Bản Thể • Lưu Ý 4 Mốc Gọi Nhện Con",
+                    "en": "Main Body Burst • Watch 4 Spiderling HP Gates",
+                    "zh": "本体爆发 · 留意90/70/50/30%小蜘蛛"
+                  },
+                  "vi": "Treo Tự Động dồn sát thương vào bản thể Thổ Tri Thù; lưu ý Boss sẽ gọi Nhện Con tại các mốc 90%, 70%, 50% và 30% máu.",
+                  "en": "Auto-burst Tsuchigumo's main body while watching the 90%, 70%, 50%, and 30% Boss HP thresholds where Spiderlings spawn.",
+                  "zh": "自动集火土蜘蛛本体，注意BOSS在90%、70%、50%、30%血量时会召唤小蜘蛛。"
+                },
+                {
+                  "start": 178,
+                  "tag": {
+                    "vi": "Mốc 50% & 30% Máu • Giữ Lượt Quét Gọn Nhện Con",
+                    "en": "50% & 30% HP • Brief Hold to Sweep Spiderlings",
+                    "zh": "50%与30%血线 · 卡条秒清小蜘蛛"
+                  },
+                  "vi": "Tại mốc 50% máu (02:58) và 30% máu (03:21): chuyển Thủ Công giữ nhẹ lượt ở Fujiwara để ngay khi bầy Nhện Con vừa hiện ra là Kuzunoha quét sạch tức thì!",
+                  "en": "At the 50% (02:58) and 30% (03:21) HP gates: briefly hold Fujiwara's turn on Manual so Kuzunoha instantly wipes the freshly spawned Spiderlings!",
+                  "zh": "临近50%血（02:58）与30%血（03:21）时切手动略卡藤原回合，等小蜘蛛刷出瞬间由葛叶直接清场！"
+                },
+                {
+                  "start": 224,
+                  "tag": {
+                    "vi": "Nước Rút Cuối Trận • Đủ 3 Ấn Độc Chuyển Đánh Thường",
+                    "en": "Final Stretch • 3 Poison Marks -> Basic ATK Save Time",
+                    "zh": "收尾省时间 · 满3土后藤原切普攻"
+                  },
+                  "vi": "Khi Boss sắp cạn máu (03:44, sát thương vượt 123 triệu) và trên đầu Boss đã có đủ 3 ấn Thổ Tri Thù: chuyển Fujiwara từ Thần Điểu sang Đánh Thường để tiết kiệm hoạt ảnh dứt điểm!",
+                  "en": "When Tsuchigumo is low (03:44, 123M+ DMG) and already carries 3 Tsuchigumo poison marks: switch Fujiwara from Sonic Featherstring to Basic ATK to shave animation time!",
+                  "zh": "BOSS残血收尾阶段（03:44）确认头顶已挂满3层土蜘蛛印记后，将藤原切为普攻节约动画时间冲刺极限伤害！"
+                },
+                {
+                  "start": 240,
+                  "tag": {
+                    "vi": "Tổng Kết 03:53 • Top 1 151.50M (4500 Điểm)",
+                    "en": "03:53 Clear • Rank #1 151.50M (4500 Pts)",
+                    "zh": "3分53秒1.515亿第一名4500满分"
+                  },
+                  "vi": "Kết thúc ở 03:53 với 151.50 triệu sát thương — Top 1 toàn phòng, hạng S 4500 điểm! Cuối video mở bảng Ngự Hồn Himiko 221 tốc, SP Momiji 114 tốc 0% Kháng và Fujiwara 3 Cầm 3 Điểu.",
+                  "en": "Victory in 03:53 with 151.50M damage — Rank #1 overall and 4500 S-rank points, followed by full Soul panels (221-SPD Himiko, 114-SPD 0%-RES SP Momiji, 3-Zither 3-Bird Fujiwara).",
+                  "zh": "3分53秒打出1.515亿斩获第一名与4500满分！片尾展示221速最低攻卑弥呼、114速零抵抗红叶及3琴3鸟藤原面板。"
+                }
+              ]
             }
           ]
         },
@@ -10311,7 +11268,106 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1Gm1kzgE9z/",
               "drive_id": "1dXMdw9EFsXwf2ADb6xDhGtkLXXqdPbYg",
-              "drive_preview_url": "https://drive.google.com/file/d/1dXMdw9EFsXwf2ADb6xDhGtkLXXqdPbYg/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1dXMdw9EFsXwf2ADb6xDhGtkLXXqdPbYg/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1Gm1kzgE9z_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1Gm1kzgE9z_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình 165M+ (4400–4500 điểm) cho Cực Thổ Tri Thù (Biến Dị • Cuồng Phong): dùng bộ khung đa dụng Himiko (>220 tốc, Công <4020) + Kannazuki (>200 tốc, Cộng Tiềm) + Kuzunoha + Shokurei + SP Momiji (0% Kháng) + Fujiwara (tháo nội tại Điều Luật, Khế Linh Tomb Guard 3 Cầm Nguyệt + 2 Thần Điểu). Giữ chuẩn 1 tầng Hợp Thủ cho Kuzunoha sau Soán Vị và canh giữ lượt quét Nhện Con ở 70/50/30% máu!",
+                "en": "165M+ (4400–4500 pts) Ultra Tsuchigumo rotation (Mutation: Gale): runs the universal >220 SPD lowest-ATK Himiko + >200 SPD Co-Potential Kannazuki + Kuzunoha + Shokurei + 0%-RES SP Momiji + Fujiwara (action-advance passive unequipped, 3-Zither 2-Bird Tomb Guard Bondling). Locks Sonic Featherstring post-Usurp and syncs Spiderling wipes at 70/50/30% HP!",
+                "zh": "极土蜘蛛【狂风】1.65亿4500满分通用流程：采用>220速最低攻卑弥呼+>200速共潜神无月+葛叶+食灵+零抵抗SP红叶+藤原道长（卸调律被动，携带3琴2鸟镇墓兽契灵），篡位后锁神鸟惊弦并精准卡70/50/30%血线清小蜘蛛！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Cuồng Phong • Đội Hình Đa Dụng 3 Cầm 2 Điểu",
+                    "en": "Gale Mutation • Universal 3-Zither 2-Bird Setup",
+                    "zh": "异变狂风 · 卑葛神鸟通用阵容"
+                  },
+                  "vi": "Biến Dị • Cuồng Phong: giữ nguyên đội hình đa dụng Thổ Tri Thù với Himiko (>220 tốc, Công <4020), Kannazuki (201 tốc Cộng Tiềm + Thận Khí Lâu), Kuzunoha, Shokurei, SP Momiji và Fujiwara (tháo Điều Luật, Khế Linh Tomb Guard 3 Cầm 2 Điểu).",
+                  "en": "Mutation: Gale universal setup: >220 SPD Himiko (ATK <4020), 201-SPD Co-Potential + Shinkirou Kannazuki, Kuzunoha, Shokurei, SP Momiji, and Fujiwara (passive unequipped, 3-Zither 2-Bird Tomb Guard Bondling).",
+                  "zh": "异变·狂风通用配置：>220速最低攻卑弥呼、201速共潜蜃气楼神无月、葛叶、食灵、SP红叶与3琴2鸟镇墓兽藤原（卸调律被动）。"
+                },
+                {
+                  "start": 16,
+                  "tag": {
+                    "vi": "Mở Màn Chân Nhện • Dấu Xanh Fujiwara Tích 9 Tầng",
+                    "en": "Spider Legs Opener • Green-Mark Fujiwara",
+                    "zh": "蜘蛛腿阶段 · 绿标藤原叠9层音律"
+                  },
+                  "vi": "Vào trận đặt Dấu Xanh vào Fujiwara: Himiko tung Chiêu 3 rồi khóa Hợp Thủ (00:23), Kuzunoha khóa Chiêu 2, Fujiwara đánh thường tích 9 tầng Âm Luật vàng, Shokurei đánh thường, SP Momiji khóa Hợp Thủ.",
+                  "en": "Opener: Green-Mark Fujiwara; Himiko casts Skill 3 then locks Co-Guard (00:23), Kuzunoha locks Skill 2, Fujiwara Basic ATKs to 9 golden Melody stacks, Shokurei Basic ATKs, and SP Momiji locks Co-Guard.",
+                  "zh": "开局绿标藤原道长：卑弥呼开3后锁合守（00:23），葛叶锁2，藤原普攻叠9层金色音律，食灵普攻、红叶锁合守。"
+                },
+                {
+                  "start": 85,
+                  "tag": {
+                    "vi": "Đủ 9 Tầng & 5 Thần Lực • Bật Cầm Nguyệt & Soán Vị",
+                    "en": "9 Melody & 5 Divine • Moon Zither & Usurp",
+                    "zh": "满层切换 · 藤原开琴月葛叶篡位"
+                  },
+                  "vi": "Ở 01:24 khi Fujiwara đủ 9 tầng vàng và Kannazuki đủ 5 tầng Thần Lực: mở Cầm Nguyệt cho Fujiwara, chuyển Himiko sang khóa Chiêu 2 và bật Chiêu 3 để Kuzunoha Soán Vị!",
+                  "en": "At 01:24 with 9 golden stacks on Fujiwara and 5 Divine Power stacks on Kannazuki: cast Fujiwara's Moon Zither, lock Himiko on Skill 2, and unleash Kuzunoha's Skill 3 Usurp!",
+                  "zh": "01:24藤原满9层音律且神无月满5层神力：藤原切琴月、卑弥呼改锁2技能、葛叶开启3技能篡位！"
+                },
+                {
+                  "start": 107,
+                  "tag": {
+                    "vi": "Khóa Thần Điểu Kinh Huyền • Dấu Xanh Kuzunoha",
+                    "en": "Lock Sonic Featherstring • Green-Mark Kuzunoha",
+                    "zh": "锁定神鸟惊弦 · 绿标葛叶输出"
+                  },
+                  "vi": "Sau khi dựng Cầm Nguyệt và đảm bảo Kuzunoha có 1 tầng tăng tốc Hợp Thủ (01:47): khóa Fujiwara ở Thần Điểu Kinh Huyền, đặt Dấu Xanh vào Kuzunoha và để Tự Động!",
+                  "en": "Once Moon Zither is active and Kuzunoha holds 1 Co-Guard speed stack (01:47): lock Fujiwara on Sonic Featherstring, Green-Mark Kuzunoha, and run Auto!",
+                  "zh": "放完琴月确认葛叶带有1层合守加速后（01:47）：藤原锁定神鸟惊弦，绿标切给葛叶开启自动灌伤！"
+                },
+                {
+                  "start": 123,
+                  "tag": {
+                    "vi": "Mốc 70% Máu • Giữ Lượt Fujiwara Dọn Nhện Con",
+                    "en": "70% HP Gate • Hold Fujiwara for Spiderlings",
+                    "zh": "70%血线 · 卡藤原回合清小蜘蛛"
+                  },
+                  "vi": "Sát mốc 70% máu (02:02): chuyển Thủ Công giữ nhẹ lượt Fujiwara đón đợt Nhện Con gọi ra, ngay khi dọn xong lại khóa Thần Điểu đẩy sát thương vọt lên 64 triệu!",
+                  "en": "Approaching 70% HP (02:02): briefly hold Fujiwara on Manual for the Spiderling spawn, then resume Auto on Sonic Featherstring as damage climbs past 64M!",
+                  "zh": "70%血线（02:02）手动略卡藤原回合衔接清掉小蜘蛛，随后继续锁神鸟将伤害推过6400万！"
+                },
+                {
+                  "start": 176,
+                  "tag": {
+                    "vi": "Mốc 50% & 30% Máu • Canh Nhịp Quét Hai Đợt Nhện Cuối",
+                    "en": "50% & 30% HP • Clean Final Spiderling Waves",
+                    "zh": "50%与30%血线 · 两次卡条清场"
+                  },
+                  "vi": "Tương tự tại mốc 50% máu (02:55, 70.6M) và 30% máu (03:18, 103M): giữ nhẹ lượt Fujiwara để Kuzunoha quét sạch Nhện Con giúp toàn bộ sát thương nổ dồn hết vào Bản Thể!",
+                  "en": "Repeat at 50% HP (02:55, 70.6M) and 30% HP (03:18, 103M): hold Fujiwara briefly so Kuzunoha sweeps the Spiderlings and funnels full single-target burst back onto the boss!",
+                  "zh": "50%血（02:55）与30%血（03:18）同样手动略卡藤原回合秒清小蜘蛛，确保后续伤害全额灌入本体！"
+                },
+                {
+                  "start": 214,
+                  "tag": {
+                    "vi": "Đủ 3 Ấn Thổ Tri Thù • Fujiwara Đánh Thường Cán Mốc 165M+",
+                    "en": "3 Poison Marks • Basic ATK Push Past 165M+",
+                    "zh": "满3土切普攻 · 1.65亿高分收官"
+                  },
+                  "vi": "Giai đoạn cuối máu thấp (03:33–03:49): khi Boss đã mang đủ 3 ấn Thổ Tri Thù, chuyển Fujiwara sang Đánh Thường tiết kiệm thời gian, đẩy tổng sát thương vượt 165.01 triệu (chắc chắn 4500 điểm)!",
+                  "en": "Low-HP finale (03:33–03:49): with 3 Tsuchigumo marks active on the boss, switch Fujiwara to Basic ATK to save time, pushing damage past 165.01M for 4500 points!",
+                  "zh": "残血阶段（03:33-03:49）确认BOSS挂满3土后藤原切普攻省时间，总伤害突破1.65亿稳拿4500分！"
+                },
+                {
+                  "start": 252,
+                  "tag": {
+                    "vi": "Bảng Ngự Hồn Kannazuki 201 Tốc & Fujiwara Cấp 60",
+                    "en": "201-SPD Kannazuki & Lv.60 Fujiwara Showcase",
+                    "zh": "神无月面板与3琴2鸟契灵展示"
+                  },
+                  "vi": "Cuối video mở chi tiết bảng cấu hình đội: Kannazuki Cộng Tiềm + Thận Khí Lâu tốc 201 (110+91) và Fujiwara cấp 60 tháo nội tại Điều Luật mang Khế Linh Tomb Guard (3 Cầm Nguyệt + 2 Thần Điểu).",
+                  "en": "End-of-video panel showcase: 201-SPD (110+91) Co-Potential + Shinkirou Kannazuki, plus Lv.60 Fujiwara (action-advance passive unequipped) with a 3-Zither 2-Bird Tomb Guard Bondling.",
+                  "zh": "片尾展示：201速共潜蜃气楼神无月面板，以及卸下调律被动、配3琴2鸟镇墓兽契灵的60级藤原道长。"
+                }
+              ]
             }
           ]
         },
@@ -10653,7 +11709,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1X5sU6WEUk/",
               "drive_id": "1y4w6peX-3_l0iAp7fAr9k4t-agKRJFya",
-              "drive_preview_url": "https://drive.google.com/file/d/1y4w6peX-3_l0iAp7fAr9k4t-agKRJFya/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1y4w6peX-3_l0iAp7fAr9k4t-agKRJFya/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1X5sU6WEUk_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1X5sU6WEUk_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Đội hình 130.13M Top 1 bỏ xa toàn phòng chỉ trong 03:39 cho Cực Thổ Tri Thù (Biến Dị • Chú Thuật — dùng chung mọi hiệu ứng trừ Dễ Vỡ): Himiko (>220 tốc, Công thấp nhất đội) + Kannazuki (>200 tốc) + SP Kiyohime + SP Momiji + Kuzunoha (Ác Lâu + Thổ Tri Thù) + Fujiwara (tháo nội tại Điều Luật Nhuận Tâm, Khế Linh Lunar Lepus 3 Tề Minh). Pha Kén Trắng cho SP Kiyohime tung 3 lần Chiêu 3 + 1 lần Chiêu 2 vào Bản Thể rồi Kuzunoha Soán Vị!",
+                "en": "130.13M blowout Rank #1 clear in 03:39 for Ultra Tsuchigumo (Mutation: Incantation — universal across all non-Fragile buffs): Himiko (>220 SPD, lowest ATK) + Kannazuki (>200 SPD) + SP Kiyohime + SP Momiji + Kuzunoha (Akuro + Tsuchigumo) + Fujiwara (healing/advance passive unequipped, 3-Unison Lunar Lepus Bondling). In the White Cocoon phase, SP Kiyohime casts 3x Skill 3 + 1x Skill 2 onto the main body before Kuzunoha Usurps!",
+                "zh": "极土蜘蛛【咒术】3分39秒1.30亿断层登顶流程（除易碎外全词条通用）：>220速最低攻卑弥呼+>200速神无月+SP清姬+SP红叶+恶楼土蜘蛛葛叶+3齐鸣月魔兔藤原道长；白茧阶段绿标SP清姬红标本体放三次3技能与一次2技能后葛叶篡位爆发！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Chú Thuật • Đội Hình Lunar Lepus & SP Kiyohime",
+                    "en": "Incantation • Lunar Lepus & SP Kiyohime Lineup",
+                    "zh": "异变咒术 · 月魔兔腹肌通用配置"
+                  },
+                  "vi": "Đội hình tốc chiến dùng chung mọi hiệu ứng (trừ Dễ Vỡ): Himiko (>220 tốc, Điệu Bình Hỏa + Thận Khí Lâu, Công thấp nhất đội), Kannazuki (>200 tốc, Cộng Tiềm/Luân Nhập Đạo), SP Kiyohime (kỹ năng tối ưu 5-1-5, Kháng cao), SP Momiji (một trong hai người SP Kiyohime/SP Momiji mang Du Xích Tử), Kuzunoha (Ác Lâu + Thổ Tri Thù) và Fujiwara mang Khế Linh Lunar Lepus.",
+                  "en": "Fast-lobby setup (valid for all buffs except Fragile): >220 SPD lowest-ATK Himiko (Tsurubebi + Shinkirou), >200 SPD Kannazuki, high-RES SP Kiyohime, triple-HP SP Momiji (at least one Abura-akago between SP Kiyohime & SP Momiji), Akuro + Tsuchigumo Kuzunoha, and Fujiwara with Lunar Lepus.",
+                  "zh": "超快车通用配置（除易碎外通吃）：>220速最低攻钓瓶火蜃气楼卑弥呼、>200速神无月、高抵抗SP清姬、SP红叶（腹肌与红叶其一带油赤子）、恶楼土蜘蛛葛叶与3齐鸣月魔兔藤原。"
+                },
+                {
+                  "start": 14,
+                  "tag": {
+                    "vi": "Pha Chân Nhện • Khóa Hợp Thủ Cho Tới Kén Trắng",
+                    "en": "Spider Legs • Co-Guard Lock Setup",
+                    "zh": "蜘蛛腿阶段 · 全员合守挂机过渡"
+                  },
+                  "vi": "Với Kuzunoha mang Ác Lâu: đầu trận Himiko tung Chiêu 3 một lần rồi khóa Hợp Thủ; SP Kiyohime, SP Momiji và Kuzunoha đều khóa Chiêu 4 Hợp Thủ; Fujiwara sau khi hành động không bị khống chế 1 lượt xong (00:27) cũng khóa sang Hợp Thủ!",
+                  "en": "For Akuro Kuzunoha: Himiko casts Skill 3 once then locks Co-Guard; SP Kiyohime, SP Momiji, and Kuzunoha all lock Skill 4 Co-Guard; once Fujiwara completes 1 un-CC'd action (00:27), lock Fujiwara on Co-Guard as well!",
+                  "zh": "恶楼葛叶前期操作：卑弥呼开局放一次3后锁合守；SP清姬、红叶与葛叶均锁4技能合守；藤原不被控行动完一次后（00:27）同样锁合守过渡！"
+                },
+                {
+                  "start": 67,
+                  "tag": {
+                    "vi": "Pha Kén Trắng • Chấm Xanh SP Kiyohime & Chấm Đỏ Bản Thể",
+                    "en": "White Cocoon • Green-Mark SP Kiyohime & Red-Mark Boss",
+                    "zh": "白茧阶段 · 绿标腹肌红标本体"
+                  },
+                  "vi": "Bước sang pha Kén Trắng (01:07–01:13): chuyển Himiko sang khóa Chiêu 2, đặt Dấu Xanh vào SP Kiyohime và bắt buộc chấm Dấu Đỏ vào Bản Thể Thổ Tri Thù!",
+                  "en": "Entering the White Cocoon phase (01:07–01:13): switch Himiko to lock Skill 2, Green-Mark SP Kiyohime, and Red-Mark Tsuchigumo's main body!",
+                  "zh": "进入白茧阶段（01:07-01:13）：卑弥呼改锁2技能，绿标SP清姬并红标土蜘蛛本体！"
+                },
+                {
+                  "start": 87,
+                  "tag": {
+                    "vi": "SP Kiyohime Tung 3 Lần Chiêu 3 + 1 Lần Chiêu 2 • Kuzunoha Soán Vị",
+                    "en": "SP Kiyohime 3x S3 + 1x S2 • Kuzunoha Usurps",
+                    "zh": "腹肌三次3一次2 · 葛叶切妖术篡位"
+                  },
+                  "vi": "SP Kiyohime tung đủ 3 lần Chiêu 3 thả rắn phá giáp và 1 lần Chiêu 2 lên Bản Thể Boss (01:26–01:46), ngay sau đó chuyển Kuzunoha sang Yêu Thuật để thực hiện Soán Vị!",
+                  "en": "Let SP Kiyohime cast Skill 3 three times and Skill 2 once onto Tsuchigumo's main body (01:26–01:46), then switch Kuzunoha to Skill so she Usurps!",
+                  "zh": "SP清姬对本体放满三次3技能与一次2技能后（01:26-01:46），立即将葛叶切为妖术开启篡位！"
+                },
+                {
+                  "start": 126,
+                  "tag": {
+                    "vi": "Sau Soán Vị • Fujiwara Thả Cầm Nguyệt + 1 Hợp Thủ Rồi Khóa Chiêu 2",
+                    "en": "Post-Usurp • Moon Zither + 1x Co-Guard -> Lock S2",
+                    "zh": "幻化结束 · 藤原3后一次合守锁2"
+                  },
+                  "vi": "Kuzunoha Soán Vị xong (02:06): chuyển Dấu Xanh sang Kuzunoha; Fujiwara bật Chiêu 3 Cầm Nguyệt, dùng đúng 1 lần Hợp Thủ cấp tốc rồi khóa cố định ở Chiêu 2!",
+                  "en": "Once Kuzunoha finishes transforming (02:06): move Green Mark onto Kuzunoha; Fujiwara casts Skill 3 Moon Zither, taps Co-Guard once, and locks Skill 2!",
+                  "zh": "葛叶幻化完成后（02:06）：绿标改给葛叶，藤原切3技能放完琴月后点一次合守，随后全程锁2技能！"
+                },
+                {
+                  "start": 166,
+                  "tag": {
+                    "vi": "Tự Động Xả Sát Thương • Quét Gọn Các Mốc Nhện Con",
+                    "en": "Full Auto Burst • Sweep Spiderling Waves",
+                    "zh": "全程挂机爆发 · 卡血线清小蜘蛛"
+                  },
+                  "vi": "Treo Tự Động tốc độ cao dồn sát thương từ 41 triệu lên hơn 95 triệu (02:46–03:19), chú ý các ngưỡng 90/70/50/30% máu để Kuzunoha quét sạch Nhện Con.",
+                  "en": "Ride Full Auto from 41M past 95M damage (02:46–03:19), syncing Kuzunoha cleanly across the 90/70/50/30% HP Spiderling spawns.",
+                  "zh": "后续全程自动猛攻（伤害由4100万飙至9500万以上），留意90/70/50/30%血线让葛叶顺手清掉小蜘蛛。"
+                },
+                {
+                  "start": 219,
+                  "tag": {
+                    "vi": "Tổng Kết 03:39 • Top 1 130.13M Bỏ Xa Toàn Phòng",
+                    "en": "03:39 Clear • 130.13M Blowout Rank #1",
+                    "zh": "3分39秒1.30亿断层第一结算"
+                  },
+                  "vi": "Đợt nổ độc cuối (03:38) đẩy tổng sát thương lên 130.13 triệu chỉ trong 03:39 — giành Top 1 toàn đoàn (bỏ xa Top 2 hơn 25.5 triệu sát thương)!",
+                  "en": "Closing detonation (03:38) pushes total damage to 130.13M in just 03:39 — securing Rank #1 overall by more than 25.5M ahead of 2nd place!",
+                  "zh": "仅耗时3分39秒超快车轰出1.301亿总伤害，领先第二名超2550万断层夺得全场第一！"
+                }
+              ]
             }
           ]
         },
@@ -11542,7 +12686,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1LtmUzNEEY/",
               "drive_id": "1XlSicVqQlr17VJ2rQq5AgqmPNV0VPhyO",
-              "drive_preview_url": "https://drive.google.com/file/d/1XlSicVqQlr17VJ2rQq5AgqmPNV0VPhyO/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1XlSicVqQlr17VJ2rQq5AgqmPNV0VPhyO/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1LtmUzNEEY_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1LtmUzNEEY_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình 03:15 siêu tốc đạt 4500 điểm cho Cực Thổ Tri Thù (Biến Dị • Tật Hành): dùng bộ khung Thần Điểu Kinh Huyền (Himiko + Kannazuki + SP Momiji + Shokurei + Kuzunoha + Fujiwara). Điểm khác biệt quan trọng nhất ở tuần Tật Hành: bản thân hiệu ứng Tật Hành đã tự đẩy thanh hành động nên sau khi Kuzunoha Soán Vị KHÔNG cần ăn thêm tầng tăng tốc Hợp Thủ, vào thẳng nhịp xả sát thương!",
+                "en": "Blistering 03:15 4500-pt Ultra Tsuchigumo run (Mutation: Swift): uses the Sonic Featherstring core (Himiko + Kannazuki + SP Momiji + Shokurei + Kuzunoha + Fujiwara). Key Swift-week adjustment: because Swift already provides innate action-bar advance, Kuzunoha does NOT need a post-Usurp Co-Guard speed stack and goes straight into full DPS!",
+                "zh": "极土蜘蛛【疾行】3分15秒超快车神鸟惊弦4500满分流程：采用卑弥呼+神无月+SP红叶+食灵+葛叶+藤原道长通用体系；核心细节：疾行词条自带拉条，因此葛叶幻化篡位后无需再吃合守加速，放完琴月直接锁神鸟全力输出！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Tật Hành • Lưu Ý Bỏ Bước Hợp Thủ Sau Soán Vị",
+                    "en": "Swift Mutation • Skip Post-Usurp Co-Guard Buff",
+                    "zh": "异变疾行 · 葛叶无需吃合守加速"
+                  },
+                  "vi": "Biến Dị • Tật Hành (có sẵn hiệu ứng đẩy thanh hành động): dùng nguyên đội hình Thần Điểu Kinh Huyền nhưng sau khi Kuzunoha Soán Vị không cần tốn lượt buff Hợp Thủ tăng tốc nữa!",
+                  "en": "Mutation: Swift (grants built-in action advance): uses the standard Sonic Featherstring squad, except Kuzunoha skips the post-Usurp Co-Guard speed buff and bursts immediately!",
+                  "zh": "异变·疾行核心区别：因疾行自带拉条效果，葛叶幻化后不用再补合守加速，可直接倾泻输出！"
+                },
+                {
+                  "start": 13,
+                  "tag": {
+                    "vi": "Mở Màn Chân Nhện • Dấu Xanh Fujiwara Tích 9 Tầng",
+                    "en": "Spider Legs Opener • Green-Mark Fujiwara",
+                    "zh": "蜘蛛腿阶段 · 绿标藤原叠9层被动"
+                  },
+                  "vi": "Đầu trận đặt Dấu Xanh vào Fujiwara: Himiko tung Chiêu 3 rồi khóa Hợp Thủ (00:13), Kuzunoha khóa Chiêu 2, Fujiwara đánh thường tích 9 tầng Âm Luật vàng, Shokurei đánh thường, SP Momiji khóa Hợp Thủ.",
+                  "en": "Opener: Green-Mark Fujiwara; Himiko casts Skill 3 then locks Co-Guard (00:13), Kuzunoha locks Skill 2, Fujiwara Basic ATKs toward 9 golden Melody stacks, Shokurei Basic ATKs, and SP Momiji locks Co-Guard.",
+                  "zh": "开局绿标藤原道长：卑弥呼放3后锁合守（00:13），葛叶锁2，藤原普攻叠9层音律，食灵普攻、SP红叶锁合守。"
+                },
+                {
+                  "start": 68,
+                  "tag": {
+                    "vi": "Đủ 9 Tầng & 5 Thần Lực • Kuzunoha Bật Soán Vị",
+                    "en": "9 Melody & 5 Divine • Kuzunoha Usurps",
+                    "zh": "满层就位 · 卑锁2葛叶开启篡位"
+                  },
+                  "vi": "Khi Fujiwara đạt 9 tầng vàng và Kannazuki đủ 5 tầng Thần Lực (01:08–01:14): chuyển Himiko sang khóa Chiêu 2 và mở Yêu Thuật cho Kuzunoha thực hiện Soán Vị!",
+                  "en": "Once Fujiwara reaches 9 golden stacks and Kannazuki hits 5 Divine Power stacks (01:08–01:14): lock Himiko on Skill 2 and unlock Kuzunoha's Skill 3 to Usurp!",
+                  "zh": "藤原满9层音律且神无月满5层神力后（01:08-01:14）：卑弥呼锁2技能，葛叶开启篡位！"
+                },
+                {
+                  "start": 99,
+                  "tag": {
+                    "vi": "Thả Cầm Nguyệt & Khóa Thần Điểu Ngay • Không Cần Hợp Thủ",
+                    "en": "Cast Moon Zither & Lock Sonic Featherstring Immediately",
+                    "zh": "放琴月直接锁神鸟 · 无需补合守"
+                  },
+                  "vi": "Phá xong chân nhện (01:38): Fujiwara tung Cầm Nguyệt xong thì khóa thẳng vào Thần Điểu Kinh Huyền (bỏ qua bước buff Hợp Thủ), chuyển Dấu Xanh sang Kuzunoha xả sát thương!",
+                  "en": "Spider legs broken (01:38): Fujiwara casts Moon Zither and immediately locks Sonic Featherstring (skipping Co-Guard), moving Green Mark onto Kuzunoha!",
+                  "zh": "破腿进入本体阶段（01:38）：藤原开完琴月直接锁神鸟惊弦（省去合守步骤），绿标葛叶直接输出！"
+                },
+                {
+                  "start": 147,
+                  "tag": {
+                    "vi": "Liên Hoàn Nổ Độc Tốc Độ Cao • Vượt 62 Triệu Ở 02:51",
+                    "en": "High-Speed Poison Volleys • Past 62M by 02:51",
+                    "zh": "疾行高频炸毒 · 伤害快速破6200万"
+                  },
+                  "vi": "Nhờ nhịp đẩy tốc của Tật Hành, Kuzunoha và Thần Điểu Kinh Huyền kích nổ ấn Thổ Tri Thù dồn dập qua cả các đợt Nhện Con, đẩy sát thương từ 24 triệu lên 67.2 triệu (02:57)!",
+                  "en": "Powered by Swift's action advance, Kuzunoha and Sonic Featherstring detonate Tsuchigumo poison rapidly across Spiderling spawns, surging from 24M to 67.2M (02:57)!",
+                  "zh": "借助疾行高频拉条，葛叶配合神鸟惊弦连续引爆土蜘蛛并顺清小蜘蛛，02:57伤害已突破6720万！"
+                },
+                {
+                  "start": 184,
+                  "tag": {
+                    "vi": "Đủ 3 Ấn Thổ Tri Thù • Chuyển Fujiwara Đánh Thường Nước Rút",
+                    "en": "3 Poison Marks • Fujiwara Basic ATK Sprint",
+                    "zh": "收尾满3土 · 藤原切普攻省时间"
+                  },
+                  "vi": "Ở 03:04 khi máu Boss tụt nhanh trên xe siêu tốc và đã đủ 3 ấn Thổ Tri Thù: chuyển Fujiwara về Đánh Thường để dồn toàn bộ giây cuối cho Kuzunoha chém vọt lên 99.56 triệu!",
+                  "en": "At 03:04 as Boss HP melts in this speed lobby with 3 Tsuchigumo marks active: switch Fujiwara to Basic ATK so Kuzunoha squeezes out 99.56M before the buzzer!",
+                  "zh": "03:04超快车进入斩杀线且挂满3土：藤原切普攻节约时间，让葛叶在结算前冲至9956万伤害！"
+                },
+                {
+                  "start": 202,
+                  "tag": {
+                    "vi": "Tổng Kết 03:15 Siêu Tốc • Hạng S 4500 Điểm Tuyệt Đối",
+                    "en": "03:15 Speed Clear • S-Rank 4500 Points",
+                    "zh": "3分15秒极速通关 · 4500满分结算"
+                  },
+                  "vi": "Trận đấu khép lại chỉ sau 03:15 — đạt 99.56M sát thương (Top 2 toàn phòng) và 4500 điểm tuyệt đối! Cuối video mở bảng chỉ số Kuzunoha 117 tốc, 264% STCM.",
+                  "en": "Cleared in a blistering 03:15 — 99.56M damage (Rank #2 in an ultra-fast room) for a full 4500 S-rank score, ending with Kuzunoha's 117-SPD 264% CRIT DMG panel.",
+                  "zh": "全团仅3分15秒光速结束战斗，斩获全场第二名与S级4500满分（片尾附117速264%爆伤葛叶面板）！"
+                }
+              ]
             }
           ]
         },
@@ -11882,7 +13114,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1tiUDzhE1u/",
               "drive_id": "16tjsMtiOU7B9W2Yl-nnUrwHUOHDMC3Qs",
-              "drive_preview_url": "https://drive.google.com/file/d/16tjsMtiOU7B9W2Yl-nnUrwHUOHDMC3Qs/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/16tjsMtiOU7B9W2Yl-nnUrwHUOHDMC3Qs/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1tiUDzhE1u_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1tiUDzhE1u_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình 164.68M+ (4500 điểm) cho Cực Thổ Tri Thù (Biến Dị • Xảo Kình): đẩy tốc cả Himiko lẫn Kannazuki lên >220 (Himiko giữ Công thấp nhất đội <4020) đi cùng Kuzunoha (Ác Lâu + Thổ Tri Thù 128 tốc 257% STCM) + Shokurei + SP Momiji (Du Xích Tử) + Fujiwara (tháo nội tại Điều Luật, Khế Linh Tomb Guard 2 Tề Minh + 2 Thần Điểu)!",
+                "en": "164.68M+ (4500-pt) Ultra Tsuchigumo rotation (Mutation: Clever Force): tunes BOTH Himiko and Kannazuki above 220 SPD (with Himiko at lowest ATK <4020) alongside Kuzunoha (128-SPD 257% CRIT DMG Akuro + Tsuchigumo) + Shokurei + SP Momiji (Abura-akago) + Fujiwara (action-advance passive unequipped, 2-Unison 2-Bird Tomb Guard Bondling)!",
+                "zh": "极土蜘蛛【巧劲】1.646亿4500满分通用流程：卑弥呼与神无月双双配速>220（卑弥呼保持全队最低攻<4020），搭配128速恶楼土蜘蛛葛叶+涂佛食灵+油赤子SP红叶+藤原道长（卸调律被动，配2齐鸣2神鸟镇墓兽契灵）！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Biến Dị Xảo Kình • Chuẩn Tốc Kép Himiko & Kannazuki >220",
+                    "en": "Clever Force • Dual >220 SPD Himiko & Kannazuki",
+                    "zh": "异变巧劲 · 卑弥呼神无月双超220速"
+                  },
+                  "vi": "Biến Dị • Xảo Kình: nâng tốc cả Himiko và Kannazuki vượt mốc 220 (Himiko Điệu Bình Hỏa Công <4020 thấp nhất đội; Kannazuki Cộng Tiềm Công >4020), đi cùng Kuzunoha, Shokurei, SP Momiji và Fujiwara (tháo Điều Luật, Khế Linh >=2 Thần Điểu).",
+                  "en": "Mutation: Clever Force tuning: raise BOTH Himiko and Kannazuki above 220 SPD (Himiko <4020 lowest ATK; Co-Potential Kannazuki >4020 ATK), paired with Kuzunoha, Shokurei, SP Momiji, and Fujiwara (passive unequipped, >=2 Sonic Featherstring Bondling).",
+                  "zh": "异变·巧劲配速要点：卑弥呼（全队最低攻<4020）与共潜神无月双双>220速，搭配葛叶、食灵、红叶与卸调律被动的≥2神鸟藤原。"
+                },
+                {
+                  "start": 16,
+                  "tag": {
+                    "vi": "Pha Chân Nhện • Dấu Xanh Fujiwara & Khóa Hợp Thủ",
+                    "en": "Spider Legs • Green-Mark Fujiwara & Co-Guard",
+                    "zh": "蜘蛛腿阶段 · 绿标藤原卑锁合守"
+                  },
+                  "vi": "Mở màn đặt Dấu Xanh Fujiwara: Himiko mở Chiêu 3 một lần rồi khóa Hợp Thủ (00:31), Kuzunoha khóa Chiêu 2, Fujiwara đánh thường tích 9 tầng vàng, Shokurei đánh thường, SP Momiji khóa Hợp Thủ.",
+                  "en": "Opener: Green-Mark Fujiwara; Himiko casts Skill 3 once then locks Co-Guard (00:31), Kuzunoha locks Skill 2, Fujiwara Basic ATKs toward 9 golden stacks, Shokurei Basic ATKs, and SP Momiji locks Co-Guard.",
+                  "zh": "开局绿标藤原：卑弥呼放一次3后锁合守（00:31），葛叶锁2，藤原普攻叠9层音律，食灵普攻、红叶锁合守。"
+                },
+                {
+                  "start": 77,
+                  "tag": {
+                    "vi": "Đủ 9 Tầng Vàng & 5 Thần Lực • Kuzunoha Soán Vị",
+                    "en": "9 Golden Stacks & 5 Divine • Kuzunoha Usurps",
+                    "zh": "满9层音律5层神力 · 葛叶篡位"
+                  },
+                  "vi": "Khi Fujiwara đủ 9 tầng Âm Luật vàng: chuyển Himiko sang khóa Chiêu 2; ngay khi Kannazuki đủ 5 tầng Thần Lực (01:24) thì mở Chiêu 3 cho Kuzunoha Soán Vị!",
+                  "en": "Once Fujiwara hits 9 golden Melody stacks: switch Himiko to lock Skill 2; as soon as Kannazuki reaches 5 Divine Power stacks (01:24), unlock Kuzunoha Skill 3 to Usurp!",
+                  "zh": "藤原叠满9层金色音律后卑弥呼锁2；神无月叠满5层神力（01:24）后葛叶立刻开大篡位！"
+                },
+                {
+                  "start": 107,
+                  "tag": {
+                    "vi": "Dựng Cầm Nguyệt & Khóa Thần Điểu • Chuyển Dấu Xanh Kuzunoha",
+                    "en": "Moon Zither & Sonic Featherstring • Green-Mark Kuzunoha",
+                    "zh": "开琴月锁神鸟 · 绿标葛叶挂机"
+                  },
+                  "vi": "Phá chân nhện sang pha Kén Trắng (01:47–01:55): Fujiwara bật Cầm Nguyệt, đảm bảo Kuzunoha có 1 tầng Hợp Thủ tăng tốc rồi khóa cố định Thần Điểu Kinh Huyền; chuyển Dấu Xanh sang Kuzunoha!",
+                  "en": "Entering the White Cocoon / main-body phase (01:47–01:55): Fujiwara casts Moon Zither, confirms 1 Co-Guard speed stack on Kuzunoha, then locks Sonic Featherstring; move Green Mark onto Kuzunoha!",
+                  "zh": "破腿进入本体阶段（01:47-01:55）：藤原开琴月确认葛叶有1层合守加速后锁神鸟惊弦，绿标切给葛叶！"
+                },
+                {
+                  "start": 138,
+                  "tag": {
+                    "vi": "Tự Động Xuyên Suốt • Dọn Gọn Các Đợt Nhện Con 90–30%",
+                    "en": "Smooth Auto Push • Clear 90–30% Spiderling Waves",
+                    "zh": "中盘自动爆发 · 顺清各波小蜘蛛"
+                  },
+                  "vi": "Treo Tự Động cho Kuzunoha liên tục quét sạch Nhện Con ở các mốc 90/70/50/30% máu và dồn bữa tiệc Shokurei vào Bản Thể, kéo sát thương từ 17.4 triệu lên 114.87 triệu (03:33)!",
+                  "en": "Cruise on Auto as Kuzunoha clears Spiderling waves across the 90/70/50/30% HP gates while Shokurei's Feast nukes the main body, climbing from 17.4M to 114.87M (03:33)!",
+                  "zh": "全程自动推进顺清90/70/50/30%各波小蜘蛛，配合食灵飨食灌伤，03:33伤害稳步破1.14亿！"
+                },
+                {
+                  "start": 229,
+                  "tag": {
+                    "vi": "Chốt Hạ 164.68 Triệu Sát Thương • Cầm Chắc 4500 Điểm",
+                    "en": "164.68M Closing Burst • Guaranteed 4500 Points",
+                    "zh": "收尾突破1.646亿 · 稳拿4500满分"
+                  },
+                  "vi": "Đợt dồn sát thương cuối (03:49–03:56) đưa tổng sát thương cán mốc 164.68 triệu — dư sức lấy trọn 4500 điểm tuyệt đối!",
+                  "en": "Closing volley (03:49–03:56) drives total damage up to 164.68M — comfortably securing a 4500-pt clear!",
+                  "zh": "收尾爆发将总伤害定格在1.646亿（03:56），轻松稳拿4500满分！"
+                },
+                {
+                  "start": 252,
+                  "tag": {
+                    "vi": "Bảng Ngự Hồn Kuzunoha, SP Momiji & Fujiwara (2 Tề 2 Điểu)",
+                    "en": "Kuzunoha, SP Momiji & 2-Unison 2-Bird Fujiwara Panels",
+                    "zh": "葛叶红叶与2齐2鸟契灵面板展示"
+                  },
+                  "vi": "Cuối video mở bảng chỉ số: Kuzunoha Ác Lâu + Thổ Tri Thù (128 tốc, 257% STCM), SP Momiji Du Xích Tử + Thận Khí Lâu (125 tốc, 7% Kháng) và Fujiwara cấp 60 Khế Linh Tomb Guard (2 Tề Minh + 2 Thần Điểu).",
+                  "en": "End-of-video equipment panels: 128-SPD 257% CRIT DMG Akuro + Tsuchigumo Kuzunoha, 125-SPD Abura-akago + Shinkirou SP Momiji, and Lv.60 Fujiwara with a 2-Unison 2-Bird Tomb Guard Bondling.",
+                  "zh": "片尾面板展示：128速257%爆伤恶楼土蜘蛛葛叶、125速油赤子蜃气楼红叶与60级2齐2鸟镇墓兽藤原。"
+                }
+              ]
             }
           ]
         },
@@ -12221,7 +13541,106 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1Vz2yz7EBz/",
               "drive_id": "1AZnzp_EzCk81__gITzhL0mJE1yTzeWmU",
-              "drive_preview_url": "https://drive.google.com/file/d/1AZnzp_EzCk81__gITzhL0mJE1yTzeWmU/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1AZnzp_EzCk81__gITzhL0mJE1yTzeWmU/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1Vz2yz7EBz_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1Vz2yz7EBz_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Đội hình chuyên biệt 142.09M+ Top 1 cho Cực Thổ Tri Thù (Biến Dị • Dễ Vỡ): Himiko & Kannazuki (>220 tốc, Himiko Công thấp nhất <4000) > SP Kiyohime (190–200 tốc, Hỏa Chi Xa + Thận Khí Lâu) > Shokurei (>165 tốc, Du Xích Tử) > Kuzunoha (Ẩn Niệm + Hoang Khô Lâu) + Fujiwara (Khế Linh Lunar Lepus 3 Cầm Nguyệt). Lưu ý sống còn: sau khi mở Cầm Nguyệt chỉ dùng Hợp Thủ ĐÚNG 2 LẦN (dùng 3 lần sẽ bị đẩy tụt mất tăng tốc)!",
+                "en": "Dedicated 142.09M+ Rank #1 lineup for Ultra Tsuchigumo (Mutation: Fragile): >220 SPD Himiko (lowest ATK <4000) & Kannazuki > 190–200 SPD SP Kiyohime (Flame Chariot + Shinkirou) > >165 SPD Shokurei (Abura-akago) > Kuzunoha (Possessor + Odokuro) + Fujiwara (3-Zither Lunar Lepus Bondling). Vital rule: after casting Moon Zither, cast Co-Guard STRICTLY TWICE (a 3rd Co-Guard risks losing the speed buff to turn pushback)!",
+                "zh": "极土蜘蛛【易碎】卑葛食清1.42亿登顶限定流程：卑弥呼(>220速最低攻<4000)+神无月(>220速)+火之车SP清姬(190-200速)+油赤子食灵(>165速)+隐念荒骷髅葛叶+3琴月月魔兔藤原；核心铁律：藤原开琴月后只放两次合守（三合守会因推条跑掉加速）！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 1,
+                  "tag": {
+                    "vi": "Đội Hình Chuyên Biệt Dễ Vỡ • Khế Linh Lunar Lepus 3 Cầm Nguyệt",
+                    "en": "Fragile-Exclusive Setup • 3-Zither Lunar Lepus",
+                    "zh": "异变易碎限定 · 3琴月月魔兔配置"
+                  },
+                  "vi": "Đội hình chuyên trị Biến Dị • Dễ Vỡ: Himiko & Kannazuki (>220 tốc, Kháng cao, Himiko Công <4000 thấp nhất đội) > SP Kiyohime (190–200 tốc, Hỏa Chi Xa + Thận Khí Lâu) > Shokurei (>165 tốc, Du Xích Tử + Thận Khí Lâu) > Kuzunoha (Ẩn Niệm + Hoang Khô Lâu, tăng sát thương vượt trội ở tuần Dễ Vỡ) + Fujiwara mang Khế Linh Lunar Lepus (ưu tiên 3 Cầm Nguyệt).",
+                  "en": "Mutation: Fragile specialist team: >220 SPD high-RES Himiko (ATK <4000 lowest) & Kannazuki > 190–200 SPD Flame Chariot + Shinkirou SP Kiyohime > >165 SPD Abura-akago + Shinkirou Shokurei > Possessor + Odokuro Kuzunoha + Fujiwara with a 3-Zither Lunar Lepus Bondling.",
+                  "zh": "易碎限定配置：>220速高抵抗卑弥呼（攻击<4000全队最低）与神无月 > 190-200速火之车蜃气楼SP清姬 > >165速油赤子蜃气楼食灵 > 隐念荒骷髅葛叶 + 3琴月月魔兔藤原。"
+                },
+                {
+                  "start": 16,
+                  "tag": {
+                    "vi": "Pha Chân Nhện • Kuzunoha Buff 3 Lần Kannazuki Rồi Soán Vị Lần 1",
+                    "en": "Spider Legs • Kuzunoha 3x S2 Kannazuki -> 1st Usurp",
+                    "zh": "蜘蛛腿阶段 · 葛叶三次2神无月后篡位"
+                  },
+                  "vi": "Mở màn: Shokurei và SP Kiyohime khóa Hợp Thủ; Kannazuki để Yêu Thuật; Himiko dùng Chiêu 2 một lần vào Kannazuki rồi khóa Hợp Thủ (00:23); Fujiwara dùng Chiêu 2 xong khóa Đánh Thường; Kuzunoha dùng Chiêu 2 ba lần lên Kannazuki rồi bật Soán Vị lần 1 (00:54)!",
+                  "en": "Spider Legs opener: Shokurei and SP Kiyohime lock Co-Guard; Kannazuki uses Skill; Himiko casts Skill 2 once on Kannazuki then locks Co-Guard (00:23); Fujiwara casts Skill 2 once then locks Basic ATK; Kuzunoha casts Skill 2 three times on Kannazuki before her 1st Usurp (00:54)!",
+                  "zh": "蜘蛛腿阶段：食灵与SP清姬锁合守，神无月锁妖术，卑2一次神无月后锁合守（00:23），藤原放完2锁普攻，葛叶给神无月三次2技能后第一次篡位（00:54）！"
+                },
+                {
+                  "start": 92,
+                  "tag": {
+                    "vi": "Chân Nhện Sắp Vỡ • Thả SP Kiyohime & Chấm Đỏ Bản Thể Boss",
+                    "en": "Legs Low HP • Release SP Kiyohime & Red-Mark Main Body",
+                    "zh": "蜘蛛腿残血 · 放出清姬并红标本体"
+                  },
+                  "vi": "Khi thấy chân nhện còn ít máu (01:32): chuyển Thủ Công cho Kuzunoha thả riêng SP Kiyohime ra ngoài (tiết kiệm thời gian nhất; nếu Kannazuki chưa tích đủ tầng mới cần thả hết), nhớ chấm Dấu Đỏ vào Bản Thể Thổ Tri Thù để rắn không cắn nhầm Kén Trắng!",
+                  "en": "When Spider Legs drop low (01:32): manually have Kuzunoha release just SP Kiyohime (fastest option, or release all if Kannazuki isn't fully stacked), and Red-Mark Tsuchigumo's main body so SP Kiyohime never targets a White Cocoon!",
+                  "zh": "看到蜘蛛腿残血时（01:32）：手动让葛叶单独放出SP清姬省时间（神无月未叠满可全放），务必红标BOSS本体防止清姬打到白茧上！"
+                },
+                {
+                  "start": 130,
+                  "tag": {
+                    "vi": "SP Kiyohime 3 Lần Chiêu 3 • Kuzunoha Ăn Lại SP Kiyohime Soán Vị",
+                    "en": "SP Kiyohime 3x S3 • Manual Re-Usurp on SP Kiyohime",
+                    "zh": "清姬三次3后锁2 · 手动吃清姬二次篡位"
+                  },
+                  "vi": "SP Kiyohime tung đủ 3 lần Chiêu 3 lên Bản Thể rồi khóa Chiêu 2 (02:10), sau đó điều khiển thủ công Kuzunoha nuốt lại SP Kiyohime để Soán Vị lần 2 (để Tự Động sẽ không tự ăn lại SP Kiyohime)!",
+                  "en": "After SP Kiyohime casts Skill 3 three times onto the main body, lock her on Skill 2 (02:10), then manually command Kuzunoha to devour SP Kiyohime for her 2nd Usurp (Auto won't re-devour SP Kiyohime)!",
+                  "zh": "SP清姬对本体开完3次3技能后锁2（02:10），随后手动操作葛叶把清姬吃掉完成二次篡位（注意开自动不会主动吃清姬）！"
+                },
+                {
+                  "start": 153,
+                  "tag": {
+                    "vi": "Quy Tắc Sống Còn • Mở Cầm Nguyệt Xong Chỉ Hợp Thủ ĐÚNG 2 LẦN!",
+                    "en": "Vital Rule • Cast Moon Zither + STRICTLY 2x Co-Guard!",
+                    "zh": "核心铁律 · 开琴月后只放两次合守锁2"
+                  },
+                  "vi": "Kuzunoha Soán Vị xong: Himiko chuyển khóa Chiêu 2, đặt Dấu Xanh Kuzunoha; Fujiwara bật Cầm Nguyệt rồi bấm Hợp Thủ ĐÚNG 2 LẦN (tuyệt đối không bấm 3 lần vì bị đẩy thanh hành động sẽ tụt mất bùa tăng tốc), sau đó khóa Chiêu 2 (02:33) treo máy tới cuối!",
+                  "en": "Post-Usurp: switch Himiko to Skill 2 and Green-Mark Kuzunoha; Fujiwara casts Moon Zither, taps Co-Guard STRICTLY TWICE (never 3 times, or pushback causes the speed buff to fall off!), then locks Skill 2 (02:33) for Full Auto!",
+                  "zh": "篡位后卑弥呼锁2并绿标葛叶；藤原开琴月后只放两次合守（切勿三合守否则推条会跑掉加速），随后于02:33锁2技能挂机到底！"
+                },
+                {
+                  "start": 206,
+                  "tag": {
+                    "vi": "Bùng Nổ Sát Thương Hoang Khô Lâu • Vượt 117 Triệu Ở 03:41",
+                    "en": "Possessor + Odokuro Surge • Past 117M by 03:41",
+                    "zh": "隐念荒骷髅爆发 · 伤害飙破1.17亿"
+                  },
+                  "vi": "Bộ Ngự Hồn Ẩn Niệm + Hoang Khô Lâu phát huy tối đa hiệu quả tăng sát thương ~50.9% ở tuần Dễ Vỡ, đẩy tổng sát thương từ 72 triệu vọt qua 117.5 triệu (03:41)!",
+                  "en": "Possessor + Odokuro delivers its full ~50.9% amplification under Fragile, propelling Kuzunoha from 72M past 117.5M damage by 03:41!",
+                  "zh": "隐念荒骷髅在易碎词条下吃满约50.9%增伤收益，总伤害从7200万一路飙升突破1.175亿（03:41）！"
+                },
+                {
+                  "start": 237,
+                  "tag": {
+                    "vi": "Mẹo Giây Cuối Himiko Đánh Thường • Chốt 142.09M+ Top 1",
+                    "en": "Final-Sliver Himiko Basic ATK • 142.09M+ Clear",
+                    "zh": "残血卑普攻抢结算 · 1.42亿高分收官"
+                  },
+                  "vi": "Khi Boss chỉ còn vệt máu mỏng cuối cùng và Himiko cướp lượt trước Kuzunoha (03:49–03:56): bấm Himiko Đánh Thường nhường lượt ngay cho Kuzunoha chém dứt điểm kịp kết toán hơn 142.09 triệu sát thương!",
+                  "en": "When Tsuchigumo is down to a final sliver and Himiko acts right ahead of Kuzunoha (03:49–03:56): tap Himiko Basic ATK so Kuzunoha lands the closing 142.09M+ volley before settlement!",
+                  "zh": "BOSS仅剩最后一丝血且卑弥呼在葛叶之前行动时（03:49-03:56）：让卑弥呼普攻省去2技能动画，确保葛叶打出最后一击定格1.42亿高分！"
+                },
+                {
+                  "start": 259,
+                  "tag": {
+                    "vi": "Bảng Ngự Hồn Himiko, SP Kiyohime Hỏa Chi Xa & Lunar Lepus",
+                    "en": "Himiko, Flame Chariot SP Kiyohime & Lunar Lepus Panels",
+                    "zh": "卑弥呼火之车清姬与月魔兔面板展示"
+                  },
+                  "vi": "Cuối video trưng bày toàn bộ Ngự Hồn: Himiko 221 tốc 113% Kháng (Công <4000), SP Kiyohime Hỏa Chi Xa + Thận Khí Lâu 192 tốc 115% Kháng và Fujiwara cấp 60 Khế Linh Lunar Lepus 3 Cầm Nguyệt.",
+                  "en": "End-of-video equipment showcase: 221-SPD 113%-RES Himiko (ATK <4000), 192-SPD 115%-RES Flame Chariot + Shinkirou SP Kiyohime, and Lv.60 Fujiwara with a 3-Zither Lunar Lepus Bondling.",
+                  "zh": "片尾面板展示：221速113%抵抗最低攻卑弥呼、192速115%抵抗火之车蜃气楼SP清姬与60级3琴月月魔兔藤原。"
+                }
+              ]
             }
           ]
         }
