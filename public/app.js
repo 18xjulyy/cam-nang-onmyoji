@@ -9566,7 +9566,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270102_v11";
+  const HUB_BUNDLE_VERSION = "20270102_v12";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;

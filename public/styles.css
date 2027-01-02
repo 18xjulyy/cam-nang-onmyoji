@@ -6265,7 +6265,7 @@ input {
   }
 }
 
-/* Unified Guild Boss Hub: 4-col symmetric row for 4-boss tabs (Kirin / Defense), 5-col for 5+ */
+/* Unified Guild Boss Hub: 4-col symmetric row (>1020px), 2x2 symmetric grid (<=1020px) — never 3+1 orphan */
 #guildUnifiedGridMount {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -6278,14 +6278,9 @@ input {
   display: none !important;
 }
 
-@media (max-width: 1280px) {
-  #guildUnifiedGridMount {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 920px) {
-  #guildUnifiedGridMount {
+@media (max-width: 1020px) {
+  #guildUnifiedGridMount,
+  #guildUnifiedGridMount[data-card-count="5"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
