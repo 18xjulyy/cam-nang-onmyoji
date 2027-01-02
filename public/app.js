@@ -106,7 +106,7 @@
       kindGuildRaid: "Boss Hội & Thoái Trị",
       kindRift: "Hiệp Gian Ám Vực",
       kindSecret: "Đua Tốc Bí Mật",
-      guildSelectKicker: "TỔNG HỢP BOSS ÂM DƯƠNG LIÊU • TÌM KIẾM TRONG 1 MỤC (14 GIÁO ÁN)",
+      guildSelectKicker: "TỔNG HỢP BOSS ÂM DƯƠNG LIÊU • TÌM KIẾM TRONG 1 MỤC (13 GIÁO ÁN)",
       guildTabAll: "Tất cả Boss Hội",
       guildTabKirin: "Săn Kỳ Lân",
       guildTabRift: "Hiệp Gian Ám Vực",
@@ -135,13 +135,13 @@
       kirinGlobalBadge: "100% Chuẩn Bản Global",
       kirinBannerKicker: "SĂN BẮN ÂM DƯƠNG LIÊU • KỲ LÂN THEO NGÀY (T2 – T5 MÁY CHỦ)",
       kirinUnivBannerKicker: "SĂN BẮN ÂM DƯƠNG LIÊU • TỔ HỢP 4 KỲ LÂN 5+1 HIỆP CHIẾN",
-      kirinRegionSelectKicker: "CHỌN KỲ LÂN THEO NGÀY HOẶC TỔ HỢP 1 ĐỘI ĐÁNH CẢ 4 NGÀY (5 GIÁO ÁN)",
+      kirinRegionSelectKicker: "CHỌN KỲ LÂN THEO NGÀY (HỎA • PHONG • THỦY • LÔI — 4 GIÁO ÁN)",
       kirinKindAll: "Tất cả",
       kirinKindUniversal: "Tổ Hợp 4 Kỳ Lân",
       kirinKindElemental: "Hỏa • Phong • Thủy • Lôi",
       kirinTagUniversal: "Đa Dụng 4 Ngày",
       kirinTagElemental: "Kỳ Lân Ngày",
-      kirinSearchPlaceholder: "Tìm Kỳ Lân hoặc chủ lực (Hỏa, Phong, Thủy, Lôi, Lộc Minh, Miêu Xuyên, Tu Tá, Thiên Chiếu...)",
+      kirinSearchPlaceholder: "Tìm Kỳ Lân hoặc thức thần (Hỏa, Phong, Thủy, Lôi, Kuzunoha, Sakuya, Himiko, Kannazuki, Shokurei...)",
       kirinEmptyFilter: "Không tìm thấy giáo án Săn Kỳ Lân Hội phù hợp từ khóa.",
       kirinModeKicker: "CHỌN PHƯƠNG ÁN ĐỘI HÌNH THEO KHO THỨC THẦN & QUY MÔ HỘI",
       kirinStageKicker: "CHỌN BIẾN THỂ ĐỘI HÌNH & MỐC CHỈ SỐ",
@@ -574,7 +574,7 @@
       kindGuildRaid: "Guild Boss & Raids",
       kindRift: "Rift Boss (Shadows)",
       kindSecret: "Secret Zone Speed",
-      guildSelectKicker: "UNIFIED GUILD BOSS COMPENDIUM • ALL-IN-ONE SEARCH (14 GUIDES)",
+      guildSelectKicker: "UNIFIED GUILD BOSS COMPENDIUM • ALL-IN-ONE SEARCH (13 GUIDES)",
       guildTabAll: "All Guild Bosses",
       guildTabKirin: "Kirin Hunt",
       guildTabRift: "Rift Shadows",
@@ -603,13 +603,13 @@
       kirinGlobalBadge: "100% Global Server Ready",
       kirinBannerKicker: "GUILD HUNT • ELEMENTAL KIRIN RAID (MON – THU EST)",
       kirinUnivBannerKicker: "GUILD HUNT • ALL-4-KIRINS 5+1 CO-OP COMPENDIUM",
-      kirinRegionSelectKicker: "SELECT DAILY ELEMENTAL KIRIN OR ALL-4-DAYS UNIVERSAL GUIDE (5 GUIDES)",
+      kirinRegionSelectKicker: "SELECT DAILY ELEMENTAL KIRIN (FIRE • WIND • WATER • LIGHTNING — 4 GUIDES)",
       kirinKindAll: "All",
       kirinKindUniversal: "All 4 Kirins",
       kirinKindElemental: "Fire • Wind • Water • Thunder",
       kirinTagUniversal: "All-4-Days Meta",
       kirinTagElemental: "Daily Kirin",
-      kirinSearchPlaceholder: "Search Kirin or Carry (Fire, Wind, Water, Lightning, Otakemaru, Nekogawa, Susanoo, Amaterasu...)",
+      kirinSearchPlaceholder: "Search Kirin or Shikigami (Fire, Wind, Water, Lightning, Kuzunoha, Sakuya, Himiko, Kannazuki, Shokurei...)",
       kirinEmptyFilter: "No Guild Kirin lineup matches your search.",
       kirinModeKicker: "SELECT LINEUP TIER BY GLOBAL ROSTER & GUILD CLEAR SPEED",
       kirinStageKicker: "SELECT BUILD VARIANT & STAT BENCHMARK",
@@ -1042,7 +1042,7 @@
       kindGuildRaid: "寮退治 · 阴界 · 道馆",
       kindRift: "狭间暗域",
       kindSecret: "秘闻竞速",
-      guildSelectKicker: "阴阳寮全首领总览 · 一站式检索与高分攻略（共 14 大专题）",
+      guildSelectKicker: "阴阳寮全首领总览 · 一站式检索与高分攻略（共 13 大专题）",
       guildTabAll: "全部寮首领",
       guildTabKirin: "狩猎战麒麟",
       guildTabRift: "狭间暗域",
@@ -1071,13 +1071,13 @@
       kirinGlobalBadge: "100% 国际服可用",
       kirinBannerKicker: "阴阳寮狩猎战 · 四大属性麒麟（周一至周四开放）",
       kirinUnivBannerKicker: "阴阳寮狩猎战 · 四麒麟通用 5+1 协战冲榜总览",
-      kirinRegionSelectKicker: "选择每日属性麒麟或四麒麟通用方案（共 5 大专题）",
+      kirinRegionSelectKicker: "选择每日属性麒麟（火 · 风 · 水 · 雷 — 共 4 大专题）",
       kirinKindAll: "全部",
       kirinKindUniversal: "四麒麟通用",
       kirinKindElemental: "火 · 风 · 水 · 雷",
       kirinTagUniversal: "四日通吃",
       kirinTagElemental: "单日专配",
-      kirinSearchPlaceholder: "搜索属性麒麟或核心主C（火、风、水、雷、麓铭大岳丸、猫川、须佐、天照...）",
+      kirinSearchPlaceholder: "搜索属性麒麟或式神（火、风、水、雷、葛叶、咲耶、卑弥呼、神无月、食灵...）",
       kirinEmptyFilter: "未找到匹配的狩猎战麒麟阵容攻略。",
       kirinModeKicker: "按国际服式神图鉴与阴阳寮击杀速度选择方案",
       kirinStageKicker: "选择具体配置变阵与面板指标",
@@ -1524,7 +1524,7 @@
     view: "overview",
     selectedBossKey: null,
     selectedBuffKeyByBoss: {},
-    guildHubState: { activeUid: "kr__universal", groupFilter: "all", q: "", modeKeyByUid: {}, stageKeyByMode: {} },
+    guildHubState: { activeUid: "kr__fire", groupFilter: "all", q: "", modeKeyByUid: {}, stageKeyByMode: {} },
     guildKirin: null,
     guildKirinState: { regionKey: "universal", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
     bossDefense: null,
@@ -9566,7 +9566,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270102_v9";
+  const HUB_BUNDLE_VERSION = "20270102_v10";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
@@ -9704,7 +9704,7 @@
         if (qView === "kirin") {
           STATE.view = "guild";
           STATE.guildHubState.groupFilter = "kirin";
-          STATE.guildHubState.activeUid = "kr__universal";
+          STATE.guildHubState.activeUid = "kr__fire";
         } else if (qView === "bossdefense" || qView === "guildraid") {
           STATE.view = "guild";
           STATE.guildHubState.groupFilter = "defense";

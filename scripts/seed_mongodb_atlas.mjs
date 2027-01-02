@@ -223,6 +223,8 @@ async function main() {
           },
         };
       });
+      const validKirinIds = kirinRegions.map((r) => String(r.key));
+      await db.collection("guild_kirin").deleteMany({ _id: { $nin: validKirinIds } });
       const gkRes = await db.collection("guild_kirin").bulkWrite(gkOps);
       console.log(`[guild_kirin] synced ${kirinRegions.length} Guild Kirin guides (upserted: ${gkRes.upsertedCount}, modified: ${gkRes.modifiedCount})`);
     }
