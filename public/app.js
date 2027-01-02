@@ -4236,69 +4236,7 @@
           </div>
         </div>
 
-        ${
-          guildVideoUrl
-            ? `
-        <div class="video-showcase-top ${STATE.videoCollapsed ? "is-collapsed" : ""}">
-          <div class="video-credit-strip">
-            <div class="video-credit-meta">
-              ${
-                hasGuildDrive
-                  ? `<span class="tag tag-jade">${esc(ui("driveVietsubBadge"))}</span>`
-                  : ""
-              }
-              ${
-                authorDisplay
-                  ? `<span class="video-meta-item">${ICONS.author}<span class="video-meta-label">${esc(
-                      ui("authorLabel")
-                    )}</span><span class="video-meta-author">${esc(authorDisplay)}</span></span>`
-                  : ""
-              }
-              <span class="video-meta-item">
-                ${ICONS.video}
-                <span class="video-meta-label">${esc(ui("videoLinkLabel"))}</span>
-                <a class="video-direct-link" href="${esc(guildVideoUrl)}" target="_blank" rel="noopener noreferrer">${esc(
-              guildVideoUrl
-            )}</a>
-              </span>
-            </div>
-            <div class="video-stage-controls">
-              <button type="button" class="btn btn-xs" data-copy="${esc(guildVideoUrl)}">${ICONS.copy}<span>${esc(
-              ui("copyLinkBtn")
-            )}</span></button>
-              ${
-                !STATE.videoCollapsed
-                  ? `<button type="button" class="btn btn-xs" id="btnGuildToggleVideoWide">${ICONS.expand}<span>${esc(
-                      STATE.videoWide ? ui("normalVideoBtn") : ui("wideVideoBtn")
-                    )}</span></button>`
-                  : ""
-              }
-              <button type="button" class="btn btn-xs" id="btnGuildToggleVideoCollapse"><span>${esc(
-                STATE.videoCollapsed ? ui("showVideoBtn") : ui("hideVideoBtn")
-              )}</span></button>
-              <a class="btn btn-xs btn-primary" href="${esc(guildVideoUrl)}" target="_blank" rel="noopener noreferrer">${
-              ICONS.external
-            }<span>${esc(ui("watchVideoBtn"))}</span></a>
-            </div>
-          </div>
-          ${
-            !STATE.videoCollapsed && embedUrl
-              ? `<div class="video-player-stage ${STATE.videoWide ? "is-wide" : ""}">
-                  <iframe
-                    class="bili-embed-frame"
-                    src="${esc(embedUrl)}"
-                    scrolling="no"
-                    frameborder="0"
-                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                    allowfullscreen="true"
-                    allow="fullscreen; autoplay; encrypted-media"
-                  ></iframe>
-                </div>`
-              : ""
-          }
-        </div>`
-            : ""
-        }
+        ${renderGameplayVideoTheaterHtml(team)}
 
         <div class="formation-slots-scroll">
           <div class="formation-slots-grid" style="--slot-count: ${team.members.length};">${slotsHtml}</div>
@@ -4439,15 +4377,7 @@
       copyText(buildGuildEntrySummaryText(activeEntry, activeMode, activeStage));
     });
 
-    container.querySelector("#btnGuildToggleVideoWide")?.addEventListener("click", () => {
-      STATE.videoWide = !STATE.videoWide;
-      renderGuildHub(container, { keepScroll: true });
-    });
-
-    container.querySelector("#btnGuildToggleVideoCollapse")?.addEventListener("click", () => {
-      STATE.videoCollapsed = !STATE.videoCollapsed;
-      renderGuildHub(container, { keepScroll: true });
-    });
+    bindGameplayVideoTheaterEvents(container, team, () => renderGuildHub(container, { keepScroll: true }));
 
     bindCommonCardActions(container);
 
@@ -6574,7 +6504,11 @@
         if (!tok) return null;
         headers.Authorization = `Bearer ${tok}`;
       }
-      const res = await fetch(urlPath, {
+      const finalUrl =
+        method === "GET"
+          ? `${urlPath}${urlPath.includes("?") ? "&" : "?"}v=${encodeURIComponent(HUB_BUNDLE_VERSION)}`
+          : urlPath;
+      const res = await fetch(finalUrl, {
         method,
         headers,
         body: body !== null ? JSON.stringify(body) : undefined,
@@ -9632,7 +9566,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270102_v4";
+  const HUB_BUNDLE_VERSION = "20270102_v5";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
@@ -9803,19 +9737,42 @@
         STATE.shardFilter.focusPostId = sp.get("post");
       }
       const qBvid = sp.get("bvid");
-      if (qBvid && STATE.hub && Array.isArray(STATE.hub.encounter_bosses)) {
-        for (const b of STATE.hub.encounter_bosses) {
-          if ((b.normal_teams || []).some((t) => t.bvid === qBvid)) {
-            STATE.view = "encounter";
-            STATE.selectedBossKey = b.boss_key;
-            break;
+      if (qBvid) {
+        let matchedBvid = false;
+        if (STATE.hub && Array.isArray(STATE.hub.encounter_bosses)) {
+          for (const b of STATE.hub.encounter_bosses) {
+            if ((b.normal_teams || []).some((t) => t.bvid === qBvid)) {
+              STATE.view = "encounter";
+              STATE.selectedBossKey = b.boss_key;
+              matchedBvid = true;
+              break;
+            }
+            const hitBuff = (b.buff_steps || []).find((bs) => (bs.teams || []).some((t) => t.bvid === qBvid));
+            if (hitBuff) {
+              STATE.view = "encounter";
+              STATE.selectedBossKey = b.boss_key;
+              STATE.selectedBuffKeyByBoss[b.boss_key] = hitBuff.buff_key;
+              matchedBvid = true;
+              break;
+            }
           }
-          const hitBuff = (b.buff_steps || []).find((bs) => (bs.teams || []).some((t) => t.bvid === qBvid));
-          if (hitBuff) {
-            STATE.view = "encounter";
-            STATE.selectedBossKey = b.boss_key;
-            STATE.selectedBuffKeyByBoss[b.boss_key] = hitBuff.buff_key;
-            break;
+        }
+        if (!matchedBvid) {
+          const gEntries = getAllGuildBossEntries();
+          for (const ge of gEntries) {
+            for (const gm of ge.raw.modes || []) {
+              const gs = (gm.stages || []).find((st) => st.team && st.team.bvid === qBvid);
+              if (gs) {
+                STATE.view = "guild";
+                STATE.guildHubState.groupFilter = ge.guildGroup;
+                STATE.guildHubState.activeUid = ge.uid;
+                STATE.guildHubState.modeKeyByUid[ge.uid] = gm.mode_key;
+                STATE.guildHubState.stageKeyByMode[`${ge.uid}__${gm.mode_key}`] = gs.stage_key;
+                matchedBvid = true;
+                break;
+              }
+            }
+            if (matchedBvid) break;
           }
         }
       }

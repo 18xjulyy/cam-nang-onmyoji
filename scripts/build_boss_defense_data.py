@@ -265,7 +265,7 @@ REGIONS = [
         "order": 1,
         "kind": "universal",
         "boss_cn": "平将门",
-        "boss_heroid": 592,
+        "boss_heroid": 0,
         "boss_avatar": "/assets/icons/boss_defense_icon.png",
         "est_time": {
             "vi": "Thứ 7: 10:00 – 23:00 Máy Chủ",
@@ -292,7 +292,7 @@ REGIONS = [
             "en": "Sat 10:00–23:00 • All 3 Bosses",
             "zh": "周六退治三关连打 · 免换御魂",
         },
-        "search_aliases": "boss defense thu 7 saturday 10:00 23:00 thu linh thoai tri 3 boss hoi universal binh tuong mon than vo nguyet thien chieu tu ta",
+        "search_aliases": "boss defense boss defender thu 7 saturday 10:00 23:00 thu linh thoai tri 3 boss hoi universal black ghost greedy tesso hungry nen binh tuong mon than vo nguyet thien chieu tu ta",
         "rules": [
             {
                 "vi": "Khung giờ Boss Defense trên Global: Mở Thứ 7 từ 10:00 đến 23:00 Giờ Máy Chủ EST (tương ứng 22:00 tối Thứ 7 đến 11:00 trưa Chủ Nhật Giờ Việt Nam, bắt đầu đúng giờ Hội Trưởng / Phó Hội đã cài đặt).",
@@ -684,22 +684,22 @@ REGIONS = [
         "key": "plunderer_defense",
         "order": 2,
         "kind": "boss",
-        "boss_cn": "葛叶",
-        "boss_heroid": 599,
-        "boss_avatar": "/assets/icons/boss_defense_icon.png",
+        "boss_cn": "冥界小鬼",
+        "boss_heroid": 0,
+        "boss_avatar": "/assets/boss_defense/black_ghost.png",
         "est_time": {
             "vi": "Thứ 7 (10:00–23:00) • Boss Tiểu Quỷ",
-            "en": "Sat Boss Defense • Plunderer Imp",
+            "en": "Sat Boss Defense • Black Ghost",
             "zh": "周六首领退治 · 冥界小鬼",
         },
         "short_name": {
-            "vi": "Boss Tiểu Quỷ (Hắc Bạch Bao Tử)",
-            "en": "Plunderer Imp (Black/White Buns)",
+            "vi": "Minh Giới Tiểu Quỷ (Hắc Bạch Bao Tử)",
+            "en": "Black Ghost",
             "zh": "退治：冥界小鬼（包子）",
         },
         "title": {
             "vi": "Boss Defense: Minh Giới Tiểu Quỷ (Hắc Bạch Bao Tử) — Đội Đơn Điểm Chống Hồi Máu 70% & Điểm Sát 30% (Global)",
-            "en": "Boss Defense: Plunderer Imp (Black & White Buns) — Zero-AoE Anti-Heal & Single-Target Burst Guide (Global)",
+            "en": "Boss Defense: Black Ghost — Zero-AoE Anti-Heal & Single-Target Burst Guide (Global)",
             "zh": "阴阳寮首领退治：冥界小鬼（黑白包子）— 禁群攻防回血与单体高爆冲榜攻略（国际服适配）",
         },
         "desc": {
@@ -712,7 +712,7 @@ REGIONS = [
             "en": "70% No-AoE Split • 30% True Body",
             "zh": "70%分身禁群攻 · 30%真身点杀",
         },
-        "search_aliases": "boss defense minh gioi tieu quy plunderer imp hac bao tu bach bao tu banh bao den trang cam aoe hoi mau cat diep tu ta không tuong dien",
+        "search_aliases": "boss defense boss defender black ghost minh gioi tieu quy plunderer imp hac bao tu bach bao tu banh bao den trang cam aoe hoi mau cat diep tu ta không tuong dien",
         "rules": [
             {
                 "vi": "Mốc 70% Máu — Phân Thân (5 Hắc Bao Tử): Tuyệt đối KHÔNG dùng kỹ năng diện rộng (AOE)! Hễ đánh AoE trúng 5 Hắc Bao Tử sẽ kích hoạt hồi máu ngược cho Boss. Dùng đội Đơn Điểm (Tu Tá / Cát Diệp / Không Tướng Diện) bắn lần lượt từng con (thường thống nhất từ trái sang phải).",
@@ -977,21 +977,21 @@ REGIONS = [
         "order": 3,
         "kind": "boss",
         "boss_cn": "铁鼠",
-        "boss_heroid": 232,
-        "boss_avatar": "/cdn-img/shishen/232.png",
+        "boss_heroid": 0,
+        "boss_avatar": "/assets/boss_defense/greedy_tesso.png",
         "est_time": {
             "vi": "Thứ 7 (10:00–23:00) • Boss Thiết Thử",
-            "en": "Sat Boss Defense • Coin Spirit",
+            "en": "Sat Boss Defense • Greedy Tesso",
             "zh": "周六首领退治 · 贪婪的铁鼠",
         },
         "short_name": {
-            "vi": "Boss Thiết Thử (Coin Spirit)",
-            "en": "Coin Spirit (Iron Rat)",
+            "vi": "Thiết Thử Tham Tài",
+            "en": "Greedy Tesso",
             "zh": "退治：贪婪的铁鼠",
         },
         "title": {
-            "vi": "Boss Defense: Tham Lam Thiết Thử — Long Ngâm Linh Lộc Mới Nhất 79s 24.7M & Khổng Tước 60% Crit (Global)",
-            "en": "Boss Defense: Coin Spirit (Iron Rat) — Buffed SP Suzuka 79s 24.74M & 60%-CRIT Kujaku Guide (Global)",
+            "vi": "Boss Defense: Thiết Thử Tham Tài — Long Ngâm Linh Lộc Mới Nhất 79s 24.7M & Khổng Tước 60% Chí Mạng (Global)",
+            "en": "Boss Defense: Greedy Tesso — Buffed SP Suzuka 79s 24.74M & 60%-CRIT Kujaku Guide (Global)",
             "zh": "阴阳寮首领退治：贪婪的铁鼠 — 改版SP铃鹿79秒2474万与60暴孔雀攻略（国际服适配）",
         },
         "desc": {
@@ -1004,7 +1004,7 @@ REGIONS = [
             "en": "176 DEF Adds • SP Suzuka 79s 24.7M",
             "zh": "176防裸甲 · SP铃鹿79秒2474万",
         },
-        "search_aliases": "boss defense thiet thu tesso coin spirit iron rat long ngam linh loc sp suzuka thien chieu ti di ho khong tuoc minh vuong",
+        "search_aliases": "boss defense boss defender greedy tesso thiet thu tesso coin spirit iron rat long ngam linh loc sp suzuka thien chieu ti di ho khong tuoc minh vuong",
         "rules": [
             {
                 "vi": "Giải mã con số 176 Phòng Thủ của Thiết Thử: Toàn bộ quái ải Thiết Thử có đúng 176 Thủ, còn Quỷ Thần Chi Sách cấp tối đa của Nguyên Lại Quang trừ thẳng 175 Thủ! Nhớ tháo bỏ kỹ năng bị động Kiếm Chi Lũy của Nguyên Lại Quang để không tốn hoạt ảnh chém phụ.",
@@ -1396,22 +1396,22 @@ REGIONS = [
         "key": "nian_defense",
         "order": 4,
         "kind": "boss",
-        "boss_cn": "须佐之男",
-        "boss_heroid": 389,
-        "boss_avatar": "/cdn-img/shishen/389.png",
+        "boss_cn": "年兽",
+        "boss_heroid": 0,
+        "boss_avatar": "/assets/boss_defense/hungry_nen.png",
         "est_time": {
             "vi": "Thứ 7 (10:00–23:00) • Boss Niên Thú",
-            "en": "Sat Boss Defense • Nian Beast",
+            "en": "Sat Boss Defense • Hungry Nen",
             "zh": "周六首领退治 · 饥饿的年兽",
         },
         "short_name": {
-            "vi": "Boss Niên Thú (Nian Beast)",
-            "en": "Hungry Nian Beast",
+            "vi": "Niên Thú Tham Ăn",
+            "en": "Hungry Nen",
             "zh": "退治：饥饿的年兽",
         },
         "title": {
-            "vi": "Boss Defense: Đói Khát Niên Thú — Tu Tá Tốc Kích 60s & Dao Âm Khẩn Na La Miễn Đóng Băng 28M+ (Global)",
-            "en": "Boss Defense: Hungry Nian Beast — 60s Susanoo Blitz & Anti-Freeze Melodic Kinnara 28M+ Guide (Global)",
+            "vi": "Boss Defense: Niên Thú Tham Ăn — Tu Tá Tốc Kích 60s & Dao Âm Khẩn Na La Miễn Đóng Băng 28M+ (Global)",
+            "en": "Boss Defense: Hungry Nen — 60s Susanoo Blitz & Anti-Freeze Melodic Kinnara 28M+ Guide (Global)",
             "zh": "阴阳寮首领退治：饥饿的年兽 — 60秒须佐极速抢伤与双共潜瑶音紧那罗2800万攻略（国际服适配）",
         },
         "desc": {
@@ -1424,7 +1424,7 @@ REGIONS = [
             "en": "Baozi Stun +100% DMG • Freeze CC",
             "zh": "喂对包子双倍易伤 · 冰冻控制",
         },
-        "search_aliases": "boss defense nien thu nian beast banh bao baozi dong bang nguoi tuyet tu ta chi nam dao am khan na la sp kinnara",
+        "search_aliases": "boss defense boss defender hungry nen nien thu nian beast banh bao baozi dong bang nguoi tuyet tu ta chi nam dao am khan na la sp kinnara",
         "rules": [
             {
                 "vi": "Mẹo đút đúng Bánh Bao Niên Thú thèm ăn (+100% Sát Thương): Khi Niên Thú gục xuống gọi 6 loại Bánh Bao và hiện bong bóng thoại thèm ăn món nào, hãy chấm Đỏ diệt đúng chiếc Bánh Bao đó — Niên Thú sẽ bị nghẹn choáng và nhận gấp đôi sát thương!",
@@ -1797,3 +1797,7 @@ try:
     apply_drive_vietsub_links.main()
 except Exception:
     pass
+
+import inject_boss_defense_video_theaters
+inject_boss_defense_video_theaters.main()
+
