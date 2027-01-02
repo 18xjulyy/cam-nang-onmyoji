@@ -4048,7 +4048,128 @@
           ],
           "orig_bilibili_url": "https://www.bilibili.com/video/BV1MMrSBxEe5/",
           "drive_id": "1Z-DG_0n3Bd7_mrkYmK0krR4Hj7oCXJeD",
-          "drive_preview_url": "https://drive.google.com/file/d/1Z-DG_0n3Bd7_mrkYmK0krR4Hj7oCXJeD/preview"
+          "drive_preview_url": "https://drive.google.com/file/d/1Z-DG_0n3Bd7_mrkYmK0krR4Hj7oCXJeD/preview",
+          "video_streams": {
+            "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1MMrSBxEe5_1080p.mp4",
+            "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1MMrSBxEe5_720p.mp4"
+          },
+          "video_synopsis": {
+            "vi": "Đội hình 4500 điểm Lung Xa siêu nhàn có Kannazuki vào đội (dùng chung được cho cả Lung Xa, Thận Khí Lâu, Thổ Tri Thù, Hoang Khô Lâu): đặt Dấu Xanh cố định vào SP Kinnara, Seimei dán 1 lần Diệt rồi khóa Tinh, Izanami tốc <128 dưới Seimei. Xuyên suốt trận chỉ cần chấm Dấu Đỏ Bản Thể Lung Xa và chấm sang Ếch Thợ Sửa Xe khi Boss vào giai đoạn bảo trì!",
+            "en": "Effortless 4500-pt Oboroguruma lineup featuring Kannazuki (reusable across Oboroguruma, Shinkirou, Tsuchigumo, and Odokuro): Green-Mark SP Kinnara, have Seimei cast Death once then lock Star, and keep Izanami <128 SPD behind Seimei. Simply Red-Mark Oboroguruma and switch the Red Mark onto the Repair Frogs during emergency maintenance!",
+            "zh": "胧车早班车轻松4500满分神无月通用阵容（胧车/蜃气楼/土蜘蛛/荒骷髅通用）：全程绿标SP紧那罗，晴明先贴一次灭再锁星，那美配速卡在128晴明之后即可；实战全程红标BOSS，进入维修阶段改红标维修呱即可挂机拿满4500分！"
+          },
+          "video_subtitles": [
+            {
+              "start": 6,
+              "tag": {
+                "vi": "Đội Hình Đa Dụng 4500 Điểm",
+                "en": "Universal 4500-Pt Lineup",
+                "zh": "逢魔通用神无月版"
+              },
+              "vi": "Đội hình Phùng Ma quốc dân phiên bản Kannazuki: dùng chung mượt mà cho Lung Xa, Thận Khí Lâu, Thổ Tri Thù và Hoang Khô Lâu, cuối video có mở chi tiết toàn bộ bảng Ngự Hồn.",
+              "en": "Universal Encounter preset powered by Kannazuki: works across Oboroguruma, Shinkirou, Tsuchigumo, and Odokuro, with full Soul panels shown at the end.",
+              "zh": "神无月版逢魔通用冲分阵容：通吃胧车、蜃气楼、土蜘蛛与荒骷髅，片尾附完整御魂面板展示。"
+            },
+            {
+              "start": 16,
+              "tag": {
+                "vi": "Pha 1 • Không Cần Canh Tốc",
+                "en": "Phase 1 • Zero Turn Holding",
+                "zh": "P1 · 无需卡条直接打"
+              },
+              "vi": "Vào trận Pha 1: đặt Dấu Xanh cố định vào SP Kinnara, chấm Dấu Đỏ vào Bản Thể Lung Xa — bật Tự Động hoàn toàn không cần canh giữ lượt phức tạp.",
+              "en": "Phase 1 opener: Green-Mark SP Kinnara and Red-Mark Oboroguruma — run Full Auto with zero manual turn-holding required.",
+              "zh": "开局绿标SP紧那罗、红标胧车本体，无需复杂卡条直接开启自动。"
+            },
+            {
+              "start": 21,
+              "tag": {
+                "vi": "Seimei & Tốc Độ Izanami",
+                "en": "Seimei & Izanami Speed",
+                "zh": "晴明贴灭锁星与那美配速"
+              },
+              "vi": "Seimei đầu trận dán 1 lần Phù Chú • Diệt rồi khóa Ngôn Linh • Tinh; Izanami chỉ cần làm tốc dưới 128 (chậm hơn Seimei) kèm chỉ số Chính Xác để gắn trừ giáp ổn định.",
+              "en": "Seimei casts Amulet: Death once then locks Spell: Star; simply build Izanami slower than 128-SPD Seimei with solid Effect HIT for reliable DEF shred.",
+              "zh": "晴明开局先贴一次灭随后锁星；伊邪那美只需做超星以下（慢于128速晴明）并堆一定命中提高挂灭与破防稳定性。"
+            },
+            {
+              "start": 46,
+              "tag": {
+                "vi": "Pha 2 • Đàn Ếch Tinh Anh",
+                "en": "Phase 2 • Elite Frog Wave",
+                "zh": "P2 · 精英呱阶段挂机"
+              },
+              "vi": "Lung Xa bay lên gọi đàn Ếch Tinh Anh: giữ nguyên chế độ Tự Động để SP Kinnara tự quét sạch tới khi kết thúc giai đoạn 2.",
+              "en": "Oboroguruma lifts off and summons Elite Frogs: stay on Full Auto as SP Kinnara sweeps right through Phase 2.",
+              "zh": "进入P2精英呱阶段：保持全自动挂机即可一路平推至二阶段结束。"
+            },
+            {
+              "start": 72,
+              "tag": {
+                "vi": "Chấm Đỏ Lại Bản Thể Boss",
+                "en": "Re-Mark Oboroguruma Body",
+                "zh": "回落继续红标BOSS"
+              },
+              "vi": "Đàn Ếch Tinh Anh bị hạ, Lung Xa đáp xuống sân: tiếp tục chấm Dấu Đỏ vào Bản Thể Lung Xa để ép máu xuống giai đoạn Bảo Trì.",
+              "en": "Elite Frogs defeated and Oboroguruma lands: place the Red Mark back onto Oboroguruma's main body.",
+              "zh": "精英呱清完胧车下落：继续红标胧车本体压低血线。"
+            },
+            {
+              "start": 83,
+              "tag": {
+                "vi": "Giai Đoạn Bảo Trì • Ếch Sửa Xe",
+                "en": "Repair Phase • Mechanic Frogs",
+                "zh": "维修阶段 · 红标维修呱"
+              },
+              "vi": "Khi Lung Xa vào trạng thái khẩn cấp gọi 2 Ếch Thợ Sửa Xe hai bên: chấm Dấu Đỏ vào Ếch Thợ Sửa Xe để diệt ngăn hồi máu (ở các chuyến xe nhanh thường Boss bốc hơi ngay trước khi bảo trì kịp kết thúc!).",
+              "en": "When Oboroguruma enters emergency repair and spawns 2 Mechanic Frogs: Red-Mark the Mechanic Frog (in fast lobbies the boss often melts before repairs even finish!).",
+              "zh": "进入紧急维修阶段后红标两侧维修呱（早班快车节奏极快，往往维修还没结束BOSS就已经被直接秒了）。"
+            },
+            {
+              "start": 108,
+              "tag": {
+                "vi": "Tổng Kết 01:39 • 4500 Điểm",
+                "en": "01:39 Clear • 4500 Points",
+                "zh": "1分39秒4500满分结算"
+              },
+              "vi": "Kết thúc chỉ trong 01:39 khi Ếch Sửa Xe còn chưa kịp gục — đạt hạng S và điểm tuyệt đối 4500!",
+              "en": "Cleared in just 01:39 before the Mechanic Frog even goes down — earning an effortless 4500 S-rank score!",
+              "zh": "耗时仅1分39秒极速结束战斗，轻松斩获S级4500满分！"
+            },
+            {
+              "start": 118,
+              "tag": {
+                "vi": "Seimei & SP Kinnara",
+                "en": "Seimei & SP Kinnara Souls",
+                "zh": "晴明与SP紧那罗面板"
+              },
+              "vi": "Seimei mang Tinh + Diệt (Khế Linh Tomb Guard 3 Tinh); SP Kinnara mang Cuồng Cốt + Thổ Tri Thù (Công / Công / STCM, 100% Chí Mạng, 241% STCM).",
+              "en": "Seimei equips Star + Death (3x Star Tomb Guard Bondling); SP Kinnara wears Kyokotsu + Tsuchigumo (ATK / ATK / CRIT DMG, 100% CRIT).",
+              "zh": "晴明携带星+灭与镇墓兽契灵；SP紧那罗采用狂骨+土蜘蛛满暴输出面板。"
+            },
+            {
+              "start": 128,
+              "tag": {
+                "vi": "SP Enmusubi & Kannazuki",
+                "en": "SP Enmusubi & Kannazuki Souls",
+                "zh": "纺愿缘与神无月面板"
+              },
+              "vi": "SP Enmusubi mang Di Niệm Hỏa hoặc Hỏa Linh (Tốc / Máu / STCM, 100% Chí Mạng, tốc >170, 287% STCM); Kannazuki mang Điếu Bình Hỏa hoặc Chiêu Tài Miêu (Tốc / Máu / Máu hoặc Thủ, tốc >175 nhanh nhất đội để đẩy thanh lửa).",
+              "en": "SP Enmusubi wears Wispzoa or Azure Basan (SPD / HP / CRIT DMG, 100% CRIT, >170 SPD); Kannazuki wears Dangler or Fortune Cat (SPD / HP / HP or DEF, fastest on team >175 SPD to advance the Orb bar).",
+              "zh": "纺愿缘结神带遗念火或火灵（速生爆伤满暴>170速）；神无月带钓瓶火或招财猫（一速>175速生生/速生防额外推火条）。"
+            },
+            {
+              "start": 154,
+              "tag": {
+                "vi": "Izanami & Fukengaku Đồ Phật",
+                "en": "Izanami & Nuribotoke Fukengaku",
+                "zh": "伊邪那美与涂佛不见岳"
+              },
+              "vi": "Izanami mang Nguyên Hưng Tự + Hoang Khô Lâu (tốc 127 dưới Seimei, Chính Xác +148%); Fukengaku mang Đồ Phật (thuần Phòng Thủ) vì toàn đội chỉ có duy nhất Fukengaku đánh thường để kích Đồ Phật!",
+              "en": "Izanami wears Gangoji + Odokuro (127 SPD behind Seimei, +148% Effect HIT); Fukengaku wears pure-DEF Nuribotoke since he is the only unit on the team who Basic Attacks to proc Nuribotoke!",
+              "zh": "伊邪那美元兴寺+荒骷髅不超星堆高命中；不见岳极限防御带涂佛，因为全队只有他能普攻稳定触发涂佛增伤！"
+            }
+          ]
         }
       ]
     },
@@ -4415,7 +4536,117 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1XPkyziErJ/",
               "drive_id": "1QC_1mmpwL1Ii7snPoeZaqGB59kYTjI1t",
-              "drive_preview_url": "https://drive.google.com/file/d/1QC_1mmpwL1Ii7snPoeZaqGB59kYTjI1t/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1QC_1mmpwL1Ii7snPoeZaqGB59kYTjI1t/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1XPkyziErJ_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1XPkyziErJ_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình SP Enmusubi × Kuzunoha 4400–4500 điểm Cực Hoang Khô Lâu [Đấu Hồn]: BẮT BUỘC giữ tốc SP Enmusubi trong khoảng 179.5–179.9 (Công thấp nhất đội, mang Trân Châu + Thận Khí Lâu chỉ số Trị Liệu!) và tháo nội tại Điều Luật Nhuận Tâm của Fujiwara. Chu kỳ chiêu Boss thường: Độc Vụ → Song Đao → Đánh Thường → Hoa Hải Đột Thích → Đánh Thường; ở lượt Độc Vụ trong pha Thật Giả nhớ bấm Kuzunoha Chiêu 4 rồi Chiêu 2 kéo SP Enmusubi!",
+                "en": "4400–4500-pt SP Enmusubi × Kuzunoha Ultra Odokuro [Fighting Soul] rotation: SP Enmusubi MUST be strictly 179.5–179.9 SPD (lowest team ATK, Pearl + Shinkirou Healing build!) and Fujiwara MUST unequip Harmonious Tuning. Boss skill cycle: Poison Mist → Dual Slash → Basic → Flower Spikes → Basic; on Poison Mist turns during True/False Soldiers, cast Kuzunoha Skill 4 then Skill 2 onto SP Enmusubi!",
+                "zh": "极·荒骷髅【斗魂】缘葛4400～4500流程：大缘速度必须严格卡在179.5～179.9（全队最低攻、珍珠蜃气楼满暴堆治疗），藤原务必摘掉调律润心被动！BOSS常规技能顺序为「毒雾→双刀→普攻→插地→普攻」；真假话阶段遇毒雾回合记得葛叶先4后2拉大缘防乱速！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 17,
+                  "tag": {
+                    "vi": "Vòng 1 • Mở Màn Đấu Hồn",
+                    "en": "Round 1 • Fighting Soul Opener",
+                    "zh": "第一轮 · 起手式"
+                  },
+                  "vi": "Chu kỳ chiêu Hoang Khô Lâu: Độc Vụ → Song Đao → Đánh Thường → Cắm Đất → Đánh Thường. Vòng 1: Kannazuki (250–260 tốc) mở Chiêu 3 → Sakuya (205–209 tốc, 0% Kháng) mở Chiêu 3 → Fujiwara dùng Vịnh Thán Xảo Vận.",
+                  "en": "Odokuro skill loop: Poison Mist → Dual Slash → Basic → Ground Spikes → Basic. Round 1: Kannazuki (250–260 SPD) Skill 3 → Sakuya (205–209 SPD, 0% RES) Skill 3 → Fujiwara casts Elegant Chant.",
+                  "zh": "荒骷髅技能循环为毒雾→双刀→普攻→插地→普攻。第一轮：神无月（250～260速）3技能→0抵抗咲耶（205～209速）3技能→藤原咏叹。"
+                },
+                {
+                  "start": 26,
+                  "tag": {
+                    "vi": "Vòng 2 • Độc Vụ & Đẩy Kuzunoha",
+                    "en": "Round 2 • Poison Mist & Pulls",
+                    "zh": "第二轮 · 毒雾后拉葛叶"
+                  },
+                  "vi": "Vòng 2 (sau Độc Vụ đầu): SP Enmusubi (179.5–179.9 tốc, Trân Châu + Thận Khí Lâu) kéo Kuzunoha → Kuzunoha mở đại chiêu → Kannazuki Chiêu 3 (Hỏa Linh không cần chọn mục tiêu) → Sasori mở Chiêu 3 phá giáp → Sakuya Chiêu 3 → SP Enmusubi Chiêu 3 lên Kuzunoha rồi chuyển SP Enmusubi sang Đánh Thường!",
+                  "en": "Round 2 (after 1st Poison Mist): SP Enmusubi (179.5–179.9 SPD, Pearl + Shinkirou) pulls Kuzunoha → Kuzunoha casts Skill 3 → Kannazuki Skill 3 → Sasori Skill 3 DEF shred → Sakuya Skill 3 → SP Enmusubi buffs Kuzunoha then switches to Basic Attack!",
+                  "zh": "第二轮（毒雾后）：大缘拉葛叶开大→神无月3（火灵免标）→蝎女开大破防→咲耶3→大缘3给葛叶后切普攻！"
+                },
+                {
+                  "start": 43,
+                  "tag": {
+                    "vi": "Kuzunoha Kéo Fujiwara 2 Lần",
+                    "en": "Kuzunoha Pulls Fujiwara Twice",
+                    "zh": "葛叶两次2技能拉藤原"
+                  },
+                  "vi": "Fujiwara qua lượt → chuyển Kuzunoha về Kỹ Năng 2 kéo Fujiwara 2 lần liên tiếp → Kannazuki cấp Chiêu 3 lên Fujiwara.",
+                  "en": "Fujiwara passes turn → switch Kuzunoha to Skill 2 and pull Fujiwara twice → Kannazuki casts Skill 3 on Fujiwara.",
+                  "zh": "藤原过回合后切葛叶二技能连续拉两次藤原→神无月三技能给藤原。"
+                },
+                {
+                  "start": 59,
+                  "tag": {
+                    "vi": "Vòng 3 • Song Đao & Soán Vị",
+                    "en": "Round 3 • Dual Slash & Usurp",
+                    "zh": "第三轮 · 双刀与葛叶篡位"
+                  },
+                  "vi": "Vòng 3: Boss chém Song Đao (khiên Trân Châu của SP Enmusubi đỡ gọn) → Fujiwara qua lượt → Sakuya Chiêu 3 → Kannazuki Chiêu 3 → SP Enmusubi đánh thường → Kuzunoha kích hoạt Soán Vị (Huyền Hóa)!",
+                  "en": "Round 3: Boss casts heavy Dual Slash (absorbed by SP Enmusubi's Pearl shield) → Fujiwara acts → Sakuya Skill 3 → Kannazuki Skill 3 → SP Enmusubi Basic → Kuzunoha triggers Usurp!",
+                  "zh": "第三轮：BOSS双刀（珍珠护盾稳接）→藤原过回合→咲耶3→神无月3→大缘普攻→葛叶完成篡位！"
+                },
+                {
+                  "start": 85,
+                  "tag": {
+                    "vi": "Canh Cầm Nguyệt Trước Mốc 80% Máu",
+                    "en": "Sync Moontune With 80% Adds",
+                    "zh": "卡琴月衔接80%小怪"
+                  },
+                  "vi": "Bật Tự Động tới lượt Cầm Nguyệt Tề Minh của Fujiwara: nếu Boss chưa xuống 80% máu gọi quái thì tạm giữ lượt ở SP Enmusubi chờ Boss chạm 80% gọi lính rồi mới đi, để đại chiêu Kuzunoha ăn buff Cầm Nguyệt quét chết quái con!",
+                  "en": "Run Auto until Fujiwara's Moontune turn: if the boss hasn't hit 80% HP yet, hold turn on SP Enmusubi until 80% adds spawn so Kuzunoha's Moontune-buffed ultimate wipes the side mobs!",
+                  "zh": "挂机至藤原琴月回合：若未出小怪则卡住大缘回合等BOSS到80%血召唤小怪再动，确保葛叶吃琴月大招秒清小怪！"
+                },
+                {
+                  "start": 127,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Soldiers",
+                    "zh": "80%血真假话阶段"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: đọc lời thoại xác định đúng con nói thật để chấm mục tiêu hạ gục phá giáp hộ vệ.",
+                  "en": "At 80% HP Odokuro summons 6 Skeleton Soldiers: identify the truth-telling soldier and focus-fire it down.",
+                  "zh": "80%血进入真假话阶段：辨别说真话的精英小骷髅集中火力击破。"
+                },
+                {
+                  "start": 169,
+                  "tag": {
+                    "vi": "Thao Tác 4-2 Né Độc Vụ",
+                    "en": "4-2 Input on Poison Mist",
+                    "zh": "毒雾回合葛叶先4后2大缘"
+                  },
+                  "vi": "Lưu ý quan trọng: ở lượt Boss phun Độc Vụ trong giai đoạn Thật Giả, ngay lượt đầu của Kuzunoha hãy chuyển Bấm Tay bấm Chiêu 4 rồi Chiêu 2 kéo SP Enmusubi (tránh đợi lượt 2 bị lỡ thanh tốc)!",
+                  "en": "Critical Poison Mist rule: during True/False Soldiers, on Poison Mist turns have Kuzunoha immediately cast Skill 4 then Skill 2 onto SP Enmusubi on her 1st action so the move bar never desyncs!",
+                  "zh": "真假话阶段遇毒雾回合切忌等葛叶第二动：葛叶第一动直接先放4技能再2技能拉大缘防止乱轴！"
+                },
+                {
+                  "start": 219,
+                  "tag": {
+                    "vi": "Phá Hộ Vệ & Quét Đợt 30% Máu",
+                    "en": "Guard Broken & 30% HP Wave",
+                    "zh": "破除护佑与30%血小怪"
+                  },
+                  "vi": "Hạ xong hộ vệ lúc 03:39 và quét gọn đợt triệu hồi đồng thời ở mốc 30% máu lúc 04:04, đẩy tổng sát thương vượt 125.01M!",
+                  "en": "Break the guard phase at 03:39 and sweep the simultaneous 30% HP add wave at 04:04, surging past 125.01M total damage!",
+                  "zh": "03:39击破护佑、04:04顺势横扫30%血双部下，总伤害冲上1.25亿+！"
+                },
+                {
+                  "start": 287,
+                  "tag": {
+                    "vi": "Bảng Ngự Sakuya & Fujiwara",
+                    "en": "Sakuya & Fujiwara Setup",
+                    "zh": "咲耶与藤原配置展示"
+                  },
+                  "vi": "Bảng ngự cuối video: Sakuya mang Đạo Hà Tuệ Tiễn + Thận Khí Lâu (tốc 207, 0% Kháng); Fujiwara mang Cầm Nguyệt + Vịnh Thán + Chư Luật (bắt buộc tháo Điều Luật Nhuận Tâm!) gắn Tomb Guard (ưu tiên 1 Cầm Nguyệt + 3 Vịnh Thán).",
+                  "en": "End panels: Sakuya wears Prosperity Arrow + Shinkirou (207 SPD, 0% RES); Fujiwara equips Moontune + Elegant Chant + Rhythm Mastery (unequip Harmonious Tuning!) with a Tomb Guard Bondling.",
+                  "zh": "片尾展示：207速0抵抗稻荷穗箭蜃气楼咲耶，以及卸除调律润心的藤原道长（配镇墓兽契灵）。"
+                }
+              ]
             }
           ]
         },
@@ -4755,7 +4986,106 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1yKyUzBEPk/",
               "drive_id": "1Opnly-Y8sURnn-cIPHH7WxcWzq9W3Io1",
-              "drive_preview_url": "https://drive.google.com/file/d/1Opnly-Y8sURnn-cIPHH7WxcWzq9W3Io1/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1Opnly-Y8sURnn-cIPHH7WxcWzq9W3Io1/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1yKyUzBEPk_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1yKyUzBEPk_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Trục tốc mới Sakuya × Sasori × SP Enmusubi × Kuzunoha đạt 116.42M Top 1 / 4500 điểm Cực Hoang Khô Lâu [Cuồng Phong] (dùng chung cho Đấu Hồn / Chú Thuật / Xảo Kình): đẩy Sasori Hỏa Linh lên 150–152 tốc đứng trước Fujiwara (142 tốc) và Sakuya lên 222–224 tốc (0% Kháng) dưới Kannazuki (238–240 tốc) để khớp gia tốc Cuồng Phong!",
+                "en": "New speed axis for Ultra Odokuro [Gale] hitting 116.42M Rank 1 / 4500 pts (also works on Fighting Soul / Curse / Skillful): push Azure Basan Sasori to 150–152 SPD ahead of 142-SPD Fujiwara and Sakuya to 222–224 SPD (0% RES) behind 238–240 SPD Kannazuki!",
+                "zh": "极·荒骷髅【狂风】葛叶新轴1.16亿第一4500分流程（斗魂/狂风/咒术/巧劲通用）：将火灵蝎女提至150～152速站藤原（142速）之前，0抵抗咲耶提至222～224速紧随238～240速神无月！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 9,
+                  "tag": {
+                    "vi": "Pha 1 • Trục Tốc Mới Cuồng Phong",
+                    "en": "Phase 1 • New Gale Speed Axis",
+                    "zh": "P1 · 狂风新轴开局"
+                  },
+                  "vi": "Mở màn trục tốc Cuồng Phong: Kannazuki (238–240 tốc, Luân Nhập Đạo + Thận Khí Lâu) > Sakuya (222–224 tốc, Đạo Hà Tuệ Tiễn + Thận Khí Lâu, 0% Kháng) > SP Enmusubi (177–179 tốc, Trân Châu + Thận Khí Lâu) > Sasori (150–152 tốc, Hỏa Linh + Thận Khí Lâu) > Fujiwara (142) > Kuzunoha (117–131).",
+                  "en": "Gale speed axis opener: Kannazuki (238–240, Soultaker + Shinkirou) > Sakuya (222–224, Prosperity Arrow + Shinkirou, 0% RES) > SP Enmusubi (177–179, Pearl + Shinkirou) > Sasori (150–152, Azure + Shinkirou) > Fujiwara (142) > Kuzunoha (117–131).",
+                  "zh": "狂风新轴配速：神无月（238～240）> 0抵抗咲耶（222～224）> 珍珠大缘（177～179）> 火灵蝎女（150～152）> 藤原（142）> 葛叶（117～131）。"
+                },
+                {
+                  "start": 25,
+                  "tag": {
+                    "vi": "Sasori Phá Giáp & Khiên Trân Châu",
+                    "en": "Early DEF Shred & Pearl Shield",
+                    "zh": "蝎女前置破防与珍珠盾"
+                  },
+                  "vi": "Sasori hành động trước Fujiwara thả Chiêu 3 gắn nọc độc trừ giáp sớm; SP Enmusubi bọc khiên Trân Châu dày đỡ trọn cú chém Song Đao của Boss lúc 00:42.",
+                  "en": "Sasori acts ahead of Fujiwara to plant her DEF-shredding venom early while SP Enmusubi's Pearl shield absorbs the boss's Dual Slash at 00:42.",
+                  "zh": "150+速蝎女前置挂毒破防，大缘高治疗珍珠盾稳稳抗住00:42荒骷髅双刀。"
+                },
+                {
+                  "start": 59,
+                  "tag": {
+                    "vi": "Kuzunoha Soán Vị Fujiwara",
+                    "en": "Kuzunoha Usurps Fujiwara",
+                    "zh": "葛叶顺滑篡位"
+                  },
+                  "vi": "Kuzunoha kéo Fujiwara tích tầng và kích hoạt Soán Vị (Huyền Hóa) mượt mà theo nhịp gia tốc của từ tố Cuồng Phong.",
+                  "en": "Kuzunoha pulls Fujiwara to build stacks and triggers Usurp cleanly in sync with Gale's turn acceleration.",
+                  "zh": "葛叶拉条叠层并在00:59顺滑完成篡位。"
+                },
+                {
+                  "start": 84,
+                  "tag": {
+                    "vi": "Dọn Bộ Hạ Đầu Tiên",
+                    "en": "Sweep 1st Minion Wave",
+                    "zh": "琴月清首波部下"
+                  },
+                  "vi": "Đợt bộ hạ đầu tiên xuất hiện: Kuzunoha ăn buff Cầm Nguyệt Tề Minh quét sạch sân và dồn độc Thổ Tri Thù lên Bản Thể Boss.",
+                  "en": "First minion wave spawns: Moontune-buffed Kuzunoha clears the adds and stacks Tsuchigumo poison onto Odokuro.",
+                  "zh": "首波部下登场：葛叶吃满琴月增益群攻清场并引爆土蜘蛛。"
+                },
+                {
+                  "start": 126,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Phase",
+                    "zh": "80%血真假话点杀"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: đọc hội thoại chọn đúng lính nói thật để dồn sát thương phá khiên hộ vệ.",
+                  "en": "80% HP True/False Soldiers: identify the truth-telling soldier and focus-fire it to break Odokuro's protection.",
+                  "zh": "80%血真假话阶段：锁定说真话的小骷髅集中点杀。"
+                },
+                {
+                  "start": 175,
+                  "tag": {
+                    "vi": "Điều Tiết Nhịp Trước Độc Vụ",
+                    "en": "Poison Mist Turn Control",
+                    "zh": "毒雾回合手动防乱轴"
+                  },
+                  "vi": "Trước nhịp Độc Vụ trong giai đoạn Thật Giả (02:55–03:20): chuyển Bấm Tay cho Kuzunoha dùng Chiêu 2 kéo SP Enmusubi để giữ chuẩn thứ tự hành động.",
+                  "en": "Ahead of Poison Mist during True/False Soldiers (02:55–03:20): briefly toggle Manual so Kuzunoha pulls SP Enmusubi with Skill 2 to preserve turn order.",
+                  "zh": "真假话阶段遇毒雾前（02:55～03:20）短暂切手动让葛叶拉大缘稳住行动条。"
+                },
+                {
+                  "start": 217,
+                  "tag": {
+                    "vi": "Phá Hộ Vệ & Quét Đợt 30% Máu",
+                    "en": "Break Guard & 30% HP Wave",
+                    "zh": "破护佑与30%血双部下"
+                  },
+                  "vi": "Phá xong hộ vệ lúc 03:36 và tự động quét đồng loạt 2 bộ hạ ở mốc 30% máu lúc 04:01.",
+                  "en": "Guard broken at 03:36, followed by an automated simultaneous sweep of the 30% HP duo adds at 04:01.",
+                  "zh": "03:36击破护佑，04:01全自动同时击杀30%血双部下。"
+                },
+                {
+                  "start": 267,
+                  "tag": {
+                    "vi": "Tổng Kết 116.42M Top 1 & Bảng Ngự",
+                    "en": "116.42M Rank 1 & Kuzunoha Stats",
+                    "zh": "1.164亿登顶与葛叶面板"
+                  },
+                  "vi": "Cán đích sau 04:20 với 116.42M sát thương — đứng Top 1 bỏ xa hạng 2 gần 12M với 4500 điểm hạng S (04:43 mở bảng Ngự Hồn Kuzunoha Ẩn Niệm + Thổ Tri Thù tốc 120, 100% CM, 287% STCM).",
+                  "en": "Cleared in 04:20 at 116.42M damage — Rank 1 by nearly 12M with 4500 S-rank points (04:43 shows Kuzunoha's 120-SPD, 287%-CDMG Possessor + Tsuchigumo panel).",
+                  "zh": "4分20秒砍下1亿1642万断层第一4500满分（04:43展示120速287%爆伤隐土葛叶面板）。"
+                }
+              ]
             }
           ]
         },
@@ -5095,7 +5425,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1q3Wd61EHK/",
               "drive_id": "10ielalvUBu_QHDgeH-qrSC3hpdNX5m5h",
-              "drive_preview_url": "https://drive.google.com/file/d/10ielalvUBu_QHDgeH-qrSC3hpdNX5m5h/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/10ielalvUBu_QHDgeH-qrSC3hpdNX5m5h/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1q3Wd61EHK_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1q3Wd61EHK_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình 138.81M Top 1 / 4500 điểm Cực Hoang Khô Lâu [Chú Thuật] (dùng chung cho Cuồng Phong / Đấu Hồn / Xảo Kình): BẮT BUỘC tháo bỏ nội tại Điều Luật Nhuận Tâm của Fujiwara và nâng tốc Sakuya lên 234.5–237.5 (0% Kháng) dưới Kannazuki (238–240 tốc) để thanh hành động của Kuzunoha (121.8–123 tốc) khớp khít 100% với nhịp Độc Vụ của bậc Chú Thuật!",
+                "en": "138.81M Rank-1 / 4500-pt Ultra Odokuro [Curse Spell] guide (universal across Gale / Fighting Soul / Skillful): MUST unequip Fujiwara's Harmonious Tuning passive and raise Sakuya to 234.5–237.5 SPD (0% RES) behind 238–240 SPD Kannazuki so 121.8–123 SPD Kuzunoha aligns seamlessly with Curse's Poison Mist timing!",
+                "zh": "极·荒骷髅【咒术】1.388亿断层第一4500分流程（咒术/狂风/斗魂/巧劲通用）：务必卸下藤原道长「调律润心」被动，并将0抵抗咲耶提至234.5～237.5速紧随238～240速神无月，让121.8～123速葛叶完美契合毒雾轴！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 10,
+                  "tag": {
+                    "vi": "Pha 1 • Mở Màn Trục Sakuya 235 Tốc",
+                    "en": "Phase 1 • 235-SPD Sakuya Axis",
+                    "zh": "P1 · 卸载调律235速咲耶开局"
+                  },
+                  "vi": "Mở màn trục tốc Chú Thuật (Fujiwara đã tháo nội tại Điều Luật Nhuận Tâm): Kannazuki (238–240 tốc) > Sakuya (234.5–237.5 tốc, 0% Kháng) > SP Enmusubi (180–185 tốc, Trân Châu + Thận Khí Lâu) > Sasori (150–152 tốc, Hỏa Linh + Thận Khí Lâu) > Fujiwara (142) > Kuzunoha (121.8–123).",
+                  "en": "Curse opener (with Fujiwara's Harmonious Tuning passive unequipped): Kannazuki (238–240) > Sakuya (234.5–237.5, 0% RES) > SP Enmusubi (180–185, Pearl + Shinkirou) > Sasori (150–152, Azure + Shinkirou) > Fujiwara (142) > Kuzunoha (121.8–123).",
+                  "zh": "卸载调律被动开局配速：神无月（238～240）> 0抵抗咲耶（234.5～237.5）> 珍珠大缘（180～185）> 火灵蝎女（150～152）> 藤原（142）> 葛叶（121.8～123）。"
+                },
+                {
+                  "start": 30,
+                  "tag": {
+                    "vi": "Sasori Phá Giáp & Chống Song Đao",
+                    "en": "DEF Shred & Dual-Slash Shield",
+                    "zh": "蝎女破防与珍珠护盾"
+                  },
+                  "vi": "Sasori gắn độc trừ giáp sớm trước lượt Fujiwara; khiên Trân Châu của SP Enmusubi bảo vệ toàn đội qua cú chém Song Đao mà vẫn giữ mức máu đẹp kích sát thương Khế Linh Tomb Guard.",
+                  "en": "Sasori plants DEF-shredding venom ahead of Fujiwara while SP Enmusubi's Pearl shield cushions Dual Slash cleanly.",
+                  "zh": "蝎女前置挂毒破防，大缘珍珠护盾稳接双刀并维持镇墓兽增伤收益。"
+                },
+                {
+                  "start": 60,
+                  "tag": {
+                    "vi": "Kuzunoha Soán Vị Khớp Chuẩn Độc Vụ",
+                    "en": "Usurp Synced With Poison Mist",
+                    "zh": "葛叶篡位完美契合毒雾"
+                  },
+                  "vi": "Nhờ gỡ bỏ nội tại hồi máu/kéo tốc Điều Luật của Fujiwara, Kuzunoha hoàn tất Soán Vị lúc 01:00 và xoay vòng hành động khớp khít với chu kỳ Độc Vụ ở bậc Chú Thuật.",
+                  "en": "With Fujiwara's healing/pull passive removed, Kuzunoha completes Usurp at 01:00 and stays locked in rhythm across Curse's Poison Mist cycles.",
+                  "zh": "卸除调律被动后，葛叶于01:00完成篡位，行动条与咒术词条毒雾节奏严丝合缝。"
+                },
+                {
+                  "start": 90,
+                  "tag": {
+                    "vi": "Dọn Bộ Hạ Đầu Tiên",
+                    "en": "Clear 1st Minion Wave",
+                    "zh": "琴月清场首波部下"
+                  },
+                  "vi": "Đợt bộ hạ đầu tiên xuất hiện: Kuzunoha hưởng Cầm Nguyệt Tề Minh quét gọn quái con và dồn sát thương nổ Thổ Tri Thù lên 40M+ trước mốc 80% máu.",
+                  "en": "First minion wave arrives: Moontune-buffed Kuzunoha wipes the adds and pushes damage past 40M+ heading into 80% HP.",
+                  "zh": "01:30首波部下入场，葛叶吃满琴月增益横扫小怪将伤害推至4000万+。"
+                },
+                {
+                  "start": 140,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Soldiers",
+                    "zh": "80%血真假话阶段"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: chấm mục tiêu vào lính nói thật để dồn sát thương; canh trước nhịp Độc Vụ lúc 03:38–03:48 chuyển Bấm Tay điều tiết lượt Kuzunoha.",
+                  "en": "80% HP True/False Soldiers: focus-fire the truth-telling soldier and briefly toggle Manual around 03:38–03:48 ahead of Poison Mist to keep turn order tight.",
+                  "zh": "02:19进入80%血真假话阶段锁定真怪输出，并在03:38～03:48毒雾前手动微调葛叶拉条。"
+                },
+                {
+                  "start": 239,
+                  "tag": {
+                    "vi": "Phá Hộ Vệ & Quét Đợt 30% Máu",
+                    "en": "Guard Broken & 30% HP Wave",
+                    "zh": "破除护佑与30%血双怪"
+                  },
+                  "vi": "Hạ gục lính hộ vệ lúc 03:58 và quét sạch đợt bộ hạ đồng thời ở mốc 30% máu lúc 04:28, bứt tốc sát thương lên 138M+!",
+                  "en": "Break the guard phase at 03:58 and wipe the 30% HP duo adds at 04:28, surging past 138M+ damage!",
+                  "zh": "03:58击破护佑、04:28秒清30%血双部下，伤害一路飙破1.38亿！"
+                },
+                {
+                  "start": 318,
+                  "tag": {
+                    "vi": "Tổng Kết 138.81M Top 1 & Kỹ Năng Fujiwara",
+                    "en": "138.81M Rank 1 & Fujiwara Panel",
+                    "zh": "1.388亿第一与藤原技能页"
+                  },
+                  "vi": "Kết thúc đạt 138.81M sát thương — độc chiếm Top 1 bỏ xa hạng 2 hơn 22M với 4500 điểm hạng S (05:37 mở trực tiếp trang Kỹ Năng Fujiwara xác nhận tháo bỏ ô nội tại giữa Điều Luật Nhuận Tâm!).",
+                  "en": "Finishes at 138.81M damage — Rank 1 by over 22M with 4500 S-rank points (05:37 shows Fujiwara's skill screen confirming the middle passive Harmonious Tuning is unequipped!).",
+                  "zh": "狂砍1亿3881万领先第二名逾2200万斩获4500满分（05:37直接展示藤原技能页确认卸下中间被动调律润心！）。"
+                }
+              ]
             }
           ]
         },
@@ -5434,7 +5852,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1Yksh6GEpU/",
               "drive_id": "1ceU6bZ5MhtZO3BlAzeZcAo1YbLac5ShX",
-              "drive_preview_url": "https://drive.google.com/file/d/1ceU6bZ5MhtZO3BlAzeZcAo1YbLac5ShX/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1ceU6bZ5MhtZO3BlAzeZcAo1YbLac5ShX/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1Yksh6GEpU_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1Yksh6GEpU_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình SP Enmusubi × Kuzunoha Cuồng Thổ đạt Top 1 / 4500 điểm Cực Hoang Khô Lâu [Mạnh Hỏa]: Kannazuki (245–255 tốc, Hỏa Linh + Thận Khí Lâu) đi cùng Sasori (108–115 tốc, Di Niệm Hỏa + Thận Khí Lâu) giữ đầy lửa để Kuzunoha (Cuồng Cốt + Thổ Tri Thù) ăn trọn thưởng sát thương Mạnh Hỏa. Mẹo nhớ Độc Vụ ở Mạnh Hỏa: ngay sau đòn Đánh Thường của Boss thì 2 lượt kế tiếp chắc chắn là Độc Vụ!",
+                "en": "Rank-1 / 4500-pt SP Enmusubi × Kyokotsu Kuzunoha guide for Ultra Odokuro [Strong Fire]: Azure+Shinkirou Kannazuki (245–255 SPD) and Wispzoa+Shinkirou Sasori (108–115 SPD) sustain full Orbs so Kyokotsu+Tsuchigumo Kuzunoha double-dips Strong Fire's bonus. Easy Strong Fire tell: 2 turns after Odokuro's vertical Basic Attack is ALWAYS Poison Mist!",
+                "zh": "极·荒骷髅【猛火】缘葛狂土早班车第一4500分流程：火灵神无月（245～255速）配遗念火蝎女（108～115速）稳住高耗火，让狂土葛叶吃满猛火与狂骨双增伤。猛火记轴口诀：BOSS普攻（竖劈）后的下下轮必定是毒雾！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 8,
+                  "tag": {
+                    "vi": "Pha 1 • Mở Màn Mạnh Hỏa",
+                    "en": "Phase 1 • Strong Fire Opener",
+                    "zh": "P1 · 猛火控火开局"
+                  },
+                  "vi": "Vào trận Mạnh Hỏa: Kannazuki (245–255 tốc, Hỏa Linh + Thận Khí Lâu) + Sakuya (205–212 tốc, Đạo Hà Tuệ Tiễn + Thận Khí Lâu, 0% Kháng) + SP Enmusubi (179.5–181 tốc, Trân Châu + Thận Khí Lâu) + Fujiwara (142) + Kuzunoha (121–123, Cuồng Cốt + Thổ Tri Thù) + Sasori (108–115, Di Niệm Hỏa + Thận Khí Lâu).",
+                  "en": "Strong Fire opener: Kannazuki (245–255, Azure + Shinkirou) + Sakuya (205–212, Prosperity Arrow + Shinkirou, 0% RES) + SP Enmusubi (179.5–181, Pearl + Shinkirou) + Fujiwara (142) + Kuzunoha (121–123, Kyokotsu + Tsuchigumo) + Sasori (108–115, Wispzoa + Shinkirou).",
+                  "zh": "猛火开局：火蜃神无月（245～255）> 稻荷蜃咲耶（205～212）> 珍珠蜃大缘（179.5～181）> 藤原（142）> 狂土葛叶（121～123）> 遗念火蜃蝎女（108～115）。"
+                },
+                {
+                  "start": 29,
+                  "tag": {
+                    "vi": "Tích Tầng & Nhớ Nhịp Độc Vụ",
+                    "en": "Stacking & Poison Mist Tell",
+                    "zh": "叠层与猛火毒雾口诀"
+                  },
+                  "vi": "SP Enmusubi kéo Kuzunoha mở đại chiêu rồi Kuzunoha kéo Fujiwara tích tầng. Mẹo nhớ Độc Vụ cực dễ ở bậc Mạnh Hỏa: hễ thấy Hoang Khô Lâu dùng Đánh Thường (vung kiếm chém dọc) thì 2 lượt kế tiếp của Boss chắc chắn là Độc Vụ!",
+                  "en": "SP Enmusubi pulls Kuzunoha for Skill 3, then Kuzunoha pulls Fujiwara. Easy Strong Fire tell: whenever Odokuro uses Basic Attack (vertical overhead chop), the boss's turn after next is guaranteed to be Poison Mist!",
+                  "zh": "大缘拉葛叶开大后切2拉藤原。猛火记轴口诀：只要看到荒骷髅打出竖劈普攻，它的下下轮行动必定是毒雾！"
+                },
+                {
+                  "start": 65,
+                  "tag": {
+                    "vi": "Kuzunoha Soán Vị Fujiwara",
+                    "en": "Kuzunoha Usurps Fujiwara",
+                    "zh": "葛叶完成篡位"
+                  },
+                  "vi": "Kuzunoha kích hoạt Soán Vị (Huyền Hóa) thế chỗ Fujiwara lúc 01:04, hưởng trọn nhân sát thương kép từ Cuồng Cốt đầy lửa và từ tố Mạnh Hỏa.",
+                  "en": "Kuzunoha triggers Usurp onto Fujiwara at 01:04, double-dipping full-Orb Kyokotsu and Strong Fire multipliers.",
+                  "zh": "01:04葛叶完成篡位，开始享受满火狂骨与猛火词缀双乘区爆发。"
+                },
+                {
+                  "start": 86,
+                  "tag": {
+                    "vi": "Dọn Bộ Hạ Đầu Tiên",
+                    "en": "Clear 1st Minion Wave",
+                    "zh": "秒清首波部下"
+                  },
+                  "vi": "Đợt bộ hạ đầu tiên xuất hiện: đại chiêu của Kuzunoha ăn buff Cầm Nguyệt Tề Minh quét sạch sân trong nháy mắt.",
+                  "en": "First minion wave arrives: Kuzunoha's Moontune-boosted AoE sweeps the adds immediately.",
+                  "zh": "01:26首波部下出场，葛叶吃琴月增益瞬间清场。"
+                },
+                {
+                  "start": 115,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Phase",
+                    "zh": "80%血真假话点杀"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: đọc hội thoại chọn đúng lính nói thật để dồn hỏa lực; trước nhịp Độc Vụ lúc 03:05–03:12 điều tiết kỹ năng Kuzunoha giữ chuẩn thanh tốc.",
+                  "en": "80% HP True/False Soldiers: focus-fire the truth-telling soldier and control Kuzunoha's pull at 03:05–03:12 right before Poison Mist.",
+                  "zh": "01:54进入80%血真假话阶段锁定真怪，03:05～03:12毒雾前微调技能防乱速。"
+                },
+                {
+                  "start": 200,
+                  "tag": {
+                    "vi": "Phá Hộ Vệ & Quét Đợt 30% Máu",
+                    "en": "Guard Broken & 30% HP Wave",
+                    "zh": "破护佑与30%血双怪"
+                  },
+                  "vi": "Hạ xong hộ vệ lúc 03:12 và tự động dọn đồng loạt 2 bộ hạ ở mốc 30% máu lúc 03:41.",
+                  "en": "Break the guard phase at 03:12 and sweep both 30% HP adds simultaneously on Auto at 03:41.",
+                  "zh": "03:12击破护佑，03:41全自动同时秒掉30%血双部下。"
+                },
+                {
+                  "start": 250,
+                  "tag": {
+                    "vi": "Tổng Kết 04:03 Top 1 • 4500 Điểm",
+                    "en": "04:03 Rank 1 • 4500 Points",
+                    "zh": "4分03秒第一4500满分"
+                  },
+                  "vi": "Cán đích trên chuyến xe sớm 04:03 với 94.77M sát thương — đứng Top 1 toàn phòng và đạt trọn 4500 điểm hạng S!",
+                  "en": "Wraps up an early fast lobby in 04:03 with 94.77M damage — claiming Rank 1 and a full 4500 S-rank score!",
+                  "zh": "早班快车4分03秒砍下9477.7万夺得第一名4500满分！"
+                }
+              ]
             }
           ]
         },
@@ -5772,7 +6278,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1qeCjzKEmj/",
               "drive_id": "1I8hZzFAHMapA3nCdgWw2g0gs0-zKu3MI",
-              "drive_preview_url": "https://drive.google.com/file/d/1I8hZzFAHMapA3nCdgWw2g0gs0-zKu3MI/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1I8hZzFAHMapA3nCdgWw2g0gs0-zKu3MI/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1qeCjzKEmj_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1qeCjzKEmj_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Đội hình bán treo máy siêu dễ riêng cho từ tố [Tật Hành] (101.48M Top 1 • 03:15 • 4500 điểm): dùng Sasori 2★ (Hỏa Linh, 190–193 tốc) gắn độc trừ giáp đầu trận rồi tự hiến tế, giúp Kuzunoha mở Ảo Hóa bảo vệ TOÀN BỘ đồng đội còn lại trên sân (đi kèm Sakuya Phụng Hải Đồ + Inaba Kaguya Du Xích Tử nên bất tử, không bao giờ sợ chết lẻ như đội SP Enmusubi)!",
+                "en": "Ultra-easy semi-auto [Swift] team (101.48M Rank 1 • 03:15 • 4500 pts): runs a 2★ Azure Basan Sasori (190–193 SPD) who plants permanent DEF-shredding venom then sacrifices herself early, letting Kuzunoha's Illusion cloak ALL remaining allies (paired with Fenghaitu Sakuya + Abura-akago Inaba Kaguya for zero death risk)!",
+                "zh": "极·荒骷髅【疾行】超简单半挂机1.01亿第一4500分流程：采用二星火灵献祭蝎女（190～193速）开局挂毒后自动退场，让葛叶幻化庇护全场所有队友（配合奉海图咲耶+油赤子因幡全程零减员风险，解放双手）！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 7,
+                  "tag": {
+                    "vi": "Pha 1 • Đội Hình Hiến Tế Bọ Cạp 2★",
+                    "en": "Phase 1 • 2★ Sasori Sacrifice Setup",
+                    "zh": "P1 · 二星献祭蝎女开局"
+                  },
+                  "vi": "Trục tốc bán treo máy Tật Hành: Kannazuki (195–197.7 tốc, Đạo Hà Tuệ Tiễn + Thận Khí Lâu) > Sakuya (190–193, Phụng Hải Đồ + Thận Khí Lâu) & Sasori 2★ (190–193, Hỏa Linh) > Fujiwara (142, Lunar Lepus 3 Cầm Nguyệt) & Kuzunoha (135–145) > Inaba Kaguya (<120 tốc, Du Xích Tử + Thận Khí Lâu, khóa Chiêu 2).",
+                  "en": "Semi-auto Swift speed axis: Kannazuki (195–197.7, Prosperity Arrow + Shinkirou) > Sakuya (190–193, Fenghaitu + Shinkirou) & 2★ Sasori (190–193, Azure) > Fujiwara (142, 3x Moontune Lunar Lepus) & Kuzunoha (135–145) > Inaba Kaguya (<120, Abura-akago + Shinkirou, lock Skill 2).",
+                  "zh": "疾行半挂机配速：稻荷蜃神无月（195～197.7）> 奉海图蜃咲耶与二星火灵蝎女（190～193）> 藤原（142月魔兔）与葛叶（135～145）> 底速油赤子蜃因幡（锁2）。"
+                },
+                {
+                  "start": 20,
+                  "tag": {
+                    "vi": "Sasori 2★ Gắn Độc & Tự Rời Sân",
+                    "en": "2★ Sasori Venom & Exit",
+                    "zh": "二星蝎女挂毒退场"
+                  },
+                  "vi": "Sasori 2★ thả Kỹ Năng 3 gắn độc trừ giáp vĩnh viễn lên Hoang Khô Lâu rồi tự hiến tế dưới đòn đánh của Boss lúc 00:26, để lại đúng 5 đồng đội trên sân!",
+                  "en": "2★ Sasori casts Skill 3 to apply permanent DEF-shredding venom onto Odokuro, then exits at 00:26 under boss AoE — leaving 5 allies on field!",
+                  "zh": "二星蝎女放完大招挂好破防毒伤后于00:26顺势退场，场上恰好保留5名核心成员！"
+                },
+                {
+                  "start": 51,
+                  "tag": {
+                    "vi": "Kuzunoha Ảo Hóa Toàn Đội • Bất Tử",
+                    "en": "Full-Team Illusion • Zero Death Risk",
+                    "zh": "葛叶全员幻化零减员"
+                  },
+                  "vi": "Nhờ Sasori 2★ đã nhường chỗ, Kuzunoha mở Ảo Hóa bao phủ bảo vệ TOÀN BỘ đồng đội trên sân — kết hợp giảm sát thương từ Phụng Hải Đồ của Sakuya giúp treo máy cực kỳ an toàn!",
+                  "en": "With 2★ Sasori gone, Kuzunoha's Illusion cloaks EVERY remaining ally on field — combined with Sakuya's Fenghaitu mitigation, nobody can get sniped!",
+                  "zh": "00:51葛叶开启幻化覆盖保护全场队友，搭配奉海图减伤彻底告别减员翻车！"
+                },
+                {
+                  "start": 83,
+                  "tag": {
+                    "vi": "Treo Máy Tự Động Dọn Bộ Hạ",
+                    "en": "Full Auto Minion Sweep",
+                    "zh": "半挂机横扫首波部下"
+                  },
+                  "vi": "Đặt Dấu Xanh vào Kuzunoha và bật Tự Động hoàn toàn: Kuzunoha quét bay đợt bộ hạ đầu tiên lúc 01:22 và dồn độc Thổ Tri Thù lên Boss.",
+                  "en": "Keep Green Mark on Kuzunoha on Full Auto: Kuzunoha wipes the 1st minion wave at 01:22 and stacks Tsuchigumo poison effortlessly.",
+                  "zh": "绿标葛叶全程自动输出，01:22轻松秒清首波部下。"
+                },
+                {
+                  "start": 108,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Soldiers",
+                    "zh": "80%血标记真话小怪"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: chỉ cần đọc lời thoại chấm Dấu Đỏ vào đúng lính nói thật (tạm chỉnh nhịp nhẹ lúc 02:32 trước Độc Vụ) để phá hộ vệ lúc 02:44.",
+                  "en": "80% HP True/False Soldiers: simply Red-Mark the truth-telling soldier to break Odokuro's guard cleanly by 02:44.",
+                  "zh": "01:48进入80%血真假话阶段，红标真话小骷髅并于02:44击破护佑。"
+                },
+                {
+                  "start": 184,
+                  "tag": {
+                    "vi": "Đợt Quái 30% Máu & Nước Rút",
+                    "en": "30% HP Wave & Final Sprint",
+                    "zh": "30%血双怪与收尾冲刺"
+                  },
+                  "vi": "Mốc 30% máu (03:03): sát thương diện rộng của Kuzunoha tự động dọn đồng thời cả 2 bộ hạ và rút cạn cây máu cuối của Boss.",
+                  "en": "30% HP wave (03:03): Kuzunoha's AoE automatically clears both adds together and finishes off Odokuro.",
+                  "zh": "03:03自动平推30%血双部下并完成收尾爆发。"
+                },
+                {
+                  "start": 203,
+                  "tag": {
+                    "vi": "Tổng Kết 03:15 Top 1 • 4500 Điểm",
+                    "en": "03:15 Rank 1 • 4500 Points",
+                    "zh": "3分15秒1.01亿断层第一"
+                  },
+                  "vi": "Kết thúc siêu tốc trong 03:15 với 101.48M sát thương — độc chiếm Top 1 bỏ xa hạng 2 gần 17M với 4500 điểm hạng S (03:35 mở bảng Ngự Hồn Kannazuki Đạo Hà Tuệ Tiễn + Thận Khí Lâu tốc 197, Kháng 168%).",
+                  "en": "Blistering 03:15 finish with 101.48M damage — Rank 1 by nearly 17M with 4500 S-rank points (03:35 shows 197-SPD, 168%-RES Prosperity Arrow + Shinkirou Kannazuki).",
+                  "zh": "仅耗时3分15秒砍下1亿0148万领先第二名近1700万拿满4500分（03:35展示197速高抗稻荷蜃神无月面板）。"
+                }
+              ]
             }
           ]
         },
@@ -6111,7 +6705,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1SvmdzkEqL/",
               "drive_id": "1scM2_1RGc07Y8ZlCKSAmo6_9p2I25vNx",
-              "drive_preview_url": "https://drive.google.com/file/d/1scM2_1RGc07Y8ZlCKSAmo6_9p2I25vNx/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1scM2_1RGc07Y8ZlCKSAmo6_9p2I25vNx/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1SvmdzkEqL_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1SvmdzkEqL_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình Himiko thay SP Enmusubi đạt kỷ lục 162.30M Top 1 / 4500 điểm Cực Hoang Khô Lâu [Xảo Kình] (dùng chung được cho cả Đấu Hồn / Chú Thuật / Cuồng Phong): BẮT BUỘC giữ Himiko (218.5–218.8 tốc, Điếu Bình Hỏa + Thận Khí Lâu) có Tấn Công thấp nhất đội! Mẹo né Độc Vụ: ngay sau chuỗi chiêu Hoa Hải Đột Thích → Đánh Thường của Boss thì lượt kế là Độc Vụ, hãy cho Kuzunoha dùng Chiêu 2 kéo Himiko!",
+                "en": "Record-breaking 162.30M Rank-1 / 4500-pt Himiko × Kuzunoha Ultra Odokuro [Skillful] guide (reusable on Fighting Soul / Curse / Gale): Himiko (218.5–218.8 SPD, Dangler + Shinkirou) MUST hold the team's lowest ATK! Poison Mist dodge rule: right after Odokuro casts Flower Spikes → Basic Attack, the next boss turn is Poison Mist — have Kuzunoha cast Skill 2 on Himiko!",
+                "zh": "极·荒骷髅【巧劲】卑葛王朝1.623亿第一4500分流程（巧劲/斗魂/咒术/狂风通用）：卑弥呼（218.5～218.8速钓瓶火+蜃气楼）必须全队最低攻！防毒雾口诀：BOSS放完「花海突刺→普攻」后下一动必为毒雾，此时让葛叶用2技能拉卑弥呼防乱轴！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 8,
+                  "tag": {
+                    "vi": "Pha 1 • Mở Màn Himiko × Kuzunoha",
+                    "en": "Phase 1 • Himiko × Kuzunoha Opener",
+                    "zh": "P1 · 卑葛新体系开局"
+                  },
+                  "vi": "Trục tốc Xảo Kình: Himiko (218.5–218.8 tốc, Điếu Bình Hỏa + Thận Khí Lâu, Công thấp nhất đội!) > Sakuya (199.6–202.8, Hỏa Linh + Thận Khí Lâu, 0% Kháng) > Kannazuki (195–199.5, Luân Nhập Đạo + Thận Khí Lâu) > Sasori (190–195, Du Xích Tử + Thận Khí Lâu) > Fujiwara (142, Soul Edge) > Kuzunoha (122.5–128, Ẩn Niệm + Thổ Tri Thù).",
+                  "en": "Skillful speed axis: Himiko (218.5–218.8, Dangler + Shinkirou, lowest team ATK!) > Sakuya (199.6–202.8, Azure + Shinkirou, 0% RES) > Kannazuki (195–199.5, Soultaker + Shinkirou) > Sasori (190–195, Abura-akago + Shinkirou) > Fujiwara (142, Soul Edge) > Kuzunoha (122.5–128, Possessor + Tsuchigumo).",
+                  "zh": "卑葛配速：最低攻钓瓶火蜃卑弥呼（218.5～218.8）> 0抵抗火蜃咲耶（199.6～202.8）> 轮蜃神无月（195～199.5）> 油蜃蝎女（190～195）> 藤原（142薙魂）> 隐土葛叶（122.5～128）。"
+                },
+                {
+                  "start": 24,
+                  "tag": {
+                    "vi": "Kéo Tầng Fujiwara & Ảo Hóa Toàn Đội",
+                    "en": "Pull Fujiwara & Full-Team Illusion",
+                    "zh": "拉藤原叠层与全员幻化"
+                  },
+                  "vi": "Đầu trận Himiko dùng Chiêu 2 kéo Kuzunoha → đặt Dấu Xanh vào Fujiwara để Kuzunoha & Sakuya kéo Fujiwara tích tầng → Himiko kéo Kannazuki 1 nhịp rồi quay lại kéo Kuzunoha mở Ảo Hóa bảo vệ toàn đội!",
+                  "en": "Turn-1 Himiko pulls Kuzunoha → Green-Mark Fujiwara so Kuzunoha & Sakuya pull Fujiwara → Himiko pulls Kannazuki once, then pulls Kuzunoha to activate full-team Illusion!",
+                  "zh": "开局卑弥呼2拉葛叶→绿标藤原让葛叶与咲耶拉条叠层→卑弥呼拉一次神无月后转拉葛叶开启全员幻化！"
+                },
+                {
+                  "start": 64,
+                  "tag": {
+                    "vi": "Bứt Tốc Sát Thương Với Himiko",
+                    "en": "High-Frequency Himiko Pulls",
+                    "zh": "卑弥呼高频拉条爆发"
+                  },
+                  "vi": "Sasori gắn đầy độc trừ giáp + Du Xích Tử lên Boss; Himiko liên tục kéo Kuzunoha xả hồ hỏa giúp sát thương vọt qua 56M ngay trước mốc 80% máu!",
+                  "en": "With Sasori's DEF shred + Abura-akago active, Himiko chain-pulls Kuzunoha past 56M damage even before the 80% HP phase!",
+                  "zh": "蝎女挂满破防与油赤子易伤后，卑弥呼高频拉条葛叶在进80%血前便轰出5600万+高伤！"
+                },
+                {
+                  "start": 120,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Soldiers",
+                    "zh": "80%血真假话集火"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: xác định đúng lính nói thật để chấm Dấu Đỏ tập trung hỏa lực.",
+                  "en": "80% HP True/False Soldiers: spot the truth-telling soldier and Red-Mark it for focused burst.",
+                  "zh": "01:59进入80%血真假话阶段，红标真话小怪集中输出。"
+                },
+                {
+                  "start": 167,
+                  "tag": {
+                    "vi": "Mẹo Kéo Himiko Né Độc Vụ",
+                    "en": "Pull Himiko Before Poison Mist",
+                    "zh": "花海普攻后拉卑防毒雾"
+                  },
+                  "vi": "Quy tắc né Độc Vụ chuẩn xác: ngay sau khi Hoang Khô Lâu dùng *Hoa Hải Đột Thích → Đánh Thường* thì nhịp kế là Độc Vụ — chuyển Bấm Tay cho Kuzunoha dùng Chiêu 2 kéo Himiko (02:46–03:02) để giữ nguyên trục tốc!",
+                  "en": "Poison Mist dodge rule: right after Odokuro casts *Flower Spikes → Basic Attack*, its next turn is Poison Mist — have Kuzunoha cast Skill 2 on Himiko (02:46–03:02) to keep your move bar clean!",
+                  "zh": "防毒雾铁律：荒骷髅打出「花海突刺→普攻」后下一动必放毒雾，于02:46～03:02切手动让葛叶2技能拉卑弥呼稳住行动轴！"
+                },
+                {
+                  "start": 198,
+                  "tag": {
+                    "vi": "Phá Hộ Vệ & Quét Đợt 30% Máu",
+                    "en": "Guard Broken & 30% HP Wave",
+                    "zh": "破护佑与30%血双部下"
+                  },
+                  "vi": "Hạ xong lính hộ vệ lúc 03:18 và tự động quét đồng loạt 2 bộ hạ ở mốc 30% máu lúc 03:42, nổ đủ 3 ấn Thổ Tri Thù mỗi chu kỳ vọt lên 162M+!",
+                  "en": "Break guard at 03:18 and sweep the 30% HP duo adds at 03:42, popping 3x Tsuchigumo marks per cycle past 162M+!",
+                  "zh": "03:18击破护佑、03:42横扫30%血双部下，稳定三土爆发冲破1.62亿！"
+                },
+                {
+                  "start": 254,
+                  "tag": {
+                    "vi": "Tổng Kết 162.30M Top 1 & Bảng Ngự",
+                    "en": "162.30M Rank 1 & Kuzunoha Stats",
+                    "zh": "1.623亿第一与葛叶面板"
+                  },
+                  "vi": "Kết thúc sau 04:05 đạt 162.30M sát thương — giành Top 1 và 4500 điểm hạng S (04:29 mở bảng chỉ số Kuzunoha Ẩn Niệm + Thổ Tri Thù tốc 123, 100% CM, 276% STCM).",
+                  "en": "Cleared in 04:05 with 162.30M damage — Rank 1 and 4500 S-rank points (04:29 shows Kuzunoha's 123-SPD, 276%-CDMG Possessor + Tsuchigumo panel).",
+                  "zh": "4分05秒狂砍1亿6230万夺得第一名4500满分（04:29展示123速276%爆伤隐土葛叶面板）。"
+                }
+              ]
             }
           ]
         },
@@ -6450,7 +7132,95 @@
               ],
               "orig_bilibili_url": "https://www.bilibili.com/video/BV1SjSxzcE19/",
               "drive_id": "1vi6jQyZp3Vt-At1_mxZlIH4ZjD1L7Wjd",
-              "drive_preview_url": "https://drive.google.com/file/d/1vi6jQyZp3Vt-At1_mxZlIH4ZjD1L7Wjd/preview"
+              "drive_preview_url": "https://drive.google.com/file/d/1vi6jQyZp3Vt-At1_mxZlIH4ZjD1L7Wjd/preview",
+              "video_streams": {
+                "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1SjSxzcE19_1080p.mp4",
+                "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1SjSxzcE19_720p.mp4"
+              },
+              "video_synopsis": {
+                "vi": "Quy trình Himiko ~250 tốc × Kuzunoha Ẩn Hoang × Shokurei chuyên trị từ tố [Dễ Vỡ] (141.52M Top 1 • 03:59 • 4500 điểm): do Dễ Vỡ miễn nhiễm hoàn toàn sát thương gián tiếp (Thổ Tri Thù & độc Sasori vô tác dụng!), đội hình bỏ Sasori thay bằng Shokurei (Đồ Phật + Đạo Hà Tuệ Tiễn) và đổi Kuzunoha sang mang Ẩn Niệm + Hoang Khô Lâu!",
+                "en": "~250-SPD Himiko × Possessor-Odokuro Kuzunoha × Shokurei rotation built specifically for [Fragile] (141.52M Rank 1 • 03:59 • 4500 pts): because Fragile is immune to indirect damage (Tsuchigumo & Sasori poison fail!), replace Sasori with Shokurei (Nuribotoke + Prosperity Arrow) and equip Kuzunoha with Possessor + Odokuro!",
+                "zh": "极·荒骷髅【易碎】250速卑弥呼×隐荒葛叶×食灵3分59秒1.415亿第一4500分流程：因易碎免疫间接伤害（土蜘蛛与蝎女毒伤失效），用涂佛稻荷穗箭食灵替换蝎女，葛叶两件套必换荒骷髅（隐荒）！"
+              },
+              "video_subtitles": [
+                {
+                  "start": 8,
+                  "tag": {
+                    "vi": "Chuẩn Dễ Vỡ • Thay Shokurei & Hoang Khô Lâu",
+                    "en": "Fragile Setup • Shokurei & Odokuro",
+                    "zh": "易碎专属 · 食灵与隐荒葛叶"
+                  },
+                  "vi": "Từ tố Dễ Vỡ miễn nhiễm sát thương gián tiếp: dùng Kuzunoha mang Ẩn Niệm + Hoang Khô Lâu kết hợp Shokurei (119–124.6 tốc, Đồ Phật + Đạo Hà Tuệ Tiễn), Himiko (247.9–252.6 tốc, Điếu Bình Hỏa + Thận Khí Lâu, Công thấp nhất đội!), Kannazuki (214–229, Luân Nhập Đạo + Thận Khí Lâu), Sakuya (187.5–208, Du Xích Tử + Thận Khí Lâu, 0% Kháng) và Fujiwara (142, Lunar Lepus 3 Cầm Nguyệt).",
+                  "en": "Fragile ignores indirect damage: run Possessor + Odokuro Kuzunoha with Shokurei (119–124.6, Nuribotoke + Prosperity Arrow), Himiko (247.9–252.6, Dangler + Shinkirou, lowest team ATK!), Kannazuki (214–229, Soultaker + Shinkirou), Sakuya (187.5–208, Abura-akago + Shinkirou, 0% RES), and Fujiwara (142, 3x Moontune Lunar Lepus).",
+                  "zh": "易碎免疫间伤：采用隐荒葛叶搭配涂佛稻荷食灵（119～124.6）、最低攻钓瓶火蜃卑弥呼（247.9～252.6）、轮蜃神无月（214～229）、0抵抗油蜃咲耶（187.5～208）及月魔兔藤原（142）。"
+                },
+                {
+                  "start": 24,
+                  "tag": {
+                    "vi": "Tích Tầng & Ảo Hóa Toàn Đội",
+                    "en": "Stacking & Full-Team Illusion",
+                    "zh": "叠层与完美全员幻化"
+                  },
+                  "vi": "Đầu trận kéo Fujiwara tích tầng để Kuzunoha kích hoạt Ảo Hóa bao phủ bảo vệ toàn bộ 5 thức thần trên sân hoàn hảo lúc 00:46!",
+                  "en": "Pull Fujiwara early to build stacks so Kuzunoha activates full-team Illusion protecting all 5 allies cleanly by 00:46!",
+                  "zh": "开局拉条藤原快速叠层，00:46葛叶完美开启全员幻化护航全场！"
+                },
+                {
+                  "start": 61,
+                  "tag": {
+                    "vi": "Shokurei Đồ Phật + Kéo Tốc Fujiwara",
+                    "en": "Shokurei Nuribotoke + Pull",
+                    "zh": "食灵涂佛增伤与拉条"
+                  },
+                  "vi": "Shokurei đánh thường vừa duy trì Đồ Phật tăng sát thương trực diện vừa kích Đạo Hà Tuệ Tiễn kéo Fujiwara, giúp Kuzunoha (Ẩn Niệm + Hoang Khô Lâu) quạt thẳng 4.2M+ mỗi nhịp!",
+                  "en": "Shokurei's Basic Attacks maintain Nuribotoke's direct-DMG buff while proccing Prosperity Arrow to pull Fujiwara, letting Possessor+Odokuro Kuzunoha blast 4.2M+ direct hits!",
+                  "zh": "食灵普攻全程覆盖涂佛直伤加成并触发稻荷穗箭拉藤原，隐荒葛叶每轮直伤狂轰420万+！"
+                },
+                {
+                  "start": 114,
+                  "tag": {
+                    "vi": "Pha Lính Thật Giả 80% Máu",
+                    "en": "80% HP True/False Soldiers",
+                    "zh": "80%血真假话直伤速破"
+                  },
+                  "vi": "Mốc 80% máu Boss gọi 6 Tiểu Khô Lâu: mở bảng hội thoại (02:01) xác định lính nói thật và chấm Dấu Đỏ để dồn sát thương trực diện.",
+                  "en": "80% HP True/False Soldiers: check the clue log (02:01) to spot the truth-telling soldier and Red-Mark it for direct burst.",
+                  "zh": "01:53进入80%血真假话阶段，查看线索板（02:01）红标真话小骷髅直伤猛攻。"
+                },
+                {
+                  "start": 158,
+                  "tag": {
+                    "vi": "Điều Tiết Lượt Trước Độc Vụ",
+                    "en": "Poison Mist Turn Control",
+                    "zh": "毒雾前微调防乱轴"
+                  },
+                  "vi": "Trước nhịp Độc Vụ lúc 02:38–03:01, tạm chuyển Bấm Tay điều tiết lượt kéo của Kuzunoha / Himiko để giữ mượt chuỗi hành động khi phá xong hộ vệ lúc 03:08.",
+                  "en": "Around 02:38–03:01 ahead of Poison Mist, briefly toggle Manual on Kuzunoha / Himiko to keep turn order locked as the guard breaks at 03:08.",
+                  "zh": "02:38～03:01毒雾回合前切手动微调拉条，03:08顺滑击破护佑。"
+                },
+                {
+                  "start": 211,
+                  "tag": {
+                    "vi": "Đợt Quái 30% Máu & Nước Rút 141M",
+                    "en": "30% HP Wave & 141M Sprint",
+                    "zh": "30%血双怪与1.41亿冲刺"
+                  },
+                  "vi": "Mốc 30% máu (03:31): Kuzunoha quét bay đồng thời cả 2 bộ hạ, tiếp tục nhận lượt kéo từ Himiko ~250 tốc dứt điểm Boss.",
+                  "en": "30% HP wave (03:31): Kuzunoha sweeps both adds simultaneously as ~250-SPD Himiko chain-pulls her to the finish.",
+                  "zh": "03:31群攻同时秒杀30%血双部下，250速卑弥呼连续拉条冲刺收尾。"
+                },
+                {
+                  "start": 248,
+                  "tag": {
+                    "vi": "Tổng Kết 03:59 • 141.52M Top 1",
+                    "en": "03:59 Clear • 141.52M Rank 1",
+                    "zh": "3分59秒1.415亿断层第一"
+                  },
+                  "vi": "Cán đích siêu tốc 03:59 với 141.52M sát thương — độc chiếm Top 1 bỏ xa hạng 2 hơn 20M với 4500 điểm hạng S (04:16 xác nhận bảng Kỹ Năng Fujiwara tháo Điều Luật + gắn Lunar Lepus).",
+                  "en": "Blistering 03:59 finish at 141.52M damage — Rank 1 by over 20M with 4500 S-rank points (04:16 confirms Fujiwara's unequipped Harmonious Tuning passive + Lunar Lepus Bondling).",
+                  "zh": "3分59秒超快车狂砍1亿4152万领先第二名逾2000万拿满4500分（04:16展示藤原卸除调律被动+月魔兔契灵）。"
+                }
+              ]
             }
           ]
         }
