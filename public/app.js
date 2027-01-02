@@ -9331,11 +9331,13 @@
     });
   }
 
+  const HUB_BUNDLE_VERSION = "20270102_v3";
+
   async function fetchHubPayload(bustCache = false) {
-    const qs = bustCache ? `?t=${Date.now()}` : "";
+    const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
     for (const url of [`/data/hub_i18n.json${qs}`, `/api/hub${qs}`]) {
       try {
-        const r = await fetch(url, { cache: bustCache ? "no-store" : "default" });
+        const r = await fetch(url, { cache: bustCache ? "no-store" : "no-cache" });
         if (r.ok) {
           const data = await r.json();
           if (data && Array.isArray(data.shikigami)) {
@@ -9498,6 +9500,23 @@
       }
       if (sp.get("post")) {
         STATE.shardFilter.focusPostId = sp.get("post");
+      }
+      const qBvid = sp.get("bvid");
+      if (qBvid && STATE.hub && Array.isArray(STATE.hub.encounter_bosses)) {
+        for (const b of STATE.hub.encounter_bosses) {
+          if ((b.normal_teams || []).some((t) => t.bvid === qBvid)) {
+            STATE.view = "encounter";
+            STATE.selectedBossKey = b.boss_key;
+            break;
+          }
+          const hitBuff = (b.buff_steps || []).find((bs) => (bs.teams || []).some((t) => t.bvid === qBvid));
+          if (hitBuff) {
+            STATE.view = "encounter";
+            STATE.selectedBossKey = b.boss_key;
+            STATE.selectedBuffKeyByBoss[b.boss_key] = hitBuff.buff_key;
+            break;
+          }
+        }
       }
     } catch {}
     renderChrome();
