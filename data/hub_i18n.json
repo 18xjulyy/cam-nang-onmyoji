@@ -10933,7 +10933,216 @@
           ],
           "orig_bilibili_url": "https://www.bilibili.com/video/BV1KG1LzJEP1/",
           "drive_id": "1t2U7vJRxCU7LdIhPxcUNE6Y6Akb8Y3Fa",
-          "drive_preview_url": "https://drive.google.com/file/d/1t2U7vJRxCU7LdIhPxcUNE6Y6Akb8Y3Fa/preview"
+          "drive_preview_url": "https://drive.google.com/file/d/1t2U7vJRxCU7LdIhPxcUNE6Y6Akb8Y3Fa/preview",
+          "video_streams": {
+            "1080p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1KG1LzJEP1_1080p.mp4",
+            "720p": "https://github.com/18xjulyy/cam-nang-onmyoji/releases/download/gp-videos-v1/BV1KG1LzJEP1_720p.mp4"
+          },
+          "video_synopsis": {
+            "vi": "Fujiwara (142 tốc) mang Cầm Nguyệt Tề Minh + Vịnh Thán Xảo Vận + nội tại Chư Luật Tinh Thông cấp tối đa (bắt buộc THÁO Điều Luật Nhuận Tâm!), gắn Khế Linh Lunar Lepus (3 ấn Cầm Nguyệt). Hai quy tắc chống lỗi: (1) Mỗi lần Ushi no Toki nối Người Rơm xong bắt buộc chấm Dấu Đỏ lại vào Người Rơm để Yuki Doji không chém lệch; (2) Pha 2 khi Izanami dùng Kỹ Năng 3 nhớ kéo quái phụ khác — tuyệt đối không kéo quái đúng âm luật hay Người Rơm kẻo rơi băng!",
+            "en": "Fujiwara (142 SPD) equips maxed Moontune Resonance + Elegant Chant + passive Rhythm Mastery (MUST UNEQUIP Harmonious Tuning!) with a 3x Moontune Lunar Lepus Bondling. Two anti-fail rules: (1) Always Red-Mark the Straw Doll every time Ushi no Toki links it so Yuki Doji never slashes off-target; (2) In Phase 2, target a different add with Izanami's Skill 3 — never pull the true melody mob or the Straw Doll or freeze will drop early!",
+            "zh": "藤原（142速）携带满级「琴月齐鸣 + 咏叹巧韵 + 诸律精通」（务必卸下调律润心！），配3琴月月魔兔契灵。两大防翻车铁律：①每次丑时之女连线后都必须重新红标草人防止雪童子砍歪；②P2小怪阶段伊邪那美开大时记得拉其他小怪，切忌拉真话音律怪或草人以免掉冰！"
+          },
+          "video_subtitles": [
+            {
+              "start": 10,
+              "tag": {
+                "vi": "Pha 1 • Mở Màn",
+                "en": "Phase 1 • Opener",
+                "zh": "P1 · 开局起手"
+              },
+              "vi": "Vào trận Pha 1: Kannazuki (>180 tốc, Chiêu Tài + Đạo Hà Tuệ Tiễn) và Ushi no Toki (134–135 tốc, Cuồng Cốt + Hoang Khô Lâu) để Yêu Thuật xuyên suốt trận; vừa cắm Người Rơm xong chấm Dấu Đỏ ngay vào Người Rơm.",
+              "en": "Phase 1 start: leave Kannazuki (>180 SPD, Fortune Cat + Prosperity Arrow) and Ushi no Toki (134–135 SPD, Kyokotsu + Odokuro) on Auto Skill all fight; Red-Mark the Straw Doll as soon as it spawns.",
+              "zh": "P1开局：神无月（>180速招财+稻荷穗箭）与丑时之女（134～135速狂荒）全程妖术；每次草人连线后立即红标草人。"
+            },
+            {
+              "start": 15,
+              "tag": {
+                "vi": "Thao Tác Himiko",
+                "en": "Himiko Pull Order",
+                "zh": "卑弥呼拉条顺序"
+              },
+              "vi": "Lượt đầu của Himiko (157–158.5 tốc, Điếu Bình Hỏa): bấm Kỹ Năng 2 kéo Izanami trước → từ lượt sau khóa Kỹ Năng 2 và đặt Dấu Xanh cố định vào Yuki Doji suốt cả trận!",
+              "en": "Himiko's 1st turn (157–158.5 SPD, Dangler): cast Skill 2 on Izanami once → then lock Skill 2 with the Green Mark permanently on Yuki Doji for the rest of the match!",
+              "zh": "卑弥呼（157～158.5速钓瓶火）首回合2技能拉伊邪那美→后续全程锁定2技能绿标拉雪童子！"
+            },
+            {
+              "start": 20,
+              "tag": {
+                "vi": "Rút Yuki Doji Về 1 Máu",
+                "en": "Drop Yuki Doji to 1 HP",
+                "zh": "那美两次2技能压1血"
+              },
+              "vi": "Izanami (135–138 tốc, Nguyên Hưng Tự + Dạ Hoang Hồn) dùng Kỹ Năng 2 hai lần liên tiếp lên Yuki Doji để ép Yuki Doji xuống 1 máu kích tối đa Hủy Diệt → sau đó chuyển Izanami sang khóa Yêu Thuật (Kỹ Năng 3).",
+              "en": "Izanami (135–138 SPD, Gangoji + Nightly Aramitama) casts Skill 2 twice onto Yuki Doji to drop Yuki Doji to 1 HP for maximum Destruction bonus → then switch Izanami to Auto Skill (Skill 3).",
+              "zh": "伊邪那美（135～138速元兴寺+夜荒魂）连续放两次2技能将雪童子压至1血吃满毁灭增伤→随后切回妖术。"
+            },
+            {
+              "start": 25,
+              "tag": {
+                "vi": "Yuki Doji & Fujiwara",
+                "en": "Yuki Doji & Fujiwara",
+                "zh": "雪童子与藤原操作"
+              },
+              "vi": "Yuki Doji (128–132 tốc, Cuồng Cốt + Bát Xích Kính): lượt 1 bấm Đánh Thường → từ lượt 2 khóa Kỹ Năng 3 suốt trận. Fujiwara để Yêu Thuật tự thả Cầm Nguyệt Tề Minh, thả xong khóa sang Kỹ Năng 2 (Vịnh Thán Xảo Vận).",
+              "en": "Yuki Doji (128–132 SPD, Kyokotsu + Mirror of Yata): Turn 1 Basic Attack → then lock Skill 3 all fight. Leave Fujiwara on Auto Skill to cast Moontune Resonance once, then lock Skill 2 (Elegant Chant).",
+              "zh": "雪童子（128～132速狂骨+八咫镜）首动普攻→后续全程锁3技能；藤原开完琴月齐鸣后锁定妖术2（咏叹巧韵）。"
+            },
+            {
+              "start": 35,
+              "tag": {
+                "vi": "Canh Lượt Vào Pha 2",
+                "en": "Hold Turn Into Phase 2",
+                "zh": "卡雪童子第3动进P2"
+              },
+              "vi": "Tới lượt hành động thứ 3 của Yuki Doji (~1.84M sát thương): chuyển sang Bấm Tay giữ thanh hành động chờ Boss chuyển sang Pha 2 triệu hồi 5 quái mặt nạ Ngũ Âm.",
+              "en": "On Yuki Doji's 3rd action (~1.84M DMG): switch to Manual and hold the turn bar until Aramitama transitions into Phase 2's 5-Note mask summons.",
+              "zh": "卡住雪童子第三次行动回合，等待BOSS转阶段进入P2五音小怪阶段。"
+            },
+            {
+              "start": 40,
+              "tag": {
+                "vi": "Pha 2 • Nhận Diện Nốt Đầu",
+                "en": "Phase 2 • 1st Note Clue",
+                "zh": "P2 · 判断首只音律"
+              },
+              "vi": "Vào Pha 2: đọc dòng gợi ý góc trên bên phải để nhận diện con quái nốt nhạc đầu tiên (trong video: Vãn Hà Bàn Tuần Lạn = Mặt Đỏ Cung [1] đứng ở vị trí Trái 1).",
+              "en": "Phase 2 begins: read the top-right melody prompt to identify the 1st true note mob (here: Sunset Glow = Red-Mask Gong [1] at Left-1).",
+              "zh": "进入P2观察右上角提示判断首只音律怪（本局「晚霞般绚烂」对应赤面【宫·1】，位于左1位置）。"
+            },
+            {
+              "start": 54,
+              "tag": {
+                "vi": "Bảng Giải Nhanh 5 Chuỗi Âm Luật",
+                "en": "5-Note Sequence Table",
+                "zh": "五音顺序速查表"
+              },
+              "vi": "Bảng tra 5 chuỗi Ngũ Âm cố định (biết con số 1 là suy ra cả 5 con!): ① Mặt Đỏ Vãn Hà (Trái 1 - Cung): 1-3-2-4-5 | ② Mặt Cam Sơn Loan (Trái 4 - Thương): 2-3-4-1-5 | ③ Mặt Vàng Húc Huy (Trái 3 - Giốc): 3-2-4-1-5 | ④ Mặt Xanh Lá Xuân Phong (Trái 2 - Chủy): 4-5-1-2-3 | ⑤ Mặt Xanh Dương Tuyền Thủy (Hàng Sau - Vũ): 5-4-3-1-2.",
+              "en": "Fixed 5-Note sequence table (identifying mob #1 reveals all 5!): ① Red Sunset (Left-1): 1-3-2-4-5 | ② Orange Mountain (Left-4): 2-3-4-1-5 | ③ Gold Dawn (Left-3): 3-2-4-1-5 | ④ Green Breeze (Left-2): 4-5-1-2-3 | ⑤ Blue Spring (Back Row): 5-4-3-1-2.",
+              "zh": "五音固定顺序速查（测出首怪即知全序）：①赤面晚霞（左1宫）1-3-2-4-5｜②橙面山峦（左4商）2-3-4-1-5｜③金面旭辉（左3角）3-2-4-1-5｜④翠面春风（左2徵）4-5-1-2-3｜⑤蓝面泉水（后排羽）5-4-3-1-2。"
+            },
+            {
+              "start": 64,
+              "tag": {
+                "vi": "Quái Đúng Số 1 • Chém 4 Đao",
+                "en": "1st True Mob • 4 Slashes",
+                "zh": "首只真怪砍4刀"
+              },
+              "vi": "Nhịp chém Pha 2 của Yuki Doji là 4 - 2: cắm Người Rơm + chấm Đỏ Người Rơm lên quái đúng đầu tiên (Mặt Đỏ [1]) cho Yuki Doji chém đủ 4 đao phá băng lên 40.1M! (Khi Izanami mở Chiêu 3 nhớ kéo quái phụ khác, KHÔNG kéo quái đúng hay Người Rơm kẻo tan băng!).",
+              "en": "Yuki Doji's Phase-2 slash cadence is 4 - 2: link + Red-Mark Straw Doll on the 1st true mob (Red [1]) so Yuki Doji lands 4 shattering slashes up to 40.1M! (Target a decoy mob with Izanami Skill 3 — NEVER pull the true mob or Straw Doll or freeze drops!).",
+              "zh": "P2雪童子出手节奏为4-2：首只正确音律怪（赤面1）连草人并红标草人让雪童子砍满4刀飙至4010万！（那美开大务必拉其他假怪，勿拉真怪或草人防掉冰！）"
+            },
+            {
+              "start": 79,
+              "tag": {
+                "vi": "Quái Đúng Số 2 • Mặt Vàng [3]",
+                "en": "2nd True Mob • Gold [3]",
+                "zh": "第二只真怪 · 金面[3]"
+              },
+              "vi": "Theo chuỗi 1-3-2-4-5, mục tiêu đúng thứ 2 là quái Mặt Vàng Húc Huy (vị trí Trái 3 - Hoa Huy): chấm mục tiêu theo đúng thứ tự âm luật để lộ diện hồn quái.",
+              "en": "Following sequence 1-3-2-4-5, the 2nd true note is Gold-Mask Dawn (Left-3): mark it in sequence to expose and clear its melody soul.",
+              "zh": "按1-3-2-4-5顺序，第二只真怪为左3金面旭辉（华辉之魂），依序标记击破。"
+            },
+            {
+              "start": 104,
+              "tag": {
+                "vi": "Quái Đúng Số 3 • Chém 2 Đao",
+                "en": "3rd True Mob • 2 Slashes",
+                "zh": "第三只真怪砍2刀"
+              },
+              "vi": "Mục tiêu đúng thứ 3 trong chuỗi 1-3-2-4-5 là quái Mặt Cam Sơn Loan (vị trí Trái 4 - Sơn Xuy): nối Người Rơm + chấm Đỏ Người Rơm cho Yuki Doji chém 2 đao vọt lên 83.8M sát thương!",
+              "en": "The 3rd true note in 1-3-2-4-5 is Orange-Mask Mountain (Left-4): link + Red-Mark Straw Doll so Yuki Doji lands 2 massive shatter combos surging to 83.8M!",
+              "zh": "第三只真怪为左4橙面山峦（山吹之魂）：连草人并红标草人让雪童子砍出2刀，总伤跃升至8388万！"
+            },
+            {
+              "start": 119,
+              "tag": {
+                "vi": "Canh Lượt Chuẩn Bị Vào Pha 3",
+                "en": "Hold Bar Before Phase 3",
+                "zh": "卡条衔接P3本体"
+              },
+              "vi": "Sau khi Yuki Doji chém xong quái đúng thứ 3 (còn lại Mặt Xanh Lá [4] và Mặt Xanh Dương [5]): chuyển Bấm Tay canh giữ lượt ở Fujiwara (nếu xe siêu nhanh) hoặc Izanami ở con quái cuối để vào thẳng Pha 3 không lỡ nhịp!",
+              "en": "Once Yuki Doji finishes the 3rd true mob (leaving Green [4] & Blue [5]): switch to Manual and hold turn on Fujiwara (in fast lobbies) or Izanami on the final mob to enter Phase 3 cleanly!",
+              "zh": "第三只真怪砍完后（剩余翠面4与蓝面5）：快车可直接卡藤原回合、常规车在最后一只小怪用伊邪那美卡条准备进P3！"
+            },
+            {
+              "start": 128,
+              "tag": {
+                "vi": "Pha 3 • Lộ Diện Bản Thể",
+                "en": "Phase 3 • Boss Exposed",
+                "zh": "P3 · 本体阶段开启"
+              },
+              "vi": "Quái cuối cùng (Mặt Xanh Dương [5]) bị hạ, Dạ Hoang Hồn lộ bản thể Pha 3: bật lại Tự Động, chờ Ushi no Toki nối Người Rơm lên Boss rồi chấm Dấu Đỏ ngay vào Người Rơm!",
+              "en": "Final note mob (Blue [5]) falls and Aramitama's true body opens Phase 3: re-enable Auto, let Ushi no Toki plant Straw Doll on the boss, and immediately Red-Mark the Straw Doll!",
+              "zh": "第五只蓝面激羽击破进入P3本体阶段：切回自动，丑女连线后第一时间红标草人！"
+            },
+            {
+              "start": 138,
+              "tag": {
+                "vi": "Izanami Khóa Đánh Thường Pha 3",
+                "en": "Izanami Basic Lock in P3",
+                "zh": "P3那美开3后锁普攻"
+              },
+              "vi": "Ở Pha 3: ngay sau khi Izanami mở 1 lần Kỹ Năng 3 (trừ giáp + quét gọn quái con trên sân), chuyển Izanami sang khóa Đánh Thường, giữ Dấu Đỏ Người Rơm + Dấu Xanh Yuki Doji treo máy tới hết trận!",
+              "en": "In Phase 3: right after Izanami casts Skill 3 once (shredding DEF and wiping side adds), lock Izanami on Basic Attack, keep Straw Doll Red-Marked & Yuki Doji Green-Marked on Full Auto to the finish!",
+              "zh": "P3本体阶段：伊邪那美放完一次3技能清完小怪挂好破防后立即切锁普攻，红标草人绿标雪童子挂机到底！"
+            },
+            {
+              "start": 187,
+              "tag": {
+                "vi": "Kỷ Lục 111.81M Top 1",
+                "en": "111.81M Rank 1 Record",
+                "zh": "1.118亿断层登顶"
+              },
+              "vi": "Tổng kết sau 02:58 thực chiến: đạt 111.81M sát thương (2699 điểm đánh giá), độc chiếm Top 1 bỏ xa hạng 2 (47.18M) hơn 64M sát thương!",
+              "en": "Victory screen at 02:58: 111.81M total damage (2699 rating), claiming Rank 1 by over 64M ahead of 2nd place (47.18M)!",
+              "zh": "耗时2分58秒通关结算：狂砍1亿1181万伤害（评分2699）断层第一，领先第二名逾6400万！"
+            },
+            {
+              "start": 197,
+              "tag": {
+                "vi": "Ngự Hồn Kannazuki & Himiko",
+                "en": "Kannazuki & Himiko Souls",
+                "zh": "神无月与卑弥呼面板"
+              },
+              "vi": "Bảng ngự tốc cao: Kannazuki mang Chiêu Tài Miêu + Đạo Hà Tuệ Tiễn (tốc > 180, Tốc/Máu/Máu tối đa HP); Himiko mang Điếu Bình Hỏa (tốc 157–158.5, Tốc/Máu/Máu tối đa HP).",
+              "en": "High-SPD support panels: Kannazuki wears Fortune Cat + Prosperity Arrow (SPD > 180, max HP); Himiko wears Dangler (SPD 157–158.5, max HP).",
+              "zh": "辅助面板：神无月招财猫+稻荷穗箭（速度>180，速生生堆生命）；卑弥呼钓瓶火（速度157～158.5，速生生堆生命）。"
+            },
+            {
+              "start": 202,
+              "tag": {
+                "vi": "Ngự Hồn Ushi no Toki & Yuki Doji",
+                "en": "Ushi & Yuki Doji Souls",
+                "zh": "丑女与雪童子面板"
+              },
+              "vi": "Ushi no Toki mang Cuồng Cốt + Hoang Khô Lâu (tốc 134–135, Chính Xác cao +157%); Yuki Doji mang Cuồng Cốt + Bát Xích Kính (Công / Chính Xác / Chí Mạng, 100% CM, tốc 128–132; tính ngự điền thêm +7642.9 Công & +130% STCM).",
+              "en": "Ushi no Toki wears Kyokotsu + Odokuro (SPD 134–135, +157% Effect HIT); Yuki Doji wears Kyokotsu + Mirror of Yata (ATK% / Effect HIT / CRIT, 100% CRIT, SPD 128–132; enter +7642.9 bonus ATK & +130% CRIT DMG in calculator).",
+              "zh": "丑女狂骨+荒骷髅（134～135速高命中）；雪童子狂骨+八咫镜（攻命暴满暴，128～132速，额外属性填7642.9攻击与130%爆伤）。"
+            },
+            {
+              "start": 207,
+              "tag": {
+                "vi": "Ngự Hồn Izanami",
+                "en": "Izanami Souls",
+                "zh": "伊邪那美面板"
+              },
+              "vi": "Izanami mang Nguyên Hưng Tự + Dạ Hoang Hồn (tốc 135–138, tối đa Chính Xác +186%, các ô 2/4/6 không mang %Công hay %Chí Mạng để tránh làm vỡ băng của Yuki Doji).",
+              "en": "Izanami wears Gangoji + Nightly Aramitama (SPD 135–138, max Effect HIT +186%, avoiding %ATK and %CRIT main stats on slots 2/4/6 so she never breaks Yuki Doji's freeze early).",
+              "zh": "伊邪那美元兴寺+夜荒魂（135～138速极限命中+186%，2/4/6号位不带攻击加成与暴击防破冰）。"
+            },
+            {
+              "start": 212,
+              "tag": {
+                "vi": "Fujiwara & Khế Linh Lunar Lepus",
+                "en": "Fujiwara & Lunar Lepus",
+                "zh": "藤原技能与月魔兔契灵"
+              },
+              "vi": "Fujiwara (142 tốc) mang Cầm Nguyệt Tề Minh + Vịnh Thán Xảo Vận + nội tại Chư Luật Tinh Thông cấp tối đa (tháo bỏ Điều Luật Nhuận Tâm!), đi cùng Khế Linh Lunar Lepus có 3 ấn Cầm Nguyệt Tề Minh.",
+              "en": "Fujiwara (142 SPD) equips maxed Moontune Resonance + Elegant Chant + passive Rhythm Mastery (unequip Harmonious Tuning!), paired with a 3x Moontune Resonance Lunar Lepus Bondling.",
+              "zh": "藤原道长（142速）携带满级琴月齐鸣+咏叹巧韵+诸律精通（卸下调律润心！），契灵配置3琴月齐鸣月魔兔。"
+            }
+          ]
         }
       ]
     }
