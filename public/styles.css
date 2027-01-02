@@ -1281,6 +1281,14 @@ img {
   background: #000;
 }
 
+.gp-video-stage .cg-live-sub-overlay {
+  bottom: 44px;
+  max-width: 92%;
+  padding: 6px 13px;
+  font-size: 13px;
+  line-height: 1.42;
+}
+
 .gp-video-stage:fullscreen .cg-live-sub-overlay {
   bottom: 74px;
   font-size: 21px;
