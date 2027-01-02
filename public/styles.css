@@ -7154,7 +7154,7 @@ input {
 
 .overview-bento-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.92fr);
+  grid-template-columns: minmax(0, 1.22fr) minmax(290px, 0.96fr);
   gap: 14px;
   margin-bottom: 14px;
   align-items: stretch;
@@ -7163,9 +7163,9 @@ input {
 .overview-bento-top .spotlight-card {
   margin-bottom: 0;
   padding: 18px 20px;
-  gap: 18px;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: center;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  align-content: space-between;
 }
 
 .overview-bento-top .spotlight-title {
@@ -7395,8 +7395,17 @@ input {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+#szDungeonGridMount[data-card-count="10"],
+#szDungeonGridMount[data-card-count="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 #szDungeonGridMount[data-card-count="6"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#szDungeonGridMount[data-card-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .buff-stepper-panel.is-compact {
@@ -7464,7 +7473,7 @@ input {
   font-size: 16.5px;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1020px) {
   .overview-bento-top {
     grid-template-columns: 1fr;
   }
@@ -7472,11 +7481,12 @@ input {
   .overview-module-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 1020px) {
   #szDungeonGridMount,
-  #szDungeonGridMount[data-card-count="6"] {
+  #szDungeonGridMount[data-card-count="10"],
+  #szDungeonGridMount[data-card-count="5"],
+  #szDungeonGridMount[data-card-count="6"],
+  #szDungeonGridMount[data-card-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

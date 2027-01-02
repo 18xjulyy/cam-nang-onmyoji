@@ -2145,9 +2145,6 @@
           </div>
 
           <div class="spotlight-preview">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span style="font-size:12px;font-weight:700;color:var(--accent-gold);">${esc(team ? cleanTeamTitle(team.title) : "")}</span>
-            </div>
             <div class="spotlight-roster" style="--slot-count: ${team ? team.members.length : 5};">${rosterHtml}</div>
             ${
               team
@@ -9608,7 +9605,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270103_v13";
+  const HUB_BUNDLE_VERSION = "20270103_v14";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
