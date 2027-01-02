@@ -6265,9 +6265,17 @@ input {
   }
 }
 
-/* Unified Guild Boss Hub: 5x3 Symmetric Grid on Wide Desktop (5 Kirin + 5 Raid + 5 Rift = 15) */
+/* Unified Guild Boss Hub: 4-col symmetric row for 4-boss tabs (Kirin / Defense), 5-col for 5+ */
 #guildUnifiedGridMount {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#guildUnifiedGridMount[data-card-count="5"] {
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#guildUnifiedGridMount[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 1280px) {

@@ -106,7 +106,7 @@
       kindGuildRaid: "Boss Hội & Thoái Trị",
       kindRift: "Hiệp Gian Ám Vực",
       kindSecret: "Đua Tốc Bí Mật",
-      guildSelectKicker: "TỔNG HỢP BOSS ÂM DƯƠNG LIÊU • TÌM KIẾM TRONG 1 MỤC (13 GIÁO ÁN)",
+      guildSelectKicker: "CHỌN HOẠT ĐỘNG BOSS ÂM DƯƠNG LIÊU",
       guildTabAll: "Tất cả Boss Hội",
       guildTabKirin: "Săn Kỳ Lân",
       guildTabRift: "Hiệp Gian Ám Vực",
@@ -574,7 +574,7 @@
       kindGuildRaid: "Guild Boss & Raids",
       kindRift: "Rift Boss (Shadows)",
       kindSecret: "Secret Zone Speed",
-      guildSelectKicker: "UNIFIED GUILD BOSS COMPENDIUM • ALL-IN-ONE SEARCH (13 GUIDES)",
+      guildSelectKicker: "SELECT GUILD BOSS ACTIVITY",
       guildTabAll: "All Guild Bosses",
       guildTabKirin: "Kirin Hunt",
       guildTabRift: "Rift Shadows",
@@ -1042,7 +1042,7 @@
       kindGuildRaid: "寮退治 · 阴界 · 道馆",
       kindRift: "狭间暗域",
       kindSecret: "秘闻竞速",
-      guildSelectKicker: "阴阳寮全首领总览 · 一站式检索与高分攻略（共 13 大专题）",
+      guildSelectKicker: "选择阴阳寮首领玩法",
       guildTabAll: "全部寮首领",
       guildTabKirin: "狩猎战麒麟",
       guildTabRift: "狭间暗域",
@@ -1524,7 +1524,7 @@
     view: "overview",
     selectedBossKey: null,
     selectedBuffKeyByBoss: {},
-    guildHubState: { activeUid: "kr__fire", groupFilter: "all", q: "", modeKeyByUid: {}, stageKeyByMode: {} },
+    guildHubState: { activeUid: "kr__fire", groupFilter: "kirin", q: "", modeKeyByUid: {}, stageKeyByMode: {} },
     guildKirin: null,
     guildKirinState: { regionKey: "universal", kindFilter: "all", q: "", modeKeyByRegion: {}, stageKeyByMode: {} },
     bossDefense: null,
@@ -3701,15 +3701,10 @@
 
   function getFilteredGuildEntries(entries, ghState) {
     const q = String(ghState.q || "").trim();
-    const byGroupAndQuery = entries.filter((e) => {
-      if (ghState.groupFilter !== "all" && e.guildGroup !== ghState.groupFilter) return false;
-      if (q && !matchesGuildEntryQuery(e, q)) return false;
-      return true;
-    });
-    if (!byGroupAndQuery.length && q && ghState.groupFilter !== "all") {
+    if (q) {
       return entries.filter((e) => matchesGuildEntryQuery(e, q));
     }
-    return byGroupAndQuery;
+    return entries.filter((e) => ghState.groupFilter === "all" || e.guildGroup === ghState.groupFilter);
   }
 
   function renderGuildHubCardsHtml(entries, activeUid, ghState) {
@@ -3759,6 +3754,9 @@
     const ghState = STATE.guildHubState;
     const activeEntry = entries.find((e) => e.uid === ghState.activeUid) || entries[0];
     ghState.activeUid = activeEntry.uid;
+    if (!["kirin", "rift", "defense"].includes(ghState.groupFilter)) {
+      ghState.groupFilter = activeEntry.guildGroup;
+    }
     const activeRegion = activeEntry.raw;
 
     const modes = activeRegion.modes || [];
@@ -3769,13 +3767,11 @@
     const activeStage = activeMode.stages.find((s) => s.stage_key === wantedStageKey) || activeMode.stages[0];
     const team = activeStage.team;
 
-    const totalCount = entries.length;
     const kirinCount = entries.filter((e) => e.guildGroup === "kirin").length;
     const riftCount = entries.filter((e) => e.guildGroup === "rift").length;
     const defenseCount = entries.filter((e) => e.guildGroup === "defense").length;
 
     const groupTabs = [
-      { id: "all", label: `${ui("guildTabAll")} (${totalCount})` },
       { id: "kirin", label: `${ui("guildTabKirin")} (${kirinCount})` },
       { id: "rift", label: `${ui("guildTabRift")} (${riftCount})` },
       { id: "defense", label: `${ui("guildTabDefense")} (${defenseCount})` },
@@ -4125,16 +4121,23 @@
         </div>
       </section>`
       : `
-      <section style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(modeKicker)}</div>
-        <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
-      </section>
-
-      <section class="buff-stepper-panel" style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(stageKicker)}</div>
-        <div class="secret-stage-row">${stageTabsHtml}</div>
-        <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
-      </section>`;
+      ${
+        modes.length > 1
+          ? `<section style="margin-bottom:12px;">
+               <div class="section-kicker" style="margin-bottom:8px;">${esc(modeKicker)}</div>
+               <div class="secret-mode-grid ${modeGridColsClass}">${modeTabsHtml}</div>
+             </section>`
+          : ""
+      }
+      ${
+        activeMode.stages.length > 1
+          ? `<section class="buff-stepper-panel" style="margin-bottom:12px;">
+               <div class="section-kicker" style="margin-bottom:8px;">${esc(stageKicker)}</div>
+               <div class="secret-stage-row">${stageTabsHtml}</div>
+               <div class="buff-mechanic-banner" style="margin-top:10px;">${esc(t(activeStage.mechanic_note))}</div>
+             </section>`
+          : ""
+      }`;
 
     const riftFormationTargetCalloutHtml = isRiftView
       ? `
@@ -4150,22 +4153,24 @@
               </div>
             </div>
           </div>
-          <div class="rift-roster-switcher">
-            <span class="rift-roster-label">${esc(ui("riftPickRosterLabel"))}</span>
-            <div class="secret-stage-row">${stageTabsHtml}</div>
-          </div>
+          ${
+            activeMode.stages.length > 1
+              ? `<div class="rift-roster-switcher">
+                   <span class="rift-roster-label">${esc(ui("riftPickRosterLabel"))}</span>
+                   <div class="secret-stage-row">${stageTabsHtml}</div>
+                 </div>`
+              : ""
+          }
           <div class="buff-mechanic-banner" style="margin-top:8px;">${esc(t(activeStage.mechanic_note))}</div>
         </div>`
       : "";
 
-    const bossPortraitAttrs =
-      Number(activeRegion.boss_heroid) > 0
-        ? `style="cursor:pointer;" data-open-heroid="${activeRegion.boss_heroid}" title="${esc(ui("clickHeroHint"))}"`
-        : "";
+    const filteredNow = getFilteredGuildEntries(entries, ghState);
+    const hideRiftTopCards = isRiftView && !String(ghState.q || "").trim();
 
     container.innerHTML = `
-      <section class="secret-zone-selector-panel">
-        <div class="secret-selector-toolbar">
+      <section class="secret-zone-selector-panel ${hideRiftTopCards ? "is-compact-toolbar" : ""}">
+        <div class="secret-selector-toolbar" style="${hideRiftTopCards ? "margin-bottom:0;" : ""}">
           <div>
             <div class="section-kicker" style="margin-bottom:6px;">${esc(ui("guildSelectKicker"))}</div>
             <div class="pill-group" role="group">${groupPillsHtml}</div>
@@ -4181,32 +4186,13 @@
             />
           </div>
         </div>
-        <div id="guildUnifiedGridMount" class="secret-dungeon-grid">
+        <div
+          id="guildUnifiedGridMount"
+          class="secret-dungeon-grid"
+          data-card-count="${filteredNow.length}"
+          ${hideRiftTopCards ? "hidden" : ""}
+        >
           ${renderGuildHubCardsHtml(entries, activeEntry.uid, ghState)}
-        </div>
-      </section>
-
-      <section class="secret-hero-banner">
-        <div class="secret-hero-left">
-          <img
-            class="secret-boss-portrait"
-            src="${esc(activeRegion.boss_avatar)}"
-            alt="${esc(t(activeRegion.short_name))}"
-            ${bossPortraitAttrs}
-          />
-          <div>
-            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
-              <span class="section-kicker" style="margin:0;">${esc(bannerKicker)}</span>
-              ${badgeMeta.isToday ? `<span class="tag tag-jade">${esc(ui("todayTag"))}</span>` : ""}
-              <span class="tag ${badgeMeta.groupClass}">${esc(badgeMeta.groupBadge)}</span>
-              ${activeRegion.totem_owner ? `<span class="tag tag-gold">${esc(t(activeRegion.totem_owner))}</span>` : ""}
-              <span class="tag tag-jade">${esc(ui("raidGlobalBadge"))}</span>
-              <span class="tag mono">${esc(scheduleBadge)}</span>
-              <span class="tag">${esc(t(activeRegion.gimmick_tag))}</span>
-            </div>
-            <h2 class="secret-hero-title">${esc(t(activeRegion.title))}</h2>
-            <p class="secret-hero-desc">${esc(t(activeRegion.desc))}</p>
-          </div>
         </div>
       </section>
 
@@ -4315,6 +4301,10 @@
           if (activeEntry.guildGroup === "rift" && nextUid.startsWith("rf__") && activeMode?.mode_key) {
             STATE.guildHubState.modeKeyByUid[nextUid] = STATE.guildHubState.modeKeyByUid[nextUid] || activeMode.mode_key;
           }
+          const matchedEntry = entries.find((e) => e.uid === nextUid);
+          if (matchedEntry) {
+            STATE.guildHubState.groupFilter = matchedEntry.guildGroup;
+          }
           STATE.guildHubState.activeUid = nextUid;
           renderGuildHub(container);
         });
@@ -4338,6 +4328,7 @@
       btn.addEventListener("click", () => {
         const nextGroup = btn.dataset.ghGroup;
         STATE.guildHubState.groupFilter = nextGroup;
+        STATE.guildHubState.q = "";
         if (nextGroup !== "all" && activeEntry.guildGroup !== nextGroup) {
           const firstMatch = entries.find((e) => e.guildGroup === nextGroup);
           if (firstMatch) STATE.guildHubState.activeUid = firstMatch.uid;
@@ -4349,7 +4340,16 @@
     container.querySelector("#guildUnifiedSearch")?.addEventListener("input", (e) => {
       STATE.guildHubState.q = e.target.value;
       const mount = container.querySelector("#guildUnifiedGridMount");
+      const panel = container.querySelector(".secret-zone-selector-panel");
+      const toolbar = container.querySelector(".secret-selector-toolbar");
       if (mount) {
+        const hasQ = Boolean(String(STATE.guildHubState.q || "").trim());
+        const shouldHide = isRiftView && !hasQ;
+        mount.hidden = shouldHide;
+        if (panel) panel.classList.toggle("is-compact-toolbar", shouldHide);
+        if (toolbar) toolbar.style.marginBottom = shouldHide ? "0" : "";
+        const nextFiltered = getFilteredGuildEntries(entries, STATE.guildHubState);
+        mount.dataset.cardCount = String(nextFiltered.length);
         mount.innerHTML = renderGuildHubCardsHtml(entries, activeEntry.uid, STATE.guildHubState);
         bindGuildCardButtons(mount);
       }
@@ -5665,7 +5665,7 @@
         const mk = btn.dataset.jumpGuildMode;
         const sk = btn.dataset.jumpGuildStage;
         STATE.guildHubState.activeUid = uid;
-        STATE.guildHubState.groupFilter = "all";
+        STATE.guildHubState.groupFilter = uid.startsWith("rf__") ? "rift" : uid.startsWith("bd__") ? "defense" : "kirin";
         STATE.guildHubState.q = "";
         if (mk) STATE.guildHubState.modeKeyByUid[uid] = mk;
         if (mk && sk) STATE.guildHubState.stageKeyByMode[`${uid}__${mk}`] = sk;
@@ -9421,7 +9421,7 @@
             img: r.boss_avatar,
             act: () => {
               STATE.guildHubState.activeUid = entry.uid;
-              STATE.guildHubState.groupFilter = "all";
+              STATE.guildHubState.groupFilter = entry.guildGroup;
               STATE.guildHubState.q = "";
               setView("guild");
             },
@@ -9566,7 +9566,7 @@
     });
   }
 
-  const HUB_BUNDLE_VERSION = "20270102_v10";
+  const HUB_BUNDLE_VERSION = "20270102_v11";
 
   async function fetchHubPayload(bustCache = false) {
     const qs = bustCache ? `?v=${HUB_BUNDLE_VERSION}&t=${Date.now()}` : `?v=${HUB_BUNDLE_VERSION}`;
@@ -9720,14 +9720,17 @@
       const qGuild = sp.get("guild");
       if (qGuild) {
         STATE.guildHubState.activeUid = qGuild;
+        STATE.guildHubState.groupFilter = qGuild.startsWith("rf__") ? "rift" : qGuild.startsWith("bd__") ? "defense" : "kirin";
       }
       const qKirin = sp.get("kirin");
       if (qKirin) {
         STATE.guildHubState.activeUid = `kr__${qKirin}`;
+        STATE.guildHubState.groupFilter = "kirin";
       }
       const qRift = sp.get("rift");
       if (qRift) {
         STATE.guildHubState.activeUid = `rf__${qRift}`;
+        STATE.guildHubState.groupFilter = "rift";
       }
       const qZone = sp.get("zone");
       if (qZone) {
